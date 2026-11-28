@@ -25,13 +25,13 @@ Formatprofile beeinflussen drei Bereiche im Zeiterfassungskalender:
 - Im Hauptbereich des Kalenders legt das aktive Formatprofil fest, wie time cockpit die Titel- und Fußzeilentexte sowie die Hintergrundfarbe von Zeitbuchungen erzeugt.
 - Auch die Musterbuchungen im Navigationsbereich werden auf Basis des aktuell aktiven Formatprofils eingefärbt.
 
-![Formatprofil Kunde im Zeiterfassungskalender](images/wc-formatting-profile-billable.png "Formatprofil Kunde im Zeiterfassungskalender")
+![Formatprofil Verrechenbar im Zeiterfassungskalender](images/wc-formatting-profile-billable.png "Formatprofil Verrechenbar im Zeiterfassungskalender")
 
 ## Einstellungen von Formatprofilen
 
 ## Formatprofile bearbeiten
 
-Die Einstellungen für Formatprofile konfigurieren Sie im Navigationsbereich links im Zeiterfassungskalender. Wählen Sie das Formatprofil aus, das Sie bearbeiten möchten, und klicken Sie auf das ✏️ **Symbol**.
+Die Einstellungen für Formatprofile konfigurieren Sie im Navigationsbereich links im Zeiterfassungskalender. Wählen Sie das Formatprofil aus, das Sie bearbeiten möchten, und klicken Sie auf das Stiftsymbol.
 
 ![Formatprofil bearbeiten](/doc/timesheet-calendar/images/edit-formatting-profile.png "Formatprofil bearbeiten")
 

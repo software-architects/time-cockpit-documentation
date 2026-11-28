@@ -27,21 +27,21 @@ Die Office-365-Integration bringt Ihre Microsoft-365-Daten in time cockpit:
 - Beim Anlegen von Zeitbuchungen auf E-Mail-Verläufe zurückgreifen
 
 **Vorteile:**
-- ✅ Weniger manuelle Zeiterfassung (Termine in Zeitbuchungen umwandeln)
-- ✅ Höhere Genauigkeit (sehen, was Sie im Laufe des Tages tatsächlich getan haben)
-- ✅ Alle Aktivitäten erfassen (Besprechungen, E-Mails, konzentrierte Arbeit)
-- ✅ Kontext für die nachträgliche Zeiterfassung
+- Weniger manuelle Zeiterfassung (Termine in Zeitbuchungen umwandeln)
+- Höhere Genauigkeit (sehen, was Sie im Laufe des Tages tatsächlich getan haben)
+- Alle Aktivitäten erfassen (Besprechungen, E-Mails, konzentrierte Arbeit)
+- Kontext für die nachträgliche Zeiterfassung
 
 ## Unterstützte Office-365-Dienste
 
 **Microsoft Outlook Online (webbasiert)**
-- ✅ Kalendertermine
-- ✅ Gesendete E-Mails
-- ✅ OAuth-Authentifizierung
+- Kalendertermine
+- Gesendete E-Mails
+- OAuth-Authentifizierung
 
 **Microsoft Outlook Desktop** (über die Office-365-Synchronisierung)
-- ✅ Kalendersynchronisierung über Office 365 online
-- ✅ E-Mail-Synchronisierung über Office 365 online
+- Kalendersynchronisierung über Office 365 online
+- E-Mail-Synchronisierung über Office 365 online
 
 **Voraussetzungen:**
 - Aktives Office-365- bzw. Microsoft-365-Abonnement
@@ -58,8 +58,8 @@ Die Office-365-Integration bringt Ihre Microsoft-365-Daten in time cockpit:
 1. Öffnen Sie in time cockpit den **[Zeiterfassungskalender](https://web.timecockpit.com/app/calendar)**
 2. Klicken Sie auf **Einstellungen** (Zahnradsymbol oder Einstellungsschaltfläche)
 3. Aktivieren Sie die folgenden Optionen:
-   - ☑ **Office 365 Kalendereinträge anzeigen**
-   - ☑ **Office 365 gesendete E-Mails anzeigen**
+   - **Office 365 Kalendereinträge anzeigen**
+   - **Office 365 gesendete E-Mails anzeigen**
 4. Klicken Sie auf **Speichern** oder **Anwenden**
 
 ![Office-365-Einstellungen aktivieren](/doc/timesheet-calendar/images/wc-enable-office365.png "Office 365 in den Einstellungen aktivieren")
@@ -112,10 +112,10 @@ So machen Sie aus einem Outlook-Termin eine verrechenbare Zeitbuchung:
 **Schnelle Umwandlung:**
 1. **Doppelklicken** Sie im Kalender auf den Termin
 2. time cockpit legt eine **neue Zeitbuchung** an mit:
-   - ✓ Beginnzeit (aus dem Termin)
-   - ✓ Endzeit (aus dem Termin)
-   - ✓ Beschreibung (aus dem Titel des Termins)
-   - ✓ Ort (falls im Termin angegeben)
+   - Beginnzeit (aus dem Termin)
+   - Endzeit (aus dem Termin)
+   - Beschreibung (aus dem Titel des Termins)
+   - Ort (falls im Termin angegeben)
 3. **Vervollständigen Sie den Eintrag**, indem Sie Folgendes ergänzen:
    - Projekt/Tätigkeit (für die Verrechnung erforderlich)
    - Zusätzliche Notizen oder Details
@@ -226,11 +226,11 @@ time cockpit zeigt danach keine Termine und E-Mails mehr an.
 
 | Funktion | Office-365-Integration | Lokales Outlook (nur Desktop) |
 |---------|------------------------|------------------------------|
-| **Kalendersynchronisierung** | ✅ Ja (über die Office-365-Cloud) | ⚠️ Eingeschränkt (nur Desktop-Client) |
-| **E-Mail-Synchronisierung** | ✅ Ja (gesendete E-Mails) | ⚠️ Eingeschränkt |
+| **Kalendersynchronisierung** | ✓ Ja (über die Office-365-Cloud) | ⚠ Eingeschränkt (nur Desktop-Client) |
+| **E-Mail-Synchronisierung** | ✓ Ja (gesendete E-Mails) | ⚠ Eingeschränkt |
 | **Authentifizierung** | OAuth (sicher, ohne Passwort) | nicht zutreffend |
-| **Funktioniert im Web-Client** | ✅ Ja | ❌ Nein (nur Desktop) |
-| **Funktioniert mobil** | ✅ Ja | ❌ Nein |
+| **Funktioniert im Web-Client** | ✓ Ja | ✗ Nein (nur Desktop) |
+| **Funktioniert mobil** | ✓ Ja | ✗ Nein |
 | **Abonnement erforderlich** | Ja (Office 365/M365) | Nein (aber nur Desktop-Client) |
 
 **Empfehlung:** Verwenden Sie die Office-365-Integration für das beste Ergebnis, besonders wenn Sie den Web-Client oder mobile Geräte nutzen.

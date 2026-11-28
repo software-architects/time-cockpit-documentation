@@ -37,10 +37,10 @@ Wenn Sie einen ganzen Tag auf **Office** oder **Work From Home** setzen möchten
 Im Standarddatenmodell zeigt time cockpit im Stundenzettel an, ob ein Mitarbeiter den Tag im Büro oder zu Hause verbracht hat.
 
 1. Öffnen Sie den [Stundenzettel](https://web.timecockpit.com/app/lists/APP_DefaultTimeReportList), um den Standard-Stundenzettel anzuzeigen, oder wechseln Sie im Menü zu **Benutzer** --> **Arbeitszeit** --> **Stundenzettel**
-2. Klicken Sie auf **Export** --> **Stundenzettel**, um den druckbaren PDF-Stundenzettel zu öffnen.
-![Stundenzettel auswählen](/doc/employee-time-tracking/images/wc-work-from-home-time-report-print-view.png "Stundenzettel auswählen")
-1. Der Stundenzettel markiert jeden Tag, den ein Benutzer im Homeoffice gearbeitet hat, mit einem kleinen Häkchen. Außerdem zeigt er einen zusammengefassten Wert, wie viel Zeit ein Mitarbeiter im gewählten Zeitraum im Homeoffice verbracht hat.
-![Stundenzettel](/doc/employee-time-tracking/images/wc-work-from-home-time-report-pdf.png "Stundenzettel")
+2. Die Liste öffnet sich mit dem druckbaren PDF-Stundenzettel unter dem Filter. Wählen Sie im Filter den Mitarbeiter und den Zeitraum und klicken Sie auf **Filter anwenden**.
+![Liste Stundenzettel mit dem PDF-Stundenzettel](images/wc-work-from-home-time-report-print-view.png "Liste Stundenzettel mit dem PDF-Stundenzettel")
+1. Die Spalte **Telearbeit** zeigt 1 für jeden Tag, an dem der Mitarbeiter von zu Hause gearbeitet hat, und die letzte Zeile die Zahl dieser Tage im Zeitraum.
+![Stundenzettel](images/wc-work-from-home-time-report-pdf.png "Stundenzettel")
 
 > [!NOTE] 
 > Wenn Sie die Homeoffice-Informationen Ihrer Mitarbeiter auf andere Weise auswerten möchten, sehen Sie sich die [Anpassungsmöglichkeiten](~/doc/datenmodell-anpassung/ueberblick.md) von time cockpit an oder schreiben Sie uns an support@timecockpit.com.

@@ -98,10 +98,10 @@ Navigieren Sie zu **Verwaltung** → **Projekte** → wählen Sie die Listenansi
 
 ### Visuelle Kennzeichnung
 
-Der Status des Budgetverbrauchs wird typischerweise so gekennzeichnet:
-- **🟢 Grün**: Im Plan, unter Budget (< 80 % verbraucht)
-- **🟡 Gelb**: Nähert sich der Grenze (80-100 % verbraucht)
-- **🔴 Rot**: Über Budget oder voraussichtliche Überschreitung (> 100 %)
+Die Listen zur Budgetkontrolle zeigen den Budgetverbrauch mit Farben und Balken:
+- **Verrechenbare Stunden [%]** und **Geleistet [%]**: Ein Balken pro Projekt zeigt den verbrauchten Anteil des Budgets. Die Skala in der Summenzeile reicht von 0 bis 150 %.
+- **Verrechenbar offen [h]**: Noch verfügbare Stunden im Budget sind grün.
+- Rote Werte und rote Balken: Das Projekt hat mehr als sein Budget verbraucht, und **Verrechenbar offen [h]** ist negativ.
 
 ### Wichtige Kennzahlen erklärt
 
@@ -290,7 +290,7 @@ Forecast = (Actual Hours / Days Elapsed) × Total Project Days
 
 ### Frühwarnzeichen
 
-**🚨 Indikatoren für Budgetrisiken:**
+Diese Anzeichen deuten auf ein Budgetrisiko hin:
 - **Prognose > geplantes Budget**: Das Budget wird beim aktuellen Tempo überschritten
 - **Sinkende Geschwindigkeit**: Das Team wird langsamer (Komplexität, Blockaden, Ermüdung)
 - **Steigender nicht verrechenbarer Anteil**: Mehraufwand wächst, Effizienz sinkt
@@ -391,11 +391,11 @@ Schränken Sie mit Berechtigungen die Zeiterfassung ein, wenn Budgets überschri
 ### Kultureller Ansatz
 
 Fördern Sie Budgetbewusstsein statt starrer Kontrollen:
-- ✅ Budgets sichtbar und transparent machen
-- ✅ Teams würdigen, die unter Budget liefern
-- ✅ Budgetabweichungen in Retrospektiven besprechen (Lernen statt Schuldzuweisung)
-- ✅ Budgets als Planungswerkzeug verstehen, nicht als Strafinstrument
-- ✅ Frühe Eskalation von Budgetbedenken fördern
+- Budgets sichtbar und transparent machen
+- Teams würdigen, die unter Budget liefern
+- Budgetabweichungen in Retrospektiven besprechen (Lernen statt Schuldzuweisung)
+- Budgets als Planungswerkzeug verstehen, nicht als Strafinstrument
+- Frühe Eskalation von Budgetbedenken fördern
 
 ## Abgleich mit Rechnungsdaten
 

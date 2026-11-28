@@ -442,8 +442,60 @@ export default {
       });
     };
 
+    // Check/cross lists. In Markdown they stay plain lists whose items start with ✓, ✗ or ⚠ (readable in llms.txt);
+    // here a list in which every item starts with one of them gets the class tc-marks, the character becomes an
+    // icon in place of the bullet (main.css), and screen readers hear a word instead of "check mark".
+    const markKinds = { '✓': 'yes', '✗': 'no', '⚠': 'warn' };
+    const markIcons = { yes: 'bi-check-lg', no: 'bi-x-lg', warn: 'bi-exclamation-triangle' };
+    const markWords = () => (isGerman()
+      ? { yes: 'Ja: ', no: 'Nein: ', warn: 'Achtung: ' }
+      : { yes: 'Yes: ', no: 'No: ', warn: 'Caution: ' });
+    const markPattern = /^\s*([✓✗⚠])\uFE0F?\s*/u;
+    // The text node a mark would start: the first non-blank child, or the first child of a leading <p>
+    // (a loose list, with blank lines between its items, wraps every item in a paragraph).
+    const leadingText = (el) => {
+      let n = el.firstChild;
+      while (n && n.nodeType === Node.TEXT_NODE && !n.textContent.trim()) n = n.nextSibling;
+      if (n && n.nodeType === Node.ELEMENT_NODE && n.tagName === 'P') n = n.firstChild;
+      return n && n.nodeType === Node.TEXT_NODE && markPattern.test(n.textContent) ? n : null;
+    };
+    // Takes the mark character off the text node and returns the icon with the word for screen readers.
+    const takeMark = (textNode, words) => {
+      const kind = markKinds[textNode.textContent.match(markPattern)[1]];
+      textNode.textContent = textNode.textContent.replace(markPattern, '');
+      const mark = document.createElement('span');
+      mark.className = 'tc-mark';
+      mark.dataset.mark = kind;
+      mark.innerHTML = `<i class="bi ${markIcons[kind]}" aria-hidden="true"></i><span class="visually-hidden">${words[kind]}</span>`;
+      return mark;
+    };
+    const markLists = () => {
+      const words = markWords();
+      document.querySelectorAll('article ul:not(.tc-marks):not([data-tc-marks-checked])').forEach((ul) => {
+        ul.dataset.tcMarksChecked = '';
+        const items = [...ul.children].filter((li) => li.tagName === 'LI');
+        const leads = items.map(leadingText);
+        if (!items.length || leads.some((n) => !n)) return;
+        ul.classList.add('tc-marks');
+        items.forEach((li, i) => {
+          const mark = takeMark(leads[i], words);
+          const text = document.createElement('span');
+          while (li.firstChild) text.appendChild(li.firstChild);
+          li.append(mark, text);
+        });
+      });
+      // Table cells that start with ✓, ✗ or ⚠ ("✓ Full support") get the same icon in front of their words.
+      document.querySelectorAll('article td:not([data-tc-marks-checked])').forEach((td) => {
+        td.dataset.tcMarksChecked = '';
+        const lead = leadingText(td);
+        if (!lead) return;
+        td.classList.add('tc-mark-cell');
+        lead.parentNode.insertBefore(takeMark(lead, words), lead);
+      });
+    };
+
     pageJsonLd();
-    const update = () => { wrapAll(); externalNavLinks(); renderVideos(); breadcrumbJsonLd(); apiLanguage(); downloads(); imageZoom(); };
+    const update = () => { wrapAll(); externalNavLinks(); renderVideos(); breadcrumbJsonLd(); apiLanguage(); downloads(); imageZoom(); markLists(); };
     update();
     new MutationObserver(update).observe(document.body, { childList: true, subtree: true });
   }

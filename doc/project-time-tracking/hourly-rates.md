@@ -175,9 +175,9 @@ $150,000 / 2,000 billable hours/year = $75/hour internal cost
 4. Click **Save**
 
 **Impact:**
-- ✅ **Future timesheet entries:** Use new rate ($175)
-- ℹ️ **Past unbilled entries:** Still show original rate ($150)
-- 🔒 **Invoiced entries:** Locked at invoiced rate (cannot change)
+- **Future timesheet entries:** Use new rate ($175)
+- **Past unbilled entries:** Still show original rate ($150)
+- **Invoiced entries:** Locked at invoiced rate (cannot change)
 
 ### Retroactively Adjusting Unbilled Entries
 
@@ -223,13 +223,13 @@ One project = one rate
 - Customer B, Project 2: Set rate $200
 
 **Pros:**
-- ✅ Simple to manage
-- ✅ No customization needed
-- ✅ Clear per-project pricing
+- ✓ Simple to manage
+- ✓ No customization needed
+- ✓ Clear per-project pricing
 
 **Cons:**
-- ❌ Repetitive if many projects per customer
-- ❌ Must update each project separately for rate changes
+- ✗ Repetitive if many projects per customer
+- ✗ Must update each project separately for rate changes
 
 ### Approach 2: Customer Rate Tables (Advanced)
 
@@ -248,14 +248,14 @@ When creating timesheet entry, script looks up rate from rate card based on:
 - Effective date (for historical rates)
 
 **Pros:**
-- ✅ Centralized rate management
-- ✅ Historical rate tracking
-- ✅ Complex pricing models supported
+- ✓ Centralized rate management
+- ✓ Historical rate tracking
+- ✓ Complex pricing models supported
 
 **Cons:**
-- ❌ Requires development (scripting)
-- ❌ More complex to maintain
-- ❌ Needs customization expertise
+- ✗ Requires development (scripting)
+- ✗ More complex to maintain
+- ✗ Needs customization expertise
 
 **See:** [Data Model Customization](../data-model-customization/overview.md), [Scripting Actions](../scripting/actions.md)
 
@@ -411,11 +411,11 @@ For fixed-price projects, hourly rates still matter for internal tracking:
 ### 1. Document Rate Assumptions
 
 **In project notes, document:**
-- ✓ Current rate and effective date
-- ✓ Rate change history
-- ✓ Currency (if multi-currency)
-- ✓ Discount applied (if any)
-- ✓ Special pricing terms
+- Current rate and effective date
+- Rate change history
+- Currency (if multi-currency)
+- Discount applied (if any)
+- Special pricing terms
 
 **Example project description:**
 ```
@@ -451,14 +451,14 @@ Required Billable Rate = $75 / (1 - 0.40) = $125/hour minimum
 ### 4. Granularity vs. Simplicity
 
 **Too simple:** Single company-wide rate
-- ❌ Not competitive (some services overpriced, some underpriced)
-- ❌ Low margin on complex work
-- ❌ Customers may shop around
+- Not competitive (some services overpriced, some underpriced)
+- Low margin on complex work
+- Customers may shop around
 
 **Too complex:** Different rate for every employee for every service
-- ❌ Impossible to manage
-- ❌ Confusing to customers
-- ❌ Administrative burden
+- Impossible to manage
+- Confusing to customers
+- Administrative burden
 
 **Optimal:** 3-5 rate tiers
 - Senior/Specialized: $200-250/hour
@@ -468,11 +468,11 @@ Required Billable Rate = $75 / (1 - 0.40) = $125/hour minimum
 ### 5. Transparency with Customers
 
 **Rate communication:**
-- ✅ Clearly state rates in contracts/SOWs
-- ✅ Explain rate tiers (if role-based)
-- ✅ Provide rate card upfront
-- ✅ Give advance notice of rate increases
-- ✅ Document in writing (no surprises)
+- Clearly state rates in contracts/SOWs
+- Explain rate tiers (if role-based)
+- Provide rate card upfront
+- Give advance notice of rate increases
+- Document in writing (no surprises)
 
 ## Rate-Related Fields on Timesheet Entries
 
@@ -577,10 +577,10 @@ if timesheet.HourlyRateActual == 0:
 4. Correct before invoicing
 
 **Common issues:**
-- ❌ Employee selected wrong task (wrong rate applied)
-- ❌ Project rate not updated after contract changed
-- ❌ Manual override incorrectly applied
-- ❌ Missing rate (zero-rate entries)
+- Employee selected wrong task (wrong rate applied)
+- Project rate not updated after contract changed
+- Manual override incorrectly applied
+- Missing rate (zero-rate entries)
 
 ## Related Features
 

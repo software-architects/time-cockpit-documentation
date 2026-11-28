@@ -16,11 +16,11 @@ Use time cockpit on any mobile device through your web browser. The responsive w
 Time cockpit doesn't have a dedicated native mobile app. Instead, it provides a **responsive web application** that works seamlessly on mobile browsers:
 
 **Key Benefits:**
-- ✅ **No app installation required** - Works in any modern mobile browser
-- ✅ **Same familiar interface** - Consistent experience across desktop and mobile
-- ✅ **Always up-to-date** - No app updates to download
-- ✅ **Cross-platform** - Works on iOS, Android, and tablets
-- ✅ **PWA support** - Install as a Progressive Web App for app-like experience
+- **No app installation required** - Works in any modern mobile browser
+- **Same familiar interface** - Consistent experience across desktop and mobile
+- **Always up-to-date** - No app updates to download
+- **Cross-platform** - Works on iOS, Android, and tablets
+- **PWA support** - Install as a Progressive Web App for app-like experience
 
 **Access anywhere:**
 - URL: **https://web.timecockpit.com**
@@ -97,7 +97,7 @@ Install time cockpit as a Progressive Web App for an enhanced experience:
 
 ## What Works Well on Mobile
 
-### ✅ Quick Time Entry
+### Quick Time Entry
 
 **Creating Timesheet Entries:**
 - Tap **+** or **New** button
@@ -111,7 +111,7 @@ Install time cockpit as a Progressive Web App for an enhanced experience:
 - Logging travel time on the go
 - Quick entries between tasks
 
-### ✅ Day Calendar View
+### Day Calendar View
 
 **Viewing Your Schedule:**
 1. Navigate to **Timesheet** → **Time Sheet Calendar**
@@ -125,7 +125,7 @@ Install time cockpit as a Progressive Web App for an enhanced experience:
 - Larger tap targets
 - Easier to read on small screen
 
-### ✅ Vacation Requests
+### Vacation Requests
 
 **Requesting Time Off:**
 1. Navigate to **User** → **Vacation**
@@ -140,7 +140,7 @@ Install time cockpit as a Progressive Web App for an enhanced experience:
 - Check vacation balance anywhere
 - Get approval notifications on phone
 
-### ✅ Checking Time Logs
+### Checking Time Logs
 
 **Reviewing Your Hours:**
 - View recent entries in list view
@@ -153,7 +153,7 @@ Install time cockpit as a Progressive Web App for an enhanced experience:
 - Weekly review: Confirm timesheet completeness
 - Quick audit before submitting timesheet
 
-### ✅ Starting/Stopping Timer
+### Starting/Stopping Timer
 
 **Live Timer (if available):**
 - Start timer with one tap
@@ -163,7 +163,7 @@ Install time cockpit as a Progressive Web App for an enhanced experience:
 
 ## Mobile Limitations & Workarounds
 
-### ❌ Limited Screen Space
+### Limited Screen Space
 
 **Challenge:**
 - Complex reports appear cramped
@@ -182,7 +182,7 @@ Install time cockpit as a Progressive Web App for an enhanced experience:
 - Use simplified views when available
 - Export reports to email, review on desktop later
 
-### ❌ Typing Lengthy Descriptions
+### Typing Lengthy Descriptions
 
 **Challenge:**
 - Phone keyboards are slower than desktop typing
@@ -201,7 +201,7 @@ Install time cockpit as a Progressive Web App for an enhanced experience:
 - Mobile: "Client call - onboarding"
 - Desktop (later): "Client call with Acme Corp to discuss new project onboarding, requirements gathering for Phase 1, technical architecture questions, next steps scheduled for Feb 15"
 
-### ❌ No Signal Tracking
+### No Signal Tracking
 
 **Challenge:**
 - Activity tracking (Signal Tracker) requires desktop full client
@@ -218,7 +218,7 @@ Install time cockpit as a Progressive Web App for an enhanced experience:
 
 See: [Signal Tracker Overview](../signal-tracker/overview.md) (desktop only)
 
-### ❌ No Data Model Customization
+### No Data Model Customization
 
 **Challenge:**
 - Can't modify data model structure on mobile
@@ -231,7 +231,7 @@ See: [Signal Tracker Overview](../signal-tracker/overview.md) (desktop only)
 
 See: [Data Model Customization](../data-model-customization/overview.md)
 
-### ❌ Requires Internet Connection
+### Requires Internet Connection
 
 **Challenge:**
 - No offline mode
@@ -304,11 +304,11 @@ See: [Data Model Customization](../data-model-customization/overview.md)
 ### Tablet vs. Phone
 
 **Tablets (iPad, Android Tablet) provide better experience:**
-- ✓ Larger screen = less cramping
-- ✓ Week view more usable
-- ✓ Lists with more columns visible
-- ✓ Reports easier to read
-- ✓ Typing easier (larger on-screen keyboard or physical keyboard)
+- Larger screen = less cramping
+- Week view more usable
+- Lists with more columns visible
+- Reports easier to read
+- Typing easier (larger on-screen keyboard or physical keyboard)
 
 **Recommendation:**
 - Phone: Quick entries, calendar checking, vacation requests
@@ -394,14 +394,13 @@ See: [Data Model Customization](../data-model-customization/overview.md)
 
 **Recommended mobile browsers:**
 
-**iOS:**
-- ✅ Safari (best integration with iOS)
-- ✅ Chrome (cross-platform consistency)
-
-**Android:**
-- ✅ Chrome (recommended)
-- ✅ Firefox (good alternative)
-- ⚠️ Samsung Internet (mostly works, occasional UI quirks)
+| Platform | Browser | Support |
+|---|---|---|
+| iOS | Safari | Recommended, best integration with iOS |
+| iOS | Chrome | Supported, consistent across platforms |
+| Android | Chrome | Recommended |
+| Android | Firefox | Supported, good alternative |
+| Android | Samsung Internet | Limited: mostly works, occasional UI quirks |
 
 **Always use latest browser version for best performance and security.**
 
@@ -409,15 +408,15 @@ See: [Data Model Customization](../data-model-customization/overview.md)
 
 | Feature | Mobile Web | Desktop Full Client |
 |---------|------------|---------------------|
-| **Time entry** | ✅ Full support | ✅ Full support |
-| **Calendar view** | ✅ Day view best | ✅ All views optimized |
-| **Reports** | ⚠️ Limited (cramped) | ✅ Full functionality |
-| **Vacation requests** | ✅ Full support | ✅ Full support |
-| **Signal tracking** | ❌ View only | ✅ Track + view |
-| **Data model customization** | ❌ Not available | ✅ Full customization |
-| **Offline mode** | ❌ Requires internet | ⚠️ Limited offline (desktop) |
-| **Installation** | ✅ Browser only (or PWA) | ⚠️ Windows only |
-| **Updates** | ✅ Automatic | ⚠️ Manual updates |
+| **Time entry** | ✓ Full support | ✓ Full support |
+| **Calendar view** | ✓ Supported (day view best) | ✓ All views optimized |
+| **Reports** | ⚠ Limited (cramped) | ✓ Full functionality |
+| **Vacation requests** | ✓ Full support | ✓ Full support |
+| **Signal tracking** | ⚠ View only | ✓ Track + view |
+| **Data model customization** | ✗ Not available | ✓ Full customization |
+| **Offline mode** | ✗ Requires internet | ⚠ Limited offline (desktop) |
+| **Installation** | ✓ Browser only (or PWA) | ⚠ Windows only |
+| **Updates** | ✓ Automatic | ⚠ Manual updates |
 
 ## Troubleshooting Mobile Issues
 
@@ -482,7 +481,7 @@ Time cockpit continues to improve mobile experience:
 - Voice entry for descriptions
 - Geolocation for travel time (privacy considerations)
 
-Check [Release Notes](../release-notes/2026-10.md) for latest mobile improvements.
+Check [Release Notes](~/doc/release-notes/overview.md) for latest mobile improvements.
 
 ## Related Topics
 

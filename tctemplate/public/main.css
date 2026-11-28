@@ -34,11 +34,18 @@
   --bs-body-font-size: 1rem;
   --bs-link-color-rgb: 29, 125, 170;
   --bs-link-hover-color-rgb: 24, 102, 138;
+  /* check/cross lists (.tc-marks, see main.js) */
+  --tc-mark-yes: #4e832f;
+  --tc-mark-no: #b3261e;
+  --tc-mark-warn: #8a5a00;
 }
 
 [data-bs-theme="dark"] {
   --bs-link-color-rgb: 95, 179, 220;
   --bs-link-hover-color-rgb: 133, 199, 232;
+  --tc-mark-yes: #8cc66a;
+  --tc-mark-no: #f2877e;
+  --tc-mark-warn: #e3b341;
 }
 
 /* --- Header / navbar (navy like the hero on timecockpit.com, both themes) --------- */
@@ -381,6 +388,38 @@ article h4 {
   margin: 0 auto;
   max-width: 100%;
 }
+
+/* --- Check/cross lists: a list whose items all start with ✓, ✗ or ⚠ (see main.js) -- */
+/* The icon replaces the bullet, so the item shows one marker instead of bullet + emoji. */
+article ul.tc-marks {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+
+article ul.tc-marks > li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+article ul.tc-marks > li + li {
+  margin-top: 0.25rem;
+}
+
+.tc-mark {
+  color: var(--tc-mark-yes);
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.tc-mark[data-mark="no"] { color: var(--tc-mark-no); }
+.tc-mark[data-mark="warn"] { color: var(--tc-mark-warn); }
+
+/* The filled-looking triangle reads heavier than the check and the cross; a little smaller balances the three. */
+.tc-mark[data-mark="warn"] .bi { font-size: 0.86em; }
+
+/* In a table cell the icon stands in front of the words ("✓ Full support"). */
+.tc-mark-cell .tc-mark { margin-right: 0.4em; }
 
 /* --- Image zoom: button with magnifier badge + lightbox dialog (see main.js) ------ */
 /* Same look as the website (TimeCockpit.WebsiteV2, .image-zoom / .image-lightbox in _user.scss). */

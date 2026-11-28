@@ -199,7 +199,7 @@ Der Genehmigungsworkflow kann für jede Abwesenheitsart separat aktiviert werden
 
 Die wichtigsten Standardansichten für HR-Administratoren sind:
 
-- **Stundenzettel** für Arbeitszeit, Pausen, Bemerkungen und Überstunden in einem gewählten Zeitraum
+- **Stundenzettel** für Arbeitszeit, Pausen, Tage mit Telearbeit und Anmerkungen in einem gewählten Zeitraum
 - **Soll-Ist-Vergleich** für Soll- und Iststunden über einen Zeitraum
 - **Arbeitszeitsaldo** für eine Momentaufnahme der Überstunden zu einem Datum
 - **Arbeitszeitverletzungen**, wenn Ihr Mandant Arbeitszeitregelungen verwendet

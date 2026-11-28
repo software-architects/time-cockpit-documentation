@@ -370,12 +370,12 @@ Control who can execute specific actions (e.g., Create Invoice, Approve Vacation
 
 ### 1. Principle of Least Privilege
 
-**❌ Bad**: Grant broad access
+**Bad:** Grant broad access
 ```tcql
 'User' In Set('CurrentUserRoles')  -- Too permissive
 ```
 
-**✅ Good**: Grant specific access
+**Good:** Grant specific access
 ```tcql
 :Iif(
   'BillingAdmin' In Set('CurrentUserRoles'),
@@ -386,7 +386,7 @@ Control who can execute specific actions (e.g., Create Invoice, Approve Vacation
 
 ### 2. Use Named Sets for Complex Logic
 
-**❌ Bad**: Repeat complex queries in every permission
+**Bad:** Repeat complex queries in every permission
 ```tcql
 -- Repeated in multiple permissions
 (From DL In APP_DepartmentLead 
@@ -394,7 +394,7 @@ Control who can execute specific actions (e.g., Create Invoice, Approve Vacation
  Select DL.APP_Department) Contains Current.APP_Department
 ```
 
-**✅ Good**: Define once as named set
+**Good:** Define once as named set
 ```tcql
 Current.APP_Department In Set('APP_MyDepartmentsAsLead')
 ```
@@ -402,11 +402,11 @@ Current.APP_Department In Set('APP_MyDepartmentsAsLead')
 ### 3. Test Permission Boundaries
 
 Always test:
-- ✅ Users can access their own data
-- ✅ Users CANNOT access others' data
-- ✅ Managers can access subordinate data
-- ✅ Managers CANNOT access peer data
-- ✅ Admins can access everything
+- Users can access their own data
+- Users CANNOT access others' data
+- Managers can access subordinate data
+- Managers CANNOT access peer data
+- Admins can access everything
 
 ### 4. Document Custom Permissions
 

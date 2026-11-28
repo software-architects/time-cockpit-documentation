@@ -17,11 +17,11 @@ Verwenden Sie time cockpit auf jedem mobilen Gerät über Ihren Webbrowser. Der 
 time cockpit hat keine eigene native mobile App. Stattdessen bietet es eine **responsive Webanwendung**, die in mobilen Browsern reibungslos funktioniert:
 
 **Die wichtigsten Vorteile:**
-- ✅ **Keine App-Installation nötig** - Funktioniert in jedem modernen mobilen Browser
-- ✅ **Dieselbe vertraute Oberfläche** - Einheitliches Erlebnis auf Desktop und Mobilgerät
-- ✅ **Immer aktuell** - Keine App-Updates zum Herunterladen
-- ✅ **Plattformübergreifend** - Funktioniert unter iOS, Android und auf Tablets
-- ✅ **PWA-Unterstützung** - Installation als Progressive Web App für ein App-ähnliches Erlebnis
+- **Keine App-Installation nötig** - Funktioniert in jedem modernen mobilen Browser
+- **Dieselbe vertraute Oberfläche** - Einheitliches Erlebnis auf Desktop und Mobilgerät
+- **Immer aktuell** - Keine App-Updates zum Herunterladen
+- **Plattformübergreifend** - Funktioniert unter iOS, Android und auf Tablets
+- **PWA-Unterstützung** - Installation als Progressive Web App für ein App-ähnliches Erlebnis
 
 **Zugriff von überall:**
 - URL: **https://web.timecockpit.com**
@@ -98,7 +98,7 @@ Installieren Sie time cockpit als Progressive Web App für ein besseres Erlebnis
 
 ## Was auf dem Mobilgerät gut funktioniert
 
-### ✅ Schnelle Zeiterfassung
+### Schnelle Zeiterfassung
 
 **Zeitbuchungen anlegen:**
 - Tippen Sie auf **+** oder **Neu**.
@@ -112,7 +112,7 @@ Installieren Sie time cockpit als Progressive Web App für ein besseres Erlebnis
 - Erfassung von Reisezeiten unterwegs
 - Schnelle Einträge zwischen zwei Aufgaben
 
-### ✅ Tagesansicht im Kalender
+### Tagesansicht im Kalender
 
 **Ihren Tagesablauf ansehen:**
 1. Navigieren Sie zu **Zeiterfassung** → **Zeiterfassungskalender**.
@@ -126,7 +126,7 @@ Installieren Sie time cockpit als Progressive Web App für ein besseres Erlebnis
 - Größere Tippflächen
 - Auf kleinen Bildschirmen besser lesbar
 
-### ✅ Urlaubsanträge
+### Urlaubsanträge
 
 **Abwesenheit beantragen:**
 1. Navigieren Sie zu **Benutzer** → **Urlaub**.
@@ -141,7 +141,7 @@ Installieren Sie time cockpit als Progressive Web App für ein besseres Erlebnis
 - Urlaubsstand von überall prüfen
 - Benachrichtigungen über Genehmigungen auf dem Smartphone erhalten
 
-### ✅ Erfasste Zeiten prüfen
+### Erfasste Zeiten prüfen
 
 **Ihre Stunden überprüfen:**
 - Sehen Sie aktuelle Einträge in der Listenansicht an.
@@ -154,7 +154,7 @@ Installieren Sie time cockpit als Progressive Web App für ein besseres Erlebnis
 - Wöchentliche Durchsicht: Vollständigkeit der Zeitbuchungen bestätigen
 - Schnelle Kontrolle, bevor Sie Ihre Zeiten abgeben
 
-### ✅ Timer starten/stoppen
+### Timer starten/stoppen
 
 **Live-Timer (falls verfügbar):**
 - Timer mit einem Tippen starten
@@ -164,7 +164,7 @@ Installieren Sie time cockpit als Progressive Web App für ein besseres Erlebnis
 
 ## Einschränkungen auf Mobilgeräten und Lösungsansätze
 
-### ❌ Wenig Platz auf dem Bildschirm
+### Wenig Platz auf dem Bildschirm
 
 **Herausforderung:**
 - Komplexe Berichte wirken gedrängt.
@@ -183,7 +183,7 @@ Installieren Sie time cockpit als Progressive Web App für ein besseres Erlebnis
 - Verwenden Sie vereinfachte Ansichten, wenn verfügbar.
 - Exportieren Sie Berichte per E-Mail und sehen Sie sie später am Desktop an.
 
-### ❌ Lange Beschreibungen tippen
+### Lange Beschreibungen tippen
 
 **Herausforderung:**
 - Auf Smartphone-Tastaturen tippen Sie langsamer als am Desktop.
@@ -202,7 +202,7 @@ Installieren Sie time cockpit als Progressive Web App für ein besseres Erlebnis
 - Mobil: "Kundentelefonat - Onboarding"
 - Desktop (später): "Telefonat mit Acme Corp zum Onboarding für das neue Projekt, Anforderungserhebung für Phase 1, Fragen zur technischen Architektur, nächste Schritte für 15. Februar geplant"
 
-### ❌ Keine Signalaufzeichnung
+### Keine Signalaufzeichnung
 
 **Herausforderung:**
 - Die Aktivitätsaufzeichnung (Signal Tracker) erfordert den Fullclient am Desktop.
@@ -219,7 +219,7 @@ Installieren Sie time cockpit als Progressive Web App für ein besseres Erlebnis
 
 Siehe: [Signal Tracker - Überblick](~/doc/signal-tracker/ueberblick.md) (nur Desktop)
 
-### ❌ Keine Anpassung des Datenmodells
+### Keine Anpassung des Datenmodells
 
 **Herausforderung:**
 - Die Struktur des Datenmodells lässt sich auf dem Mobilgerät nicht ändern.
@@ -232,7 +232,7 @@ Siehe: [Signal Tracker - Überblick](~/doc/signal-tracker/ueberblick.md) (nur De
 
 Siehe: [Anpassung des Datenmodells](~/doc/datenmodell-anpassung/ueberblick.md)
 
-### ❌ Internetverbindung erforderlich
+### Internetverbindung erforderlich
 
 **Herausforderung:**
 - Kein Offlinemodus
@@ -305,11 +305,11 @@ Siehe: [Anpassung des Datenmodells](~/doc/datenmodell-anpassung/ueberblick.md)
 ### Tablet oder Smartphone
 
 **Tablets (iPad, Android-Tablet) bieten ein besseres Erlebnis:**
-- ✓ Größerer Bildschirm = weniger Gedränge
-- ✓ Wochenansicht besser nutzbar
-- ✓ Listen zeigen mehr Spalten
-- ✓ Berichte sind leichter lesbar
-- ✓ Tippen ist einfacher (größere Bildschirmtastatur oder physische Tastatur)
+- Größerer Bildschirm = weniger Gedränge
+- Wochenansicht besser nutzbar
+- Listen zeigen mehr Spalten
+- Berichte sind leichter lesbar
+- Tippen ist einfacher (größere Bildschirmtastatur oder physische Tastatur)
 
 **Empfehlung:**
 - Smartphone: Schnelle Einträge, Kalender prüfen, Urlaubsanträge
@@ -395,14 +395,13 @@ Siehe: [Anpassung des Datenmodells](~/doc/datenmodell-anpassung/ueberblick.md)
 
 **Empfohlene mobile Browser:**
 
-**iOS:**
-- ✅ Safari (beste Integration in iOS)
-- ✅ Chrome (einheitlich über Plattformen hinweg)
-
-**Android:**
-- ✅ Chrome (empfohlen)
-- ✅ Firefox (gute Alternative)
-- ⚠️ Samsung Internet (funktioniert meist, gelegentliche Darstellungsfehler)
+| Plattform | Browser | Unterstützung |
+|---|---|---|
+| iOS | Safari | Empfohlen, beste Integration in iOS |
+| iOS | Chrome | Unterstützt, einheitlich über Plattformen hinweg |
+| Android | Chrome | Empfohlen |
+| Android | Firefox | Unterstützt, gute Alternative |
+| Android | Samsung Internet | Eingeschränkt: funktioniert meist, gelegentliche Darstellungsfehler |
 
 **Verwenden Sie für beste Leistung und Sicherheit immer die neueste Browserversion.**
 
@@ -410,15 +409,15 @@ Siehe: [Anpassung des Datenmodells](~/doc/datenmodell-anpassung/ueberblick.md)
 
 | Funktion | Mobiles Web | Desktop-Fullclient |
 |---------|------------|---------------------|
-| **Zeiterfassung** | ✅ Volle Unterstützung | ✅ Volle Unterstützung |
-| **Kalenderansicht** | ✅ Tagesansicht am besten | ✅ Alle Ansichten optimiert |
-| **Berichte** | ⚠️ Eingeschränkt (gedrängt) | ✅ Voller Funktionsumfang |
-| **Urlaubsanträge** | ✅ Volle Unterstützung | ✅ Volle Unterstützung |
-| **Signalaufzeichnung** | ❌ Nur ansehen | ✅ Aufzeichnen + ansehen |
-| **Anpassung des Datenmodells** | ❌ Nicht verfügbar | ✅ Volle Anpassung |
-| **Offlinemodus** | ❌ Internet erforderlich | ⚠️ Eingeschränkt offline (Desktop) |
-| **Installation** | ✅ Nur Browser (oder PWA) | ⚠️ Nur Windows |
-| **Updates** | ✅ Automatisch | ⚠️ Manuelle Updates |
+| **Zeiterfassung** | ✓ Volle Unterstützung | ✓ Volle Unterstützung |
+| **Kalenderansicht** | ✓ Unterstützt (Tagesansicht am besten) | ✓ Alle Ansichten optimiert |
+| **Berichte** | ⚠ Eingeschränkt (gedrängt) | ✓ Voller Funktionsumfang |
+| **Urlaubsanträge** | ✓ Volle Unterstützung | ✓ Volle Unterstützung |
+| **Signalaufzeichnung** | ⚠ Nur ansehen | ✓ Aufzeichnen + ansehen |
+| **Anpassung des Datenmodells** | ✗ Nicht verfügbar | ✓ Volle Anpassung |
+| **Offlinemodus** | ✗ Internet erforderlich | ⚠ Eingeschränkt offline (Desktop) |
+| **Installation** | ✓ Nur Browser (oder PWA) | ⚠ Nur Windows |
+| **Updates** | ✓ Automatisch | ⚠ Manuelle Updates |
 
 ## Probleme auf Mobilgeräten beheben
 
@@ -483,7 +482,7 @@ time cockpit verbessert das mobile Erlebnis laufend:
 - Spracheingabe für Beschreibungen
 - Standortbestimmung für Reisezeiten (unter Berücksichtigung des Datenschutzes)
 
-Die neuesten mobilen Verbesserungen finden Sie in den [Release Notes](~/doc/release-notes/2026-10.md).
+Die neuesten mobilen Verbesserungen finden Sie in den [Release Notes](~/doc/release-notes/ueberblick.md).
 
 ## Verwandte Themen
 

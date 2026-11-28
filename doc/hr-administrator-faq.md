@@ -198,7 +198,7 @@ The approval workflow can be enabled separately for each absence type. Vacation 
 
 The main standard views for HR administrators are:
 
-- **Time Report** for working time, breaks, remarks, and overtime in a selected period
+- **Time Report** for working time, breaks, telework days, and remarks in a selected period
 - **Target-Actual Hours Comparison** for planned versus actual hours across a date range
 - **Overtime per Effective Date** for an overtime snapshot on one date
 - **Working Time Violations** if your tenant uses working-time regulations

@@ -26,21 +26,21 @@ Office 365 integration brings your Microsoft 365 data into time cockpit:
 - Reference email threads when creating time entries
 
 **Benefits:**
-- ✅ Reduce manual time entry (convert appointments to timesheets)
-- ✅ Improve accuracy (see what you actually did during the day)
-- ✅ Capture all activities (meetings, emails, focused work)
-- ✅ Context for retroactive time tracking
+- Reduce manual time entry (convert appointments to timesheets)
+- Improve accuracy (see what you actually did during the day)
+- Capture all activities (meetings, emails, focused work)
+- Context for retroactive time tracking
 
 ## Supported Office 365 Services
 
 **Microsoft Outlook Online (web-based)**
-- ✅ Calendar appointments
-- ✅ Sent emails
-- ✅ OAuth authentication
+- Calendar appointments
+- Sent emails
+- OAuth authentication
 
 **Microsoft Outlook Desktop** (via Office 365 sync)
-- ✅ Calendar sync through Office 365 online
-- ✅ Email sync through Office 365 online
+- Calendar sync through Office 365 online
+- Email sync through Office 365 online
 
 **Requirements:**
 - Active Office 365 / Microsoft 365 subscription
@@ -57,8 +57,8 @@ Office 365 integration brings your Microsoft 365 data into time cockpit:
 1. Open **[Time Sheet Calendar](https://web.timecockpit.com/app/calendar)** in time cockpit
 2. Click **Settings** (gear icon or settings button)
 3. Enable the following options:
-   - ☑ **Show Office 365 calendar items**
-   - ☑ **Show Office 365 sent mails**
+   - **Show Office 365 calendar items**
+   - **Show Office 365 sent mails**
 4. Click **Save** or **Apply**
 
 ![Enable Office 365 Settings](images/wc-enable-office365.png "Enable Office 365 in Settings")
@@ -111,10 +111,10 @@ Transform an Outlook appointment into a billable time entry:
 **Quick Conversion:**
 1. **Double-click** the appointment in your calendar
 2. Time cockpit creates a **new timesheet entry** with:
-   - ✓ Start time (from appointment)
-   - ✓ End time (from appointment)
-   - ✓ Description (from appointment title)
-   - ✓ Location (if in appointment)
+   - Start time (from appointment)
+   - End time (from appointment)
+   - Description (from appointment title)
+   - Location (if in appointment)
 3. **Complete the entry** by adding:
    - Project/Task (required for billing)
    - Additional notes or details
@@ -225,11 +225,11 @@ Time cockpit will no longer display appointments or emails.
 
 | Feature | Office 365 Integration | Local Outlook (Desktop Only) |
 |---------|------------------------|------------------------------|
-| **Calendar sync** | ✅ Yes (via Office 365 cloud) | ⚠️ Limited (desktop client only) |
-| **Email sync** | ✅ Yes (sent emails) | ⚠️ Limited |
+| **Calendar sync** | ✓ Yes (via Office 365 cloud) | ⚠ Limited (desktop client only) |
+| **Email sync** | ✓ Yes (sent emails) | ⚠ Limited |
 | **Authentication** | OAuth (secure, passwordless) | N/A |
-| **Works in web client** | ✅ Yes | ❌ No (desktop only) |
-| **Works on mobile** | ✅ Yes | ❌ No |
+| **Works in web client** | ✓ Yes | ✗ No (desktop only) |
+| **Works on mobile** | ✓ Yes | ✗ No |
 | **Requires subscription** | Yes (Office 365/M365) | No (but desktop client only) |
 
 **Recommendation:** Use Office 365 integration for best experience, especially if using web client or mobile.
