@@ -7,7 +7,7 @@ en_page: doc/project-time-tracking/invoice-data-fields.md
 
 Dieser Abschnitt gibt einen detaillierten Überblick über die wichtigsten Datenfelder von Rechnungen in time cockpit. Erfahren Sie, wie Sie diese Felder nutzen, um Rechnungen zu erstellen und zu verwalten.
 
-![Rechnung](/doc/project-time-tracking/images/invoice.png "Rechnung")
+![Rechnung](images/invoice.png "Rechnung")
 
 ## Abschnitt Ausgangsrechnung
 

@@ -107,17 +107,16 @@ Stundensätze für Kunden oder Projekte können sich im Lauf der Zeit ändern. D
 
 Wenn Sie in time cockpit eine Rechnung erstellen, analysiert time cockpit die ausgewählten Zeitbuchungen eines Projekts, um Rechnungspositionen zu generieren. Betreffen die Einträge Reisen, verwendet time cockpit den Artikel "travel time" als Grundlage für die Rechnungsposition. Eine Zeitbuchung wird als Reise interpretiert, wenn in der Zeitbuchung `Distance Relevant for Mileage Allowance` ausgefüllt ist. Beim Generieren einer Rechnung werden alle gefahrenen Kilometer der ausgewählten Zeitbuchungen summiert. Beschreibung, Einheit, Preis und Umsatzsteuer der Rechnungsposition werden auf Basis des Standardartikels "Travel Costs" (Code: travelCosts) gesetzt.
 
-![Zeitbuchung für eine Reise](/doc/project-time-tracking/images/travel-timesheet.png "Zeitbuchung für eine Reise")
+![Zeitbuchung für eine Reise](images/travel-timesheet.png "Zeitbuchung für eine Reise")
 
 Stellen Zeitbuchungen tatsächliche Arbeit für einen Kunden dar, legt time cockpit für jede Tätigkeit innerhalb des Projekts eine Rechnungsposition an und verwendet dabei den Artikel "Service" (Code: serviceTime). Das System berechnet die Gesamtstunden jeder Rechnungsposition aus den zugehörigen Zeitbuchungen.
 
-Das folgende Beispiel zeigt eine Rechnung mit drei Rechnungspositionen.
+Das folgende Beispiel zeigt eine Rechnung mit fünf Rechnungspositionen.
 
-* Support: Eine Rechnungsposition, die für die Tätigkeit "Support" im jeweiligen Projekt angelegt wurde
-* Meeting: Eine Rechnungsposition, die für die Tätigkeit "Meeting" im jeweiligen Projekt angelegt wurde
-* Travel Costs: Eine Rechnungsposition, die für Reisen im jeweiligen Projekt angelegt wurde. Reisen sind keiner Tätigkeit zugeordnet, daher ist es auch die Rechnungsposition nicht.
+* ARCH, IMP, PM, WS: Je eine Rechnungsposition für jede Tätigkeit des Projekts mit Zeitbuchungen (Architektur & Review, Umsetzung, Projektleitung, Workshops), Menge in Stunden
+* Reisekosten: Eine Rechnungsposition, die für Reisen im jeweiligen Projekt angelegt wurde, Menge in Kilometern. Reisen sind keiner Tätigkeit zugeordnet, daher ist es auch die Rechnungsposition nicht.
 
-![Beispiel für Rechnungspositionen](/doc/project-time-tracking/images/invoice-items-example.png "Beispiel für Rechnungspositionen")
+![Beispiel für Rechnungspositionen](images/invoice-items-example.png "Beispiel für Rechnungspositionen")
 
 > [!NOTE]
 > Die Berechnung des Rechnungsbetrags (**Nettoumsatz** in der Rechnung) basiert daher auf der Summe aller Rechnungspositionen.

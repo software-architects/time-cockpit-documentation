@@ -76,11 +76,11 @@ Sie können Zeitbuchungen manuell anlegen, ändern oder löschen, oder Sie legen
 
 Verwenden Sie die Tagesansicht zum Beispiel, wenn Sie Ihre Zeitbuchungen auf Basis Ihrer Microsoft Office Outlook-Termine anlegen möchten. Die Wochenansicht und die Arbeitswochenansicht geben Ihnen einen Überblick über Ihre Arbeitszeit, Sie können in diesen Ansichten aber auch Zeitbuchungen anlegen und ändern. Diese beiden Ansichten sind auch praktisch, wenn Sie eine Zeitbuchung auf einen anderen Tag derselben Woche kopieren oder verschieben möchten.
 
-![Tagesansicht](/doc/timesheet-calendar/images/wc-day-view.png "Tagesansicht")
+![Tagesansicht](images/wc-day-view.png "Tagesansicht")
 
 ![Arbeitswochenansicht](images/wc-work-week-view.png "Arbeitswochenansicht")
 
-![Wochenansicht](/doc/timesheet-calendar/images/wc-week-view.png "Wochenansicht")
+![Wochenansicht](images/wc-week-view.png "Wochenansicht")
 
 Neben der Granularität des Zeiterfassungskalenders können Sie auch wählen, wie Ihre Daten dargestellt werden. Wenn Sie die Office 365-Integration aktiviert haben, können Sie Outlook-Termine und Zeitbuchungen nebeneinander anzeigen.
 

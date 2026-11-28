@@ -36,9 +36,9 @@ If you want to set a whole day to **Office** or **Work From Home** you can do th
 In the standard data model, time cockpit displays the information if an employee has spent her day in the office or at home in the time report.
 
 1. Navigate to [Time Report](https://web.timecockpit.com/app/lists/APP_DefaultTimeReportList) to view the standard time report or navigate to **Users** --> **Working Time** --> **Time Report** in the menu
-2. Click **Export** --> **Time Report** to open the printable PDF time report.
-![Select Time Report](images/wc-work-from-home-time-report-print-view.png "Select Time Report")
-1. The time report marks each day a user has spent working from home with a little checkbox. Further, it gives you an aggregated value how much time an employee has spent working from home in the given period of time.
+2. The list opens with the printable PDF time report below the filter. Select the user and the period in the filter and click **Apply Filter**.
+![Time Report list with the PDF time report](images/wc-work-from-home-time-report-print-view.png "Time Report list with the PDF time report")
+1. The column **Telework** shows 1 for each day the user worked from home, and the last row the number of these days in the period.
 ![Time Report](images/wc-work-from-home-time-report-pdf.png "Time Report")
 
 > [!NOTE] 

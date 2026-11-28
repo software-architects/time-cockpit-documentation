@@ -1,7 +1,7 @@
 # Screenshots for the documentation
 
-Status: 2026-11-24, after the screenshot run of 2026-11-23 (web client of the release deployed that day) and an
-inventory of all 210 pictures of the English pages.
+Status: 2026-11-24, after the screenshot runs of 2026-11-23 and 2026-11-24 (web client of the release deployed on
+2026-11-23) and an inventory of all 210 pictures of the English pages.
 
 The pictures come from the Playwright run in the TimeCockpit repository
 (`web/Source/CockpitFramework.Web.UI.Angular/apps/time-cockpit-e2e-pw/screenshots`, manifest `manifest.ts`,
@@ -14,23 +14,31 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 
 | Manifest name | Documentation file (EN, DE under the same name) | Processing |
 |---|---|---|
-| calendar-week | `timesheet-calendar/images/wc-calendar-overview.png`, `getting-started/images/wc-calendar-overview.png`, `timesheet-calendar/images/wc-formatting-profile-billable.png` | none |
-| calendar-week | `timesheet-calendar/images/wc-work-week-view.png` | cropped to x ≥ 575, y ≥ 80 (without app bar and sidebar), see request W1 |
+| calendar-week | `timesheet-calendar/images/wc-calendar-overview.png`, `getting-started/images/wc-calendar-overview.png` | none |
+| calendar-work-week | `timesheet-calendar/images/wc-work-week-view.png` | none |
+| calendar-week-full | `timesheet-calendar/images/wc-week-view.png` | none |
+| calendar-day | `timesheet-calendar/images/wc-day-view.png` | none |
+| calendar-week-billable | `timesheet-calendar/images/wc-formatting-profile-billable.png` | none |
+| calendar-new-entry | `timesheet-calendar/images/wc-first-timesheet-entry.png` | none |
 | calendar-sidebar-statistics | `timesheet-calendar/images/wc-attendance-time-info.png` | none (page shows it at `width="247"`) |
 | list-absence-calendar | `employee-time-tracking/images/absence-time-calendar.png` (absence-time-management.md and approval-workflows.md) | none |
-| list-time-report-pdf | `reporting/images/time-report.png` | none |
-| form-invoice-detail | `project-time-tracking/images/invoice-item.png` | trimmed below the last field, see request W2 |
+| list-time-report-pdf | `reporting/images/time-report.png`, `employee-time-tracking/images/wc-work-from-home-time-report-print-view.png` | none |
+| time-report-pdf-page | `employee-time-tracking/images/time-report.png`, `employee-time-tracking/images/wc-work-from-home-time-report-pdf.png` | none (time-report.md and work-from-home.md describe its columns) |
+| form-invoice-detail | `project-time-tracking/images/invoice-item.png` | none |
+| form-timesheet-journey | `project-time-tracking/images/travel-timesheet.png` | none |
+| list-invoice-details | `project-time-tracking/images/invoice-items-example.png` | none (billing.md names the positions of RE/INV-2026-0055) |
+| form-invoice | `project-time-tracking/images/invoice.png` | none |
 | form-invoice-pdf | `project-time-tracking/images/invoice-report.png` | none |
 | form-import-definition | `data-exchange/images/wc-import-definition.png` | none |
 | dashboard-project-manager | `data-model-customization/images/dashboard/wc-dashboard.png` | none |
 | list-projects-budget | `getting-started/images/budgetary-control-of-projects.png`, `project-time-tracking/images/budgetary-control-of-projects.png`, `use-cases/images/budgetary-control-of-projects.png` | none |
-| form-customer | `project-time-tracking/images/customer-form.png` | trimmed, see W2 |
-| form-project | `project-time-tracking/images/project-form.png` (also on hourly-rates.md) | trimmed, see W2 |
+| form-customer | `project-time-tracking/images/customer-form.png` | none |
+| form-project | `project-time-tracking/images/project-form.png` (also on hourly-rates.md) | none |
 | form-task | `project-time-tracking/images/task-form.png` (also on hourly-rates.md) | none |
 | calendar-sidebar-templates | `timesheet-calendar/images/calendar-sidebar-templates.png` | none (page shows it at `width="262"`) |
 | form-timesheet | `project-time-tracking/images/timesheet-form.png` | none |
 | list-create-invoice | `project-time-tracking/images/create-invoice.png` | none |
-| form-weekly-hours | `employee-time-tracking/images/weekly-hours-of-work.png` | trimmed, see W2 |
+| form-weekly-hours | `employee-time-tracking/images/weekly-hours-of-work.png` | none |
 | list-vacations | `employee-time-tracking/images/vacations.png` | none |
 | list-legal-holidays | `employee-time-tracking/images/legal-holidays.png` | none |
 | calendar-sidekick-week | `sidekick/images/calendar-activity-band.png` | none |
@@ -38,10 +46,13 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | calendar-sidekick-proposal | `sidekick/images/calendar-proposal.png` | none |
 | calendar-sidekick-pane | `sidekick/images/calendar-signals-pane.png` | none (page shows it at `width="320"`) |
 
-Not used: `form-article` (see F1), `dashboard-employee`, `calendar-fragment`, `calendar-sidebar-profile`,
+Not used: `form-article` (skipped, see F1), `dashboard-employee`, `calendar-fragment`, `calendar-sidebar-profile`,
 `calendar-sidekick-pane-ai` (no documentation page needs them yet).
 
 ## 2. Fixes to existing manifest entries
+
+Done in the run of 2026-11-24: W1 and W2. F1 is skipped in the manifest until the web client renders the cell.
+T1 is decided. Still open: W3.
 
 - **F1 form-article**: the field **Name** shows "Cells of type MultiLanguageTextCell are not supported yet." in both
   tenants. The web client cannot render the multi-language name of an article; until that is fixed the picture cannot
@@ -54,7 +65,12 @@ Not used: `form-article` (see F1), `dashboard-employee`, `calendar-fragment`, `c
   without the empty area and the footer) would save the manual trim.
 - **W3 environment-badge on web-prod**: `getting-started/images/environment-badge-prod.{en,de}.png` still shows the old
   blue app bar (Prod still ran the old version on 2026-11-19). Retake with
-  `SHOT_ONLY=environment-badge SHOT_BASE_URL=https://web-prod.timecockpit.com/`.
+  `SHOT_ONLY=environment-badge SHOT_BASE_URL=https://web-prod.timecockpit.com/`. The entry exists only on main
+  (commit 0cef1848c9), not on release/2026.12, so the run has to start from a main checkout.
+- **T1 time-report-pdf-page** (decided 2026-11-27): the documentation describes the web client's PDF time report
+  (columns Date to Remark, totals of working time and telework days). time-report.md and work-from-home.md were
+  rewritten to match; the overtime, vacation and home office blocks of the SSRS report `APP_TimeReport.rdl` are no
+  longer described.
 
 ## 3. New pictures
 
@@ -65,10 +81,10 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
-| A | calendar-absences | Work week with a whole-day vacation, whole-day compensatory time, a sick leave day, compensatory time with begin and end, and bookings. Needs a week in the demo data with these absences. | `wc-timesheet-calendar.png` (calendar.md, "Time Sheet Calendar") |
-| A | calendar-day | Day view of a fully booked day (sidebar visible as in calendar-week). | `wc-day-view.png` |
-| A | calendar-week-full | Week view with 7 days. | `wc-week-view.png` |
-| A | calendar-new-entry | The form for a new time sheet entry opened from the calendar (drag in the grid), empty description, the validation message "Description is a mandatory field" visible. Nothing is saved. | `working-with-timesheet-entries.md`: `wc-first-timesheet-entry.png` |
+| A | calendar-absences | Work week with a whole-day vacation, whole-day compensatory time, a sick leave day, compensatory time with begin and end, and bookings. Needs a week in the demo data with these absences (extension of CreateDemoData.py and a reseed, open). | `wc-timesheet-calendar.png` (calendar.md, "Time Sheet Calendar") |
+| A (done) | calendar-day | Day view of a fully booked day (sidebar visible as in calendar-week). | `wc-day-view.png` |
+| A (done) | calendar-week-full | Week view with 7 days. | `wc-week-view.png` |
+| A (done) | calendar-new-entry | The form for a new time sheet entry opened from the calendar (drag in the grid), empty description, the validation message "Description is a mandatory field" visible. Nothing is saved. | `working-with-timesheet-entries.md`: `wc-first-timesheet-entry.png` |
 | B | calendar-main-menu | App bar with the menu **Management** opened. | `wc-menu.png` (calendar.md), and `data-model-customization/images/wc-menu.png` (navigation.md) |
 | B | calendar-toolbar | Clip of the calendar toolbar (Today, navigation, date, zoom, settings, search, Add … Actions). | `wc-toolbar.png` |
 | B | calendar-user-selection | Sidebar block **User** with the user combo box opened. | `wc-user-selection.png` |
@@ -79,7 +95,7 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 | B | form-formatting-profile | The formatting profile form, one picture per tab: general, key figure, colors. Plus the place in the sidebar where a profile is edited. | `formatting-profiles.md`: `edit-formatting-profile.png`, `edit-formatting-profile-dialog.png`, `formatting-profile-key-figures.png`, `formatting-profile-colors-web.png` |
 | C | calendar-drag-end-time, calendar-copy-drag | Changing the end of a booking by dragging, copying a booking with Ctrl + drag (mid-drag state). | `wc-drag-end-time.png`, `copy-drag-drop.png` |
 | C | calendar-share | Share dialog, the suggestion notification, a suggestion in the calendar with edit/accept, and the global setting that enables suggestions. | `timesheet-suggestions-share-timesheet.md` (5 pictures) |
-| A | calendar-week-billable | calendar-week with the formatting profile "Verrechenbar" / "Billable" selected in the sidebar, so bookings and bars show billable and not billable. | `formatting-profiles.md`: `wc-formatting-profile-billable.png` (shows the same picture as the overview today) |
+| A (done) | calendar-week-billable | calendar-week with the formatting profile "Verrechenbar" / "Billable" selected in the sidebar, so bookings and bars show billable and not billable. | `formatting-profiles.md`: `wc-formatting-profile-billable.png` (shows the same picture as the overview today) |
 | B | calendar-office365 | Settings with Office 365 switched on, the sign-in button, appointments in the calendar, converting an appointment with a double-click. Needs a demo user with an Office 365 calendar. | `office365.md`, `outlook-appointments.md`: `wc-enable-office365.png`, `wc-office365-login.png`, `wc-office365-enabled.png`, `wc-transform-appointments.png` |
 | B | calendar-week-dark | calendar-week in dark mode. | new for `ui/dark-mode.md` (page has no picture) |
 | B | calendar-mobile | Calendar and the time sheet form at phone width (mobile viewport, e.g. 390×844). | new for `getting-started/mobile-guide.md` (page has no picture) |
@@ -88,7 +104,7 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
-| A | time-report-pdf-page | The time report PDF page alone (like form-invoice-pdf): a full month with the overtime, vacation and telework blocks at the bottom. | `time-report.png` (time-report.md "Report Key Elements"), `wc-work-from-home-time-report-pdf.png` |
+| A (done) | time-report-pdf-page | The time report PDF page alone (like form-invoice-pdf): a full month with the overtime, vacation and telework blocks at the bottom. | `time-report.png` (time-report.md "Report Key Elements"), `wc-work-from-home-time-report-pdf.png` |
 | B | time-report-menu | Menu **Users** opened with the entry **Time Report**. | `time-report-menu.png` |
 | B | list-working-time-violations | List **Working Time Violations** with a few violations of one user (needs demo bookings that violate the limits). | `working-time-violations-web.png` |
 | B | form-weekly-hours-limits | Tab **Working Time Limit** of the weekly hours of work. | `working-time-limits-web.png` |
@@ -104,9 +120,9 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
-| A | form-timesheet-journey | form-timesheet of the journey booking with the tab **Journey** active (means of transport, distance relevant for the mileage allowance, from, to). | `travel-timesheet.png` |
-| A | list-invoice-details | Invoice details of an invoice with task positions and a travel costs position (km). | `invoice-items-example.png` |
-| A | form-invoice | The outgoing invoice form (invoice date and number, billing address, service period, revenue, discount, payment, invoice report section). | `invoice-data-fields.md`: `invoice.png` |
+| A (done) | form-timesheet-journey | form-timesheet of the journey booking with the tab **Journey** active (means of transport, distance relevant for the mileage allowance, from, to). | `travel-timesheet.png` |
+| A (done) | list-invoice-details | Invoice details of an invoice with task positions and a travel costs position (km). | `invoice-items-example.png` |
+| A (done) | form-invoice | The outgoing invoice form (invoice date and number, billing address, service period, revenue, discount, payment, invoice report section). | `invoice-data-fields.md`: `invoice.png` |
 | B | form-company | The company form with the corporate information printed on the invoice. | `company-form.png` |
 | B | assign-to-existing-invoice | Parameter form of the action that assigns unbilled timesheets to an existing invoice. Nothing is executed. | `assign-to-existing-invoice.png` |
 | B | form-article (after F1) | Article "Service" and a custom article. | `article.png`, `custom-article.png` |

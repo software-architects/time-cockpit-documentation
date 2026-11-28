@@ -20,7 +20,7 @@ Unabhängig vom gewählten Weg erhalten Sie das Formular für eine neue Zeitbuch
 
 In der Standardkonfiguration von time cockpit müssen Sie eine Beschreibung eingeben. Zusätzlich stehen Felder wie Ort, Homeoffice, Projekt, Tätigkeit usw. zur Verfügung.
 
-![Formular für Zeitbuchungen](/doc/timesheet-calendar/images/wc-first-timesheet-entry.png "Formular für Zeitbuchungen")
+![Formular für Zeitbuchungen](images/wc-first-timesheet-entry.png "Formular für Zeitbuchungen")
 
 > [!NOTE]
 > Wenn die Standardeigenschaften nicht zu Ihrem Unternehmen passen, schreiben Sie uns an support@timecockpit.com. Mit den Anpassungsmöglichkeiten von time cockpit können Sie eigene Eigenschaften, Formulare, Listen usw. hinzufügen, um time cockpit in Ihre Organisationsstruktur und Ihre Prozesse zu integrieren und Ihre Arbeit zu vereinfachen. Einen Überblick über die Anpassungsmöglichkeiten von time cockpit finden Sie unter [Anpassung des Datenmodells](~/doc/datenmodell-anpassung/ueberblick.md)
