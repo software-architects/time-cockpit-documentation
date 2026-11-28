@@ -33,6 +33,9 @@ try {
     & dotnet tool restore
     if ($LASTEXITCODE -ne 0) { throw "dotnet tool restore failed with exit code $LASTEXITCODE" }
 
+    Write-Host "==> generate-release-notes-index.ps1 (release notes overview from the monthly pages)"
+    & (Join-Path $repoRoot "tools\GenerateReleaseNotesIndex\generate-release-notes-index.ps1")
+
     Write-Host "==> generate-site-index.ps1 (doc/all-pages.md from toc.yml)"
     & (Join-Path $repoRoot "tools\GenerateSiteIndex\generate-site-index.ps1")
 

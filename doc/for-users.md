@@ -80,7 +80,7 @@ If you want to start with a specific task, these pages are usually the right fir
 
 - Windows desktop client features: [Signal Tracker Overview](signal-tracker/overview.md) (classic, being replaced by sidekick)
 - Enterprise topics: [AAD Integration](enterprise/aad.md)
-- Release notes: [Release Notes](release-notes/2026-02.md)
+- Release notes: [Release Notes](release-notes/overview.md)
 
 ## Looking for Developer Documentation?
 

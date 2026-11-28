@@ -81,7 +81,7 @@ Wenn Sie mit einer konkreten Aufgabe starten möchten, sind diese Seiten meist d
 
 - Funktionen des Windows-Desktop-Clients: [Signal Tracker: Überblick](~/doc/signal-tracker/ueberblick.md) (klassisch, wird durch sidekick abgelöst)
 - Enterprise-Themen: [AAD-Integration](~/doc/enterprise/azure-active-directory.md)
-- Versionshinweise: [Release Notes](~/doc/release-notes/2026-02.md)
+- Versionshinweise: [Release Notes](~/doc/release-notes/ueberblick.md)
 
 ## Suchen Sie die Entwicklerdokumentation?
 

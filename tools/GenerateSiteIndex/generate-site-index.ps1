@@ -20,37 +20,7 @@ $ErrorActionPreference = "Stop"
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $docRoot = Join-Path $repoRoot "doc"
 
-function Remove-Quotes([string]$value) {
-    $value = $value.Trim()
-    if ($value.Length -ge 2 -and (($value[0] -eq '"' -and $value[-1] -eq '"') -or ($value[0] -eq "'" -and $value[-1] -eq "'"))) {
-        $value = $value.Substring(1, $value.Length - 2)
-    }
-    return $value
-}
-
-# Same regular toc.yml structure as tools/GenerateLlmsTxt: "- name:", "href:", "items:".
-function Read-Toc([string]$tocPath) {
-    $root = [pscustomobject]@{ Name = ""; Href = $null; Indent = -4; Items = [System.Collections.Generic.List[object]]::new() }
-    $stack = [System.Collections.Generic.Stack[object]]::new()
-    $stack.Push($root)
-    $current = $null
-    foreach ($line in (Get-Content -LiteralPath $tocPath -Encoding UTF8)) {
-        if ($line -match '^(\s*)-\s+name:\s*(.+?)\s*$') {
-            $indent = $Matches[1].Length
-            $node = [pscustomobject]@{ Name = (Remove-Quotes $Matches[2]); Href = $null; Indent = $indent; Items = [System.Collections.Generic.List[object]]::new() }
-            while ($stack.Peek().Indent -ge $indent) { [void]$stack.Pop() }
-            $stack.Peek().Items.Add($node)
-            $stack.Push($node)
-            $current = $node
-        }
-        elseif ($line -match '^(\s*)href:\s*(.+?)\s*$') {
-            if ($null -ne $current -and $Matches[1].Length -eq ($current.Indent + 2)) {
-                $current.Href = (Remove-Quotes $Matches[2])
-            }
-        }
-    }
-    return $root
-}
+. (Join-Path $PSScriptRoot "..\Shared\toc.ps1")   # Remove-Quotes, Read-Toc
 
 # Returns the Markdown link target for a TOC href, or $null when the entry should be
 # plain text: folders, toc.yml references and pages that do not exist would otherwise
