@@ -44,7 +44,7 @@ The tab **Agents** shows more of your Claude Code and Codex sessions while it is
 
 The tab [Agents](agents-tab.md) shows your Claude Code and Codex sessions by whose turn it is. It is not a source of signals:
 
-- It reads the session files of Claude Code and Codex live, while the tab is on screen. Nothing of it is stored in the sidekick database, shown in the Time Sheet Calendar, included in the usage data or sent anywhere.
+- It reads the session files of Claude Code and Codex live, while the tab is on screen, and those of your remote machines over their SSH connection, not while recording is paused. Nothing of it is stored in the sidekick database, shown in the Time Sheet Calendar, included in the usage data or sent anywhere.
 - It shows content the day view does not: the agent's last message, its questions, and the start of the commands and other tool calls it runs. It does so also when you chose **Workspace only** for **Name of a session** in the settings, because that setting governs only what sidekick stores.
 - Tool results and the agent's reasoning are never shown.
 - A tool call target that looks like it contains a credential, for example a key or a URL with a user name, is replaced by `[…]`. This filter is best effort and not a guarantee. Questions are shown as the agent wrote them; they are hidden only where they look like a credential themselves.
