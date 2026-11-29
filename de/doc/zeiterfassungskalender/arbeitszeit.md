@@ -28,4 +28,4 @@ In time cockpit cockpit you have the possibility to enter private time sheet ent
 
 If you want to include e.g. times you spend at the University for further education but don’t want them considered in the actual hours of work, assign the working time weight with 0 % to the time sheet entries.
 
-![Private time](/doc/timesheet-calendar/images/private-time.png "Private time") -->
+![Private time](images/private-time.png "Private time") -->

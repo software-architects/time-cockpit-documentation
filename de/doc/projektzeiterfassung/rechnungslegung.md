@@ -207,7 +207,7 @@ Werden Rechnungspositionen mit der Aktion `Ausgangsrechnung anlegen` automatisch
 
 In der Fußzeile des Rechnungsdokuments werden die Unternehmensdaten des Rechnungsstellers angezeigt. Diese Daten verwalten Sie unter [**Verwaltung --> Verrechnung --> Gesellschaften**](https://web.timecockpit.com/app/lists/entity/APP_Company).
 
-![Formular Gesellschaft](/doc/project-time-tracking/images/company-form.png "Formular Gesellschaft")
+![Formular Gesellschaft](images/company-form.png "Formular Gesellschaft")
 
 
 >[!NOTE]
@@ -221,7 +221,7 @@ Gelegentlich wurde eine Zeitbuchung nicht in eine Rechnung aufgenommen. In diese
 2. Wählen Sie die Zeitbuchung aus, die Sie einer bestehenden Rechnung hinzufügen möchten.
 3. Führen Sie die Aktion 'Zu vorhandener Ausgangsrechnung zuordnen' aus.
 
-![Einer bestehenden Rechnung zuordnen](/doc/project-time-tracking/images/assign-to-existing-invoice.png "Einer bestehenden Rechnung zuordnen")
+![Einer bestehenden Rechnung zuordnen](images/assign-to-existing-invoice.png "Einer bestehenden Rechnung zuordnen")
 
 >[!NOTE]
 > Beachten Sie, dass diese Aktion die Zeitbuchung der bestehenden Rechnung hinzufügt, ohne die Rechnungspositionen oder den Gesamtbetrag der Rechnung zu aktualisieren.

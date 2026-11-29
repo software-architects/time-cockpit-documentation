@@ -14,6 +14,8 @@ Ohne Aliquotierung enthält der Resturlaub den vollen Anspruch ab dem Zeitpunkt,
 
 Die Aliquotierung gilt für die Liste **Resturlaub**. Sie schalten sie mit dem Filter **Aliquotieren** in dieser Liste ein oder aus.
 
+![Liste Resturlaub mit Stichtag und dem Filter Aliquotieren](images/vacation-effective-date.png "Filter Aliquotieren in der Liste Resturlaub")
+
 ## Funktionsweise
 
 1. Der Resturlaub wird wie gewohnt berechnet (ohne Aliquotierung).

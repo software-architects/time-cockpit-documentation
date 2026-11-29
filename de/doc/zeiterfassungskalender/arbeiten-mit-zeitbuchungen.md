@@ -64,4 +64,4 @@ Sie können Zeitbuchungen auf folgende Arten löschen:
 
 Wenn Sie wiederkehrende Aufgaben im Zeiterfassungskalender erledigen möchten, können Sie in time cockpit Aktionen anlegen. Wie Sie eine neue Aktion erstellen, lesen Sie unter [Aktionen](~/doc/scripting/aktionen.md). Benötigt die Aktion kein Input-Set, ist sie immer verfügbar. Erwartet die Aktion eine oder mehrere Zeitbuchungen als Input-Set, können Sie sie nur aufrufen, wenn Sie im Kalender eine oder mehrere Zeitbuchungen ausgewählt haben.
 
-![Aktionen](/doc/timesheet-calendar/images/wc-action-in-calendar.png "Aktionen")
+![Aktionen](images/wc-action-in-calendar.png "Aktionen")

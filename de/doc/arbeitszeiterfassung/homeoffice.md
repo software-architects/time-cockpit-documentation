@@ -9,9 +9,9 @@ Seit der Coronapandemie ist Arbeiten von zu Hause immer üblicher geworden. In t
 
 ## Eine Zeitbuchung markieren
 
-Standardmäßig werden alle neu angelegten Zeitbuchungen als **Büroarbeit** markiert. Um anzugeben, dass Sie eine Tätigkeit zu Hause (oder remote) erledigt haben, aktivieren Sie im Formular der Zeitbuchung das Kennzeichen **Homeoffice**.
+Standardmäßig werden alle neu angelegten Zeitbuchungen als **Büroarbeit** markiert. Um anzugeben, dass Sie eine Tätigkeit zu Hause (oder remote) erledigt haben, aktivieren Sie im Formular der Zeitbuchung das Kennzeichen **Telearbeit**.
 
-![Kennzeichen Homeoffice](/doc/employee-time-tracking/images/wc-work-from-home-flag.png "Kennzeichen Homeoffice")
+![Telearbeit im Formular der Zeitbuchung aktiviert](images/wc-work-from-home-flag.png "Telearbeit im Formular der Zeitbuchung")
 
 > [!NOTE] 
 > Beachten Sie, dass damit nur die betreffende Zeitbuchung auf **Homeoffice** gesetzt wird. Es bedeutet nicht, dass Sie den ganzen Tag im Homeoffice gearbeitet haben.
@@ -21,6 +21,9 @@ Standardmäßig werden alle neu angelegten Zeitbuchungen als **Büroarbeit** mar
 Wenn Sie einen ganzen Tag auf **Office** oder **Work From Home** setzen möchten, können Sie das direkt im Zeiterfassungskalender tun.
 
 1. Suchen Sie die Anzeige des Arbeitsorts in der obersten Zeile des Zeiterfassungskalenders.
+
+   ![Anzeige des Arbeitsorts in der obersten Zeile des Kalenders](images/wc-work-location-indicator.png "Anzeige des Arbeitsorts")
+
 2. Klicken Sie mit der rechten Maustaste auf die Anzeige.
 ![Umschalter Büro](/doc/employee-time-tracking/images/wc-work-from-home-toggle.png "Umschalter Büro")
 1. Sind alle Ihre Zeitbuchungen eines Tages als **Homeoffice** markiert, zeigt die Anzeige **Office**, und Sie setzen den ganzen Tag auf Homeoffice. Dadurch wird bei allen Zeitbuchungen dieses Tages das Kennzeichen **Homeoffice** gesetzt.

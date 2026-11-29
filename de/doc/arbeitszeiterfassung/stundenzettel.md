@@ -9,7 +9,7 @@ Die Funktion **Stundenzettel** in time cockpit liefert eine detaillierte Zusamme
 
 Sie finden den Bericht unter **BENUTZER --> ARBEITSZEIT --> Stundenzettel**
 
-![Menü Stundenzettel](/doc/employee-time-tracking/images/time-report-menu.png "Menü Stundenzettel")
+![Menü Stundenzettel](images/time-report-menu.png "Menü Stundenzettel")
 
 ## Die wichtigsten Elemente des Berichts
 

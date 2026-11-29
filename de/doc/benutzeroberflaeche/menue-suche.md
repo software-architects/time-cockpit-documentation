@@ -26,7 +26,7 @@ Den Suchdialog können Sie von überall im Web-Client öffnen.
 
 Eine Suche nach `Rechnungen` findet zum Beispiel **Ausgangsrechnungen** und zeigt den Speicherort unter **Verwaltung > Verrechnung** an.
 
-[![Suchergebnisse für Invoices im Navigationsmenü von time cockpit](/doc/ui/images/menu-search-invoices.png "Menüsuche mit Ausgangsrechnungen")](/doc/ui/images/menu-search-invoices.png)
+[![Suchergebnisse für Invoices im Navigationsmenü von time cockpit](images/menu-search-invoices.png "Menüsuche mit Ausgangsrechnungen")](images/menu-search-invoices.png)
 
 Drücken Sie **Esc**, um die Suche zu schließen, ohne ein Ergebnis zu öffnen.
 

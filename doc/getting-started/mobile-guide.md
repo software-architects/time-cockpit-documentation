@@ -120,6 +120,8 @@ Install time cockpit as a Progressive Web App for an enhanced experience:
 4. See vacation/absence blocks
 5. Tap entries to view details
 
+   ![Timesheet calendar on a phone](images/calendar-mobile.png "Timesheet calendar on a phone")
+
 **Day view advantages on mobile:**
 - Less horizontal scrolling
 - Larger tap targets

@@ -78,7 +78,7 @@ Mit diesem Update können Sie diese Prüfungen jetzt **für jede Höchstarbeitsz
 
 Standardmäßig prüft time cockpit keine Arbeitszeitgrenzen. Sie müssen die Prüfungen einmalig in den Globalen Einstellungen aktivieren. Außerdem müssen Sie die Prüfungen aktivieren, die tatsächlich durchgeführt werden sollen. Sie können also bestimmte Prüfungen deaktivieren, wenn sie für Ihr Unternehmen nicht gelten.
 
-![Höchstarbeitszeit](/doc/employee-time-tracking/images/working-time-limits-web.png "Höchstarbeitszeit")
+![Höchstarbeitszeit](images/working-time-limits-web.png "Höchstarbeitszeit")
 
 Standardmäßig berücksichtigt time cockpit Reisezeiten nicht, wenn es die Überschreitung einer Arbeitszeitgrenze ermittelt. Eine Zeitbuchung gilt als Reise, wenn zumindest ein Verkehrsmittel ausgewählt ist.
 
@@ -89,7 +89,7 @@ Im Modul **Benutzer** finden Sie im Abschnitt **Arbeitszeit** unter **Arbeitszei
 > [!NOTE]
 > Bitte beachten Sie, dass time cockpit standardmäßig den aktuellen Monat als Zeitraum auswählt. time cockpit erweitert den gewählten Zeitraum jedoch so, dass er am Anfang und am Ende immer volle Wochen umfasst. Andernfalls könnten Verstöße gegen eine wöchentliche Arbeitszeitgrenze übersehen werden. Überschreitungen der Arbeitszeit pro Tag werden nur für den genau im Filter gewählten Zeitraum berechnet.
 
-![Arbeitszeitverletzungen](/doc/employee-time-tracking/images/working-time-violations-web.png "Arbeitszeitverletzungen")
+![Arbeitszeitverletzungen](images/working-time-violations-web.png "Arbeitszeitverletzungen")
 
 ## Konfigurierbare Arbeitszeitgrenzen
 

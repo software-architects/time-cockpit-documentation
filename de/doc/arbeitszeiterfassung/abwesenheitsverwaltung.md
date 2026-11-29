@@ -96,7 +96,7 @@ Wenn ein Benutzer eine neue Abwesenheit anlegt, werden die Abteilungsleiter dies
 
 Bei Bedarf können Benachrichtigungen für Abteilungsleiter pro Abteilungsleiter in den Stammdaten der Abteilung deaktiviert werden.
 
-![Benachrichtigung deaktivieren](/doc/employee-time-tracking/images/department-lead-receive-notification.png "Benachrichtigung deaktivieren")
+![Benachrichtigung deaktivieren](images/department-lead-receive-notification.png "Benachrichtigung deaktivieren")
 
 Wird eine Abwesenheit genehmigt oder abgelehnt, werden die für die Abteilungsleiter erstellten Benachrichtigungen automatisch gelöscht.
 

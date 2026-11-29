@@ -13,6 +13,8 @@ Grouping sorts the rows of a list into groups with a header row per value, for e
 
 Every grouping level appears as an entry in the grouping area, in the order of the levels. Group by further columns to add levels below the existing ones. The **x** of an entry removes that grouping.
 
+![Working time violations grouped by user, with the grouping area above the list](images/list-grouping.png "List grouped by user")
+
 ## Collapse and Expand
 
 | What | How |

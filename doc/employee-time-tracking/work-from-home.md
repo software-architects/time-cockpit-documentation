@@ -8,9 +8,9 @@ Since the corona pandemic remote work has become increasingly common. Time cockp
 
 ## Flagging a Time Sheet Entry
 
-By default, all time sheet entries that are created are marked as **office work**. To indicate that you performed a task at home (or remote), check the **Home Office** flag in the time sheet form.
+By default, all time sheet entries that are created are marked as **office work**. To indicate that you performed a task at home (or remote), check **Telework** in the time sheet form.
 
-![Home Office Flag](images/wc-work-from-home-flag.png "Home Office Flag")
+![Telework checked in the time sheet form](images/wc-work-from-home-flag.png "Telework in the time sheet form")
 
 > [!NOTE] 
 > Please be aware, that this only sets the given time sheet entry to **Home Office**. It does not indicate that you spent the whole day working from home.
@@ -20,6 +20,9 @@ By default, all time sheet entries that are created are marked as **office work*
 If you want to set a whole day to **Office** or **Work From Home** you can do that directly in the time sheet calendar.
 
 1. Look for the work location indicator in the top row of the time sheet calendar.
+
+   ![Work location indicators in the top row of the calendar](images/wc-work-location-indicator.png "Work location indicators")
+
 2. Right-click the indicator with your mouse.
 ![Office Toggle](images/wc-work-from-home-toggle.png "Office Toggle")
 1. If all your time sheet entries on a given day are marked as **Home Office**, the indicator will display **Office** and you set the whole day to work from home. This will set the **Home Office** flag on all the time sheet entries on a given day.

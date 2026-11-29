@@ -121,6 +121,8 @@ Installieren Sie time cockpit als Progressive Web App für ein besseres Erlebnis
 4. Sehen Sie Urlaubs- und Abwesenheitsblöcke.
 5. Tippen Sie auf Einträge, um Details anzuzeigen.
 
+   ![Zeiterfassungskalender auf dem Handy](images/calendar-mobile.png "Zeiterfassungskalender auf dem Handy")
+
 **Vorteile der Tagesansicht auf dem Mobilgerät:**
 - Weniger horizontales Scrollen
 - Größere Tippflächen

@@ -83,7 +83,7 @@ Um Zeitbuchungen teilen bzw. Buchungsvorschläge zu verwenden, müssen alle folg
 3. Setzen Sie sie auf **aktiviert/true**.
 4. Laden Sie die Web-App neu.
 
-![Buchungsvorschläge in den Globalen Einstellungen aktivieren](/doc/timesheet-calendar/images/enable-timesheet-suggestions.png "Buchungsvorschläge in den Globalen Einstellungen aktivieren")
+![Buchungsvorschläge in den Globalen Einstellungen aktivieren](images/enable-timesheet-suggestions.png "Buchungsvorschläge in den Globalen Einstellungen aktivieren")
 
 > [!TIP]
 > Wenn Sie die Einstellung im Formular der Globalen Einstellungen nicht sehen, ist sie möglicherweise nicht in Ihrer aktuellen Anpassung dieses Formulars enthalten.
