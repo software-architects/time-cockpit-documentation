@@ -42,6 +42,7 @@ CI is the classic (non-YAML) Azure DevOps build pipeline `TimeCockpit.Documentat
 - Exactly one H1 per page (the `#` heading right after the front matter); sections start at `##`.
 - Cross-folder links use `~/doc/...` (for example `[TCQL Overview](~/doc/tcql/overview.md)`). Never use `../` relative paths.
 - File, folder and image names are kebab-case. No page name may end with `index.md`: the IIS redirect module (`App_Code/TimeCockpit/UrlRedirect`) sends every request path ending with `index.html` to the overview page. Article images live in an `images/` folder next to the article (for example `doc/mcp/images/`).
+- Screenshots get the website's frame (hairline, short shadow, rounded corners) from `tctemplate/public/main.js` (`frameImage`); never draw a border or shadow into the image. Pictures under 300 px wide, less than 80 px high at article width (about 800 px, or their `width` attribute) or with transparent corners stay unframed automatically. A screenshot of a PDF or other document page goes into `paperImages` there (tighter corners); a screenshot that shows a whole window with its own title bar and border goes into `ownFrameImages` with its path below `doc/` (no frame).
 - A new page must be added to `doc/toc.yml`, otherwise it is unreachable from navigation.
 - Use DocFX alerts: `> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`.
 - No emoji anywhere in pages: not in headings, list items, tables, bold labels or running text (✅, ❌, ☑, 🟢, 💡, 📱 and the like). They render next to the bullet, read badly in llms.txt and look generated. Instead:

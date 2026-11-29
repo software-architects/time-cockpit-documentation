@@ -38,6 +38,11 @@
   --tc-mark-yes: #4e832f;
   --tc-mark-no: #b3261e;
   --tc-mark-warn: #8a5a00;
+  /* screenshot frame, same as the website (TimeCockpit.WebsiteV2, --tc-frame-* in _user.scss) */
+  --tc-frame-line: 0 0 0 1px rgb(18 66 91 / 17%);
+  --tc-frame-lift: 0 1px 2px rgb(18 66 91 / 6%), 0 16px 32px -20px rgb(18 66 91 / 32%);
+  --tc-frame-radius: 10px;
+  --tc-frame-radius-paper: 3px;
 }
 
 [data-bs-theme="dark"] {
@@ -46,6 +51,9 @@
   --tc-mark-yes: #8cc66a;
   --tc-mark-no: #f2877e;
   --tc-mark-warn: #e3b341;
+  /* the website has no dark mode: a light line instead of the navy one, a darker shadow */
+  --tc-frame-line: 0 0 0 1px rgb(255 255 255 / 16%);
+  --tc-frame-lift: 0 16px 32px -20px rgb(0 0 0 / 70%);
 }
 
 /* --- Header / navbar (navy like the hero on timecockpit.com, both themes) --------- */
@@ -420,6 +428,30 @@ article ul.tc-marks > li + li {
 
 /* In a table cell the icon stands in front of the words ("✓ Full support"). */
 .tc-mark-cell .tc-mark { margin-right: 0.4em; }
+
+/* --- Screenshot frame (see main.js frameImage) ------------------------------------- */
+/* A hairline and a short shadow lift a light screenshot off the page, as on the website (.image-frame).
+   Documents such as a PDF page get tighter corners. Small images and pictures with transparent corners
+   (their own frame or shadow) stay unframed. */
+article img.tc-frame {
+  background: #fff;
+  border-radius: var(--tc-frame-radius);
+  box-shadow: var(--tc-frame-line), var(--tc-frame-lift);
+}
+
+article img.tc-frame-paper {
+  border-radius: var(--tc-frame-radius-paper);
+}
+
+/* room for the shadow before the next paragraph; on the zoom button, so the badge stays on the picture */
+article img.tc-frame:not(.image-zoom > img),
+.image-zoom:has(> img.tc-frame) {
+  margin-bottom: 0.75rem;
+}
+
+.image-zoom:has(> img.tc-frame):focus-visible {
+  border-radius: var(--tc-frame-radius);
+}
 
 /* --- Image zoom: button with magnifier badge + lightbox dialog (see main.js) ------ */
 /* Same look as the website (TimeCockpit.WebsiteV2, .image-zoom / .image-lightbox in _user.scss). */

@@ -433,12 +433,83 @@ export default {
       button.insertAdjacentHTML('beforeend', zoomBadge);
       button.addEventListener('click', () => openLightbox(img.currentSrc || img.src, img.alt));
     };
+    // Screenshot frame (main.css .tc-frame), the same as on the website. Left out: small pictures (badges, icons,
+    // cut-outs, also big ones shown as a thin strip), pictures whose corners are transparent and the screenshots
+    // in ownFrameImages, because they bring their own frame, window border or shadow. Documents such as a PDF page
+    // get the paper variant with tighter corners. AGENTS.md describes when to add a file to one of the two lists.
+    const minFrameWidth = 300;
+    // Height at a typical desktop article width (about 800 px, or the image's width attribute). Calculated rather
+    // than measured, so a picture is framed or not on every device and at every window size.
+    const minFrameHeight = 80;
+    const frameRefWidth = 800;
+    // whole Windows windows with title bar and border (classic client, setup wizard, Excel, MCPJam); path below doc/
+    const ownFrameImages = [
+      'data-exchange/images/quick-export.png', 'data-exchange/images/customer-excel.png',
+      'data-exchange/images/project-import-excel.png',
+      'data-model-customization/images/edit-entity.png', 'data-model-customization/images/edit-project.png',
+      'data-model-customization/images/default-permissions-app-timesheet.png',
+      'data-model-customization/images/list-hyperlink.png', 'data-model-customization/images/modal-form.png',
+      'data-model-customization/images/docked-form.png', 'data-model-customization/images/list-with-filter.png',
+      'data-model-customization/images/admin-view.png', 'data-model-customization/images/back-office-view.png',
+      'data-model-customization/images/wc-edit-permission.png',
+      'data-model-customization/images/read-permission-on-budget.png',
+      'data-model-customization/images/project-list-comparison.png',
+      'getting-started/images/configuration-step-1.png', 'getting-started/images/configuration-step-2.png',
+      'getting-started/images/configuration-step-3.png', 'getting-started/images/configuration-step-4.png',
+      'getting-started/images/configuration-step-5.png', 'getting-started/images/configuration-step-6.png',
+      'getting-started/images/installer.png',
+      'getting-started/troubleshooting/images/next-button-missing-en.png',
+      'getting-started/troubleshooting/images/send-log-files-en.png',
+      'mcp/images/mcpjam-oauth-setup.png', 'mcp/images/mcpjam-headers-setup.png',
+      'signal-tracker/images/general-options.png', 'signal-tracker/images/signal-processing-options.png',
+      'signal-tracker/images/signal-tracker-config.png', 'signal-tracker/images/delete-signals.png',
+    ].map((p) => '/doc/' + p);
+    const paperImages = [
+      '/employee-time-tracking/images/time-report.png',
+      '/arbeitszeiterfassung/images/time-report.png',
+      '/wc-work-from-home-time-report-pdf.png',
+      '/invoice-report.png',
+    ];
+    const hasTransparentCorner = (img) => {
+      if (/\.jpe?g$/i.test(new URL(img.currentSrc || img.src).pathname)) return false;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const w = img.naturalWidth - 1;
+        const h = img.naturalHeight - 1;
+        return [[0, 0], [w, 0], [0, h], [w, h]].some(([x, y]) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.drawImage(img, x, y, 1, 1, 0, 0, 1, 1);
+          return ctx.getImageData(0, 0, 1, 1).data[3] < 200;
+        });
+      } catch {
+        // A picture from another site may be transparent, so it stays unframed. Our own pictures are screenshots;
+        // when the browser blocks reading them (privacy settings), they still get the frame.
+        return new URL(img.currentSrc || img.src).origin !== location.origin;
+      }
+    };
+    const frameImage = (img) => {
+      const url = new URL(img.currentSrc || img.src);
+      const path = url.pathname;
+      const widthAttr = Number(img.getAttribute('width')); // NaN for "50%": then the article width counts
+      const refWidth = Math.min(img.naturalWidth, widthAttr > 0 ? widthAttr : frameRefWidth);
+      const refHeight = (refWidth * img.naturalHeight) / img.naturalWidth;
+      if (img.naturalWidth < minFrameWidth || refHeight < minFrameHeight) return;
+      if (ownFrameImages.includes(path) || hasTransparentCorner(img)) return;
+      img.classList.add('tc-frame');
+      if (paperImages.some((p) => path.endsWith(p))) img.classList.add('tc-frame-paper');
+    };
     const imageZoom = () => {
       document.querySelectorAll('article img[src]:not([data-tc-zoom])').forEach((img) => {
         img.dataset.tcZoom = '';
-        if (img.closest('a, button, picture, .tc-video')) return;
-        if (img.complete && img.naturalWidth) makeZoomable(img);
-        else img.addEventListener('load', () => makeZoomable(img), { once: true });
+        if (img.closest('picture, .tc-video')) return;
+        const prepare = () => {
+          frameImage(img);
+          if (!img.closest('a, button')) makeZoomable(img);
+        };
+        if (img.complete && img.naturalWidth) prepare();
+        else img.addEventListener('load', prepare, { once: true });
       });
     };
 
