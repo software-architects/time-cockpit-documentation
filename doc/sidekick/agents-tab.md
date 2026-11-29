@@ -7,9 +7,9 @@ description: The Agents tab of time cockpit sidekick orders your Claude Code and
 > [!WARNING]
 > Preview: time cockpit sidekick is in a preview. Features, labels and setup steps can change without notice. sidekick runs on Windows 10/11 and macOS. During the preview, sidekick works only in the environments Preview and release candidate (RC). You open both at `https://web.timecockpit.com`; the badge at the top right of the web client shows which one you use (**PREVIEW** or **RC**, see [Release Plan](~/doc/getting-started/web-client.md#release-plan)). Feedback: [support@timecockpit.com](mailto:support@timecockpit.com)
 
-If you work with several Claude Code or Codex sessions at the same time, one of them is often waiting for you: it asks a question, it has finished, or it stopped halfway. The tab **Agents** in sidekick shows the sessions on your computer by whose turn it is, so you see at a glance which one needs you and which ones are still working.
+If you work with several Claude Code or Codex sessions at the same time, one of them is often waiting for you: it asks a question, it has finished, or it stopped halfway. The tab **Agents** in sidekick shows the sessions on your computer and on the remote machines sidekick reads over SSH by whose turn it is, so you see at a glance which one needs you and which ones are still working.
 
-The tab is between **Day view** and **Insights**. It reads the sessions live from the files of Claude Code and Codex and stores nothing of them (see [Privacy](#privacy)).
+The tab is between **Day view** and **Insights**. It reads the sessions live from the files of Claude Code and Codex, on a remote machine over its SSH connection, and stores nothing of them (see [Privacy](#privacy)).
 
 ## Your Turn, Day by Day
 
@@ -17,7 +17,7 @@ The upper part of the tab shows the sessions where it is your turn. Each day wit
 
 ![The tab Agents by state: questions, running sessions and answers by day, today at the right](images/agents-board.png "The tab Agents by state")
 
-The head of a column names the day (**Today**, **Yesterday** or the weekday with the date) and counts its sessions. Each session is a card with its time, its title, its project and its buttons. A question is shown in a yellow box, a running session with its latest tool calls, and a finished one with the start of its answer and **Read in full**.
+The head of a column names the day (**Today**, **Yesterday** or the weekday with the date) and counts its sessions. Each session is a card with its time, its title, its project and its buttons. For a session on a remote machine, the name of the machine follows the project, for example **aurora · Dev-Box**. A question is shown in a yellow box, a running session with its latest tool calls, and a finished one with the start of its answer and **Read in full**.
 
 When nothing waits for you, the area says **All done.**, or, while sessions are still running, **No session needs you right now; the agents are working.**
 
@@ -85,6 +85,7 @@ For Claude Code, a small mark next to the title shows how many commands or subag
 ## Which Sessions Appear
 
 - Claude Code and Codex sessions on this computer that changed in the last 30 days.
+- Claude Code and Codex sessions on the [remote machines](overview.md#what-sidekick-records) you added in sidekick that changed in the last 30 days, for each agent that is switched on for that machine. A Codex thread shows the name you gave it in Codex, otherwise its first message.
 - Not archived sessions, and not the subagent threads of Codex.
 - Not the sessions of an agent you switched off in sidekick under **Settings**.
 
@@ -92,17 +93,19 @@ The first time you open the tab after starting sidekick, reading all sessions ca
 
 If the file of a session cannot be read for a moment, for example because a virus scanner locks it, the card is greyed and shows the last known state.
 
+The sessions of a remote machine are read again about every 15 seconds. While recording is paused or your computer sleeps, sidekick does not connect to the machine. When the machine cannot be reached, or its Claude Code or Codex folder cannot be found (for example because its home folder is not mounted yet after a restart), its cards are greyed and show their last known state. A line above the list names the machine and says why. Your marks stay in all these cases, also while a machine is switched off in sidekick. When you remove a machine from sidekick, the marks of its sessions are forgotten.
+
 ## Limits
 
 - Only Claude Code and Codex. GitHub Copilot and other agents are not shown.
-- Only sessions on this computer. Sessions on [remote machines](overview.md#what-sidekick-records) that sidekick reads over SSH are not on the board.
-- A Claude Code session can be opened from sidekick only if the Claude desktop app knows it. A session started in a terminal shows the agent's name without the arrow; continue it in that terminal.
+- A Claude Code session can be opened from sidekick only if the Claude desktop app on this computer knows it. A session started in a terminal, also one in a terminal on a remote machine, shows the agent's name without the arrow; continue it in that terminal.
+- A Codex session on a remote machine cannot be opened from sidekick; continue it on that machine.
 - When Claude Code asks for permission to run a tool, the board cannot tell this from the session files. The session shows as **Working**, as if the tool call were running.
 - Background tasks and **Waiting** are shown for Claude Code only.
 
 ## Privacy
 
-The tab reads the sessions live while it is on screen. Nothing of it is stored in the sidekick database, shown in the Time Sheet Calendar or sent anywhere. sidekick only remembers on this computer which sessions you marked as done or dismissed, and how you arranged the tab.
+The tab reads the sessions live while it is on screen, those of a remote machine over the SSH connection sidekick already uses for that machine. Nothing of it is stored in the sidekick database, shown in the Time Sheet Calendar or sent anywhere. sidekick only remembers on this computer which sessions you marked as done or dismissed, and how you arranged the tab.
 
 The board shows more of a session than the day view does: the agent's last message, its questions and the start of the commands it runs. See [sidekick Privacy and Data](privacy-and-data.md#the-agents-tab).
 

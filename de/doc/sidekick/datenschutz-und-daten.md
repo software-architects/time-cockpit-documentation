@@ -45,7 +45,7 @@ Der Reiter **Agenten** zeigt mehr von Ihren Claude-Code- und Codex-Sessions, sol
 
 Der Reiter [Agenten](~/doc/sidekick/agenten.md) zeigt Ihre Claude-Code- und Codex-Sessions danach, wer am Zug ist. Er ist keine Signalquelle:
 
-- Er liest die Session-Dateien von Claude Code und Codex live, solange der Reiter angezeigt wird. Nichts davon wird in der Datenbank von sidekick gespeichert, im Zeiterfassungskalender angezeigt, in die Nutzungsdaten aufgenommen oder irgendwohin gesendet.
+- Er liest die Session-Dateien von Claude Code und Codex live, solange der Reiter angezeigt wird, und die Ihrer Remote-Rechner über deren SSH-Verbindung, nicht während die Aufzeichnung pausiert ist. Nichts davon wird in der Datenbank von sidekick gespeichert, im Zeiterfassungskalender angezeigt, in die Nutzungsdaten aufgenommen oder irgendwohin gesendet.
 - Er zeigt Inhalte, die die Tagesansicht nicht zeigt: die letzte Nachricht des Agenten, seine Fragen und den Anfang der Befehle und anderen Werkzeugaufrufe, die er ausführt. Das gilt auch, wenn Sie in den Einstellungen bei **Name einer Session** die Option **Nur der Arbeitsbereich** gewählt haben, denn diese Einstellung regelt nur, was sidekick speichert.
 - Werkzeugergebnisse und die Überlegungen des Agenten werden nie angezeigt.
 - Ein Ziel eines Werkzeugaufrufs, das nach Zugangsdaten aussieht, zum Beispiel ein Schlüssel oder eine URL mit Benutzernamen, wird durch `[…]` ersetzt. Dieser Filter arbeitet nach bestem Bemühen und ist keine Garantie. Fragen erscheinen so, wie der Agent sie geschrieben hat; ausgeblendet werden sie nur, wo sie selbst wie Zugangsdaten aussehen.

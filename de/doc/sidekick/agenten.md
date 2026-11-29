@@ -8,9 +8,9 @@ en_page: doc/sidekick/agents-tab.md
 > [!WARNING]
 > Preview: time cockpit sidekick befindet sich in einer Vorschauphase. Funktionen, Bezeichnungen und Einrichtungsschritte können sich ohne Vorankündigung ändern. sidekick läuft unter Windows 10/11 und macOS. Während der Preview funktioniert sidekick nur in den Umgebungen Preview und Release Candidate (RC). Sie öffnen beide unter `https://web.timecockpit.com`; welche Sie verwenden, zeigt das Badge rechts oben im Web-Client (**PREVIEW** oder **RC**, siehe [Release-Plan](~/doc/erste-schritte/web-client.md#release-plan)). Feedback: [support@timecockpit.com](mailto:support@timecockpit.com)
 
-Wenn Sie mit mehreren Claude-Code- oder Codex-Sessions gleichzeitig arbeiten, wartet oft eine davon auf Sie: Sie stellt eine Frage, sie ist fertig, oder sie ist mittendrin stehen geblieben. Der Reiter **Agenten** in sidekick zeigt die Sessions auf Ihrem Rechner danach, wer am Zug ist. So sehen Sie auf einen Blick, welche Session Sie braucht und welche noch arbeiten.
+Wenn Sie mit mehreren Claude-Code- oder Codex-Sessions gleichzeitig arbeiten, wartet oft eine davon auf Sie: Sie stellt eine Frage, sie ist fertig, oder sie ist mittendrin stehen geblieben. Der Reiter **Agenten** in sidekick zeigt die Sessions auf Ihrem Rechner und auf den Remote-Rechnern, die sidekick über SSH liest, danach, wer am Zug ist. So sehen Sie auf einen Blick, welche Session Sie braucht und welche noch arbeiten.
 
-Der Reiter liegt zwischen **Tagesansicht** und **Auswertungen**. Er liest die Sessions live aus den Dateien von Claude Code und Codex und speichert nichts davon (siehe [Datenschutz](#datenschutz)).
+Der Reiter liegt zwischen **Tagesansicht** und **Auswertungen**. Er liest die Sessions live aus den Dateien von Claude Code und Codex, auf einem Remote-Rechner über dessen SSH-Verbindung, und speichert nichts davon (siehe [Datenschutz](#datenschutz)).
 
 ## Sie sind dran, Tag für Tag
 
@@ -18,7 +18,7 @@ Der obere Teil des Reiters zeigt die Sessions, bei denen Sie am Zug sind. Jeder 
 
 ![Der Reiter Agenten nach Zustand: Fragen, laufende Sessions und Antworten nach Tagen, heute rechts](images/agents-board.png "Der Reiter Agenten nach Zustand")
 
-Der Kopf einer Spalte nennt den Tag (**Heute**, **Gestern** oder den Wochentag mit Datum) und zählt seine Sessions. Jede Session ist eine Karte mit ihrer Zeit, ihrem Titel, ihrem Projekt und ihren Schaltflächen. Eine Frage steht in einem gelben Kasten, eine laufende Session zeigt ihre letzten Werkzeugaufrufe und eine fertige den Anfang ihrer Antwort mit **Ganz lesen**.
+Der Kopf einer Spalte nennt den Tag (**Heute**, **Gestern** oder den Wochentag mit Datum) und zählt seine Sessions. Jede Session ist eine Karte mit ihrer Zeit, ihrem Titel, ihrem Projekt und ihren Schaltflächen. Bei einer Session auf einem Remote-Rechner folgt dem Projekt der Name des Rechners, zum Beispiel **aurora · Dev-Box**. Eine Frage steht in einem gelben Kasten, eine laufende Session zeigt ihre letzten Werkzeugaufrufe und eine fertige den Anfang ihrer Antwort mit **Ganz lesen**.
 
 Wartet nichts auf Sie, sagt der Bereich **Alles erledigt.** oder, solange noch Sessions laufen, **Gerade braucht dich keine Sitzung, die Agenten arbeiten.**
 
@@ -86,6 +86,7 @@ Bei Claude Code zeigt eine kleine Markierung neben dem Titel, wie viele Befehle 
 ## Welche Sessions erscheinen
 
 - Claude-Code- und Codex-Sessions auf diesem Rechner, die sich in den letzten 30 Tagen geändert haben.
+- Claude-Code- und Codex-Sessions auf den [Remote-Rechnern](~/doc/sidekick/ueberblick.md#was-sidekick-aufzeichnet), die Sie in sidekick hinzugefügt haben, wenn sie sich in den letzten 30 Tagen geändert haben, für jeden Agenten, der für diesen Rechner eingeschaltet ist. Ein Codex-Thread zeigt den Namen, den Sie ihm in Codex gegeben haben, sonst seine erste Nachricht.
 - Keine archivierten Sessions und nicht die Subagent-Threads von Codex.
 - Nicht die Sessions eines Agenten, den Sie in sidekick unter **Einstellungen** ausgeschaltet haben.
 
@@ -93,17 +94,19 @@ Wenn Sie den Reiter nach dem Start von sidekick zum ersten Mal öffnen, kann das
 
 Kann die Datei einer Session kurz nicht gelesen werden, zum Beispiel weil ein Virenscanner sie sperrt, ist die Karte ausgegraut und zeigt den letzten bekannten Stand.
 
+Die Sessions eines Remote-Rechners werden etwa alle 15 Sekunden neu gelesen. Solange die Aufzeichnung pausiert ist oder Ihr Rechner schläft, verbindet sich sidekick nicht mit dem Rechner. Ist der Rechner nicht erreichbar oder ist sein Ordner von Claude Code oder Codex nicht zu finden (zum Beispiel weil sein Benutzerordner nach einem Neustart noch nicht eingehängt ist), sind seine Karten ausgegraut und zeigen den letzten bekannten Stand. Eine Zeile über der Liste nennt den Rechner und sagt, warum. Ihre Markierungen bleiben in all diesen Fällen erhalten, auch solange ein Rechner in sidekick ausgeschaltet ist. Entfernen Sie einen Rechner aus sidekick, werden die Markierungen seiner Sessions vergessen.
+
 ## Grenzen
 
 - Nur Claude Code und Codex. GitHub Copilot und andere Agenten erscheinen nicht.
-- Nur Sessions auf diesem Rechner. Sessions auf [Remote-Rechnern](~/doc/sidekick/ueberblick.md#was-sidekick-aufzeichnet), die sidekick über SSH liest, stehen nicht im Reiter.
-- Eine Claude-Code-Session lässt sich nur dann aus sidekick öffnen, wenn die Claude-Desktop-App sie kennt. Eine Session, die in einem Terminal gestartet wurde, zeigt den Namen des Agenten ohne Pfeil; setzen Sie sie in diesem Terminal fort.
+- Eine Claude-Code-Session lässt sich nur dann aus sidekick öffnen, wenn die Claude-Desktop-App auf diesem Rechner sie kennt. Eine Session, die in einem Terminal gestartet wurde, auch in einem Terminal auf einem Remote-Rechner, zeigt den Namen des Agenten ohne Pfeil; setzen Sie sie in diesem Terminal fort.
+- Eine Codex-Session auf einem Remote-Rechner lässt sich nicht aus sidekick öffnen; setzen Sie sie auf diesem Rechner fort.
 - Fragt Claude Code um Erlaubnis, ein Werkzeug auszuführen, kann der Reiter das aus den Session-Dateien nicht erkennen. Die Session steht dann unter **Arbeitet**, als liefe der Werkzeugaufruf.
 - Hintergrundaufgaben und **Wartet** gibt es nur für Claude Code.
 
 ## Datenschutz
 
-Der Reiter liest die Sessions live, solange er angezeigt wird. Nichts davon wird in der Datenbank von sidekick gespeichert, im Zeiterfassungskalender angezeigt oder irgendwohin gesendet. sidekick merkt sich auf diesem Rechner nur, welche Sessions Sie als erledigt markiert oder ausgeblendet haben und wie Sie den Reiter eingerichtet haben.
+Der Reiter liest die Sessions live, solange er angezeigt wird, die eines Remote-Rechners über die SSH-Verbindung, die sidekick für diesen Rechner ohnehin verwendet. Nichts davon wird in der Datenbank von sidekick gespeichert, im Zeiterfassungskalender angezeigt oder irgendwohin gesendet. sidekick merkt sich auf diesem Rechner nur, welche Sessions Sie als erledigt markiert oder ausgeblendet haben und wie Sie den Reiter eingerichtet haben.
 
 Der Reiter zeigt mehr von einer Session als die Tagesansicht: die letzte Nachricht des Agenten, seine Fragen und den Anfang der Befehle, die er ausführt. Siehe [Datenschutz und Daten in sidekick](~/doc/sidekick/datenschutz-und-daten.md#der-reiter-agenten).
 
