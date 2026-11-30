@@ -8302,9 +8302,9 @@ Source: https://docs.timecockpit.com/doc/sidekick/agents-tab.md
 > [!WARNING]
 > Preview: time cockpit sidekick is in a preview. Features, labels and setup steps can change without notice. sidekick runs on Windows 10/11 and macOS. During the preview, sidekick works only in the environments Preview and release candidate (RC). You open both at `https://web.timecockpit.com`; the badge at the top right of the web client shows which one you use (**PREVIEW** or **RC**, see [Release Plan](https://docs.timecockpit.com/doc/getting-started/web-client.md#release-plan)). Feedback: [support@timecockpit.com](mailto:support@timecockpit.com)
 
-If you work with several Claude Code or Codex sessions at the same time, one of them is often waiting for you: it asks a question, it has finished, or it stopped halfway. The tab **Agents** in sidekick shows the sessions on your computer by whose turn it is, so you see at a glance which one needs you and which ones are still working.
+If you work with several Claude Code or Codex sessions at the same time, one of them is often waiting for you: it asks a question, it has finished, or it stopped halfway. The tab **Agents** in sidekick shows the sessions on your computer and on the remote machines sidekick reads over SSH by whose turn it is, so you see at a glance which one needs you and which ones are still working.
 
-The tab is between **Day view** and **Insights**. It reads the sessions live from the files of Claude Code and Codex and stores nothing of them (see [Privacy](#privacy)).
+The tab is between **Day view** and **Insights**. It reads the sessions live from the files of Claude Code and Codex, on a remote machine over its SSH connection, and stores nothing of them (see [Privacy](#privacy)).
 
 ## Your Turn, Day by Day
 
@@ -8312,7 +8312,7 @@ The upper part of the tab shows the sessions where it is your turn. Each day wit
 
 ![The tab Agents by state: questions, running sessions and answers by day, today at the right](https://docs.timecockpit.com/doc/sidekick/images/agents-board.png "The tab Agents by state")
 
-The head of a column names the day (**Today**, **Yesterday** or the weekday with the date) and counts its sessions. Each session is a card with its time, its title, its project and its buttons. A question is shown in a yellow box, a running session with its latest tool calls, and a finished one with the start of its answer and **Read in full**.
+The head of a column names the day (**Today**, **Yesterday** or the weekday with the date) and counts its sessions. Each session is a card with its time, its title, its project and its buttons. For a session on a remote machine, the name of the machine follows the project, for example **aurora · Dev-Box**. A question is shown in a yellow box, a running session with its latest tool calls, and a finished one with the start of its answer and **Read in full**.
 
 When nothing waits for you, the area says **All done.**, or, while sessions are still running, **No session needs you right now; the agents are working.**
 
@@ -8380,6 +8380,7 @@ For Claude Code, a small mark next to the title shows how many commands or subag
 ## Which Sessions Appear
 
 - Claude Code and Codex sessions on this computer that changed in the last 30 days.
+- Claude Code and Codex sessions on the [remote machines](https://docs.timecockpit.com/doc/sidekick/overview.md#what-sidekick-records) you added in sidekick that changed in the last 30 days, for each agent that is switched on for that machine. A Codex thread shows the name you gave it in Codex, otherwise its first message.
 - Not archived sessions, and not the subagent threads of Codex.
 - Not the sessions of an agent you switched off in sidekick under **Settings**.
 
@@ -8387,17 +8388,19 @@ The first time you open the tab after starting sidekick, reading all sessions ca
 
 If the file of a session cannot be read for a moment, for example because a virus scanner locks it, the card is greyed and shows the last known state.
 
+The sessions of a remote machine are read again about every 15 seconds. While recording is paused or your computer sleeps, sidekick does not connect to the machine. When the machine cannot be reached, or its Claude Code or Codex folder cannot be found (for example because its home folder is not mounted yet after a restart), its cards are greyed and show their last known state. A line above the list names the machine and says why. Your marks stay in all these cases, also while a machine is switched off in sidekick. When you remove a machine from sidekick, the marks of its sessions are forgotten.
+
 ## Limits
 
 - Only Claude Code and Codex. GitHub Copilot and other agents are not shown.
-- Only sessions on this computer. Sessions on [remote machines](https://docs.timecockpit.com/doc/sidekick/overview.md#what-sidekick-records) that sidekick reads over SSH are not on the board.
-- A Claude Code session can be opened from sidekick only if the Claude desktop app knows it. A session started in a terminal shows the agent's name without the arrow; continue it in that terminal.
+- A Claude Code session can be opened from sidekick only if the Claude desktop app on this computer knows it. A session started in a terminal, also one in a terminal on a remote machine, shows the agent's name without the arrow; continue it in that terminal.
+- A Codex session on a remote machine cannot be opened from sidekick; continue it on that machine.
 - When Claude Code asks for permission to run a tool, the board cannot tell this from the session files. The session shows as **Working**, as if the tool call were running.
 - Background tasks and **Waiting** are shown for Claude Code only.
 
 ## Privacy
 
-The tab reads the sessions live while it is on screen. Nothing of it is stored in the sidekick database, shown in the Time Sheet Calendar or sent anywhere. sidekick only remembers on this computer which sessions you marked as done or dismissed, and how you arranged the tab.
+The tab reads the sessions live while it is on screen, those of a remote machine over the SSH connection sidekick already uses for that machine. Nothing of it is stored in the sidekick database, shown in the Time Sheet Calendar or sent anywhere. sidekick only remembers on this computer which sessions you marked as done or dismissed, and how you arranged the tab.
 
 The board shows more of a session than the day view does: the agent's last message, its questions and the start of the commands it runs. See [sidekick Privacy and Data](https://docs.timecockpit.com/doc/sidekick/privacy-and-data.md#the-agents-tab).
 
@@ -8455,7 +8458,7 @@ The tab **Agents** shows more of your Claude Code and Codex sessions while it is
 
 The tab [Agents](https://docs.timecockpit.com/doc/sidekick/agents-tab.md) shows your Claude Code and Codex sessions by whose turn it is. It is not a source of signals:
 
-- It reads the session files of Claude Code and Codex live, while the tab is on screen. Nothing of it is stored in the sidekick database, shown in the Time Sheet Calendar, included in the usage data or sent anywhere.
+- It reads the session files of Claude Code and Codex live, while the tab is on screen, and those of your remote machines over their SSH connection, not while recording is paused. Nothing of it is stored in the sidekick database, shown in the Time Sheet Calendar, included in the usage data or sent anywhere.
 - It shows content the day view does not: the agent's last message, its questions, and the start of the commands and other tool calls it runs. It does so also when you chose **Workspace only** for **Name of a session** in the settings, because that setting governs only what sidekick stores.
 - Tool results and the agent's reasoning are never shown.
 - A tool call target that looks like it contains a credential, for example a key or a URL with a user name, is replaced by `[…]`. This filter is best effort and not a guarantee. Questions are shown as the agent wrote them; they are hidden only where they look like a credential themselves.
@@ -19131,11 +19134,15 @@ Source: https://docs.timecockpit.com/doc/release-notes/2026-12.md
 
 - **Switch to sidekick With ⌘ Tab on macOS:** While the time cockpit sidekick window is open, sidekick shows an icon in the Dock, so **⌘ Tab** reaches the window like any other application. When you close the window, the Dock icon disappears again and sidekick keeps running in the menu bar. Starting sidekick again from the **Applications** folder or with Spotlight now opens its window. See [Install on macOS](https://docs.timecockpit.com/doc/sidekick/installation-and-pairing.md#install-on-macos).
 
+- **Remote Machines on the sidekick Agents Tab:** The tab **Agents** of time cockpit sidekick now also shows the Claude Code and Codex sessions of the remote machines sidekick reads over SSH, next to the sessions on your computer. The card names the machine after the project. While recording is paused, sidekick does not connect to the machine for the tab; a machine that cannot be reached keeps its sessions greyed with their last known state. See [The Agents Tab of sidekick](https://docs.timecockpit.com/doc/sidekick/agents-tab.md#which-sessions-appear).
+
 - **Local MCP Server Survives OnCockpit Admin Updates:** OnCockpit Admin now sets the user environment variable `OnCockpitAdminBinary` to the current version of `OnCockpit.Admin.exe` when it is installed and every time it updates itself, and removes it on uninstall. Use the variable in the configuration of your MCP client instead of a fixed path, and restart the client after an update. The launcher in `%LOCALAPPDATA%\OnCockpitAdmin\` is not suitable for MCP clients because it ends right after starting the current version. See [OnCockpit Admin: Local MCP Server](https://docs.timecockpit.com/doc/mcp/oncockpit-admin-local.md).
 
 - **Scripts Know Their Own Path:** A script run from a file gets the full path of that file in the Python variable `__file__`: a saved script without unsaved changes in the script editor, a script that ExecuteScript or OnCockpit Admin runs, and the local MCP tool `execute_script_file`. A script can now read files next to itself without a fixed path. A selection, or a script with unsaved changes, still runs as text with the placeholder `<module>`. See [Scripting](https://docs.timecockpit.com/doc/scripting/overview.md#the-built-in-script-editor).
 
 ## Bug Fixes
+
+- **Codex Sessions in sidekick After a Codex Update:** Newer versions of Codex compress the files of finished sessions. The tab **Agents** of time cockpit sidekick no longer loses these sessions, and the day view and the Time Sheet Calendar also get the Codex activity of sessions that were compressed before sidekick read them.
 
 - **Switching Between the Day, Work Week and Week View Sticks:** Switching the view of the time sheet calendar sometimes did not take: the toolbar did nothing, or the double-click on a day switched back on its own a moment later. A calendar that had once been too narrow for several days kept putting its own view back. The view you choose now stays. Where the calendar really is too narrow, one day at a time is all it shows: the week and work week views are greyed out and say why, and your chosen view comes back as soon as there is room for it. In the day heads of the week views, the deviation and the bar below it are no longer cut off in narrow columns. See [Time Sheet Calendar](https://docs.timecockpit.com/doc/timesheet-calendar/calendar.md).
 
