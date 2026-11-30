@@ -38,7 +38,7 @@ Farbe und Text einer Zeitbuchung im Kalender hängen von Ihrem gewählten Format
 
 Im Formular der Zeitbuchung können Sie alle Details einer Zeitbuchung ändern. Beginn- und Endzeit lassen sich auch im Zeiterfassungskalender mit der Maus ändern. Dazu bewegen Sie den Mauszeiger auf den oberen oder unteren Rand der Zeitbuchung, klicken, halten die Maustaste gedrückt und bewegen die Maus.
 
-![Endzeit ändern](/doc/timesheet-calendar/images/wc-drag-end-time.png "Endzeit ändern")
+![Endzeit ändern](images/wc-drag-end-time.png "Endzeit ändern")
 
 Um eine Zeitbuchung zu verschieben, klicken Sie auf die Zeitbuchung, halten die Maustaste gedrückt und bewegen die Maus.
 
@@ -49,7 +49,7 @@ Um eine Zeitbuchung zu verschieben, klicken Sie auf die Zeitbuchung, halten die 
 
 Sie können Zeitbuchungen mit der Maus nicht nur verschieben, sondern auch kopieren. Gehen Sie genau wie beim Verschieben von Zeitbuchungen vor, halten Sie aber zusätzlich die Taste STRG gedrückt. Neben dem Mauszeiger erscheint ein kleines Pluszeichen (+). Wenn Sie die Maustaste loslassen (STRG weiterhin gedrückt halten), wird die Zeitbuchung an die gewählte Zeit kopiert.
 
-![Zeitbuchung kopieren](/doc/timesheet-calendar/images/copy-drag-drop.png "Zeitbuchung kopieren")
+![Zeitbuchung kopieren](images/copy-drag-drop.png "Zeitbuchung kopieren")
 
 ## Löschen
 

@@ -107,4 +107,4 @@ Zusätzlich wird eine abgelehnte Abwesenheit gelöscht. Benachrichtigungen zu ge
 > [!WARNING]
 > Abgelehnte Abwesenheiten werden gelöscht. Benachrichtigungen zu genehmigten Abwesenheiten bleiben erhalten und können als schriftliche Bestätigung dienen.
 
-![Benachrichtigung zur Abwesenheit](/doc/employee-time-tracking/images/absence-time-notification.png "Benachrichtigung zur Abwesenheit")
+<img src="images/absence-time-notification.png" alt="Benachrichtigung über einen genehmigten Urlaub mit der genehmigenden Person" title="Benachrichtigung zur Abwesenheit" width="376" />

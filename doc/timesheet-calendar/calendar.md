@@ -63,7 +63,7 @@ The time sheet calendar shows different types of information:
 * Outlook Appointments and Sent Mails from your Office 365 account. See also [Office 365](office365.md).
 * Quick notes from time cockpit sidekick. See also [Quick Notes](~/doc/sidekick/calendar-signals.md#quick-notes).
 
-You can manually create, change or delete time sheet entries, or you can create them with help of signals or Microsoft Office Outlook appointments. The time sheet calendar consists of the following parts:
+You can manually create, change or delete time sheet entries, or you can create them with help of signals or Microsoft Office Outlook appointments. The following week shows a whole-day vacation on Monday, sick leave on Tuesday, compensatory time for half a day on Thursday and for the whole Friday, next to time sheet entries:
 
 ![Timesheet calendar](images/wc-timesheet-calendar.png "Timesheet calendar")
 

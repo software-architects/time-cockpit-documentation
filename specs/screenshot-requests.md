@@ -1,6 +1,6 @@
 # Screenshots for the documentation
 
-Status: 2026-11-29, after the screenshot runs of 2026-11-23, 2026-11-24 and 2026-11-29 (web client of the release
+Status: 2026-11-29, after the screenshot runs of 2026-11-23, 2026-11-24 and two runs on 2026-11-29 (web client of the release
 deployed on 2026-11-23) and an inventory of all 217 pictures of the English pages.
 
 The pictures come from the Playwright run in the TimeCockpit repository
@@ -60,7 +60,7 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | form-timesheet-working-time | `timesheet-calendar/images/private-time.png` | none |
 | calendar-week-dark | `ui/images/calendar-week-dark.png` | none |
 | calendar-mobile | `getting-started/images/calendar-mobile.png` | none |
-| calendar-work-location | `employee-time-tracking/images/wc-work-location-indicator.png` (work-from-home.md, step 1 of "Flagging a Whole Day"; not the Home Office checkbox) | none |
+| calendar-work-location | `employee-time-tracking/images/wc-work-location-indicator.png` (work-from-home.md, step 1 of "Flagging a Whole Day", shows the three states of the curated week; not the Telework checkbox) | none |
 | form-weekly-hours-limits | `employee-time-tracking/images/working-time-limits-web.png` | none |
 | list-working-time-violations | `employee-time-tracking/images/working-time-violations-web.png` | none |
 | department-leads | `employee-time-tracking/images/department-lead-receive-notification.png` | none |
@@ -77,19 +77,46 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | list-filter-dates | `ui/lists/images/list-filter-dates.png` | none (taken on web-rc until Prod has the quick picks of the December 2026 release) |
 | form-user-booking-completion | `employee-time-tracking/images/change-booking-completion-date.png` | none |
 | form-timesheet-home-office | `employee-time-tracking/images/wc-work-from-home-flag.png` | none |
+| calendar-absences | `timesheet-calendar/images/wc-timesheet-calendar.png` | none (needs the reseed of the same day: week -2 of the admin) |
+| calendar-drag-end-time | `timesheet-calendar/images/wc-drag-end-time.png` | none |
+| calendar-copy-drag | `timesheet-calendar/images/copy-drag-drop.png` | none |
+| calendar-share-multiple | `timesheet-calendar/images/share-multiple-timesheet-entries-with-menu-button.png` | none |
+| calendar-share | `timesheet-calendar/images/share-with-other-users.png` | none |
+| calendar-share-accept | `timesheet-calendar/images/share-timesheet-edit-or-accept.png` | none |
+| notifications-panel | `timesheet-calendar/images/share-timesheet-suggestion-notification.png`, `employee-time-tracking/images/absence-time-notification.png` | crop each to its card, x 24-776 (suggestion: last card, approval: second card; the y ranges move with the text length, find the separator lines), pages show them at `width="376"` |
+| calendar-work-location-menu | `employee-time-tracking/images/wc-work-from-home-toggle.png` | none |
+| form-import-definition-project-minimal | `data-exchange/images/wc-import-definition-project-minimal.png` | none |
+| import-select-file | `data-exchange/images/wc-select-source-file.png` | crop to the top 690 px |
+| import-test-run | `data-exchange/images/wc-import-test-successful.png` | crop to the top 1100 px |
+| form-example-default | `data-model-customization/images/form-default-layout.png` | none |
+| form-example-layout | `data-model-customization/images/form-layout.png` | none |
+| form-example-sections | `data-model-customization/images/form-with-sections.png` | none |
+| form-example-section-columns | `data-model-customization/images/form-with-section-columns.png` | none |
+| form-example-expression-billable | `data-model-customization/images/form-with-expression-1.png` | none |
+| form-example-expression-unbillable | `data-model-customization/images/form-with-expression-2.png` | none |
+| list-import-definitions | `data-exchange/images/wc-import-definitions-list.png` | crop below the grid (top 629 px) |
 
 Not used: `form-article` (skipped, see F1), `dashboard-employee`, `calendar-fragment`, `calendar-sidebar-profile`,
 `calendar-sidekick-pane-ai` (no documentation page needs them yet).
 
+Taken on 2026-11-29 but not used yet:
+
+- `form-example-simple-expression`: blocked by F2, the page keeps the 2017 picture.
+
 ## 2. Fixes to existing manifest entries
 
 Done in the run of 2026-11-24: W1 and W2. F1 is skipped in the manifest until the web client renders the cell.
-T1 is decided. Still open: W3.
+T1 is decided. Still open: W3 and F2.
 
 - **F1 form-article**: the field **Name** shows "Cells of type MultiLanguageTextCell are not supported yet." in both
   tenants. The web client cannot render the multi-language name of an article; until that is fixed the picture cannot
   replace `project-time-tracking/images/article.png` and `custom-article.png`. Either fix the cell in the web client or
   skip the entry (`skip`).
+- **F2 form-example-simple-expression** (product bug, 2026-11-29): a cell whose constant expression does not return a
+  string stays empty in the web client. The server evaluates `=2 + 2 * 4` to 10 (`DataModelHtmlHelper.ResolveExpression`),
+  but `CellController.cs` (web/Source/CockpitFramework.Web.UI.Common/Areas/Data/Controllers/Cells, about line 228)
+  writes it back with `Content = result.Value as string`, which is null for a number. The picture shows 0.00 (EN) or
+  nothing (DE). Retake `form-with-simple-expression.png` once that is fixed.
 - **W1 calendar-work-week**: a variant of calendar-week clipped to the calendar without app bar and sidebar
   (toolbar, day headers, grid), so `wc-work-week-view.png` needs no manual crop.
 - **W2 form clips**: the form pictures (form-customer, form-project, form-weekly-hours, form-invoice-detail, form-article)
@@ -113,7 +140,7 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
-| A | calendar-absences | Work week with a whole-day vacation, whole-day compensatory time, a sick leave day, compensatory time with begin and end, and bookings. Needs a week in the demo data with these absences (extension of CreateDemoData.py and a reseed, open). | `wc-timesheet-calendar.png` (calendar.md, "Time Sheet Calendar") |
+| A (done) | calendar-absences | Work week with a whole-day vacation, whole-day compensatory time, a sick leave day, compensatory time with begin and end, and bookings (week -2 of the admin in CreateDemoData.py). | `wc-timesheet-calendar.png` (calendar.md, "Time Sheet Calendar") |
 | A (done) | calendar-day | Day view of a fully booked day (sidebar visible as in calendar-week). | `wc-day-view.png` |
 | A (done) | calendar-week-full | Week view with 7 days. | `wc-week-view.png` |
 | A (done) | calendar-new-entry | The form for a new time sheet entry opened from the calendar (drag in the grid), empty description, the validation message "Description is a mandatory field" visible. Nothing is saved. | `working-with-timesheet-entries.md`: `wc-first-timesheet-entry.png` |
@@ -125,8 +152,8 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 | B | calendar-date-picker | The date picker opened from the date in the toolbar. | `wc-date-picker.png` |
 | B | calendar-actions | The **Actions** menu opened with a booking selected. | `working-with-timesheet-entries.md`: `wc-action-in-calendar.png` |
 | B | form-formatting-profile | The formatting profile form, one picture per tab: general, key figure, colors. Plus the place in the sidebar where a profile is edited. | `formatting-profiles.md`: `edit-formatting-profile.png`, `edit-formatting-profile-dialog.png`, `formatting-profile-key-figures.png`, `formatting-profile-colors-web.png` |
-| C | calendar-drag-end-time, calendar-copy-drag | Changing the end of a booking by dragging, copying a booking with Ctrl + drag (mid-drag state). | `wc-drag-end-time.png`, `copy-drag-drop.png` |
-| C | calendar-share | Share dialog, the suggestion notification, a suggestion in the calendar with edit/accept, and the global setting that enables suggestions. | `timesheet-suggestions-share-timesheet.md` (5 pictures) |
+| C (done) | calendar-drag-end-time, calendar-copy-drag | Changing the end of a booking by dragging, copying a booking with Ctrl + drag (mid-drag state). | `wc-drag-end-time.png`, `copy-drag-drop.png` |
+| C (done) | calendar-share | Share dialog, the suggestion notification, a suggestion in the calendar with edit/accept, and the global setting that enables suggestions. | `timesheet-suggestions-share-timesheet.md` (5 pictures) |
 | A (done) | calendar-week-billable | calendar-week with the formatting profile "Verrechenbar" / "Billable" selected in the sidebar, so bookings and bars show billable and not billable. | `formatting-profiles.md`: `wc-formatting-profile-billable.png` (shows the same picture as the overview today) |
 | B | calendar-office365 | Settings with Office 365 switched on, the sign-in button, appointments in the calendar, converting an appointment with a double-click. Needs a demo user with an Office 365 calendar. | `office365.md`, `outlook-appointments.md`: `wc-enable-office365.png`, `wc-office365-login.png`, `wc-office365-enabled.png`, `wc-transform-appointments.png` |
 | B | calendar-week-dark | calendar-week in dark mode. | new for `ui/dark-mode.md` (page has no picture) |
@@ -140,12 +167,12 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 | B | time-report-menu | Menu **Users** opened with the entry **Time Report**. | `time-report-menu.png` |
 | B | list-working-time-violations | List **Working Time Violations** with a few violations of one user (needs demo bookings that violate the limits). | `working-time-violations-web.png` |
 | B | form-weekly-hours-limits | Tab **Working Time Limit** of the weekly hours of work. | `working-time-limits-web.png` |
-| B | calendar-work-location | Day header with the work location (Office / Home Office / none), the toggle, and the three states. | `work-from-home.md`: `wc-work-from-home-flag.png`, `wc-work-from-home-toggle.png`, `wc-work-from-home-three-states.png` |
+| B (done) | calendar-work-location | Day headers with the three work location states (Telework, Office, Office +) and the menu of the indicator. | `work-from-home.md`: `wc-work-location-indicator.png` (calendar-work-location), `wc-work-from-home-toggle.png` (calendar-work-location-menu); the old `wc-work-from-home-three-states.png` is deleted, the Telework checkbox is `wc-work-from-home-flag.png` (form-timesheet-home-office) |
 | B | list-time-report-print-view | The time report list with the print view selection. | `wc-work-from-home-time-report-print-view.png` |
 | C | booking-completion | Setting of the booking completion date and the form to change it. | `passive-booking-completion.md` (2 pictures) |
 | B | list-vacation-effective-date | List "Vacation per Effective Date" with a prorated entitlement. | new for `prorated-vacation.md` (page has no picture) |
 | C | department-leads | Department form, tab Department Leads, with "Receive Notifications for Absence Approval". | `absence-time-management.md`: `department-lead-receive-notification.png` |
-| C | notifications-absence | Notification panel with an approved absence. | `absence-time-management.md`: `absence-time-notification.png` |
+| C (done) | notifications-absence | Notification panel with an approved absence. | `absence-time-management.md`: `absence-time-notification.png` |
 | C | form-payout | The form used to pay off overtime or vacation, as described in the how-to. | new for `getting-started/howtos/pay-off-overtime-vacation.md` (page has no picture) |
 
 ### Billing (`doc/project-time-tracking/`, DE `projektzeiterfassung`)
@@ -164,11 +191,11 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
-| B | list-import-definitions | Menu entry and list of import definitions. | `wc-import-definitions-link.png`, `wc-import-definitions-list.png` |
+| B (retake) | list-import-definitions | Menu entry and list of import definitions. | `wc-import-definitions-link.png`, `wc-import-definitions-list.png` |
 | B | import-entity-selection | The dialog of **Create template** with the entity selection. | `wc-model-entity-selection.png` |
 | B | form-import-definition-customer | Generated import definition for **Customer**, worksheet and column mapping. | `wc-autogenerated-customer-import-definition.png` |
-| C | import-run | Import dialog with a selected source file, and the result of a successful test import (file via `setInputFiles`). | `wc-select-source-file.png`, `wc-import-test-successful.png` |
-| C | form-import-definition-project-minimal | Import definition with only Project Name, Project Code and Customer (reference criteria Customer Code). | `wc-import-definition-project-minimal.png` |
+| C (done) | import-run | Import dialog with a selected source file, and the result of a successful test import (file via `setInputFiles`). | `wc-select-source-file.png`, `wc-import-test-successful.png` |
+| C (done) | form-import-definition-project-minimal | Import definition with only Project Name, Project Code and Customer (reference criteria Customer Code). | `wc-import-definition-project-minimal.png` |
 
 ### Other web client pages
 
@@ -181,7 +208,7 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 | B | list-filter-dates | A list filter with the date quick picks opened. | new for `ui/lists/filter-dates.md` (page has no picture) |
 | B | sandbox-switch | Account menu with the switch to the sandbox, and the app bar with the sandbox badge. | `data-model-customization/overview.md`: `ws-switch-to-sandbox.png`, `sandbox-badge.png` |
 | C | permission-readonly | Read-only project form and the project list of a user who may only read the projects assigned to them (needs a demo role). | `data-model-customization/permission.md`: `read-only-project-form-web.png`, `read-only-assinged-projects-web.png` |
-| C | form-examples | The example forms of the customization page (sections, columns, expressions); needs the example forms in the demo model. | `data-model-customization/form.md` (7 pictures from 2017) |
+| C (done except the simple expression) | form-examples | The example forms of the customization page (sections, columns, expressions); needs the example forms in the demo model. | `data-model-customization/form.md` (7 pictures from 2017) |
 
 ## 4. Outside the web client run
 

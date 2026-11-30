@@ -13,27 +13,26 @@ Standardmäßig werden alle neu angelegten Zeitbuchungen als **Büroarbeit** mar
 
 ![Telearbeit im Formular der Zeitbuchung aktiviert](images/wc-work-from-home-flag.png "Telearbeit im Formular der Zeitbuchung")
 
-> [!NOTE] 
-> Beachten Sie, dass damit nur die betreffende Zeitbuchung auf **Homeoffice** gesetzt wird. Es bedeutet nicht, dass Sie den ganzen Tag im Homeoffice gearbeitet haben.
+> [!NOTE]
+> Beachten Sie, dass damit nur die betreffende Zeitbuchung als **Telearbeit** markiert wird. Es bedeutet nicht, dass Sie den ganzen Tag im Homeoffice gearbeitet haben.
 
 ## Einen ganzen Tag markieren
 
-Wenn Sie einen ganzen Tag auf **Office** oder **Work From Home** setzen möchten, können Sie das direkt im Zeiterfassungskalender tun.
+Wenn Sie einen ganzen Tag auf Büro oder Telearbeit setzen möchten, können Sie das direkt im Zeiterfassungskalender tun.
 
-1. Suchen Sie die Anzeige des Arbeitsorts in der obersten Zeile des Zeiterfassungskalenders.
+1. Suchen Sie die Anzeige des Arbeitsorts neben dem Datum in der obersten Zeile des Zeiterfassungskalenders. Sie zeigt einen von drei Zuständen:
+   - **Telearbeit**: Alle Zeitbuchungen des Tages sind als Telearbeit markiert.
+   - **Office**: Keine Zeitbuchung des Tages ist als Telearbeit markiert.
+   - **Office +**: Der Tag enthält beides, etwa weil Sie am Nachmittag von zu Hause gearbeitet haben.
 
-   ![Anzeige des Arbeitsorts in der obersten Zeile des Kalenders](images/wc-work-location-indicator.png "Anzeige des Arbeitsorts")
+   ![Anzeigen des Arbeitsorts Telearbeit, Office und Office + in der obersten Zeile des Kalenders](images/wc-work-location-indicator.png "Anzeige des Arbeitsorts")
 
-2. Klicken Sie mit der rechten Maustaste auf die Anzeige.
-![Umschalter Büro](/doc/employee-time-tracking/images/wc-work-from-home-toggle.png "Umschalter Büro")
-1. Sind alle Ihre Zeitbuchungen eines Tages als **Homeoffice** markiert, zeigt die Anzeige **Office**, und Sie setzen den ganzen Tag auf Homeoffice. Dadurch wird bei allen Zeitbuchungen dieses Tages das Kennzeichen **Homeoffice** gesetzt.
-2. Ist keine Ihrer Zeitbuchungen als **Homeoffice** markiert, zeigt die Anzeige **WFH**, und Sie setzen den ganzen Tag auf Büro. Dadurch wird bei allen Zeitbuchungen dieses Tages das Kennzeichen **Homeoffice** entfernt.
-3. Haben Sie teils im Büro und teils im Homeoffice gearbeitet (z. B. am Nachmittag von zu Hause), zeigt time cockpit die Anzeige **Office+** (siehe folgenden Screenshot).
+2. Klicken Sie auf die Anzeige. Das Menü bietet die Zustände an, in die der Tag wechseln kann: **Tag auf Telearbeit setzen** setzt bei allen Zeitbuchungen des Tages das Kennzeichen **Telearbeit**, **Tag auf Office setzen** entfernt es bei allen. Ein Tag mit **Office +** bietet beides an.
 
-![Zustände des Arbeitsorts](/doc/employee-time-tracking/images/wc-work-from-home-three-states.png "Zustände des Arbeitsorts")
+   ![Menü der Anzeige des Arbeitsorts mit Tag auf Telearbeit setzen und Tag auf Office setzen](images/wc-work-from-home-toggle.png "Menü der Anzeige des Arbeitsorts")
 
-> [!NOTE] 
-> In manchen Ländern erhalten Mitarbeiter die Homeoffice-Pauschale nur, wenn sie die **gesamte** Arbeitszeit zu Hause verbracht haben. Das heißt, alle Zeitbuchungen eines Tages müssen als **Homeoffice** markiert sein.
+> [!NOTE]
+> In manchen Ländern erhalten Mitarbeiter die Homeoffice-Pauschale nur, wenn sie die **gesamte** Arbeitszeit zu Hause verbracht haben. Das heißt, alle Zeitbuchungen eines Tages müssen als **Telearbeit** markiert sein.
 
 ## Berichte
 

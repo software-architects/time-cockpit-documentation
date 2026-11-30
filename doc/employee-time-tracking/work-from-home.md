@@ -12,27 +12,26 @@ By default, all time sheet entries that are created are marked as **office work*
 
 ![Telework checked in the time sheet form](images/wc-work-from-home-flag.png "Telework in the time sheet form")
 
-> [!NOTE] 
-> Please be aware, that this only sets the given time sheet entry to **Home Office**. It does not indicate that you spent the whole day working from home.
+> [!NOTE]
+> Please be aware that this only flags the given time sheet entry as **Telework**. It does not indicate that you spent the whole day working from home.
 
 ## Flagging a Whole Day
 
-If you want to set a whole day to **Office** or **Work From Home** you can do that directly in the time sheet calendar.
+If you want to set a whole day to office or telework, you can do that directly in the time sheet calendar.
 
-1. Look for the work location indicator in the top row of the time sheet calendar.
+1. Look for the work location indicator next to the date in the top row of the time sheet calendar. It shows one of three states:
+   - **Telework**: all time sheet entries of the day are flagged as telework.
+   - **Office**: none of the time sheet entries of the day is flagged as telework.
+   - **Office +**: the day has both, for example because you worked from home in the afternoon.
 
-   ![Work location indicators in the top row of the calendar](images/wc-work-location-indicator.png "Work location indicators")
+   ![Work location indicators Telework, Office and Office + in the top row of the calendar](images/wc-work-location-indicator.png "Work location indicators")
 
-2. Right-click the indicator with your mouse.
-![Office Toggle](images/wc-work-from-home-toggle.png "Office Toggle")
-1. If all your time sheet entries on a given day are marked as **Home Office**, the indicator will display **Office** and you set the whole day to work from home. This will set the **Home Office** flag on all the time sheet entries on a given day.
-2. If none of your time sheet entries are marked as **Home Office** the indicator will display **WFH** and you set the whole day to office This will remove the **Home Office** flag on all the time sheet entries on a given day.
-3. If you have a mixture of office and work from home (e.g. you worked from home in the afternoon), time cockpit will show a **Office+** indicator (see the following screenshot).
+2. Click the indicator. The menu offers the states the day can change to: **Set day to telework** sets the **Telework** flag on all time sheet entries of the day, **Set day to office** removes it from all of them. A day with **Office +** offers both.
 
-![Work Location States](images/wc-work-from-home-three-states.png "Work Location States")
+   ![Menu of the work location indicator with Set day to telework and Set day to office](images/wc-work-from-home-toggle.png "Menu of the work location indicator")
 
-> [!NOTE] 
-> In some countries employees are only payed work from home/home office allowances if the **whole** working time was spent at home. That is, all time sheet entries on a given day must be marked as **Home Office**.
+> [!NOTE]
+> In some countries employees are only paid work from home/home office allowances if the **whole** working time was spent at home. That is, all time sheet entries on a given day must be flagged as **Telework**.
 
 ## Reporting
 

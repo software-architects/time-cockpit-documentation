@@ -64,9 +64,9 @@ Der Zeiterfassungskalender zeigt verschiedene Arten von Informationen:
 * Outlook-Termine und gesendete E-Mails aus Ihrem Office 365-Konto. Siehe auch [Office 365](~/doc/zeiterfassungskalender/office-365-integration.md).
 * Notizen aus time cockpit sidekick. Siehe auch [Notizen](~/doc/sidekick/signale-im-kalender.md#notizen).
 
-Sie können Zeitbuchungen manuell anlegen, ändern oder löschen, oder Sie legen sie mithilfe von Signalen oder Microsoft Office Outlook-Terminen an. Der Zeiterfassungskalender besteht aus folgenden Bereichen:
+Sie können Zeitbuchungen manuell anlegen, ändern oder löschen, oder Sie legen sie mithilfe von Signalen oder Microsoft Office Outlook-Terminen an. Die folgende Woche zeigt einen ganztägigen Urlaub am Montag, einen Krankenstand am Dienstag, Zeitausgleich für einen halben Tag am Donnerstag und für den ganzen Freitag, daneben Zeitbuchungen:
 
-![Zeiterfassungskalender](/doc/timesheet-calendar/images/wc-timesheet-calendar.png "Zeiterfassungskalender")
+![Zeiterfassungskalender](images/wc-timesheet-calendar.png "Zeiterfassungskalender")
 
 ### Tagesansicht, Arbeitswochenansicht, Wochenansicht und Monatsansicht
 

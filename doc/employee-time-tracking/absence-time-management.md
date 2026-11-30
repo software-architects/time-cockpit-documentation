@@ -106,4 +106,4 @@ Additionally, when an absence is rejected, it is deleted. Notifications for appr
 > [!WARNING]
 > Rejected absences are deleted. Approved-absence notifications are kept and can serve as written confirmation.
 
-![Absence Time Notification](images/absence-time-notification.png "Absence Time Notification")
+<img src="images/absence-time-notification.png" alt="Notification about an approved vacation with the approver" title="Absence Time Notification" width="376" />

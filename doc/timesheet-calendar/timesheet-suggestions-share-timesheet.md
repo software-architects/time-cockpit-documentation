@@ -114,7 +114,7 @@ After sharing, time cockpit shows a confirmation notification like:
 
 If notifications are enabled in your tenant, receivers may also get a notification about the new suggestion.
 
-![Timesheet suggestion notification](images/share-timesheet-suggestion-notification.png "Timesheet suggestion notification")
+<img src="images/share-timesheet-suggestion-notification.png" alt="Timesheet suggestion notification in the notification panel" title="Timesheet suggestion notification" width="376" />
 
 ### Review suggestions (receiver)
 

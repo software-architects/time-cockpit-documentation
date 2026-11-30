@@ -100,14 +100,14 @@ Um Zeitbuchungen teilen bzw. Buchungsvorschläge zu verwenden, müssen alle folg
    - Verwenden Sie den Kontextmenüeintrag **Teilen**.
    - Tastenkürzel: `STRG + M`.
 
-   ![Schaltfläche Teilen in der Symbolleiste (mehrere Einträge teilen)](/doc/timesheet-calendar/images/share-multiple-timesheet-entries-with-menu-button.png "Schaltfläche Teilen in der Symbolleiste")
+   ![Schaltfläche Teilen in der Symbolleiste (mehrere Einträge teilen)](images/share-multiple-timesheet-entries-with-menu-button.png "Schaltfläche Teilen in der Symbolleiste")
 
 4. Im Dialog zum Teilen:
    - Wählen Sie einen oder mehrere **Empfänger**.
    - Geben Sie eine **Nachricht an Empfänger** ein.
 5. Bestätigen Sie mit **Teilen**.
 
-![Zeitbuchungen mit anderen Benutzern teilen](/doc/timesheet-calendar/images/share-with-other-users.png "Zeitbuchungen mit anderen Benutzern teilen")
+![Zeitbuchungen mit anderen Benutzern teilen](images/share-with-other-users.png "Zeitbuchungen mit anderen Benutzern teilen")
 
 Nach dem Teilen zeigt time cockpit eine Bestätigung an, etwa:
 
@@ -115,7 +115,7 @@ Nach dem Teilen zeigt time cockpit eine Bestätigung an, etwa:
 
 Wenn Benachrichtigungen in Ihrem Tenant aktiviert sind, erhalten die Empfänger möglicherweise auch eine Benachrichtigung über den neuen Vorschlag.
 
-![Benachrichtigung über einen Buchungsvorschlag](/doc/timesheet-calendar/images/share-timesheet-suggestion-notification.png "Benachrichtigung über einen Buchungsvorschlag")
+<img src="images/share-timesheet-suggestion-notification.png" alt="Benachrichtigung über einen Buchungsvorschlag im Benachrichtigungsbereich" title="Benachrichtigung über einen Buchungsvorschlag" width="376" />
 
 ### Vorschläge prüfen (Empfänger)
 
@@ -130,7 +130,7 @@ Wenn Benachrichtigungen in Ihrem Tenant aktiviert sind, erhalten die Empfänger 
 3. Prüfen Sie die vorbelegten Werte und passen Sie sie bei Bedarf an.
 4. Speichern Sie die Zeitbuchung.
 
-![Vorschlag bearbeiten und akzeptieren](/doc/timesheet-calendar/images/share-timesheet-edit-or-accept.png "Vorschlag bearbeiten und akzeptieren")
+![Vorschlag bearbeiten und akzeptieren](images/share-timesheet-edit-or-accept.png "Vorschlag bearbeiten und akzeptieren")
 
 Der Vorschlag wird dann als angenommen markiert und nicht mehr als offener Vorschlag angezeigt.
 

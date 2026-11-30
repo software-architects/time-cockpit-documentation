@@ -445,7 +445,6 @@ export default {
     // whole Windows windows with title bar and border (classic client, setup wizard, Excel, MCPJam); path below doc/
     const ownFrameImages = [
       'data-exchange/images/quick-export.png', 'data-exchange/images/customer-excel.png',
-      'data-exchange/images/project-import-excel.png',
       'data-model-customization/images/edit-entity.png', 'data-model-customization/images/edit-project.png',
       'data-model-customization/images/default-permissions-app-timesheet.png',
       'data-model-customization/images/list-hyperlink.png', 'data-model-customization/images/modal-form.png',

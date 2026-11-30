@@ -25,9 +25,9 @@ Die Importdefinitionen finden Sie im Modul **Verwaltung** im Abschnitt **Einstel
 
 ![Importdefinitionen](images/wc-import-definitions-link.png "Importdefinitionen")
 
-Der Link führt zu einer Liste der Importdefinitionen. Ein Doppelklick auf eine Importdefinition öffnet den Importdefinitionseditor. Wenn Sie die Liste zum ersten Mal öffnen, ist sie leer. Eine neue Importdefinition legen Sie wie gewohnt über die Schaltfläche für neue Elemente im Menüband an. Damit öffnet sich der unten beschriebene Importdefinitionseditor.
+Der Link führt zur Liste der Importdefinitionen. Ein Doppelklick auf eine Importdefinition öffnet sie im Importdefinitionseditor. Jede Zeile hat außerdem die Links **Importieren** (führt die Importdefinition aus, siehe unten) und **Importprotokolle**. Solange es keine Importdefinition gibt, ist die Liste leer. Eine neue Importdefinition legen Sie mit **Hinzufügen** in der Symbolleiste an. Damit öffnet sich der unten beschriebene Importdefinitionseditor.
 
-![Liste der Importdefinitionen](/doc/data-exchange/images/wc-import-definitions-list.png "Liste der Importdefinitionen")
+![Liste der Importdefinitionen](images/wc-import-definitions-list.png "Liste der Importdefinitionen")
 
 ## Neue Importdefinitionen automatisch generieren
 
@@ -57,9 +57,9 @@ Die Beziehung zum Land ist ein Sonderfall, da der Import den Wert der Eigenschaf
 > [!NOTE]
 > Das Auswahlkriterium muss nicht unbedingt eine direkte Eigenschaft der verbundenen Entität sein. Es kann jede Eigenschaft sein, die von der Zielentität aus 'erreichbar' ist.
 
-Schließlich sehen wir, dass die automatisch generierte Importdefinition auch eine Statusspalte zuordnet. In die Statusspalte schreibt der Import zurück, ob der Import der jeweiligen Zeile erfolgreich war. Ist ein Fehler aufgetreten, wird eine Meldung in die Zelle geschrieben, damit Sie Probleme beim Importieren schnell erkennen und beheben können.
+Schließlich sehen wir, dass die automatisch generierte Importdefinition auch eine Statusspalte zuordnet. Die Statusspalte ist für das Ergebnis des Imports der jeweiligen Zeile gedacht. Der Web-Client zeigt dieses Ergebnis auf der Importseite: Schlagen Zeilen fehl, listet er jeden Fehler mit Arbeitsblatt, Zeilennummer und Meldung auf (siehe unten).
 
-Um die generierte Beispieldatei anzusehen, klicken Sie auf 'Vorlagedatei speichern'. Der Editor fragt nach einem Dateipfad und speichert die Beispieldatei am gewählten Ort. Wenn Sie die gespeicherte Datei öffnen, sehen Sie eine Excel-Datei ähnlich der folgenden Abbildung:
+Um die generierte Beispieldatei anzusehen, klicken Sie neben **Vorlagedatei downloaden** auf den Dateinamen (APP_Customer.xlsx). Wenn Sie die heruntergeladene Datei öffnen, sehen Sie eine Excel-Datei ähnlich der folgenden Abbildung:
 
 ![Generierte Excel-Datei für Kunden](/doc/data-exchange/images/customer-excel.png "Generierte Excel-Datei für Kunden")
 
@@ -75,60 +75,63 @@ Customer Code | Commercial Register Number | Company Name | Contact Information 
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 CUST1 | 123450001 | Nowhere Corp | Ms. Customer 1 | nobody@nowhere.com | +4350609020 | 120 | Mr. Nowhere | none | +4350609019 | nowhere road | nowhere town | 90603010 | 204041 | Austria
 
-Die Statusspalte bleibt leer, da der Import sie mit dem Ergebnis des Imports für die jeweilige Zeile füllt.
+Lassen Sie die Statusspalte leer, sie ist für das Ergebnis des Imports der jeweiligen Zeile gedacht.
 
-Um die Datei mit den Kundendaten zu importieren, klicken wir in der Liste der Importdefinitionen auf den Link 'Import'. Damit öffnet sich der Importdialog. In diesem Dialog importieren Sie Dateien für die gewählte Importdefinition. Stellen Sie sicher, dass die zu importierende Datei nicht in Excel geöffnet ist, und wählen Sie die Quelldatei über 'Datei auswählen' aus.
-
-> [!NOTE]
-> Die Quelldatei wird in dem Moment gelesen, in dem Sie sie auswählen. Spätere Änderungen an der Quelldatei übernimmt der Import nicht automatisch. Wenn sich die Quelle ändert, müssen Sie die Quelldatei erneut auswählen. Der Zeitstempel neben dem Dateinamen zeigt, wann die Datei ausgewählt wurde.
-
-![Quelldatei auswählen](/doc/data-exchange/images/wc-select-source-file.png "Quelldatei auswählen")
-
-Nachdem Sie eine Quelldatei ausgewählt haben, werden zwei Schaltflächen aktiv: **Import testen** und **Import durchführen**. Beim Testen eines Imports wird die Transaktion nach Abschluss zurückgesetzt. So können Sie den Import testen und sehen, ob er erfolgreich wäre, ohne tatsächlich Zeilen zu importieren. Beim Durchführen des Imports wird die Transaktion nur dann festgeschrieben, wenn überhaupt keine Fehler aufgetreten sind. Um zu prüfen, ob unser Beispielimport korrekt funktioniert, klicken Sie auf die Schaltfläche **Import testen**:
-
-![Erfolgreicher Importtest](/doc/data-exchange/images/wc-import-test-successful.png "Erfolgreicher Importtest")
+Um die Datei mit den Kundendaten zu importieren, klicken Sie in der Liste der Importdefinitionen neben der Importdefinition auf den Link **Importieren**. Damit öffnet sich die Importseite mit der gewählten Importdefinition. Stellen Sie sicher, dass die zu importierende Datei nicht in Excel geöffnet ist, und klicken Sie neben **Datei(en) hochladen** auf **Datei(en) auswählen**, oder ziehen Sie die Datei auf dieses Feld. Die Datei erscheint unter **Importierte Datei(en)** mit ihrem Änderungsdatum.
 
 > [!NOTE]
-> Beim Durchführen eines Imports wird die Transaktion nur festgeschrieben, wenn kein Fehler aufgetreten ist. Zeilen, die einen Fehler verursachen, müssen aus der Quelldatei entfernt oder so geändert werden, dass sie fehlerfrei sind, damit überhaupt eine Zeile des Imports gespeichert wird.
+> Die Datei wird in dem Moment gelesen, in dem Sie sie auswählen. Spätere Änderungen an der Datei übernimmt der Import nicht automatisch. Wenn sich die Datei ändert, entfernen Sie sie unter **Importierte Datei(en)** und wählen Sie sie erneut aus.
 
-Sowohl der Test als auch der eigentliche Import erzeugen eine Ergebnisdatei, die Sie speichern können. Klicken Sie dazu auf die Schaltfläche **Save results** und wählen Sie eine Datei, in die gespeichert werden soll. Die Ergebnisdatei ist identisch mit der Quelldatei, aber die Statusspalte (sofern eine zugeordnet wurde) enthält Fehlermeldungen oder eine Meldung ('Ok.'), die anzeigt, dass der Import erfolgreich war.
+![Importseite mit ausgewählter Excel-Datei](images/wc-select-source-file.png "Quelldatei auswählen")
 
-Nach dem Test lösen Sie den eigentlichen Import mit **Import durchführen** aus. Nach dem erfolgreichen Import zeigt die Kundenliste den neu importierten Kunden.
+Unter der Datei stehen zwei Schaltflächen zur Verfügung: **Daten testen** und **Daten importieren**. Beim Testen wird die Transaktion nach Abschluss zurückgesetzt. So sehen Sie, ob der Import erfolgreich wäre, ohne tatsächlich Zeilen zu importieren. Beim Importieren wird die Transaktion nur dann festgeschrieben, wenn überhaupt keine Fehler aufgetreten sind. Um zu prüfen, ob unser Beispielimport korrekt funktioniert, klicken Sie auf **Daten testen**. Nach einem erfolgreichen Test zeigt time cockpit „Die Daten wurden erfolgreich getestet.“ und je Datei und Arbeitsblatt die Zahl der eingefügten und geänderten Zeilen:
+
+![Erfolgreicher Importtest](images/wc-import-test-successful.png "Erfolgreicher Importtest")
+
+> [!NOTE]
+> Ein Import wird nur festgeschrieben, wenn kein Fehler aufgetreten ist. Zeilen, die einen Fehler verursachen, müssen aus der Quelldatei entfernt oder korrigiert werden, bevor überhaupt eine Zeile der Datei gespeichert wird.
+
+Schlagen Zeilen fehl, zeigt die Importseite „Die Daten konnten nicht importiert werden. Die folgenden Fehler sind aufgetreten:“ und eine Tabelle mit Datei, Arbeitsblatt, Zeile und Status jedes Fehlers.
+
+Nach dem Test starten Sie den eigentlichen Import mit **Daten jetzt importieren** neben dem Testergebnis oder mit **Daten importieren**. Nach dem erfolgreichen Import zeigt die Kundenliste die neu importierten Kunden.
 
 ## Fortgeschrittenes Beispiel: Projekte importieren
 
 Im vorigen Beispiel wurden eine Importdefinition und eine Beispieldatei für eine bestimmte Entität generiert. In diesem Beispiel importieren wir Projekte, nehmen aber nur die Felder auf, die zum Anlegen eines Projekts tatsächlich erforderlich sind.
 
-Legen Sie zuerst ein leeres Excel-Blatt an und geben Sie die Namen der Spalten ein, die importiert werden sollen. Für den Import von Projekten zeigt ein erster Blick auf ein leeres Formular für ein neues Projekt, dass drei Felder erforderlich sind: der Kunde (eine Beziehung), die Projektnummer und der Projektname.
+Legen Sie zuerst eine Excel-Datei mit den Spalten an, die importiert werden sollen. Für den Import von Projekten zeigt ein erster Blick auf ein leeres Formular für ein neues Projekt, dass drei Felder erforderlich sind: der Kunde (eine Beziehung), der Projektcode und der Projekttitel.
 
-Wir legen also ein neues Excel-Arbeitsblatt an, benennen es in 'Project' um und tragen in die erste Zelle der ersten drei Spalten 'Project Name', 'Projectcode' und 'Customer Code' ein. Außerdem geben wir einige Beispielprojekte ein, um die Importdefinition später auszuprobieren. Ihr Excel-Blatt sollte ungefähr wie in der folgenden Abbildung aussehen:
+Legen Sie eine neue Excel-Arbeitsmappe an, benennen Sie das Arbeitsblatt in 'Projekt' um und tragen Sie in die erste Zelle der ersten drei Spalten 'Projekttitel', 'Projektcode' und 'Kundennummer' ein. Tragen Sie außerdem einige Beispielprojekte ein, um die Importdefinition später auszuprobieren. Ihr Arbeitsblatt sollte etwa so aussehen:
 
-![Excel-Datei für Projekte](/doc/data-exchange/images/project-import-excel.png "Excel-Datei für Projekte")
+Projekttitel | Projektcode | Kundennummer
+--- | --- | ---
+Beispielprojekt | Beispiel1 | Adventure
+Folgeprojekt | Folge | Adventure
 
-Als Nächstes legen Sie eine neue Importdefinition an. Öffnen Sie die Liste 'Importdefinition' und fügen Sie eine neue Importdefinition hinzu. Geben Sie einen Namen ein (z. B. 'Project minimal') und klicken Sie auf 'Vorlagedatei laden'.
+Als Nächstes legen Sie eine neue Importdefinition an. Öffnen Sie die Liste der Importdefinitionen und klicken Sie auf **Hinzufügen**. Geben Sie einen Namen ein (z. B. 'Projekte (minimal)'), lassen Sie den Dateityp xlsx und laden Sie die Excel-Datei als Vorlagedatei hoch: Klicken Sie neben **Vorlagedatei hochladen** auf **Datei(en) auswählen**, oder ziehen Sie die Datei auf dieses Feld.
 
-Nachdem Sie die Beispieldatei geladen haben, legen Sie eine neue Arbeitsblattzuordnung an, indem Sie auf das '+'-Zeichen unter der Tabelle der Arbeitsblattzuordnungen klicken. Klicken Sie in der neu erschienenen Zeile auf die Quellspalte, um das Kombinationsfeld zu öffnen, und wählen Sie das Arbeitsblatt 'Project'. Wählen Sie außerdem in der Spalte 'Zielentität' die passende Entität 'Project'.
+Wenn Sie die Vorlagedatei einer neuen Importdefinition hochladen, legt der Editor für jedes Arbeitsblatt der Datei eine Arbeitsblattzuordnung an. Da der Name des Arbeitsblatts 'Projekt' zur Entität passt, hat die Registerkarte 'Projekt' bereits 'Projekt' als **Quellblatt** und als **Zielentität**. Passt ein Arbeitsblattname zu keiner Entität, wählen Sie die **Zielentität** selbst. Mit der Schaltfläche + neben den Registerkarten fügen Sie weitere Arbeitsblattzuordnungen hinzu.
 
 > [!NOTE]
-> Der Import von time cockpit kann Zuordnungen automatisch finden, wenn die Namen übereinstimmen. Diese Funktion können Sie auch bei selbst angelegten Beispielarbeitsmappen nutzen, indem Sie auf die Schaltfläche 'Zuordnung automatisch generieren' klicken. Es ist daher empfehlenswert, die Spalten in Arbeitsblättern genauso zu benennen wie die Eigenschaften der Entität oder deren (lokalisierte) Namen.
+> Der Import von time cockpit kann Zuordnungen automatisch finden, wenn die Namen übereinstimmen. Diese Funktion können Sie auch bei selbst erstellten Beispieldateien nutzen, indem Sie auf **Zuordnung automatisch generieren** klicken. Es empfiehlt sich daher, die Spalten in den Arbeitsblättern genauso zu benennen wie die Eigenschaften der Entität oder deren (lokalisierte) Namen.
 
-Im zweiten Schritt ordnen Sie die Spaltennamen den Eigenschaften der Zielentität zu (in diesem Fall Projekt). Auch das geschieht über das '+'-Zeichen, diesmal unter der Tabelle der Spaltenzuordnungen. Da drei Spalten zugeordnet werden, fügen wir drei Spaltenzuordnungen hinzu und ordnen die folgenden Spalten und Eigenschaften zu:
+Im zweiten Schritt prüfen Sie die Zuordnung der Spalten zu den Eigenschaften der Zielentität (in diesem Fall Projekt). Spalten, deren Namen zu einer Eigenschaft passen, hat der Editor bereits zugeordnet, hier 'Projekttitel' und 'Projektcode'. 'Kundennummer' ist keine Eigenschaft des Projekts, daher hat ihre Zeile keine Zieleigenschaft, und der Editor hat eine Zeile für die Pflichtbeziehung 'Kunde' ohne Quellspalte angelegt. Wählen Sie in der Zeile 'Kunde' **Kundennummer** als Quellspalte und **Kundennummer** als Auswahlkriterium und löschen Sie die Zeile 'Kundennummer' ohne Zieleigenschaft mit dem Papierkorbsymbol. Spalten, die der Editor nicht angelegt hat, fügen Sie mit **Eigenschaft hinzufügen** hinzu. Das Ergebnis ist folgende Zuordnung:
 
 Quellspalte | Zieleigenschaft | Auswahlkriterium
 --- | --- | ---
-Project Name | Project Name | (leer)
-Projectcode | Project Code | (leer)
-Customer Code | Customer | Customer Code
+Projekttitel | Projekttitel | (leer)
+Projektcode | Projektcode | (leer)
+Kundennummer | Kunde | Kundennummer
 
 > [!NOTE]
-> Wenn Sie das Auswahlkriterium für die Beziehung 'Customer' wählen, wählen Sie zuerst die Zieleigenschaft, da das Kombinationsfeld für das Auswahlkriterium deaktiviert bleibt, bis tatsächlich eine Beziehung ausgewählt ist.
+> Wenn Sie das Auswahlkriterium für die Beziehung 'Kunde' wählen, wählen Sie zuerst die Zieleigenschaft, da das Kombinationsfeld für das Auswahlkriterium deaktiviert bleibt, bis tatsächlich eine Beziehung ausgewählt ist.
 
 Nach dem Zuordnen der Spalten sollte die Importdefinition ähnlich wie in der folgenden Abbildung aussehen. Die Reihenfolge der Spaltenzuordnungen spielt keine Rolle.
 
-![Importdefinition für Projekte](/doc/data-exchange/images/wc-import-definition-project-minimal.png "Importdefinition für Projekte")
+![Importdefinition für Projekte](images/wc-import-definition-project-minimal.png "Importdefinition für Projekte")
 
 > [!NOTE]
-> In diesem Beispiel haben wir keine Statusspalte verwendet. Die Statusspalte ist optional, beim Import komplexer Datenbestände aber meist sinnvoll, da sie das Auffinden von Fehlern erleichtert.
+> In diesem Beispiel haben wir keine Statusspalte verwendet. Die Statusspalte ist optional.
 
 Nach dem Speichern der Importdefinition können Sie den Import genauso durchführen wie bei einer automatisch generierten Importdefinition.
 

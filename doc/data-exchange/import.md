@@ -24,7 +24,7 @@ The import definitions can be found in the **Management** module within the **Se
 
 ![Import definitions](images/wc-import-definitions-link.png "Import definitions")
 
-The link leads to a list of import definitions. Double clicking an import definition will open up the import definition editor. When opening the list for the first time, the list will be empty. A new import definition can be created as usual by clicking the new item ribbon button. This opens up the import definition editor described below.
+The link leads to the list of import definitions. Double-click an import definition to open it in the import definition editor. Each row also has the links **Import** (runs the import definition, see below) and **Import Logs**. As long as no import definition exists, the list is empty. To create a new import definition, click **Add** in the toolbar. This opens the import definition editor described below.
 
 ![Import definitions list](images/wc-import-definitions-list.png "Import definitions list")
 
@@ -56,9 +56,9 @@ The country relation is special, as the importer cannot just set the value of th
 > [!NOTE]
 > The relation criteria is not necessarily a direct property of the related entity. It can be any property that is 'reachable' from the target entity.
 
-Finally, we can observe that the automatically generated import definition also maps a status column. The status column is used for the importer to write back information on whether the import for this row was successful or not. If there was an error a message is written to the cell to aid the user to quickly identify and resolve problems when importing data.
+Finally, we can observe that the automatically generated import definition also maps a status column (**Status Column**). The status column is meant for the importer's result of each row. The web client shows that result on the import page: if rows fail, it lists each error with its worksheet, row number and message (see below).
 
-In order to view the generated sample file, click 'Save sample file'. The editor will prompt you for a file path and save the sample file to the chosen destination. Opening the saved file will show an excel file similar to the one pictured below:
+In order to view the generated sample file, click the file name next to **Download template** (APP_Customer.xlsx). Opening the downloaded file will show an Excel file similar to the one pictured below:
 
 ![Generated excel for customer](images/customer-excel.png "Generated excel for customer")
 
@@ -74,49 +74,52 @@ Customer Code | Commercial Register Number | Company Name | Contact Information 
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 CUST1 | 123450001 | Nowhere Corp | Ms. Customer 1 | nobody@nowhere.com | +4350609020 | 120 | Mr. Nowhere | none | +4350609019 | nowhere road | nowhere town | 90603010 | 204041 | Austria
 
-The status column remains empty, as that column will be filled by the importer with the result of the import for that specific row.
+Leave the status column empty; it is meant for the importer's result of each row.
 
-In order to import the file with the customer data, we click on the 'Import' hyperlink in the list of import definitions which will open the import dialog. This dialog is used to import files for the chosen import definition. Ensure that the file you want to import is not open within excel and select the source file to import by clicking 'Select source file'.
+In order to import the file with the customer data, click the link **Import** next to the import definition in the list of import definitions. This opens the import page with the import definition selected. Make sure that the file you want to import is not open in Excel, then click **Select file(s)...** next to **Upload file(s)** or drop the file onto that field. The file is listed under **Import File(s)** with its last modification date.
 
 > [!NOTE]
-> The source file is read at the time the source file is selected. Changes to the source file are not automatically picked up by the importer. If the source changes, the source file has to be re-selected. The time stamp next to the file name indicates the point in time the file was chosen.
+> The file is read when you select it. Later changes to the file are not picked up automatically. If the file changes, remove it from **Import File(s)** and select it again.
 
-![Select source file](images/wc-select-source-file.png "Select source file")
+![Import page with a selected Excel file](images/wc-select-source-file.png "Select source file")
 
-After a source file has been selected, two buttons will become active: **Test import** and **Execute import**. Testing an import causes the transaction to be rolled back after it has finished. This allows testing the import and seeing if the import would succeed without actually importing any rows. Executing the import will commit the transaction if no errors have occurred at all. In order to verify if our sample import works correctly, click the **Test import** button:
+Below the file, two buttons are available: **Test Data** and **Import data**. Testing rolls the transaction back after it has finished, so you can see whether the import would succeed without importing any rows. Importing commits the transaction only if no errors have occurred at all. In order to verify that our sample import works correctly, click **Test Data**. After a successful test, time cockpit shows "Your data has been tested successfully." and, per file and worksheet, the number of inserted and updated rows:
 
 ![Successful import test](images/wc-import-test-successful.png "Successful import test")
 
 > [!NOTE]
-> Executing an import will only commit the transaction if no error occurred. Rows producing an error have to be removed from the source file or changed to pass in order for any row of the import process to be actually saved.
+> An import only commits the transaction if no error occurred. Rows producing an error have to be removed from the source file or corrected before any row of the file is saved.
 
-The test as well as the real import produce a report file that can be saved. In order to do so, click the **Save results** button and a select a file to save to. The report file will be identical to the source file, but the status column (if one was mapped) will contain error messages or a message ('Ok.') indicating that the import succeeded.
+If rows fail, the import page shows "The import could not be executed successfully. The following errors occured:" and a table with the file, worksheet, row and message of every error.
 
-After testing the import, we can trigger the actual import by pressing **Execute import**. After the import succeeded, opening up the customer list will show the newly imported customer.
+After testing, start the actual import with **Import Data Now** next to the test result, or with **Import data**. After the import succeeded, the customer list shows the newly imported customers.
 
 ## Advanced Example: Importing Projects
 
 In the previous example, an import definition and a sample file were generated for a specific entity. In this example, projects will be imported, but only the fields required to actually create a project will be added.
 
-The first step is to create an empty excel sheet and enter the names of the columns that should be imported. For importing projects, a first look at an empty new project form shows that three fields are required: The customer (a relation), the project code and the project name.
+The first step is to create an Excel file with the columns that should be imported. For importing projects, a first look at an empty new project form shows that three fields are required: the customer (a relation), the project code and the project name.
 
-We then create a new excel worksheet, rename it to 'Project' and name the first cell of the first three columns 'Project Name', 'Projectcode' and 'Customer Code'. We also enter some sample projects to later try the import definition. You excel sheet should be similar to the following image:
+Create a new Excel workbook, rename the worksheet to 'Project' and enter 'Project Name', 'Project Code' and 'Customer Code' in the first cell of the first three columns. Also enter some sample projects to try the import definition later. Your worksheet should look similar to this:
 
-![Project Excel](images/project-import-excel.png "Project Excel")
+Project Name | Project Code | Customer Code
+--- | --- | ---
+Sample Project | Sample1 | Adventure
+Follow-up Project | Followup | Adventure
 
-The next step is to create a new import definition. Open the 'Import Definition' list and add a new import definition. Enter a name (e.g. 'Project minimal') and click 'Load sample file'.
+The next step is to create a new import definition. Open the list of import definitions and click **Add**. Enter a name (for example 'Projects (minimal)'), keep the file type xlsx and upload the Excel file as template: click **Select file(s)...** next to **Upload template** or drop the file onto that field.
 
-After loading the sample file, create a new worksheet mapping by clicking on the '+' sign below the worksheet mapping table. In the newly appeared row, click on the source column to open the combo box and select the 'Project' worksheet. Select the matching 'Project' entity in the 'Target Entity' column as well.
+When you upload the template of a new import definition, the editor builds a worksheet mapping for every worksheet of the file. Because the worksheet name 'Project' matches the entity, the tab 'Project' already has 'Project' as **Source Sheet** and as **Target Entity**. If a worksheet name matches no entity, select the **Target Entity** yourself. The + button next to the worksheet tabs adds further worksheet mappings.
 
 > [!NOTE]
-> time cockpit's importer is capable of automatically finding mappings if the name matches. This functionality can also be used on custom created sample workbooks by clicking the 'Generate mapping automatically' button. It is therefore a best practice to keep the naming of columns in worksheets identical to entity properties or the (localized) names of those properties.
+> time cockpit's importer is capable of automatically finding mappings if the name matches. This functionality can also be used on custom created sample workbooks by clicking **Generate mapping automatically**. It is therefore a best practice to keep the naming of columns in worksheets identical to entity properties or the (localized) names of those properties.
 
-The second step is to map the column names to the properties of the target entity (project in this case). This is again achieved by clicking the '+' sign below the column mapping table. Since three columns are mapped we add three column mappings and map the following columns and properties:
+The second step is to check the mapping of the columns to the properties of the target entity (project in this case). The editor has already mapped the columns whose names match a property, here 'Project Name' and 'Project Code'. 'Customer Code' is not a property of the project, so its row has no target column, and the editor has added a row for the required relation 'Customer' without a source column. Select **Customer Code** as source column of the 'Customer' row and **Customer Code** as its reference criteria, then delete the row 'Customer Code' without a target column with its trash icon. Columns the editor did not create can be added with **Add property**. The result is the following mapping:
 
 Source Column | Target Column | Reference Criteria
 --- | --- | ---
 Project Name | Project Name | (empty)
-Projectcode | Project Code | (empty)
+Project Code | Project Code | (empty)
 Customer Code | Customer | Customer Code
 
 > [!NOTE]
@@ -127,7 +130,7 @@ After mapping the columns, the import definition should appear similar to the im
 ![Import definition for Project](images/wc-import-definition-project-minimal.png "Import definition for Project")
 
 > [!NOTE]
-> In this example, we did not use any status column. The status column is optional, but usually a good idea when importing complex data sets, as it makes spotting an error easier.
+> In this example, we did not use a status column. The status column is optional.
 
 After saving the import definition, the import can be performed just as if it was automatically generated.
 
