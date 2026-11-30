@@ -1,6 +1,6 @@
 ---
 title: Time Sheet Calendar - Create & Manage Entries
-description: Master time cockpit's graphical calendar interface. Learn day, week, and month views, navigation, zoom controls, and user selection for time tracking.
+description: Master time cockpit's graphical calendar interface. Learn day, work week and week views, navigation, zoom controls, and user selection for time tracking.
 ---
 # Time Sheet Calendar
 
@@ -21,7 +21,7 @@ The time sheet calendar consists of the following parts:
   - [Toolbar](#toolbar)
   - [User Selection](#user-selection)
   - [Time Sheet Calendar](#time-sheet-calendar-1)
-    - [Day, Work Week, Week and Month View](#day-work-week-week-and-month-view)
+    - [Day, Work Week and Week View](#day-work-week-and-week-view)
     - [Zoom](#zoom)
     - [Navigation](#navigation)
 
@@ -67,7 +67,7 @@ You can manually create, change or delete time sheet entries, or you can create 
 
 ![Timesheet calendar](images/wc-timesheet-calendar.png "Timesheet calendar")
 
-### Day, Work Week, Week and Month View
+### Day, Work Week and Week View
 
 You can switch between the following views in the time sheet calendar using the toolbar.
 
@@ -85,11 +85,11 @@ You can also switch views without the toolbar: double-click a day head in the we
 
 A narrow calendar shows one day at a time, because several days no longer fit side by side. This happens on a phone, and on a small window with wide side panes. The week and work week views are then unavailable: the toolbar greys them out and notes that the calendar is too narrow for more than one day, and the shortcuts and the double-click say the same. Your chosen view is kept, so it comes back as soon as there is room for it again.
 
-Besides changing the granularity of the time sheet calendar, you can also choose how to view your data. If you have enabled the Office365 integration, you can choose to display Outlook appointments and timesheet entries side-by-side.
+Besides changing the granularity of the time sheet calendar, you can also choose how to view your data. If you show Office 365 calendar items (see [Working With Outlook Appointments](~/doc/timesheet-calendar/outlook-appointments.md)), the toolbar has the button **Change office 365 calendar view mode** next to **Sign In** or the **Outlook** menu (Ctrl + Alt + O).
 
 ![Side-by-Side View](images/wc-side-by-side.png "Side-by-Side View")
 
-Enabling this option shows timesheet entries and Outlook appointments side-by-side.
+Click it to show timesheet entries and Outlook appointments side by side; click it again to go back to the default view, where timesheets lie over the appointments.
 
 ![Side-by-Side View Enabled](images/wc-side-by-side-enabled.png "Side-by-Side View Enabled")
 

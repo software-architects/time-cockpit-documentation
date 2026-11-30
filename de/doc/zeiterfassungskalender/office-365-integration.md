@@ -18,7 +18,7 @@ Die Office-365-Integration bringt Ihre Microsoft-365-Daten in time cockpit:
 
 **Kalendertermine:**
 - Outlook-Termine neben Zeitbuchungen anzeigen
-- Termine mit einem Klick in verrechenbare Zeitbuchungen umwandeln
+- Termine per Doppelklick in verrechenbare Zeitbuchungen umwandeln
 - Besprechungen während der Zeiterfassung im Blick behalten
 
 **Gesendete E-Mails:**
@@ -32,21 +32,19 @@ Die Office-365-Integration bringt Ihre Microsoft-365-Daten in time cockpit:
 - Alle Aktivitäten erfassen (Besprechungen, E-Mails, konzentrierte Arbeit)
 - Kontext für die nachträgliche Zeiterfassung
 
-## Unterstützte Office-365-Dienste
+## Was die Integration liest
 
-**Microsoft Outlook Online (webbasiert)**
-- Kalendertermine
-- Gesendete E-Mails
-- OAuth-Authentifizierung
+time cockpit meldet sich bei Ihrem Microsoft-365-Konto an und liest Ihr Postfach über Microsoft Graph, direkt aus Ihrem Browser:
 
-**Microsoft Outlook Desktop** (über die Office-365-Synchronisierung)
-- Kalendersynchronisierung über Office 365 online
-- E-Mail-Synchronisierung über Office 365 online
+- **Kalender:** die Termine der Tage, die der Kalender zeigt (Beginn, Ende, Betreff, Ort, ganztägig, Link zu Outlook)
+- **Gesendete Elemente:** die E-Mails, die Sie an diesen Tagen gesendet haben (Sendezeitpunkt, Betreff, Empfänger, Link zu Outlook)
+
+Mit welchem Outlook Sie sie verwalten (Outlook im Web, die Desktop-App oder die mobile App), spielt keine Rolle, solange das Postfach in Microsoft 365 liegt.
 
 **Voraussetzungen:**
-- Aktives Office-365- bzw. Microsoft-365-Abonnement
-- Zugriff auf time cockpit im Webbrowser ([web.timecockpit.com](https://web.timecockpit.com))
-- Anmeldedaten für Ihr Office-365-Konto
+- Ein Postfach in Microsoft 365 / Office 365
+- time cockpit im Webbrowser ([web.timecockpit.com](https://web.timecockpit.com))
+- Ihre Anmeldedaten für Microsoft 365
 
 > [!NOTE]
 > Die Integration verbindet sich mit den **Office-365-Clouddiensten**. Wenn Sie eine eigenständige Outlook-Installation ohne Office 365 verwenden, steht diese Integration nicht zur Verfügung.
@@ -55,18 +53,18 @@ Die Office-365-Integration bringt Ihre Microsoft-365-Daten in time cockpit:
 
 ### Schritt 1: Office-365-Funktionen aktivieren
 
-1. Öffnen Sie in time cockpit den **[Zeiterfassungskalender](https://web.timecockpit.com/app/calendar)**
+1. Öffnen Sie in time cockpit den **[Zeiterfassungskalender](https://web.timecockpit.com/app/timesheetcalendar)**
 2. Klicken Sie auf **Einstellungen** (Zahnradsymbol oder Einstellungsschaltfläche)
 3. Aktivieren Sie die folgenden Optionen:
    - **Office 365 Kalendereinträge anzeigen**
    - **Office 365 gesendete E-Mails anzeigen**
-4. Klicken Sie auf **Speichern** oder **Anwenden**
+4. Klicken Sie auf **Speichern**
 
-![Office-365-Einstellungen aktivieren](/doc/timesheet-calendar/images/wc-enable-office365.png "Office 365 in den Einstellungen aktivieren")
+![Office-365-Einstellungen aktivieren](images/wc-enable-office365.png "Office 365 in den Einstellungen aktivieren")
 
 ### Schritt 2: Bei Office 365 anmelden
 
-1. Klicken Sie in der Symbolleiste von time cockpit auf **Sign In** (Anmeldeschaltfläche für Office 365)
+1. Klicken Sie in der Symbolleiste des Zeiterfassungskalenders auf **Sign In** (Tooltip **Office 365 Sign In**)
 2. **Das Office-365-Anmeldefenster öffnet sich** (eventuell im Hintergrund – mit Alt+Tab finden Sie es)
 3. Geben Sie Ihre **Office-365-E-Mail-Adresse** ein
 4. Geben Sie Ihr **Office-365-Passwort** ein
@@ -74,21 +72,20 @@ Die Office-365-Integration bringt Ihre Microsoft-365-Daten in time cockpit:
    - time cockpit fordert Lesezugriff an auf:
      - Ihren Kalender
      - Ihre gesendeten E-Mails
-   - Klicken Sie auf **Akzeptieren** bzw. **Zulassen**
+   - Klicken Sie auf **Akzeptieren** bzw. **Zulassen**. Wenn Ihre Organisation Benutzern nicht erlaubt, Apps zuzustimmen, muss zuerst eine Administratorin oder ein Administrator von Microsoft 365 die Zustimmung erteilen.
 6. Nach erfolgreicher Anmeldung schließt sich das Anmeldefenster automatisch
+7. Die Symbolleiste zeigt jetzt statt **Sign In** das Menü **Outlook**. Es listet Ihre Office-365-Konten, meldet ein Konto ab (**Office 365 Sign Out**) und fügt ein weiteres hinzu (**Account hinzufügen**).
 
-![Office-365-Anmeldung](/doc/timesheet-calendar/images/wc-office365-login.png "Office-365-Anmeldeaufforderung")
+![Office-365-Anmeldung](images/wc-office365-login.png "Office-365-Anmeldeaufforderung")
 
 > [!NOTE]
 > Die OAuth-Anmeldung kann sich in einem Tab oder Fenster im Hintergrund öffnen. Wenn Sie die Anmeldeaufforderung nicht sofort sehen, prüfen Sie Ihre geöffneten Fenster (Alt+Tab unter Windows, Cmd+Tab auf dem Mac).
 
-### Schritt 3: Daten aktualisieren
+### Schritt 3: Termine und E-Mails erscheinen
 
-1. Klicken Sie in der Symbolleiste von time cockpit auf **Aktualisieren**
-2. Warten Sie, bis die Daten geladen sind (je nach Kalendergröße 10–30 Sekunden)
-3. **Outlook-Termine und E-Mails** erscheinen jetzt in Ihrem Kalender
+Nach der Anmeldung lädt time cockpit die **Outlook-Termine und gesendeten E-Mails** der angezeigten Tage von selbst. **Aktualisieren** in der Symbolleiste lädt sie erneut, zum Beispiel nachdem Sie in Outlook einen Termin angelegt haben.
 
-![Office-365-Daten geladen](/doc/timesheet-calendar/images/wc-office365-enabled.png "Office-365-Daten im Kalender")
+![Office-365-Daten geladen](images/wc-office365-enabled.png "Office-365-Daten im Kalender")
 
 ## Office-365-Daten in der Zeiterfassung nutzen
 
@@ -96,14 +93,13 @@ Die Office-365-Integration bringt Ihre Microsoft-365-Daten in time cockpit:
 
 **Termine erscheinen im Kalender:**
 - Sie werden neben den Zeitbuchungen angezeigt
-- In einem anderen Darstellungsstil (eventuell leicht transparent oder in einer anderen Farbe)
+- Mit Kontur statt Füllung; standardmäßig liegen Zeitbuchungen über ihnen (siehe [So erscheinen Termine im Kalender](~/doc/zeiterfassungskalender/outlook-termine.md#so-erscheinen-termine-im-kalender))
 - Mit Uhrzeit, Titel und Ort des Termins
 - Sie **können** in time cockpit **nicht bearbeitet werden** (schreibgeschützt)
 
 **Kalenderansichten:**
 - **Tagesansicht**: Stundenplan mit Terminen
-- **Wochenansicht**: Überblick über die Besprechungen der Woche
-- **Monatsansicht**: Grober Überblick über die Verteilung der Termine
+- **Arbeitswochenansicht** und **Wochenansicht**: Überblick über die Besprechungen der Woche
 
 ### Termine in Zeitbuchungen umwandeln
 
@@ -111,7 +107,7 @@ So machen Sie aus einem Outlook-Termin eine verrechenbare Zeitbuchung:
 
 **Schnelle Umwandlung:**
 1. **Doppelklicken** Sie im Kalender auf den Termin
-2. time cockpit legt eine **neue Zeitbuchung** an mit:
+2. time cockpit öffnet das Formular für eine **neue Zeitbuchung** mit:
    - Beginnzeit (aus dem Termin)
    - Endzeit (aus dem Termin)
    - Beschreibung (aus dem Titel des Termins)
@@ -120,7 +116,7 @@ So machen Sie aus einem Outlook-Termin eine verrechenbare Zeitbuchung:
    - Projekt/Tätigkeit (für die Verrechnung erforderlich)
    - Zusätzliche Notizen oder Details
    - Kennzeichnung als verrechenbar (falls zutreffend)
-4. Klicken Sie auf **Speichern**
+4. Klicken Sie auf **Speichern**. Die Zeitbuchung entsteht erst beim Speichern.
 
 **Anwendungsfälle:**
 - Kundenbesprechungen in verrechenbare Zeit umwandeln
@@ -128,13 +124,13 @@ So machen Sie aus einem Outlook-Termin eine verrechenbare Zeitbuchung:
 - Reisezeiten aus Kalenderterminen erfassen
 - Telefonkonferenzen und Webinare erfassen
 
-![Termin in Eintrag umwandeln](/doc/timesheet-calendar/images/wc-transform-appointments.png "Termin per Doppelklick umwandeln")
+![Termin in Eintrag umwandeln](images/wc-transform-appointments.png "Termin per Doppelklick umwandeln")
 
 ### Gesendete E-Mails ansehen
 
 **Gesendete E-Mails erscheinen im Kalender:**
-- Die Zeitleiste zeigt, wann E-Mails gesendet wurden
-- Der Betreff der E-Mail wird angezeigt
+- Jede gesendete E-Mail ist eine kleine Raute am linken Rand des Tages, zum Zeitpunkt des Sendens
+- Ihr Tooltip zeigt die E-Mail und enthält den Link **E-Mail öffnen**
 - Hilft Ihnen zu rekonstruieren, woran Sie gearbeitet haben
 
 **E-Mail-Daten für die Zeiterfassung nutzen:**
@@ -144,40 +140,36 @@ So machen Sie aus einem Outlook-Termin eine verrechenbare Zeitbuchung:
 - **Nachträgliche Erfassung**: Lücken füllen, indem Sie Ihre E-Mail-Aktivität durchsehen
 
 **Einträge aus E-Mails anlegen:**
-1. Suchen Sie die gesendete E-Mail im Kalender (z. B. "Angebot an Acme Corp gesendet")
-2. Klicken Sie, um für diesen Zeitraum eine neue Zeitbuchung anzulegen
-3. Projekt: Acme Corp
-4. Beschreibung: "Projektangebot erstellt und versendet"
-5. Speichern
+1. **Doppelklicken** Sie im Kalender auf die Raute der gesendeten E-Mail
+2. Das Formular für eine neue Zeitbuchung öffnet sich für die 15 Minuten vor dem Senden, mit dem Betreff als Beschreibung
+3. Ergänzen Sie Projekt und Tätigkeit, passen Sie bei Bedarf die Zeit an und speichern Sie
 
 ## Sicherheit und Datenschutz
 
 ### Angeforderte Berechtigungen
 
-time cockpit fordert **ausschließlich Lesezugriff** an:
+time cockpit fordert die delegierten Microsoft-Graph-Berechtigungen **User.Read**, **Calendars.Read** und **Mail.Read** an. Alle drei sind Leseberechtigungen:
+
+- ✓ Sie anmelden und Ihr Basisprofil lesen
 - ✓ Kalendertermine lesen
-- ✓ Gesendete E-Mails lesen
+- ✓ E-Mails lesen
 - ✗ Kann keine E-Mails in Ihrem Namen senden
 - ✗ Kann keine Termine ändern oder löschen
-- ✗ Kann nicht auf E-Mail-Inhalte zugreifen (nur auf Metadaten: Betreff, Zeitpunkt, Empfänger)
+
+**Mail.Read** würde das Lesen aller Ihrer E-Mails erlauben. time cockpit fragt nur den Ordner „Gesendete Elemente“ ab, und von jeder E-Mail nur Sendezeitpunkt, Betreff, Empfänger und Link, nie den Inhalt.
 
 ### Datenspeicherung
 
-- **Kalender- und E-Mail-Daten** werden **nicht** auf den Servern von time cockpit **gespeichert**
-- Die Daten werden beim Aktualisieren **bei Bedarf abgerufen**
-- Nur die **Zeitbuchungen, die Sie anlegen**, werden in time cockpit gespeichert
-- Termine und E-Mails bleiben in Office 365
+- Ihr Browser lädt Termine und E-Mails **direkt aus Microsoft 365**; sie werden **nicht** auf den Servern von time cockpit **gespeichert**
+- Die Daten werden **bei Bedarf** für die Tage abgerufen, die der Kalender zeigt
+- Nur die **Zeitbuchungen, die Sie anlegen**, werden in time cockpit gespeichert, mit der Beschreibung und dem Ort, die Sie aus dem Termin übernehmen
+- Die Microsoft-Anmeldung wird im lokalen Speicher Ihres Browsers gehalten
 
 ### Zugriff widerrufen
 
-So trennen Sie time cockpit von Office 365:
+Um die Verbindung in time cockpit zu beenden, öffnen Sie in der Symbolleiste des Zeiterfassungskalenders das Menü **Outlook** und melden Sie sich ab (**Office 365 Sign Out**). Damit wird die Anmeldung aus diesem Browser entfernt.
 
-1. Öffnen Sie die [Office-365-Kontoeinstellungen](https://account.microsoft.com/privacy/app-access)
-2. Suchen Sie "Time Cockpit" in der Liste der verbundenen Apps
-3. Klicken Sie auf **Entfernen** bzw. **Zugriff widerrufen**
-4. Bestätigen Sie das Entfernen
-
-time cockpit zeigt danach keine Termine und E-Mails mehr an.
+Um die erteilten Berechtigungen zurückzuziehen, entfernen Sie time cockpit aus den Apps, die auf Ihr Microsoft-Konto zugreifen dürfen, oder wenden Sie sich an Ihre Microsoft-365-Administration.
 
 ## Problembehebung
 
@@ -186,7 +178,7 @@ time cockpit zeigt danach keine Termine und E-Mails mehr an.
 **Problem**: Office 365 ist aktiviert, aber es werden keine Termine angezeigt
 
 **Lösungen:**
-1. **Anmeldung prüfen**: Prüfen Sie, ob Sie angemeldet sind (Office-365-Symbol bzw. -Status)
+1. **Anmeldung prüfen**: Wenn Sie angemeldet sind, zeigt die Symbolleiste statt **Sign In** das Menü **Outlook**
 2. **Auf Aktualisieren klicken**: Aktualisieren Sie manuell, um die neuesten Daten abzurufen
 3. **Datumsbereich prüfen**: Stellen Sie sicher, dass der Kalender Tage mit Terminen anzeigt
 4. **Prüfen, ob der Kalender Termine enthält**: Melden Sie sich bei Office 365 im Web an ([outlook.office.com](https://outlook.office.com)) und prüfen Sie, ob die Termine vorhanden sind
@@ -220,20 +212,7 @@ time cockpit zeigt danach keine Termine und E-Mails mehr an.
 1. **Großer Kalender**: Bei Tausenden von Terminen dauert das erste Laden länger
 2. **Netzwerkgeschwindigkeit**: Langsames Internet = langsamer Abruf der Office-365-Daten
 3. **Bei Bedarf deaktivieren**: Schalten Sie die Office-365-Integration aus, wenn Sie sie gerade nicht benötigen
-4. **Tagesansicht verwenden**: Die Tagesansicht lädt weniger Daten als die Wochen- oder Monatsansicht
-
-## Vergleich: Office 365 und lokales Outlook
-
-| Funktion | Office-365-Integration | Lokales Outlook (nur Desktop) |
-|---------|------------------------|------------------------------|
-| **Kalendersynchronisierung** | ✓ Ja (über die Office-365-Cloud) | ⚠ Eingeschränkt (nur Desktop-Client) |
-| **E-Mail-Synchronisierung** | ✓ Ja (gesendete E-Mails) | ⚠ Eingeschränkt |
-| **Authentifizierung** | OAuth (sicher, ohne Passwort) | nicht zutreffend |
-| **Funktioniert im Web-Client** | ✓ Ja | ✗ Nein (nur Desktop) |
-| **Funktioniert mobil** | ✓ Ja | ✗ Nein |
-| **Abonnement erforderlich** | Ja (Office 365/M365) | Nein (aber nur Desktop-Client) |
-
-**Empfehlung:** Verwenden Sie die Office-365-Integration für das beste Ergebnis, besonders wenn Sie den Web-Client oder mobile Geräte nutzen.
+4. **Tagesansicht verwenden**: Die Tagesansicht lädt weniger Daten als die Wochenansicht
 
 ## Verwandte Funktionen
 

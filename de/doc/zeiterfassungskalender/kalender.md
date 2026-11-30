@@ -1,6 +1,6 @@
 ---
 title: Zeiterfassungskalender - Zeitbuchungen anlegen und verwalten
-description: "Der grafische Kalender von time cockpit: Tages-, Wochen- und Monatsansicht, Navigation, Zoom und Benutzerauswahl für die Zeiterfassung."
+description: "Der grafische Kalender von time cockpit: Tages-, Arbeitswochen- und Wochenansicht, Navigation, Zoom und Benutzerauswahl für die Zeiterfassung."
 en_page: doc/timesheet-calendar/calendar.md
 ---
 # Zeiterfassungskalender
@@ -22,7 +22,7 @@ Der Zeiterfassungskalender besteht aus folgenden Bereichen:
   - [Symbolleiste](#symbolleiste)
   - [Benutzerauswahl](#benutzerauswahl)
   - [Zeiterfassungskalender](#zeiterfassungskalender-1)
-    - [Tagesansicht, Arbeitswochenansicht, Wochenansicht und Monatsansicht](#tagesansicht-arbeitswochenansicht-wochenansicht-und-monatsansicht)
+    - [Tagesansicht, Arbeitswochenansicht und Wochenansicht](#tagesansicht-arbeitswochenansicht-und-wochenansicht)
     - [Zoom](#zoom)
     - [Navigation](#navigation)
 
@@ -68,7 +68,7 @@ Sie können Zeitbuchungen manuell anlegen, ändern oder löschen, oder Sie legen
 
 ![Zeiterfassungskalender](images/wc-timesheet-calendar.png "Zeiterfassungskalender")
 
-### Tagesansicht, Arbeitswochenansicht, Wochenansicht und Monatsansicht
+### Tagesansicht, Arbeitswochenansicht und Wochenansicht
 
 Über die Symbolleiste wechseln Sie im Zeiterfassungskalender zwischen den folgenden Ansichten.
 
@@ -82,13 +82,13 @@ Verwenden Sie die Tagesansicht zum Beispiel, wenn Sie Ihre Zeitbuchungen auf Bas
 
 ![Wochenansicht](images/wc-week-view.png "Wochenansicht")
 
-Neben der Granularität des Zeiterfassungskalenders können Sie auch wählen, wie Ihre Daten dargestellt werden. Wenn Sie die Office 365-Integration aktiviert haben, können Sie Outlook-Termine und Zeitbuchungen nebeneinander anzeigen.
+Neben der Granularität des Zeiterfassungskalenders können Sie auch wählen, wie Ihre Daten dargestellt werden. Wenn Sie Office 365-Kalendereinträge anzeigen (siehe [Arbeiten mit Outlook-Terminen](~/doc/zeiterfassungskalender/outlook-termine.md)), hat die Symbolleiste neben **Sign In** bzw. dem Menü **Outlook** die Schaltfläche **Kalender Ansicht Office 365 ändern** (Strg + Alt + O).
 
-![Ansicht nebeneinander](/doc/timesheet-calendar/images/wc-side-by-side.png "Ansicht nebeneinander")
+![Ansicht nebeneinander](images/wc-side-by-side.png "Ansicht nebeneinander")
 
-Wenn Sie diese Option aktivieren, werden Zeitbuchungen und Outlook-Termine nebeneinander angezeigt.
+Ein Klick darauf zeigt Zeitbuchungen und Outlook-Termine nebeneinander; ein weiterer Klick wechselt zurück zur Standardansicht, in der Zeitbuchungen über den Terminen liegen.
 
-![Ansicht nebeneinander aktiviert](/doc/timesheet-calendar/images/wc-side-by-side-enabled.png "Ansicht nebeneinander aktiviert")
+![Ansicht nebeneinander aktiviert](images/wc-side-by-side-enabled.png "Ansicht nebeneinander aktiviert")
 
 ### Tooltips
 

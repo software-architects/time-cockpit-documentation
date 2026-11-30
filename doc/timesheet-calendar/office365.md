@@ -17,7 +17,7 @@ Office 365 integration brings your Microsoft 365 data into time cockpit:
 
 **Calendar Appointments:**
 - View Outlook appointments alongside timesheet entries
-- Transform appointments into billable time entries with one click
+- Transform appointments into billable time entries with a double-click
 - See meeting schedules while tracking time
 
 **Sent Emails:**
@@ -31,21 +31,19 @@ Office 365 integration brings your Microsoft 365 data into time cockpit:
 - Capture all activities (meetings, emails, focused work)
 - Context for retroactive time tracking
 
-## Supported Office 365 Services
+## What the Integration Reads
 
-**Microsoft Outlook Online (web-based)**
-- Calendar appointments
-- Sent emails
-- OAuth authentication
+time cockpit signs in to your Microsoft 365 account and reads your mailbox through Microsoft Graph, directly from your browser:
 
-**Microsoft Outlook Desktop** (via Office 365 sync)
-- Calendar sync through Office 365 online
-- Email sync through Office 365 online
+- **Calendar:** the appointments of the days the calendar shows (start, end, subject, location, whole day, link to Outlook)
+- **Sent Items:** the emails you sent on these days (send time, subject, recipients, link to Outlook)
+
+It does not matter which Outlook you use to manage them (Outlook on the web, the desktop app or the mobile app), as long as the mailbox is in Microsoft 365.
 
 **Requirements:**
-- Active Office 365 / Microsoft 365 subscription
-- Web browser access to time cockpit ([web.timecockpit.com](https://web.timecockpit.com))
-- Office 365 account credentials
+- A Microsoft 365 / Office 365 mailbox
+- time cockpit in the web browser ([web.timecockpit.com](https://web.timecockpit.com))
+- Your Microsoft 365 credentials
 
 > [!NOTE]
 > The integration connects to **Office 365 cloud services**. If you use a standalone Outlook installation without Office 365, this integration is not available.
@@ -54,18 +52,18 @@ Office 365 integration brings your Microsoft 365 data into time cockpit:
 
 ### Step 1: Enable Office 365 Features
 
-1. Open **[Time Sheet Calendar](https://web.timecockpit.com/app/calendar)** in time cockpit
+1. Open **[Time Sheet Calendar](https://web.timecockpit.com/app/timesheetcalendar)** in time cockpit
 2. Click **Settings** (gear icon or settings button)
 3. Enable the following options:
    - **Show Office 365 calendar items**
-   - **Show Office 365 sent mails**
-4. Click **Save** or **Apply**
+   - **Show Office 365 sent emails**
+4. Click **Save**
 
 ![Enable Office 365 Settings](images/wc-enable-office365.png "Enable Office 365 in Settings")
 
 ### Step 2: Sign In to Office 365
 
-1. In the time cockpit toolbar, click **Sign In** (Office 365 login button)
+1. In the toolbar of the time sheet calendar, click **Sign In** (tooltip **Office 365 Sign In**)
 2. **Office 365 login window opens** (may open in background - use Alt+Tab to find it)
 3. Enter your **Office 365 email address**
 4. Enter your **Office 365 password**
@@ -73,19 +71,18 @@ Office 365 integration brings your Microsoft 365 data into time cockpit:
    - Time cockpit requests read access to:
      - Your calendar
      - Your sent emails
-   - Click **Accept** or **Allow**
+   - Click **Accept** or **Allow**. If your organization does not let users consent to apps, a Microsoft 365 administrator has to grant the consent first.
 6. Login window closes automatically upon success
+7. The toolbar now shows the menu **Outlook** instead of **Sign In**. It lists your Office 365 accounts, signs an account out (**Office 365 Sign Out**) and adds another one (**Add Account**).
 
 ![Office 365 Login](images/wc-office365-login.png "Office 365 Login Prompt")
 
 > [!NOTE]
 > The OAuth login may open in a background tab or window. If you don't see the login prompt immediately, check your open windows (Alt+Tab on Windows, Cmd+Tab on Mac).
 
-### Step 3: Refresh to Load Data
+### Step 3: Appointments and Emails Appear
 
-1. Click **Refresh** button in time cockpit toolbar
-2. Wait for data to load (may take 10-30 seconds depending on calendar size)
-3. **Outlook appointments and emails** now appear in your calendar
+After the sign-in, time cockpit loads the **Outlook appointments and sent emails** of the days shown by itself. **Refresh** in the toolbar loads them again, for example after you added an appointment in Outlook.
 
 ![Office 365 Data Loaded](images/wc-office365-enabled.png "Office 365 Data in Calendar")
 
@@ -95,14 +92,13 @@ Office 365 integration brings your Microsoft 365 data into time cockpit:
 
 **Appointments appear in calendar:**
 - Displayed alongside timesheet entries
-- Different visual style (may be slightly transparent or different color)
+- Outlined instead of filled; by default, timesheets lie over them (see [How Appointments Appear in the Calendar](~/doc/timesheet-calendar/outlook-appointments.md#how-appointments-appear-in-the-calendar))
 - Show appointment time, title, location
 - **Cannot be edited** in time cockpit (read-only)
 
 **Calendar views:**
 - **Day View**: See hourly schedule with appointments
-- **Week View**: Overview of meetings throughout week
-- **Month View**: High-level view of appointment distribution
+- **Work Week View** and **Week View**: Overview of meetings throughout the week
 
 ### Converting Appointments to Timesheet Entries
 
@@ -110,7 +106,7 @@ Transform an Outlook appointment into a billable time entry:
 
 **Quick Conversion:**
 1. **Double-click** the appointment in your calendar
-2. Time cockpit creates a **new timesheet entry** with:
+2. Time cockpit opens the form for a **new timesheet entry** with:
    - Start time (from appointment)
    - End time (from appointment)
    - Description (from appointment title)
@@ -119,7 +115,7 @@ Transform an Outlook appointment into a billable time entry:
    - Project/Task (required for billing)
    - Additional notes or details
    - Mark as billable (if applicable)
-4. Click **Save**
+4. Click **Save** or **Save & close**. The entry exists only after you save it.
 
 **Use cases:**
 - Convert client meetings to billable time
@@ -132,8 +128,8 @@ Transform an Outlook appointment into a billable time entry:
 ### Viewing Sent Emails
 
 **Sent emails appear in calendar:**
-- Timeline view shows when emails were sent
-- Email subject displayed
+- Each sent email is a small diamond at the left edge of the day, at the time it was sent
+- Its tooltip shows the email and has the link **Open email**
 - Helps reconstruct what you worked on
 
 **Using email data for time tracking:**
@@ -143,40 +139,36 @@ Transform an Outlook appointment into a billable time entry:
 - **Retroactive tracking**: Fill in gaps by reviewing email activity
 
 **Creating entries from emails:**
-1. See sent email in calendar (e.g., "Proposal sent to Acme Corp")
-2. Click to create new time entry for that timeframe
-3. Enter project: Acme Corp
-4. Description: "Prepared and sent project proposal"
-5. Save
+1. **Double-click** the diamond of the sent email in the calendar
+2. The form for a new timesheet entry opens for the 15 minutes before the email was sent, with its subject as description
+3. Add the project and task, adjust the time if needed, and save
 
 ## Security & Privacy
 
 ### Permissions Requested
 
-Time cockpit requests **read-only access**:
+time cockpit asks for the delegated Microsoft Graph permissions **User.Read**, **Calendars.Read** and **Mail.Read**. All three are read permissions:
+
+- ✓ Sign you in and read your basic profile
 - ✓ Read calendar appointments
-- ✓ Read sent emails
+- ✓ Read emails
 - ✗ Cannot send emails on your behalf
 - ✗ Cannot modify or delete appointments
-- ✗ Cannot access email content (only metadata: subject, time, recipients)
+
+**Mail.Read** would allow reading all your emails. time cockpit only queries the Sent Items folder, and of each email only the send time, subject, recipients and link, never the body.
 
 ### Data Storage
 
-- **Calendar and email data** is **not stored** on time cockpit servers
-- Data is **fetched on-demand** when you refresh
-- Only **timesheet entries you create** are stored in time cockpit
-- Appointments and emails remain in Office 365
+- Your browser loads appointments and emails **directly from Microsoft 365**; they are **not stored** on time cockpit servers
+- Data is **fetched on demand** for the days the calendar shows
+- Only **timesheet entries you create** are stored in time cockpit, with the description and location you keep from the appointment
+- The Microsoft sign-in is kept in your browser's local storage
 
 ### Revoking Access
 
-To disconnect time cockpit from Office 365:
+To end the connection in time cockpit, open the menu **Outlook** in the toolbar of the time sheet calendar and sign out (**Office 365 Sign Out**). This removes the sign-in from this browser.
 
-1. Navigate to [Office 365 Account Settings](https://account.microsoft.com/privacy/app-access)
-2. Find "Time Cockpit" in connected apps list
-3. Click **Remove** or **Revoke Access**
-4. Confirm removal
-
-Time cockpit will no longer display appointments or emails.
+To withdraw the permissions you granted, remove time cockpit from the apps that can access your Microsoft account, or ask your Microsoft 365 administrator.
 
 ## Troubleshooting
 
@@ -185,7 +177,7 @@ Time cockpit will no longer display appointments or emails.
 **Problem**: Enabled Office 365 but don't see appointments
 
 **Solutions:**
-1. **Verify sign-in**: Check that you're logged in (look for Office 365 icon/status)
+1. **Verify sign-in**: The toolbar shows the menu **Outlook** instead of **Sign In** when you are signed in
 2. **Click Refresh**: Manually refresh to fetch latest data
 3. **Check date range**: Ensure calendar is viewing dates with appointments
 4. **Verify calendar has events**: Log into Office 365 web ([outlook.office.com](https://outlook.office.com)) to confirm appointments exist
@@ -206,7 +198,7 @@ Time cockpit will no longer display appointments or emails.
 **Problem**: Appointments show but emails don't
 
 **Solutions:**
-1. **Verify "Show Office 365 sent mails" is enabled** in Settings
+1. **Verify "Show Office 365 sent emails" is enabled** in Settings
 2. **Check date range**: Emails only show for dates you're viewing
 3. **Confirm emails were sent**: Log into Outlook web to verify sent emails exist in that timeframe
 4. **Permission issue**: Re-authenticate to Office 365 to ensure email read permission granted
@@ -219,20 +211,7 @@ Time cockpit will no longer display appointments or emails.
 1. **Large calendar**: If you have 1000s of appointments, initial load takes longer
 2. **Network speed**: Slow internet = slow Office 365 data fetch
 3. **Disable if not needed**: Turn off Office 365 integration when not actively using it
-4. **Use day view**: Day view loads less data than week/month
-
-## Comparison: Office 365 vs. Local Outlook
-
-| Feature | Office 365 Integration | Local Outlook (Desktop Only) |
-|---------|------------------------|------------------------------|
-| **Calendar sync** | ✓ Yes (via Office 365 cloud) | ⚠ Limited (desktop client only) |
-| **Email sync** | ✓ Yes (sent emails) | ⚠ Limited |
-| **Authentication** | OAuth (secure, passwordless) | N/A |
-| **Works in web client** | ✓ Yes | ✗ No (desktop only) |
-| **Works on mobile** | ✓ Yes | ✗ No |
-| **Requires subscription** | Yes (Office 365/M365) | No (but desktop client only) |
-
-**Recommendation:** Use Office 365 integration for best experience, especially if using web client or mobile.
+4. **Use day view**: Day view loads less data than the week view
 
 ## Related Features
 

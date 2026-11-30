@@ -99,6 +99,12 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | account-information | `account-management/images/account-overview.png` | none (whole page, Prod, demo billing data entered by Karin on 2026-11-30) |
 | account-information-users | `account-management/images/manage-users.png` | none (page shows it at `width="221"`, DE `width="209"`) |
 | account-information-billing | `account-management/images/billing-info.png` | none |
+| calendar-office365-settings | `timesheet-calendar/images/wc-enable-office365.png` | crop the top 4 px (page behind the dialog) |
+| calendar-office365-login | `timesheet-calendar/images/wc-office365-login.png` | none |
+| calendar-office365-enabled | `timesheet-calendar/images/wc-office365-enabled.png` | none |
+| calendar-office365-transform | `timesheet-calendar/images/wc-transform-appointments.png` | none |
+| calendar-office365-view-mode | `timesheet-calendar/images/wc-side-by-side.png` | none |
+| calendar-office365-side-by-side | `timesheet-calendar/images/wc-side-by-side-enabled.png` | none |
 
 Not used: `form-article` (skipped, see F1), `dashboard-employee`, `calendar-fragment`, `calendar-sidebar-profile`,
 `calendar-sidekick-pane-ai` (no documentation page needs them yet).
@@ -153,14 +159,14 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 | B | calendar-toolbar | Clip of the calendar toolbar (Today, navigation, date, zoom, settings, search, Add … Actions). | `wc-toolbar.png` |
 | B | calendar-user-selection | Sidebar block **User** with the user combo box opened. | `wc-user-selection.png` |
 | B | calendar-view-mode | The **View Mode** menu opened. | `wc-select-view.png` |
-| B | calendar-side-by-side | The side-by-side setting and the calendar with side-by-side view switched on (two pictures). | `wc-side-by-side.png`, `wc-side-by-side-enabled.png` |
+| B (done) | calendar-side-by-side | The view mode button and the calendar with side-by-side view switched on (two pictures), with the Office 365 mock. | `wc-side-by-side.png`, `wc-side-by-side-enabled.png` |
 | B | calendar-date-picker | The date picker opened from the date in the toolbar. | `wc-date-picker.png` |
 | B | calendar-actions | The **Actions** menu opened with a booking selected. | `working-with-timesheet-entries.md`: `wc-action-in-calendar.png` |
 | B | form-formatting-profile | The formatting profile form, one picture per tab: general, key figure, colors. Plus the place in the sidebar where a profile is edited. | `formatting-profiles.md`: `edit-formatting-profile.png`, `edit-formatting-profile-dialog.png`, `formatting-profile-key-figures.png`, `formatting-profile-colors-web.png` |
 | C (done) | calendar-drag-end-time, calendar-copy-drag | Changing the end of a booking by dragging, copying a booking with Ctrl + drag (mid-drag state). | `wc-drag-end-time.png`, `copy-drag-drop.png` |
 | C (done) | calendar-share | Share dialog, the suggestion notification, a suggestion in the calendar with edit/accept, and the global setting that enables suggestions. | `timesheet-suggestions-share-timesheet.md` (5 pictures) |
 | A (done) | calendar-week-billable | calendar-week with the formatting profile "Verrechenbar" / "Billable" selected in the sidebar, so bookings and bars show billable and not billable. | `formatting-profiles.md`: `wc-formatting-profile-billable.png` (shows the same picture as the overview today) |
-| B | calendar-office365 | Settings with Office 365 switched on, the sign-in button, appointments in the calendar, converting an appointment with a double-click. Needs a demo user with an Office 365 calendar. | `office365.md`, `outlook-appointments.md`: `wc-enable-office365.png`, `wc-office365-login.png`, `wc-office365-enabled.png`, `wc-transform-appointments.png` |
+| B (done) | calendar-office365 | Settings, Sign In, appointments in the calendar, converting an appointment. Taken on 2026-11-30 with a mocked Microsoft sign-in and mocked Graph data (`screenshots/office365.ts`: authorize and token requests answered by the run, unsigned ID token, fixture appointments and sent mails; every other Microsoft request is aborted). | `office365.md`, `outlook-appointments.md`: `wc-enable-office365.png`, `wc-office365-login.png`, `wc-office365-enabled.png`, `wc-transform-appointments.png` |
 | B | calendar-week-dark | calendar-week in dark mode. | new for `ui/dark-mode.md` (page has no picture) |
 | B | calendar-mobile | Calendar and the time sheet form at phone width (mobile viewport, e.g. 390×844). | new for `getting-started/mobile-guide.md` (page has no picture) |
 
