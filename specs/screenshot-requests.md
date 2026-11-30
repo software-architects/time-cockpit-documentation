@@ -95,6 +95,7 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | form-example-expression-billable | `data-model-customization/images/form-with-expression-1.png` | none |
 | form-example-expression-unbillable | `data-model-customization/images/form-with-expression-2.png` | none |
 | list-import-definitions | `data-exchange/images/wc-import-definitions-list.png` | crop below the grid (top 629 px) |
+| environment-badge (perHost) | `getting-started/images/environment-badge-{dev,preview,rc,prod}.<lang>.png` from `out/environment-badge.web-<host>.<lang>.png` | none (one run per host with `SHOT_BASE_URL`) |
 
 Not used: `form-article` (skipped, see F1), `dashboard-employee`, `calendar-fragment`, `calendar-sidebar-profile`,
 `calendar-sidekick-pane-ai` (no documentation page needs them yet).
@@ -106,7 +107,7 @@ Taken on 2026-11-29 but not used yet:
 ## 2. Fixes to existing manifest entries
 
 Done in the run of 2026-11-24: W1 and W2. F1 is skipped in the manifest until the web client renders the cell.
-T1 is decided. Still open: W3 and F2.
+T1 is decided, W3 is done (2026-11-30). Still open: F2.
 
 - **F1 form-article**: the field **Name** shows "Cells of type MultiLanguageTextCell are not supported yet." in both
   tenants. The web client cannot render the multi-language name of an article; until that is fixed the picture cannot
@@ -122,10 +123,11 @@ T1 is decided. Still open: W3 and F2.
 - **W2 form clips**: the form pictures (form-customer, form-project, form-weekly-hours, form-invoice-detail, form-article)
   are the full viewport height with a large empty area and the Save bar. A clip to the form content (the sections,
   without the empty area and the footer) would save the manual trim.
-- **W3 environment-badge on web-prod**: `getting-started/images/environment-badge-prod.{en,de}.png` still shows the old
-  blue app bar (Prod still ran the old version on 2026-11-19). Retake with
-  `SHOT_ONLY=environment-badge SHOT_BASE_URL=https://web-prod.timecockpit.com/`. The entry exists only on main
-  (commit 0cef1848c9), not on release/2026.12, so the run has to start from a main checkout.
+- **W3 environment-badge on web-prod** (done 2026-11-30): `getting-started/images/environment-badge-prod.{en,de}.png`
+  showed the old blue app bar (Prod still ran the old version on 2026-11-19). Retaken with
+  `SHOT_ONLY=environment-badge SHOT_BASE_URL=https://web-prod.timecockpit.com/`; the output is
+  `out/environment-badge.web-prod.<lang>.png` (the entry is perHost). The Prod picture has no notification count at the
+  bell, the Dev, Preview and RC pictures of 2026-11-19 still show "4".
 - **T1 time-report-pdf-page** (decided 2026-11-27): the documentation describes the web client's PDF time report
   (columns Date to Remark, totals of working time and telework days). time-report.md and work-from-home.md were
   rewritten to match; the overtime, vacation and home office blocks of the SSRS report `APP_TimeReport.rdl` are no
