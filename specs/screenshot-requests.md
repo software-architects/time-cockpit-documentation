@@ -96,6 +96,9 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | form-example-expression-unbillable | `data-model-customization/images/form-with-expression-2.png` | none |
 | list-import-definitions | `data-exchange/images/wc-import-definitions-list.png` | crop below the grid (top 629 px) |
 | environment-badge (perHost) | `getting-started/images/environment-badge-{dev,preview,rc,prod}.<lang>.png` from `out/environment-badge.web-<host>.<lang>.png` | none (one run per host with `SHOT_BASE_URL`) |
+| account-information | `account-management/images/account-overview.png` | none (whole page, Prod, demo billing data entered by Karin on 2026-11-30) |
+| account-information-users | `account-management/images/manage-users.png` | none (page shows it at `width="221"`, DE `width="209"`) |
+| account-information-billing | `account-management/images/billing-info.png` | none |
 
 Not used: `form-article` (skipped, see F1), `dashboard-employee`, `calendar-fragment`, `calendar-sidebar-profile`,
 `calendar-sidekick-pane-ai` (no documentation page needs them yet).
@@ -221,7 +224,7 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 | B | Customization picture for the start page | Web client menu Customization or a model schema instead of the Cockpit.Admin window. | `getting-started/images/data-model.png` |
 | B | sidekick pairing and settings | Pictures of the sidekick window from its own screenshot run (`web/Tools/SignalTracker`, demoShots). | new for `sidekick/installation-and-pairing.md`, `sidekick/privacy-and-data.md` |
 | C | Login, password reset, PAT | Check whether the login portal has a new design; if so, retake. | `getting-started/howtos/images/reset-password-1..3.png`, `web-api/images/create-pat-1.jpg` |
-| C | Account management | Check whether the account pages have a new design. | `account-management/images/account-overview.png`, `manage-users.png`, `billing-info.png` |
+| C (done) | Account management | Taken in the Playwright run on Prod (account-information, -users, -billing) on 2026-11-30. The customer numbers in the pictures are the real ones of the demo tenants. The user list behind **Manage users** is not taken: it shows the real login addresses of the screenshot users. | `account-management/images/account-overview.png`, `manage-users.png`, `billing-info.png` |
 | C | AI dashboard example | A dashboard an AI assistant built from time cockpit data. | new for `ai-assistants/dashboards.md` |
 
 Out of scope: pictures of the classic client and Cockpit.Admin (2017 pictures in `data-model-customization/`,
