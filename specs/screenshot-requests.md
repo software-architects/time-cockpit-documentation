@@ -1,7 +1,15 @@
 # Screenshots for the documentation
 
-Status: 2026-11-29, after the screenshot runs of 2026-11-23, 2026-11-24 and two runs on 2026-11-29 (web client of the release
-deployed on 2026-11-23) and an inventory of all 217 pictures of the English pages.
+Status: 2026-12-01, after the screenshot runs of 2026-11-23, 2026-11-24, two runs on 2026-11-29 (web client of the release
+deployed on 2026-11-23), the runs of 2026-11-30 (Office 365 mock, account management, environment badge on Prod) and the
+sidekick pictures of 2026-12-01 (pairing, Agents tab). The English pages show 280 different pictures (291 image links in
+`doc/**/*.md`, counted on 2026-12-01; this count gives 273 for the state of 2026-11-29, so the earlier figure of 217 was counted
+differently).
+
+The Playwright code of these runs (manifest entries, Office 365 mock, account pictures with writes blocked, website videos)
+is in TimeCockpit PR 855 (branch `claude/playwright-screenshots-time-cockpit-e5d10d` to `release/2026.12`, not merged yet).
+Before the next run of the calendar pictures, reseed the demo data: since the week of 2026-11-23 became the "previous week",
+`calendar-share-accept` finds no suggestion and fails.
 
 The pictures come from the Playwright run in the TimeCockpit repository
 (`web/Source/CockpitFramework.Web.UI.Angular/apps/time-cockpit-e2e-pw/screenshots`, manifest `manifest.ts`,
@@ -51,6 +59,9 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | sidekick demo shot pairing | `sidekick/images/pairing-tab.png` | scaled from 3200x2000 to 1600x1000 |
 | sidekick demo shot pairing-steps | `sidekick/images/pairing-manual.png` | scaled to 1600x1000; shows the free port of the run instead of 41337 |
 | sidekick demo shot pairing-paired | `sidekick/images/pairing-paired.png` | scaled to 1600x1000 |
+| sidekick demo, tab Agents by state | `sidekick/images/agents-board.png` | scaled from 3200x2000 to 1600x1000 (sidekick demo with the website look, branch of TimeCockpit PR 856; demo sessions in PatientPortal, SitePortal.Web, SmartGrid.Api) |
+| sidekick demo, tab Agents by topic | `sidekick/images/agents-board-topics.png` | as agents-board |
+| sidekick demo, tab Agents compact | `sidekick/images/agents-board-compact.png` | as agents-board |
 | calendar-main-menu | `timesheet-calendar/images/wc-menu.png`, `data-model-customization/images/wc-menu.png`, `data-exchange/images/wc-import-definitions-link.png` | none |
 | time-report-menu | `employee-time-tracking/images/time-report-menu.png` | none |
 | menu-search | `ui/images/menu-search-invoices.png` | none |
@@ -152,6 +163,8 @@ T1 is decided, W3 is done (2026-11-30). Still open: F2.
 
 German tenant and English tenant as usual. "Replaces" names the English file; the German one has the same name under
 `de/doc/<German folder>/images/`. Priority: A = old design still shown prominently, B = detail page, C = nice to have.
+Still open on 2026-12-01: form-payout, form-article (after F1), customization-menu, sandbox-switch, permission-readonly;
+every other entry is taken and listed in section 1.
 
 ### Time sheet calendar (`doc/timesheet-calendar/`, DE `zeiterfassungskalender`)
 
@@ -161,34 +174,34 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 | A (done) | calendar-day | Day view of a fully booked day (sidebar visible as in calendar-week). | `wc-day-view.png` |
 | A (done) | calendar-week-full | Week view with 7 days. | `wc-week-view.png` |
 | A (done) | calendar-new-entry | The form for a new time sheet entry opened from the calendar (drag in the grid), empty description, the validation message "Description is a mandatory field" visible. Nothing is saved. | `working-with-timesheet-entries.md`: `wc-first-timesheet-entry.png` |
-| B | calendar-main-menu | App bar with the menu **Management** opened. | `wc-menu.png` (calendar.md), and `data-model-customization/images/wc-menu.png` (navigation.md) |
-| B | calendar-toolbar | Clip of the calendar toolbar (Today, navigation, date, zoom, settings, search, Add … Actions). | `wc-toolbar.png` |
-| B | calendar-user-selection | Sidebar block **User** with the user combo box opened. | `wc-user-selection.png` |
-| B | calendar-view-mode | The **View Mode** menu opened. | `wc-select-view.png` |
+| B (done) | calendar-main-menu | App bar with the menu **Management** opened. | `wc-menu.png` (calendar.md), and `data-model-customization/images/wc-menu.png` (navigation.md) |
+| B (done) | calendar-toolbar | Clip of the calendar toolbar (Today, navigation, date, zoom, settings, search, Add … Actions). | `wc-toolbar.png` |
+| B (done) | calendar-user-selection | Sidebar block **User** with the user combo box opened. | `wc-user-selection.png` |
+| B (done) | calendar-view-mode | The **View Mode** menu opened. | `wc-select-view.png` |
 | B (done) | calendar-side-by-side | The view mode button and the calendar with side-by-side view switched on (two pictures), with the Office 365 mock. | `wc-side-by-side.png`, `wc-side-by-side-enabled.png` |
-| B | calendar-date-picker | The date picker opened from the date in the toolbar. | `wc-date-picker.png` |
-| B | calendar-actions | The **Actions** menu opened with a booking selected. | `working-with-timesheet-entries.md`: `wc-action-in-calendar.png` |
-| B | form-formatting-profile | The formatting profile form, one picture per tab: general, key figure, colors. Plus the place in the sidebar where a profile is edited. | `formatting-profiles.md`: `edit-formatting-profile.png`, `edit-formatting-profile-dialog.png`, `formatting-profile-key-figures.png`, `formatting-profile-colors-web.png` |
+| B (done) | calendar-date-picker | The date picker opened from the date in the toolbar. | `wc-date-picker.png` |
+| B (done) | calendar-actions | The **Actions** menu opened with a booking selected. | `working-with-timesheet-entries.md`: `wc-action-in-calendar.png` |
+| B (done) | form-formatting-profile | The formatting profile form, one picture per tab: general, key figure, colors. Plus the place in the sidebar where a profile is edited. | `formatting-profiles.md`: `edit-formatting-profile.png`, `edit-formatting-profile-dialog.png`, `formatting-profile-key-figures.png`, `formatting-profile-colors-web.png` |
 | C (done) | calendar-drag-end-time, calendar-copy-drag | Changing the end of a booking by dragging, copying a booking with Ctrl + drag (mid-drag state). | `wc-drag-end-time.png`, `copy-drag-drop.png` |
 | C (done) | calendar-share | Share dialog, the suggestion notification, a suggestion in the calendar with edit/accept, and the global setting that enables suggestions. | `timesheet-suggestions-share-timesheet.md` (5 pictures) |
 | A (done) | calendar-week-billable | calendar-week with the formatting profile "Verrechenbar" / "Billable" selected in the sidebar, so bookings and bars show billable and not billable. | `formatting-profiles.md`: `wc-formatting-profile-billable.png` (shows the same picture as the overview today) |
 | B (done) | calendar-office365 | Settings, Sign In, appointments in the calendar, converting an appointment. Taken on 2026-11-30 with a mocked Microsoft sign-in and mocked Graph data (`screenshots/office365.ts`: authorize and token requests answered by the run, unsigned ID token, fixture appointments and sent mails; every other Microsoft request is aborted). | `office365.md`, `outlook-appointments.md`: `wc-enable-office365.png`, `wc-office365-login.png`, `wc-office365-enabled.png`, `wc-transform-appointments.png` |
-| B | calendar-week-dark | calendar-week in dark mode. | new for `ui/dark-mode.md` (page has no picture) |
-| B | calendar-mobile | Calendar and the time sheet form at phone width (mobile viewport, e.g. 390×844). | new for `getting-started/mobile-guide.md` (page has no picture) |
+| B (done) | calendar-week-dark | calendar-week in dark mode. | new for `ui/dark-mode.md` (page has no picture) |
+| B (done) | calendar-mobile | Calendar and the time sheet form at phone width (mobile viewport, e.g. 390×844). | new for `getting-started/mobile-guide.md` (page has no picture) |
 
 ### Working time, absences, time report (`doc/employee-time-tracking/`, DE `arbeitszeiterfassung`)
 
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
 | A (done) | time-report-pdf-page | The time report PDF page alone (like form-invoice-pdf): a full month with the overtime, vacation and telework blocks at the bottom. | `time-report.png` (time-report.md "Report Key Elements"), `wc-work-from-home-time-report-pdf.png` |
-| B | time-report-menu | Menu **Users** opened with the entry **Time Report**. | `time-report-menu.png` |
-| B | list-working-time-violations | List **Working Time Violations** with a few violations of one user (needs demo bookings that violate the limits). | `working-time-violations-web.png` |
-| B | form-weekly-hours-limits | Tab **Working Time Limit** of the weekly hours of work. | `working-time-limits-web.png` |
+| B (done) | time-report-menu | Menu **Users** opened with the entry **Time Report**. | `time-report-menu.png` |
+| B (done) | list-working-time-violations | List **Working Time Violations** with a few violations of one user (needs demo bookings that violate the limits). | `working-time-violations-web.png` |
+| B (done) | form-weekly-hours-limits | Tab **Working Time Limit** of the weekly hours of work. | `working-time-limits-web.png` |
 | B (done) | calendar-work-location | Day headers with the three work location states (Telework, Office, Office +) and the menu of the indicator. | `work-from-home.md`: `wc-work-location-indicator.png` (calendar-work-location), `wc-work-from-home-toggle.png` (calendar-work-location-menu); the old `wc-work-from-home-three-states.png` is deleted, the Telework checkbox is `wc-work-from-home-flag.png` (form-timesheet-home-office) |
-| B | list-time-report-print-view | The time report list with the print view selection. | `wc-work-from-home-time-report-print-view.png` |
-| C | booking-completion | Setting of the booking completion date and the form to change it. | `passive-booking-completion.md` (2 pictures) |
-| B | list-vacation-effective-date | List "Vacation per Effective Date" with a prorated entitlement. | new for `prorated-vacation.md` (page has no picture) |
-| C | department-leads | Department form, tab Department Leads, with "Receive Notifications for Absence Approval". | `absence-time-management.md`: `department-lead-receive-notification.png` |
+| B (done, as list-time-report-pdf) | list-time-report-print-view | The time report list with the print view selection. | `wc-work-from-home-time-report-print-view.png` |
+| C (done) | booking-completion | Setting of the booking completion date and the form to change it. | `passive-booking-completion.md` (2 pictures) |
+| B (done) | list-vacation-effective-date | List "Vacation per Effective Date" with a prorated entitlement. | new for `prorated-vacation.md` (page has no picture) |
+| C (done) | department-leads | Department form, tab Department Leads, with "Receive Notifications for Absence Approval". | `absence-time-management.md`: `department-lead-receive-notification.png` |
 | C (done) | notifications-absence | Notification panel with an approved absence. | `absence-time-management.md`: `absence-time-notification.png` |
 | C | form-payout | The form used to pay off overtime or vacation, as described in the how-to. | new for `getting-started/howtos/pay-off-overtime-vacation.md` (page has no picture) |
 
@@ -199,18 +212,18 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 | A (done) | form-timesheet-journey | form-timesheet of the journey booking with the tab **Journey** active (means of transport, distance relevant for the mileage allowance, from, to). | `travel-timesheet.png` |
 | A (done) | list-invoice-details | Invoice details of an invoice with task positions and a travel costs position (km). | `invoice-items-example.png` |
 | A (done) | form-invoice | The outgoing invoice form (invoice date and number, billing address, service period, revenue, discount, payment, invoice report section). | `invoice-data-fields.md`: `invoice.png` |
-| B | form-company | The company form with the corporate information printed on the invoice. | `company-form.png` |
-| B | assign-to-existing-invoice | Parameter form of the action that assigns unbilled timesheets to an existing invoice. Nothing is executed. | `assign-to-existing-invoice.png` |
+| B (done) | form-company | The company form with the corporate information printed on the invoice. | `company-form.png` |
+| B (done) | assign-to-existing-invoice | Parameter form of the action that assigns unbilled timesheets to an existing invoice. Nothing is executed. | `assign-to-existing-invoice.png` |
 | B | form-article (after F1) | Article "Service" and a custom article. | `article.png`, `custom-article.png` |
-| B | settings-invoice-number | Global settings, tab Outgoing Invoices, with the structure of the invoice number. | `invoice-data-fields.md`: `global-settings-invoice-number.png` |
+| B (done) | settings-invoice-number | Global settings, tab Outgoing Invoices, with the structure of the invoice number. | `invoice-data-fields.md`: `global-settings-invoice-number.png` |
 
 ### Excel import (`doc/data-exchange/`, DE `datenaustausch`)
 
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
-| B (retake) | list-import-definitions | Menu entry and list of import definitions. | `wc-import-definitions-link.png`, `wc-import-definitions-list.png` |
-| B | import-entity-selection | The dialog of **Create template** with the entity selection. | `wc-model-entity-selection.png` |
-| B | form-import-definition-customer | Generated import definition for **Customer**, worksheet and column mapping. | `wc-autogenerated-customer-import-definition.png` |
+| B (done) | list-import-definitions | Menu entry and list of import definitions. | `wc-import-definitions-link.png`, `wc-import-definitions-list.png` |
+| B (done) | import-entity-selection | The dialog of **Create template** with the entity selection. | `wc-model-entity-selection.png` |
+| B (done) | form-import-definition-customer | Generated import definition for **Customer**, worksheet and column mapping. | `wc-autogenerated-customer-import-definition.png` |
 | C (done) | import-run | Import dialog with a selected source file, and the result of a successful test import (file via `setInputFiles`). | `wc-select-source-file.png`, `wc-import-test-successful.png` |
 | C (done) | form-import-definition-project-minimal | Import definition with only Project Name, Project Code and Customer (reference criteria Customer Code). | `wc-import-definition-project-minimal.png` |
 
@@ -218,11 +231,11 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
-| B | list-view-profiles | List with the view menu, setting a view as default. | `ui/lists/entityview-profiles.md`: `wc-profile-default.png` |
+| B (done) | list-view-profiles | List with the view menu, setting a view as default. | `ui/lists/entityview-profiles.md`: `wc-profile-default.png` |
 | B | customization-menu | The menu **Customization** with entity, form and permission editing. | `data-model-customization/overview.md`: `wc-edit-entity.png`, `wc-edit-form.png`, `wc-edit-permission.png` |
-| B | menu-search | Menu search for "Invoices" (the picture from 2026-07 still has the old blue app bar). | `ui/menu-search.md`: `menu-search-invoices.png` |
-| B | list-grouping | A list grouped by one column, one group expanded, one collapsed. | new for `ui/lists/grouping.md` (page has no picture) |
-| B | list-filter-dates | A list filter with the date quick picks opened. | new for `ui/lists/filter-dates.md` (page has no picture) |
+| B (done) | menu-search | Menu search for "Invoices" (the picture from 2026-07 still has the old blue app bar). | `ui/menu-search.md`: `menu-search-invoices.png` |
+| B (done) | list-grouping | A list grouped by one column, one group expanded, one collapsed. | new for `ui/lists/grouping.md` (page has no picture) |
+| B (done) | list-filter-dates | A list filter with the date quick picks opened. | new for `ui/lists/filter-dates.md` (page has no picture) |
 | B | sandbox-switch | Account menu with the switch to the sandbox, and the app bar with the sandbox badge. | `data-model-customization/overview.md`: `ws-switch-to-sandbox.png`, `sandbox-badge.png` |
 | C | permission-readonly | Read-only project form and the project list of a user who may only read the projects assigned to them (needs a demo role). | `data-model-customization/permission.md`: `read-only-project-form-web.png`, `read-only-assinged-projects-web.png` |
 | C (done except the simple expression) | form-examples | The example forms of the customization page (sections, columns, expressions); needs the example forms in the demo model. | `data-model-customization/form.md` (7 pictures from 2017) |
