@@ -55,6 +55,8 @@ Der Umschalter **Karten | Kompakt** ganz rechts bestimmt, wie groß die Sessions
 - **Karten**: jede Session als Karte, wie oben beschrieben.
 - **Kompakt**: jede Session als kleine Kachel, sodass etwa dreimal so viele Sessions auf den Bildschirm passen. Eine Kachel zeigt den Titel auf bis zu zwei Zeilen, rechts oben das Häkchen und das Kreuz. Mit **Nach Zustand** folgt das Projekt in seiner Farbe in einer eigenen Zeile; mit **Nach Thema** zeigt ein kleines Symbol in der Farbe des Zustands den Zustand, sein Tooltip nennt ihn. Die letzte Zeile zeigt die Zeit und die Schaltfläche mit dem Logo des Agenten, die die Session öffnet.
 
+![Der Reiter Agenten in der kompakten Ansicht: jede Session als kleine Kachel, nach Zustand](images/agents-board-compact.png "Der Reiter Agenten, kompakt")
+
 Eine Kachel zeigt die Frage, die Antwort und den letzten Werkzeugaufruf nicht. Sie stehen im Tooltip ihres Titels und in den Details. In der kompakten Ansicht zeigt der Kopf eines Tages **Alle n als erledigt markieren** nur als Häkchen, mit dem Text im Tooltip.
 
 ## Sessions suchen

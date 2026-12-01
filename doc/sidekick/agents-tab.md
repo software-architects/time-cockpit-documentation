@@ -54,6 +54,8 @@ The switch **Cards | Compact** at the far right sets how big the sessions of the
 - **Cards**: each session as a card, as described above.
 - **Compact**: each session as a small tile, so about three times as many sessions fit on the screen. A tile shows the title on up to two lines with the check and the cross at its top right. With **By state**, the project follows in its colour on a line of its own; with **By topic**, a small icon in the colour of the state shows the state, and its tooltip names it. The last line shows the time and the button with the agent's logo that opens the session.
 
+![The tab Agents in the compact view: each session as a small tile, by state](images/agents-board-compact.png "The tab Agents, compact")
+
 A tile does not show the question, the answer or the latest tool call. They are in the tooltip of its title and in the details. In the compact view, the head of a day shows **Mark all n as done** as a check only, with its words in the tooltip.
 
 ## Search Sessions
