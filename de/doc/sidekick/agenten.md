@@ -18,7 +18,7 @@ Der obere Teil des Reiters zeigt die Sessions, bei denen Sie am Zug sind. Jeder 
 
 ![Der Reiter Agenten nach Zustand: Fragen, laufende Sessions und Antworten nach Tagen, heute rechts](images/agents-board.png "Der Reiter Agenten nach Zustand")
 
-Der Kopf einer Spalte nennt den Tag (**Heute**, **Gestern** oder den Wochentag mit Datum) und zählt seine Sessions. Jede Session ist eine Karte mit ihrer Zeit, ihrem Titel, ihrem Projekt und ihren Schaltflächen. Bei einer Session auf einem Remote-Rechner folgt dem Projekt der Name des Rechners, zum Beispiel **aurora · Dev-Box**. Eine Frage steht in einem gelben Kasten, eine laufende Session zeigt ihre letzten Werkzeugaufrufe und eine fertige den Anfang ihrer Antwort mit **Ganz lesen**.
+Der Kopf einer Spalte nennt den Tag (**Heute**, **Gestern** oder den Wochentag mit Datum) und zählt seine Sessions. Jede Session ist eine Karte mit ihrer Zeit, ihrem Titel, ihrem Projekt und der Schaltfläche, die sie in der App des Agenten öffnet. Das Häkchen und, wo es angeboten wird, das Kreuz stehen rechts oben auf der Karte (siehe [Sessions als erledigt markieren](#sessions-als-erledigt-markieren)). Bei einer Session auf einem Remote-Rechner folgt dem Projekt der Name des Rechners, zum Beispiel **aurora · Dev-Box**. Eine Frage steht in einem gelben Kasten, eine laufende Session zeigt in Blau, wie lange sie schon läuft, und ihre letzten Werkzeugaufrufe, und eine fertige den Anfang ihrer Antwort.
 
 Wartet nichts auf Sie, sagt der Bereich **Alles erledigt.** oder, solange noch Sessions laufen, **Gerade braucht dich keine Sitzung, die Agenten arbeiten.**
 
@@ -48,15 +48,33 @@ Das Thema einer Session ist der Arbeitsbereich, zu dem ihr Ordner gehört, oder 
 
 ![Der Reiter Agenten nach Thema: eine Zeile je Thema in den Farben der Tagesansicht](images/agents-board-topics.png "Der Reiter Agenten nach Thema")
 
+## Karten oder kompakt
+
+Der Umschalter **Karten | Kompakt** ganz rechts bestimmt, wie groß die Sessions im oberen Bereich sind. sidekick merkt sich Ihre Wahl.
+
+- **Karten**: jede Session als Karte, wie oben beschrieben.
+- **Kompakt**: jede Session als kleine Kachel, sodass etwa dreimal so viele Sessions auf den Bildschirm passen. Eine Kachel zeigt den Titel auf bis zu zwei Zeilen, rechts oben das Häkchen und das Kreuz. Mit **Nach Zustand** folgt das Projekt in seiner Farbe in einer eigenen Zeile; mit **Nach Thema** zeigt ein kleines Symbol in der Farbe des Zustands den Zustand, sein Tooltip nennt ihn. Die letzte Zeile zeigt die Zeit und die Schaltfläche mit dem Logo des Agenten, die die Session öffnet.
+
+Eine Kachel zeigt die Frage, die Antwort und den letzten Werkzeugaufruf nicht. Sie stehen im Tooltip ihres Titels und in den Details. In der kompakten Ansicht zeigt der Kopf eines Tages **Alle n als erledigt markieren** nur als Häkchen, mit dem Text im Tooltip.
+
+## Sessions suchen
+
+Das Feld **Sitzungen suchen** rechts oben filtert alle Sessions des Reiters, auch die im Bereich **Erledigt**.
+
+- Einzelne Wörter müssen alle vorkommen, in beliebiger Reihenfolge. Wörter in Anführungszeichen müssen nebeneinander stehen, zum Beispiel `"code review"` oder `„code review“`. Groß- und Kleinschreibung und Akzente spielen keine Rolle.
+- sidekick durchsucht den Titel, das Projekt mit dem Namen des Remote-Rechners, den Ordner, das Thema, den Agenten (**Claude** oder **Codex**), die Frage, die letzte Nachricht des Agenten, den Anfang seines Ergebnisses und den Schritt, auf den ein wartender Durchlauf wartet. Die Treffer sind markiert.
+- Während Sie suchen, sagt die Zeile über den Tagen, wie viele Sessions passen, zum Beispiel **3 von 42 Sitzungen passen zur Suche.**, und die Gruppen unter **Erledigt** sind aufgeklappt.
+- **Strg+F** (**⌘F** unter macOS) springt in das Feld. **Esc** leert es, ein zweites **Esc** verlässt es. Nach einem Neustart von sidekick ist die Suche leer.
+
 ## Sessions als erledigt markieren
 
 Eine Session bleibt im oberen Bereich, bis Sie sagen, dass Sie mit ihr fertig sind. Ihre Details anzusehen oder sie in Claude oder Codex zu öffnen, ändert daran nichts.
 
-- Das Häkchen (**Als erledigt markieren**) verschiebt eine Session nach unten zu **Erledigt**. Sie kommt zurück, sobald der Agent wieder antwortet, auch wenn ihr nächster Durchlauf abgebrochen wird. Das sagt auch die Zeile über den Tagen.
+- Das Häkchen (**Als erledigt markieren**) rechts oben auf einer Karte verschiebt eine Session nach unten zu **Erledigt**. Sie kommt zurück, sobald der Agent wieder antwortet, auch wenn ihr nächster Durchlauf abgebrochen wird. Das sagt auch die Zeile über den Tagen.
 - Bei einer Frage heißt das Häkchen **Frage beiseitelegen**. Die Session ruht dann als **Frage offen**, bis sich in ihr etwas Neues tut.
 - Unter **Erledigt** holt der Pfeil (**Als nicht erledigt markieren**) eine Session zurück nach oben zu ihrem Tag.
 - Der Kopf jedes Tages außer heute hat **Alle n als erledigt markieren** (bei einem Tag mit nur einer Session **Als erledigt markieren**). Damit markieren Sie alle Sessions dieses Tages auf einmal. Danach bietet eine Zeile über den Tagen 15 Sekunden lang **Rückgängig** an. Sessions von heute markieren Sie einzeln.
-- Das Kreuz (**Ausblenden**) gibt es bei Sessions, deren Durchlauf beendet ist. Es legt die Session unter **Ausgeblendet** ab, bis Sie **Wiederherstellen** wählen. Solange die Session läuft oder fragt, steht sie oben; ihre nächste Antwort landet wieder unter **Ausgeblendet**.
+- Das Kreuz (**Ausblenden**) links neben dem Häkchen gibt es bei Sessions, deren Durchlauf beendet ist. Es legt die Session unter **Ausgeblendet** ab, bis Sie **Wiederherstellen** wählen. Solange die Session läuft oder fragt, steht sie oben; ihre nächste Antwort landet wieder unter **Ausgeblendet**.
 
 Unter den Tagen sammelt der Bereich **Erledigt** alle ruhenden Sessions, in den Gruppen **Heute**, **Diese Woche**, **Älter** und **Ausgeblendet**. Ein Klick auf **Erledigt** klappt ihn auf oder zu.
 
@@ -66,7 +84,7 @@ Beim ersten Besuch zählen nur Sessions als Ihre, deren Durchlauf in den letzten
 
 ## Details und eine Session öffnen
 
-Ein Klick auf den Titel einer Karte öffnet ihre Details in einem Bereich rechts:
+Ein Klick auf den Titel einer Karte oder auf den Anfang ihrer Antwort öffnet ihre Details in einem Bereich rechts; ein zweiter Klick schließt sie:
 
 - die Schaltflächen, um die Session zu öffnen und als erledigt zu markieren,
 - was die Session gerade tut, solange etwas läuft (**Jetzt**),

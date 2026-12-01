@@ -17,7 +17,7 @@ The upper part of the tab shows the sessions where it is your turn. Each day wit
 
 ![The tab Agents by state: questions, running sessions and answers by day, today at the right](images/agents-board.png "The tab Agents by state")
 
-The head of a column names the day (**Today**, **Yesterday** or the weekday with the date) and counts its sessions. Each session is a card with its time, its title, its project and its buttons. For a session on a remote machine, the name of the machine follows the project, for example **aurora · Dev-Box**. A question is shown in a yellow box, a running session with its latest tool calls, and a finished one with the start of its answer and **Read in full**.
+The head of a column names the day (**Today**, **Yesterday** or the weekday with the date) and counts its sessions. Each session is a card with its time, its title, its project and the button that opens it in the agent's app. The check and, where it is offered, the cross sit at the top right of the card (see [Marking Sessions as Done](#marking-sessions-as-done)). For a session on a remote machine, the name of the machine follows the project, for example **aurora · Dev-Box**. A question is shown in a yellow box, a running session with how long it has been running, in blue, and its latest tool calls, and a finished one with the start of its answer.
 
 When nothing waits for you, the area says **All done.**, or, while sessions are still running, **No session needs you right now; the agents are working.**
 
@@ -47,15 +47,33 @@ The topic of a session is the workspace its folder belongs to, or the name of th
 
 ![The tab Agents by topic: one row per topic in the colours of the day view](images/agents-board-topics.png "The tab Agents by topic")
 
+## Cards or Compact
+
+The switch **Cards | Compact** at the far right sets how big the sessions of the upper area are. sidekick remembers your choice.
+
+- **Cards**: each session as a card, as described above.
+- **Compact**: each session as a small tile, so about three times as many sessions fit on the screen. A tile shows the title on up to two lines with the check and the cross at its top right. With **By state**, the project follows in its colour on a line of its own; with **By topic**, a small icon in the colour of the state shows the state, and its tooltip names it. The last line shows the time and the button with the agent's logo that opens the session.
+
+A tile does not show the question, the answer or the latest tool call. They are in the tooltip of its title and in the details. In the compact view, the head of a day shows **Mark all n as done** as a check only, with its words in the tooltip.
+
+## Search Sessions
+
+The field **Search sessions** at the top right filters all sessions of the tab, the area **Done** included.
+
+- Words on their own must all occur, in any order. Words in quotes must stand next to each other, for example `"code review"`. Upper and lower case and accents do not matter.
+- sidekick searches the title, the project with the name of the remote machine, the folder, the topic, the agent (**Claude** or **Codex**), the question, the agent's last message, the start of its result, and the step a waiting turn is on. The hits are highlighted.
+- While you search, the line above the days says how many sessions match, for example **3 of 42 sessions match the search.**, and the groups under **Done** are open.
+- **Ctrl+F** (**⌘F** on macOS) jumps to the field. **Esc** clears it, a second **Esc** leaves it. sidekick does not keep the search when it restarts.
+
 ## Marking Sessions as Done
 
 A session stays in the upper area until you say you are done with it. Opening its details or opening it in Claude or Codex does not change that.
 
-- The check (**Mark as done**) moves a session down to **Done**. It comes back as soon as the agent answers again, also when its next turn is interrupted. The line above the days says this as well.
+- The check (**Mark as done**) at the top right of a card moves a session down to **Done**. It comes back as soon as the agent answers again, also when its next turn is interrupted. The line above the days says this as well.
 - On a question, the check is called **Set the question aside**. The session rests as **Question open** until something new happens in it.
 - In **Done**, the arrow (**Mark as not done**) brings a session back up to its day.
 - The head of every day except today has **Mark all n as done** (for a day with one session, **Mark as done**), which marks all sessions of that day at once. For 15 seconds a line above the days then offers **Undo**. Sessions of today are marked one by one.
-- The cross (**Dismiss**) is offered on a session whose turn has ended. It parks the session under **Dismissed** until you choose **Restore**. While the session runs or asks, it shows above; its next answer goes back to **Dismissed**.
+- The cross (**Dismiss**), left of the check, is offered on a session whose turn has ended. It parks the session under **Dismissed** until you choose **Restore**. While the session runs or asks, it shows above; its next answer goes back to **Dismissed**.
 
 Below the days, the area **Done** holds every session that rests, in the groups **Today**, **This week**, **Older** and **Dismissed**. Click **Done** to open or fold it.
 
@@ -65,7 +83,7 @@ On your first visit, only sessions whose turn ended in the last 24 hours count a
 
 ## Details and Opening a Session
 
-Click the title of a card to open its details in a pane at the right:
+Click the title of a card, or the start of its answer, to open its details in a pane at the right; a second click closes them:
 
 - the buttons to open the session and to mark it as done,
 - what the session is doing now, while something runs (**Now**),
