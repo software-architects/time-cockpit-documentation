@@ -78,6 +78,10 @@ Der Kalender darf die Signale nur mit einem Token lesen, das sidekick für die A
 
 ### Mit einem Klick koppeln
 
+Solange der Kalender nicht gekoppelt ist, zeigt sein rechter Bereich die zwei Schritte **sidekick installieren** und **Kalender koppeln** aus Schritt 4:
+
+<img src="images/pairing-calendar-pane.png" alt="Der rechte Bereich eines noch nicht gekoppelten Kalenders: sidekick installieren und Kalender koppeln" title="Der rechte Bereich vor dem Koppeln" width="316" />
+
 1. Starten Sie sidekick auf dem Rechner, auf dem Sie time cockpit im Browser verwenden.
 2. Öffnen Sie den Zeiterfassungskalender im time cockpit Web-Client unter `https://web.timecockpit.com`, in einem Browser auf demselben Rechner.
 3. In einem Browser, in dem der Kalender noch keine Einstellungen gespeichert hat, ist sidekick bereits die Signalquelle des Kalenders. Andernfalls öffnen Sie das Zahnrad **Einstellungen**, wählen unter **Signale** die Option **time cockpit sidekick** und klicken auf **In der Leiste einrichten**: Der Kalender speichert die Einstellungen, schließt den Dialog und wechselt zum rechten Bereich.
@@ -93,6 +97,8 @@ Der Kalender zeigt Signale immer nur aus einer Quelle an. Wenn Sie sidekick kopp
 ### Die Anfrage in sidekick
 
 sidekick zeigt die Anfrage in einem kleinen Fenster vor den anderen Fenstern, rechts unten auf dem Bildschirm mit dem Mauszeiger, auch wenn sidekick nur als Symbol im Infobereich oder in der Menüleiste läuft. Dieselbe Anfrage erscheint als Karte oben im Reiter **Koppeln**.
+
+<img src="images/pairing-question-window.png" alt="Die Anfrage in sidekick: time cockpit möchte koppeln, mit Adresse, Browser, Countdown, Erlauben und Ablehnen" title="Die Anfrage in sidekick" width="417" />
 
 - **time cockpit möchte koppeln**, bei einer anderen Adresse als `https://web.timecockpit.com` mit der Umgebung, zum Beispiel **Preview**.
 - Was der Kalender mit der Kopplung kann und dass Sie sie jederzeit unter **Koppeln** widerrufen können.
@@ -123,6 +129,8 @@ Was der Kalender meldet, wenn das Koppeln nicht gleich abgeschlossen wird:
 
 Solange kein Kalender gekoppelt ist, zeigt der Reiter **Koppeln** in sidekick die Karte **Ich nutze time cockpit**. Ihre Schaltfläche **time cockpit öffnen** öffnet den Zeiterfassungskalender unter `https://web.timecockpit.com` in Ihrem Browser. Der Kalender fragt dann von selbst bei sidekick an, und eine Benachrichtigung im Kalender zeigt, wie weit das Koppeln ist. Bestätigen Sie die Anfrage in sidekick mit **Erlauben**. Ist dieser Browser bereits gekoppelt, startet der Kalender kein neues Koppeln und meldet **Dieser Browser ist bereits mit sidekick gekoppelt. Erscheinen keine Signale, koppeln Sie im rechten Bereich erneut.**
 
+![Der Reiter Koppeln in sidekick, bevor ein Kalender gekoppelt ist, mit der Karte Ich nutze time cockpit und time cockpit öffnen](images/pairing-tab.png "Der Reiter Koppeln vor dem Koppeln")
+
 Das gilt auch, wenn Ihr time cockpit in Preview oder im RC läuft. Wenn Sie time cockpit unter einer anderen Adresse verwenden, zum Beispiel unter `https://web-dev.timecockpit.com`, öffnen Sie stattdessen diese Adresse wie gewohnt und klicken im Kalender auf **Mit sidekick koppeln**.
 
 Um später einen weiteren Browser zu koppeln, öffnen Sie den Kalender in diesem Browser und klicken im rechten Bereich auf **Mit sidekick koppeln**.
@@ -148,6 +156,8 @@ Verwenden Sie das manuelle Koppeln, wenn Ihr time cockpit älter als 2026.12 ist
 4. Klicken Sie auf **Token erstellen**. Ein Token gilt nur für diese Adresse. Es läuft nicht ab, sondern gilt, bis Sie den Kalender widerrufen. sidekick zeigt es nur einmal an, höchstens zehn Minuten lang.
 5. Kopieren Sie **Adresse von sidekick** (meist `http://127.0.0.1:41337`) und **Token** mit den Schaltflächen **Kopieren**. Spätestens nach zehn Minuten verschwindet das Token aus dem Fenster und lässt sich nicht mehr anzeigen, tragen Sie es also gleich im Kalender ein.
 
+![Der Reiter Koppeln mit aufgeklapptem Manuell koppeln mit Adresse und Token: Wo läuft er?, Token erstellen und Adresse von sidekick](images/pairing-manual.png "Manuell koppeln in sidekick")
+
 sidekick speichert nur einen Hash des Tokens, nie das Token selbst. Wenn Sie das Token verlieren, erstellen Sie ein neues.
 
 #### Im Kalender: Adresse und Token eintragen
@@ -170,6 +180,8 @@ Unter **Signale** in den Einstellungen des Kalenders wählen Sie die Signalquell
 - **Mit sidekick gekoppelt**: mit einem Status dahinter, wenn sidekick nicht antwortet, und **Kopplung entfernen**. Das Entfernen löscht das Token in diesem Browser sofort; der Kalender meldet dann, dass die Kopplung nur in diesem Browser entfernt ist. Ganz widerrufen lässt sie sich im Reiter **Koppeln** von sidekick (siehe [Einen gekoppelten Kalender widerrufen](#einen-gekoppelten-kalender-widerrufen)).
 - **Kopplung nicht mehr gültig**: sidekick akzeptiert diesen Browser nicht mehr. **Zum Koppeln** führt zum rechten Bereich, wo Sie erneut koppeln; **Kopplung entfernen** löscht das Token in diesem Browser.
 - Während im rechten Bereich ein Koppeln läuft, zeigen die Einstellungen, worauf es wartet.
+
+<img src="images/pairing-calendar-settings.png" alt="Die Einstellungen des Kalenders: time cockpit sidekick unter Signale gewählt, Noch nicht gekoppelt und In der Leiste einrichten" title="sidekick in den Einstellungen des Kalenders" width="600" />
 
 **Manuell koppeln mit Adresse und Token** bleibt darunter eingeklappt; siehe [Manuell koppeln mit Adresse und Token](#manuell-koppeln-mit-adresse-und-token).
 
@@ -215,6 +227,8 @@ Während die Aufzeichnung pausiert, zeichnet sidekick weiterhin auf, ob der Rech
 ## Einen gekoppelten Kalender widerrufen
 
 Öffnen Sie in sidekick den Reiter **Koppeln**. Unter **Gekoppelte Kalender** hat jede Kopplung eine Zeile: **time cockpit** mit der Umgebung und der Adresse, dann der Browser (oder die Bezeichnung einer manuellen Kopplung), wann sie gekoppelt wurde und wann der Kalender zuletzt gelesen hat. Klicken Sie neben dem Kalender auf **Widerrufen**. Der Kalender kann danach nichts mehr lesen; um wieder zu lesen, muss er neu gekoppelt werden.
+
+![Der Reiter Koppeln mit einem gekoppelten Kalender: time cockpit mit web.timecockpit.com, der Browser Edge, wann gekoppelt und zuletzt gelesen, und Widerrufen](images/pairing-paired.png "Ein gekoppelter Kalender in sidekick")
 
 Um allen Kalendern das Lesen zu verbieten, deaktivieren Sie im Reiter **Koppeln** unter **Gekoppelte Kalender** die Option **Gekoppelte Kalender dürfen lesen**. Solange sie deaktiviert ist, liest kein Kalender; die Kopplungen bleiben erhalten.
 

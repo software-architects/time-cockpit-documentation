@@ -45,6 +45,12 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | calendar-sidekick-day | `sidekick/images/calendar-detail-lanes.png` | none |
 | calendar-sidekick-proposal | `sidekick/images/calendar-proposal.png` | none |
 | calendar-sidekick-pane | `sidekick/images/calendar-signals-pane.png` | none (page shows it at `width="320"`) |
+| calendar-sidekick-pairing | `sidekick/images/pairing-calendar-pane.png` | white area below the pane cut off, 8 px of the splitter on the left removed; taken on web-rc (`SHOT_BASE_URL`) until Prod has the one-click pairing of 2026.12 (page shows it at `width="316"`) |
+| calendar-sidekick-settings | `sidekick/images/pairing-calendar-settings.png` | none; taken on web-rc like calendar-sidekick-pairing (page shows it at `width="600"`) |
+| sidekick demo shot pairing-prompt | `sidekick/images/pairing-question-window.png` | none (sidekick run `--demo-shots --demo-preset website`, output `web/Tools/SignalTracker/docs/demo-handbook/out/website`; page shows it at `width="417"`; captured hidden, never shown on screen) |
+| sidekick demo shot pairing | `sidekick/images/pairing-tab.png` | scaled from 3200x2000 to 1600x1000 |
+| sidekick demo shot pairing-steps | `sidekick/images/pairing-manual.png` | scaled to 1600x1000; shows the free port of the run instead of 41337 |
+| sidekick demo shot pairing-paired | `sidekick/images/pairing-paired.png` | scaled to 1600x1000 |
 | calendar-main-menu | `timesheet-calendar/images/wc-menu.png`, `data-model-customization/images/wc-menu.png`, `data-exchange/images/wc-import-definitions-link.png` | none |
 | time-report-menu | `employee-time-tracking/images/time-report-menu.png` | none |
 | menu-search | `ui/images/menu-search-invoices.png` | none |
@@ -228,7 +234,7 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 | B | Annotated calendar overview | calendar-week with labels for app bar, date selection, toolbar, user, working time, formatting profile and templates (the old picture had them). Overlay the labels after the run. | `timesheet-calendar/images/wc-calendar-overview.png` |
 | B | Architecture schema | New drawing: web client, sidekick, MCP server, Azure. The current one shows "Windows Azure" and a client PC. | `getting-started/images/system-architecture.png` |
 | B | Customization picture for the start page | Web client menu Customization or a model schema instead of the Cockpit.Admin window. | `getting-started/images/data-model.png` |
-| B | sidekick pairing and settings | Pictures of the sidekick window from its own screenshot run (`web/Tools/SignalTracker`, demoShots). | new for `sidekick/installation-and-pairing.md`, `sidekick/privacy-and-data.md` |
+| B (pairing done) | sidekick pairing and settings | Pairing pictures taken on 2026-12-01 (section 1). Still open: `calendar-sidekick-pairing-wait` (the calendar waiting for **Allow**) names the host it runs on, so retake it on Prod once 2026.12 is there and add it to step 6 of "Pair in One Click"; pictures of the sidekick settings for `privacy-and-data.md`. | `sidekick/installation-and-pairing.md`, `sidekick/privacy-and-data.md` |
 | C | Login, password reset, PAT | Check whether the login portal has a new design; if so, retake. | `getting-started/howtos/images/reset-password-1..3.png`, `web-api/images/create-pat-1.jpg` |
 | C (done) | Account management | Taken in the Playwright run on Prod (account-information, -users, -billing) on 2026-11-30. The customer numbers in the pictures are the real ones of the demo tenants. The user list behind **Manage users** is not taken: it shows the real login addresses of the screenshot users. | `account-management/images/account-overview.png`, `manage-users.png`, `billing-info.png` |
 | C | AI dashboard example | A dashboard an AI assistant built from time cockpit data. | new for `ai-assistants/dashboards.md` |

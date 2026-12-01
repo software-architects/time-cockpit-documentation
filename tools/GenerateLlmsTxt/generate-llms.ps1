@@ -227,6 +227,14 @@ function Convert-PageBody([string]$href, [string[]]$lines) {
         $resolved = [System.Uri]::new($pageDirUri, $target).AbsoluteUri
         return "]($resolved$anchor$title)"
     })
+    # HTML images (pictures with a width attribute) the same way: <img src="images/x.png" ...>.
+    $body = [regex]::Replace($body, '(?<pre><img\s[^>]*?\bsrc=")(?<target>[^"]+)(?<post>")', {
+        param($m)
+        $target = $m.Groups['target'].Value
+        if ($target -match '^(https?:|data:|~|/)') { return $m.Value }
+        $resolved = [System.Uri]::new($pageDirUri, $target).AbsoluteUri
+        return "$($m.Groups['pre'].Value)$resolved$($m.Groups['post'].Value)"
+    })
     return $body.Trim()
 }
 

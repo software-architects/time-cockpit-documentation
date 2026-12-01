@@ -442,7 +442,9 @@ export default {
     // than measured, so a picture is framed or not on every device and at every window size.
     const minFrameHeight = 80;
     const frameRefWidth = 800;
-    // whole Windows windows with title bar and border (classic client, setup wizard, Excel, MCPJam); path below doc/
+    // whole Windows windows with title bar and border (classic client, setup wizard, Excel, MCPJam, the sidekick
+    // pairing question); path below doc/. A German screenshot of its own lives below de/doc/: for the sidekick
+    // folder, which keeps its name in German, that path counts as well.
     const ownFrameImages = [
       'data-exchange/images/quick-export.png', 'data-exchange/images/customer-excel.png',
       'data-model-customization/images/edit-entity.png', 'data-model-customization/images/edit-project.png',
@@ -462,7 +464,8 @@ export default {
       'mcp/images/mcpjam-oauth-setup.png', 'mcp/images/mcpjam-headers-setup.png',
       'signal-tracker/images/general-options.png', 'signal-tracker/images/signal-processing-options.png',
       'signal-tracker/images/signal-tracker-config.png', 'signal-tracker/images/delete-signals.png',
-    ].map((p) => '/doc/' + p);
+      'sidekick/images/pairing-question-window.png',
+    ].flatMap((p) => ['/doc/' + p, ...(p.startsWith('sidekick/') ? ['/de/doc/' + p] : [])]);
     const paperImages = [
       '/employee-time-tracking/images/time-report.png',
       '/arbeitszeiterfassung/images/time-report.png',

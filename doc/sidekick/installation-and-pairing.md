@@ -77,6 +77,10 @@ The calendar may read the signals only with a token that sidekick created for th
 
 ### Pair in One Click
 
+As long as the calendar is not paired, its right pane shows the two steps **Install sidekick** and **Pair the calendar** of step 4:
+
+<img src="images/pairing-calendar-pane.png" alt="The right pane of a calendar that is not paired yet: Install sidekick and Pair the calendar" title="The right pane before pairing" width="316" />
+
 1. Start sidekick on the computer on which you use time cockpit in the browser.
 2. Open the Time Sheet Calendar in the time cockpit web client at `https://web.timecockpit.com`, in a browser on the same computer.
 3. In a browser in which the calendar has no settings stored yet, sidekick is the signal source of the calendar already. Otherwise open the gear **Settings**, choose **time cockpit sidekick** under **Signals** and click **Set up in the pane**: the calendar saves the settings, closes the dialog and goes to the right pane.
@@ -92,6 +96,8 @@ The calendar shows signals from only one source at a time. If you pair sidekick,
 ### The Question in sidekick
 
 sidekick shows the question in a small window in front of the other windows, at the bottom right of the screen with the mouse pointer, also when sidekick runs only as an icon in the notification area or in the menu bar. The same question appears as a card at the top of the tab **Pairing**.
+
+<img src="images/pairing-question-window.png" alt="The question in sidekick: time cockpit wants to pair, with the address, the browser, the countdown, Allow and Decline" title="The question in sidekick" width="417" />
 
 - **time cockpit wants to pair**, with the environment for an address other than `https://web.timecockpit.com`, for example **Preview**.
 - What the calendar can do with the pairing, and that you can revoke it at any time under **Pairing**.
@@ -122,6 +128,8 @@ What the calendar says when the pairing does not complete at once:
 
 As long as no calendar is paired, the tab **Pairing** in sidekick shows the card **I use time cockpit**. Its button **Open time cockpit** opens the Time Sheet Calendar at `https://web.timecockpit.com` in your browser. The calendar then asks sidekick on its own, and a notification in the calendar shows how far the pairing is. Confirm the question in sidekick with **Allow**. If this browser is paired already, the calendar starts no new pairing and says **This browser is already paired with sidekick. If no signals appear, pair again in the right pane.**
 
+![The tab Pairing in sidekick before a calendar is paired, with the card I use time cockpit and Open time cockpit](images/pairing-tab.png "The tab Pairing before pairing")
+
 This also holds if your time cockpit runs in Preview or in the RC. If you use time cockpit at another address, for example at `https://web-dev.timecockpit.com`, open that address as usual and click **Pair with sidekick** in the calendar instead.
 
 To pair another browser later, open the calendar in that browser and click **Pair with sidekick** in the right pane.
@@ -147,6 +155,8 @@ Use the manual pairing if your time cockpit is older than 2026.12 or your versio
 4. Click **Create token**. A token is valid only for this address. It does not expire; it stays valid until you revoke the calendar. sidekick shows it only once, for ten minutes at most.
 5. Copy **Address of sidekick** (usually `http://127.0.0.1:41337`) and **Token** with the **Copy** buttons. After ten minutes at the latest the token disappears from the window and cannot be shown again, so enter it in the calendar right away.
 
+![The tab Pairing with Pair manually with address and token unfolded: Where does it run?, Create token and Address of sidekick](images/pairing-manual.png "Pair manually in sidekick")
+
 sidekick stores only a hash of the token, never the token itself. If you lose the token, create a new one.
 
 #### In the Calendar: Enter Address and Token
@@ -169,6 +179,8 @@ Under **Signals** in the calendar settings you choose the signal source: **None*
 - **Paired with sidekick**: with a status after it when sidekick does not answer, and **Remove pairing**. Removing the pairing deletes the token in this browser at once; the calendar then says that the pairing is removed in this browser only. To revoke the pairing altogether, use the tab **Pairing** in sidekick (see [Revoke a Paired Calendar](#revoke-a-paired-calendar)).
 - **Pairing no longer valid**: sidekick no longer accepts this browser. **Go to pairing** leads to the right pane, where you pair again; **Remove pairing** deletes the token in this browser.
 - While a pairing runs in the right pane, the settings show what it waits for.
+
+<img src="images/pairing-calendar-settings.png" alt="The calendar settings: time cockpit sidekick chosen under Signals, Not paired yet and Set up in the pane" title="sidekick in the calendar settings" width="600" />
 
 **Pair manually with address and token** stays folded below; see [Pair Manually With Address and Token](#pair-manually-with-address-and-token).
 
@@ -226,6 +238,8 @@ While recording is paused, sidekick still records whether the computer was on an
 ## Revoke a Paired Calendar
 
 In sidekick, open the tab **Pairing**. Under **Paired calendars**, each pairing has a row: **time cockpit** with the environment and the address, then the browser (or the label of a manual pairing), when it was paired and when it last read. Click **Revoke** next to the calendar. The calendar can then no longer read anything; to read again, it has to be paired again.
+
+![The tab Pairing with a paired calendar: time cockpit with web.timecockpit.com, the browser Edge, when it was paired and last read, and Revoke](images/pairing-paired.png "A paired calendar in sidekick")
 
 To stop every calendar from reading, clear **Paired calendars may read** under **Paired calendars** in the tab **Pairing**. While it is cleared, no calendar reads; the pairings stay.
 
