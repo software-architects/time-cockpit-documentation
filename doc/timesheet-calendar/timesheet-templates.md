@@ -45,4 +45,4 @@ When you drag a time sheet template onto a signal bar, it will automatically sna
 When you drag a template onto an Outlook appointment, you have precise control over the result:
 
   - Placing the template over the **left side** of the Outlook appointment retains the description and duration from the template.
-  - If you position the template over the **right side** of the appointment, it will inherit the description, location, and duration of the underlying Outlook appointment.
+  - If you position the template over the **right side** of the appointment, it takes the description, begin and end of the underlying Outlook appointment; project, task and the other values come from the template.

@@ -15,12 +15,12 @@ Wenn Sie time cockpit mit Ihrem Office 365-Konto verbinden, erhalten Sie ein umf
 
 ![Office 365 aktivieren](images/wc-enable-office365.png "Office 365 aktivieren")
 
-* Klicken Sie in der Symbolleiste von time cockpit auf **Sign In** und geben Sie Ihre Office 365-Anmeldedaten ein.
+* Klicken Sie in der Symbolleiste von time cockpit auf **Sign In** und wählen Sie im Anmeldefenster von Microsoft Ihr Office 365-Konto.
 
 ![Bei Office 365 anmelden](images/wc-office365-login.png "Bei Office 365 anmelden")
 
 > [!NOTE]
-> Die Anmeldung kann sich im Hintergrund öffnen. Prüfen Sie Ihre Fenster daher mit Alt + Tab, wenn Sie die Office 365-Anmeldung nicht sofort sehen.
+> Die Anmeldung öffnet sich als eigenes Fenster. Sehen Sie es nicht, liegt es vielleicht hinter dem Browserfenster: Prüfen Sie Ihre Fenster (Alt+Tab unter Windows, Cmd+Tab auf dem Mac). Hat Ihr Browser das Fenster blockiert, erlauben Sie Pop-ups für die Adresse, unter der Sie time cockpit öffnen (meist web.timecockpit.com), und klicken Sie erneut auf **Sign In**.
 
 * Nach der Anmeldung lädt time cockpit die Outlook-Termine und gesendeten E-Mails der angezeigten Tage. **Aktualisieren** in der Symbolleiste lädt sie erneut.
 

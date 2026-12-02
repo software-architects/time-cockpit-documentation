@@ -65,21 +65,20 @@ Mit welchem Outlook Sie sie verwalten (Outlook im Web, die Desktop-App oder die 
 ### Schritt 2: Bei Office 365 anmelden
 
 1. Klicken Sie in der Symbolleiste des Zeiterfassungskalenders auf **Sign In** (Tooltip **Office 365 Sign In**)
-2. **Das Office-365-Anmeldefenster öffnet sich** (eventuell im Hintergrund – mit Alt+Tab finden Sie es)
-3. Geben Sie Ihre **Office-365-E-Mail-Adresse** ein
-4. Geben Sie Ihr **Office-365-Passwort** ein
-5. Bestätigen Sie die **Berechtigungsanfrage**:
+2. **Das Anmeldefenster von Microsoft öffnet sich** (sehen Sie es nicht, siehe Hinweis unten)
+3. Wählen Sie Ihr **Office-365-Konto**; steht es nicht in der Liste, melden Sie sich mit E-Mail-Adresse und Passwort an
+4. Bestätigen Sie die **Berechtigungsanfrage**:
    - time cockpit fordert Lesezugriff an auf:
      - Ihren Kalender
      - Ihre gesendeten E-Mails
    - Klicken Sie auf **Akzeptieren** bzw. **Zulassen**. Wenn Ihre Organisation Benutzern nicht erlaubt, Apps zuzustimmen, muss zuerst eine Administratorin oder ein Administrator von Microsoft 365 die Zustimmung erteilen.
-6. Nach erfolgreicher Anmeldung schließt sich das Anmeldefenster automatisch
-7. Die Symbolleiste zeigt jetzt statt **Sign In** das Menü **Outlook**. Es listet Ihre Office-365-Konten, meldet ein Konto ab (**Office 365 Sign Out**) und fügt ein weiteres hinzu (**Account hinzufügen**).
+5. Nach erfolgreicher Anmeldung schließt sich das Anmeldefenster automatisch
+6. Die Symbolleiste zeigt jetzt statt **Sign In** das Menü **Outlook**. Es listet Ihre Office-365-Konten, meldet ein Konto ab (**Office 365 Sign Out**) und fügt ein weiteres hinzu (**Account hinzufügen**).
 
 ![Office-365-Anmeldung](images/wc-office365-login.png "Office-365-Anmeldeaufforderung")
 
 > [!NOTE]
-> Die OAuth-Anmeldung kann sich in einem Tab oder Fenster im Hintergrund öffnen. Wenn Sie die Anmeldeaufforderung nicht sofort sehen, prüfen Sie Ihre geöffneten Fenster (Alt+Tab unter Windows, Cmd+Tab auf dem Mac).
+> Die Anmeldung öffnet sich als eigenes Fenster. Sehen Sie es nicht, liegt es vielleicht hinter dem Browserfenster: Prüfen Sie Ihre Fenster (Alt+Tab unter Windows, Cmd+Tab auf dem Mac). Hat Ihr Browser das Fenster blockiert, erlauben Sie Pop-ups für die Adresse, unter der Sie time cockpit öffnen (meist web.timecockpit.com), und klicken Sie erneut auf **Sign In**.
 
 ### Schritt 3: Termine und E-Mails erscheinen
 
@@ -190,7 +189,7 @@ Um die erteilten Berechtigungen zurückzuziehen, entfernen Sie time cockpit aus 
 
 **Lösungen:**
 1. **Fenster im Hintergrund prüfen**: Drücken Sie Alt+Tab (Windows) oder Cmd+Tab (Mac), um das Pop-up zu finden
-2. **Pop-up-Blocker des Browsers prüfen**: Erlauben Sie Pop-ups für [web.timecockpit.com](https://web.timecockpit.com)
+2. **Pop-up-Blocker des Browsers prüfen**: Erlauben Sie Pop-ups für die Adresse, unter der Sie time cockpit öffnen (meist [web.timecockpit.com](https://web.timecockpit.com))
 3. **Anderen Browser verwenden**: Manche Browser blockieren OAuth-Pop-ups
 4. **Browser-Cache leeren**: Leeren Sie Cache und Cookies und versuchen Sie es erneut
 

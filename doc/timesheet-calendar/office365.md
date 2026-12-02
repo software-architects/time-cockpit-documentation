@@ -64,21 +64,20 @@ It does not matter which Outlook you use to manage them (Outlook on the web, the
 ### Step 2: Sign In to Office 365
 
 1. In the toolbar of the time sheet calendar, click **Sign In** (tooltip **Office 365 Sign In**)
-2. **Office 365 login window opens** (may open in background - use Alt+Tab to find it)
-3. Enter your **Office 365 email address**
-4. Enter your **Office 365 password**
-5. Approve the **permission request**:
+2. **The Microsoft sign-in window opens** (if you do not see it, see the note below)
+3. Choose your **Office 365 account**; if it is not listed, sign in with its email address and password
+4. Approve the **permission request**:
    - Time cockpit requests read access to:
      - Your calendar
      - Your sent emails
    - Click **Accept** or **Allow**. If your organization does not let users consent to apps, a Microsoft 365 administrator has to grant the consent first.
-6. Login window closes automatically upon success
-7. The toolbar now shows the menu **Outlook** instead of **Sign In**. It lists your Office 365 accounts, signs an account out (**Office 365 Sign Out**) and adds another one (**Add Account**).
+5. Login window closes automatically upon success
+6. The toolbar now shows the menu **Outlook** instead of **Sign In**. It lists your Office 365 accounts, signs an account out (**Office 365 Sign Out**) and adds another one (**Add Account**).
 
 ![Office 365 Login](images/wc-office365-login.png "Office 365 Login Prompt")
 
 > [!NOTE]
-> The OAuth login may open in a background tab or window. If you don't see the login prompt immediately, check your open windows (Alt+Tab on Windows, Cmd+Tab on Mac).
+> The sign-in opens in a window of its own. If you do not see it, it may be behind your browser window: check your open windows (Alt+Tab on Windows, Cmd+Tab on Mac). If your browser blocked the window, allow pop-ups for the address you open time cockpit with (usually web.timecockpit.com) and click **Sign In** again.
 
 ### Step 3: Appointments and Emails Appear
 
@@ -189,7 +188,7 @@ To withdraw the permissions you granted, remove time cockpit from the apps that 
 
 **Solutions:**
 1. **Check background windows**: Press Alt+Tab (Windows) or Cmd+Tab (Mac) to find popup
-2. **Check browser popup blocker**: Allow popups for [web.timecockpit.com](https://web.timecockpit.com)
+2. **Check browser popup blocker**: Allow pop-ups for the address you open time cockpit with (usually [web.timecockpit.com](https://web.timecockpit.com))
 3. **Try different browser**: Some browsers block OAuth popups
 4. **Clear browser cache**: Clear cache and cookies, try again
 

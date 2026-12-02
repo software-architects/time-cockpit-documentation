@@ -4130,7 +4130,7 @@ When you drag a time sheet template onto a signal bar, it will automatically sna
 When you drag a template onto an Outlook appointment, you have precise control over the result:
 
   - Placing the template over the **left side** of the Outlook appointment retains the description and duration from the template.
-  - If you position the template over the **right side** of the appointment, it will inherit the description, location, and duration of the underlying Outlook appointment.
+  - If you position the template over the **right side** of the appointment, it takes the description, begin and end of the underlying Outlook appointment; project, task and the other values come from the template.
 
 ---
 
@@ -7269,12 +7269,12 @@ By connecting time cockpit with your Office 365 account, you can gain a more hol
 
 ![Enable Office 365](https://docs.timecockpit.com/doc/timesheet-calendar/images/wc-enable-office365.png "Enable Office 365")
 
-* Click **Sign In** in the time cockpit toolbar and enter your Office 365 credentials
+* Click **Sign In** in the time cockpit toolbar and choose your Office 365 account in the Microsoft sign-in window.
 
 ![Log In Office 365](https://docs.timecockpit.com/doc/timesheet-calendar/images/wc-office365-login.png "Log In Office 365")
 
 > [!NOTE]
-> The login might open in the background. So check your windows with Alt + Tab if you are not immediately seeing the Office 365 prompt
+> The sign-in opens in a window of its own. If you do not see it, it may be behind your browser window: check your open windows (Alt+Tab on Windows, Cmd+Tab on Mac). If your browser blocked the window, allow pop-ups for the address you open time cockpit with (usually web.timecockpit.com) and click **Sign In** again.
 
 * After the sign-in, time cockpit loads the Outlook appointments and sent emails of the days shown. **Refresh** in the toolbar loads them again.
 
@@ -8386,6 +8386,14 @@ The field **Search sessions** at the top right filters all sessions of the tab, 
 - sidekick searches the title, the project with the name of the remote machine, the folder, the topic, the agent (**Claude** or **Codex**), the question, the agent's last message, the start of its result, and the step a waiting turn is on. The hits are highlighted.
 - While you search, the line above the days says how many sessions match, for example **3 of 42 sessions match the search.**, and the groups under **Done** are open.
 - **Ctrl+F** (**⌘F** on macOS) jumps to the field. **Esc** clears it, a second **Esc** leaves it. sidekick does not keep the search when it restarts.
+
+## When the Tab Is Updated
+
+While the tab is open and the sidekick window is visible, sidekick reads the sessions on this computer again every 3 seconds, and the sessions of a remote machine at most every 15 seconds. While the window is hidden or another tab is open, sidekick reads nothing and catches up as soon as you come back.
+
+- At the top right, next to the search, the time of the last read is shown, for example **Updated 14:32:05**. Its tooltip lists the time for this computer and for each remote machine (for Claude Code and Codex separately when they differ), or why a machine is not read: **paused**, **not reachable** or **folder missing**, with the time of the sessions it still shows.
+- If reading fails, the time is shown as **As of 14:32:05**, and a message above the list says why.
+- The button with the circular arrow next to it, **Refresh now**, reads all sessions at once, those of the remote machines included, without waiting for the next interval. While sidekick reads, the arrow turns, or only fades if your system is set to reduce motion. A remote machine that takes longer than 10 seconds shows its sessions with the next update.
 
 ## Marking Sessions as Done
 
@@ -19182,6 +19190,8 @@ Source: https://docs.timecockpit.com/doc/release-notes/2026-12.md
 - **Remote Machines on the sidekick Agents Tab:** The tab **Agents** of time cockpit sidekick now also shows the Claude Code and Codex sessions of the remote machines sidekick reads over SSH, next to the sessions on your computer. The card names the machine after the project. While recording is paused, sidekick does not connect to the machine for the tab; a machine that cannot be reached keeps its sessions greyed with their last known state. See [The Agents Tab of sidekick](https://docs.timecockpit.com/doc/sidekick/agents-tab.md#which-sessions-appear).
 
 - **Search and a Compact View on the sidekick Agents Tab:** The field **Search sessions** at the top right of the tab **Agents** of time cockpit sidekick filters all sessions by title, project, folder, topic, agent, question and answer. Words in quotes must stand next to each other, other words may occur in any order; **Ctrl+F** (**⌘F** on macOS) jumps to the field. The switch **Cards | Compact** shows each session as a small tile, so about three times as many fit on the screen. On cards and tiles, the check and the cross now sit at the top right, and a click on the start of an answer opens the details like a click on the title. [Learn more](https://docs.timecockpit.com/doc/sidekick/agents-tab.md#search-sessions)
+
+- **Time of the Last Update and Refresh on the sidekick Agents Tab:** The tab **Agents** of time cockpit sidekick shows at the top right when it last read the sessions, for example **Updated 14:32:05**; its tooltip lists the time for each remote machine. The button **Refresh now** next to it reads all sessions at once, those of the remote machines included. [Learn more](https://docs.timecockpit.com/doc/sidekick/agents-tab.md#when-the-tab-is-updated)
 
 - **Local MCP Server Survives OnCockpit Admin Updates:** OnCockpit Admin now sets the user environment variable `OnCockpitAdminBinary` to the current version of `OnCockpit.Admin.exe` when it is installed and every time it updates itself, and removes it on uninstall. Use the variable in the configuration of your MCP client instead of a fixed path, and restart the client after an update. The launcher in `%LOCALAPPDATA%\OnCockpitAdmin\` is not suitable for MCP clients because it ends right after starting the current version. See [OnCockpit Admin: Local MCP Server](https://docs.timecockpit.com/doc/mcp/oncockpit-admin-local.md).
 

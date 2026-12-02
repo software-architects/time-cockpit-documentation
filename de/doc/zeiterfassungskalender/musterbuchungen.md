@@ -46,4 +46,4 @@ Wenn Sie eine Musterbuchung auf einen Signalbalken ziehen, übernimmt sie automa
 Wenn Sie eine Musterbuchung auf einen Outlook-Termin ziehen, bestimmen Sie genau, was dabei herauskommt:
 
   - Legen Sie die Musterbuchung auf der **linken Seite** des Outlook-Termins ab, bleiben Beschreibung und Dauer aus der Musterbuchung erhalten.
-  - Legen Sie die Musterbuchung auf der **rechten Seite** des Termins ab, übernimmt sie Beschreibung, Ort und Dauer des darunterliegenden Outlook-Termins.
+  - Legen Sie die Musterbuchung auf der **rechten Seite** des Termins ab, übernimmt sie Beschreibung, Beginn und Ende des darunterliegenden Outlook-Termins; Projekt, Tätigkeit und die übrigen Angaben kommen aus der Musterbuchung.

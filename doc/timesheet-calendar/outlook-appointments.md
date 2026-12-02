@@ -14,12 +14,12 @@ By connecting time cockpit with your Office 365 account, you can gain a more hol
 
 ![Enable Office 365](images/wc-enable-office365.png "Enable Office 365")
 
-* Click **Sign In** in the time cockpit toolbar and enter your Office 365 credentials
+* Click **Sign In** in the time cockpit toolbar and choose your Office 365 account in the Microsoft sign-in window.
 
 ![Log In Office 365](images/wc-office365-login.png "Log In Office 365")
 
 > [!NOTE]
-> The login might open in the background. So check your windows with Alt + Tab if you are not immediately seeing the Office 365 prompt
+> The sign-in opens in a window of its own. If you do not see it, it may be behind your browser window: check your open windows (Alt+Tab on Windows, Cmd+Tab on Mac). If your browser blocked the window, allow pop-ups for the address you open time cockpit with (usually web.timecockpit.com) and click **Sign In** again.
 
 * After the sign-in, time cockpit loads the Outlook appointments and sent emails of the days shown. **Refresh** in the toolbar loads them again.
 
