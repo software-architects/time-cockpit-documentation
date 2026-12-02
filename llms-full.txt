@@ -18815,6 +18815,20 @@ The public package **software-architects/timecockpit-agents** on GitHub ([github
 | `timecockpit-lists-and-actions` | Discover and execute named lists; model actions are not available over MCP and are run in the time cockpit UI |
 | Agents (`agents/*.agent.md`) | time cockpit Time Assistant, Reporting Analyst, Tenant Admin — **not** deployed by `apm install`; use the Claude Code plugin / ChatGPT plugin or copy manually |
 
+## Skills Delivered by the MCP Server
+
+The time cockpit MCP server, remote and local, also delivers the skills of this package itself, through the MCP skills extension. A client that supports the extension needs no installation: the skills arrive with the connection, always in the version that matches the server, and the assistant loads one only when a task needs it.
+
+| Client | What happens |
+|--------|--------------|
+| Claude Code v2.1.331 or later (terminal, Code tab of the desktop app) | The skills appear as `<server name>:<skill>`, for example `/timecockpit:timecockpit-tcql`, and Claude loads them on its own when a task matches. Depending on the permission mode, Claude asks before it loads a skill for the first time and again after the skill changed. On Team and Enterprise plans an administrator may have to enable skills from MCP servers first. |
+| Clients with MCP resources but without the skills extension | The same files are available as resources, `skill://<skill>/SKILL.md`; the server instructions name every skill. Ask the assistant to read the resource, or install the package as described below. |
+| All other clients | Install the package as described below. |
+
+The server delivers the skills only, as Markdown text without scripts. The agent definitions and the MCP server declaration still come from the package. Installing the package in addition does no harm; the assistant then sees a skill twice, once per source.
+
+## Installing the Package
+
 Skills are installed per project (repository) and end up in the client folders (`.claude/skills/`, `.agents/skills/`), so all clients see the same instructions. The recommended tool is **Microsoft APM** (Agent Package Manager), which fetches the skills from GitHub, deploys them to the right folders, versions them (`apm.lock.yaml`) and updates them. Alternatively copy `skills/` and `agents/` manually.
 
 ## Install APM
@@ -19121,7 +19135,8 @@ The server publishes the connected tenant's model as MCP resources. Clients with
 
 | URI | Content |
 |-----|---------|
-| `timecockpit://ServerInstructions.md` | How the assistant should work with time cockpit: tool precedence, TCQL reference. Read first. |
+| `timecockpit://ServerInstructions.md` | The server instructions the assistant also receives when it connects: the skills the server delivers, the rules for confirmation and row limits, and the local-only tools and resources. |
+| `skill://{skill}/SKILL.md` | The [companion skills](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server), delivered by the server itself. Their reference files are under `skill://{skill}/references/`. The remote server delivers the same skills. |
 | `timecockpit://datamodel` | Compact index of the live data model: entities with properties and relations, lists with columns, actions with permissions, trigger and validation summaries. Source code is left out to keep it small. |
 | `timecockpit://datamodel/lists/{listName}` | Full details of one list including its TCQL query or script source, columns and edit settings. |
 | `timecockpit://datamodel/actions/{actionName}` | Full details of one action including its IronPython source. Read-only model metadata: the action cannot be run through MCP. |
@@ -19249,6 +19264,8 @@ Source: https://docs.timecockpit.com/doc/release-notes/2026-12.md
 - **New Report Layout, Print View Shows Its Progress, Excel Export With Formatting:** The print view and the PDF, Excel and Word reports of a list have a calmer layout: the color of the report is only used for the line below the column headers, group rows show the caption of the grouped column and the number of entries, the total row is labeled with the number of entries, yes/no columns show a check mark for yes, an X for no and a dash for an empty value (a yes/no filter shows a check mark or an X), and every page shows the creation date and **Page n of N**. While the print view of a list is being created, the report area shows **Creating the report …**; the rest of the list stays usable, and **Cancel** or **Views** > **List view** return to the list. A PDF, Excel or Word download from the **Export** menu no longer blocks the list: a hint at the bottom right shows which report is being created (or how many), several downloads can run at once, a report that took a while announces when it is ready, and if a report cannot be created, a notification says why. The notification that the report generation has started is gone. **Excel (data)** in the **Export** menu, formerly **Excel Export**, now creates a workbook with a marked, frozen header row with filter buttons, columns as wide as their content, **Yes** and **No** in yes/no columns, and a printout that repeats the header row on every page. **CSV Export** is now called **CSV (data)**. See [Print View and Export in the Web App](https://docs.timecockpit.com/doc/reporting/standard-print-view.md#print-view-and-export-in-the-web-app).
 
 - **Local MCP Server Survives OnCockpit Admin Updates:** OnCockpit Admin now sets the user environment variable `OnCockpitAdminBinary` to the current version of `OnCockpit.Admin.exe` when it is installed and every time it updates itself, and removes it on uninstall. Use the variable in the configuration of your MCP client instead of a fixed path, and restart the client after an update. The launcher in `%LOCALAPPDATA%\OnCockpitAdmin\` is not suitable for MCP clients because it ends right after starting the current version. See [OnCockpit Admin: Local MCP Server](https://docs.timecockpit.com/doc/mcp/oncockpit-admin-local.md).
+
+- **MCP Server Delivers Its Skills:** The time cockpit MCP server, remote and local, now delivers the companion skills itself through the MCP skills extension. In Claude Code v2.1.331 or later they appear as `<server name>:<skill>` without installing the timecockpit-agents package, and they always match the version of the server; other clients can read them as resources under `skill://`. The server also sends short instructions to every client when it connects and supports the MCP protocol revision 2026-07-28. [Learn more](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server)
 
 - **Scripts Know Their Own Path:** A script run from a file gets the full path of that file in the Python variable `__file__`: a saved script without unsaved changes in the script editor, a script that ExecuteScript or OnCockpit Admin runs, and the local MCP tool `execute_script_file`. A script can now read files next to itself without a fixed path. A selection, or a script with unsaved changes, still runs as text with the placeholder `<module>`. See [Scripting](https://docs.timecockpit.com/doc/scripting/overview.md#the-built-in-script-editor).
 

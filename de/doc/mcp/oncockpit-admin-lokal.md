@@ -179,7 +179,8 @@ Der Server veröffentlicht das Modell des verbundenen Mandanten als MCP-Ressourc
 
 | URI | Inhalt |
 |-----|---------|
-| `timecockpit://ServerInstructions.md` | Wie der Assistent mit time cockpit arbeiten soll: Vorrang der Tools, TCQL-Referenz. Zuerst lesen. |
+| `timecockpit://ServerInstructions.md` | Die Anweisungen des Servers, die der Assistent auch beim Verbinden erhält: die Skills, die der Server ausliefert, die Regeln für Bestätigung und Zeilenlimits sowie die nur lokal verfügbaren Tools und Ressourcen. |
+| `skill://{skill}/SKILL.md` | Die [begleitenden Skills](~/doc/mcp/begleitende-skills.md#skills-die-der-mcp-server-ausliefert), vom Server selbst ausgeliefert. Ihre Referenzdateien liegen unter `skill://{skill}/references/`. Der Remote-Server liefert dieselben Skills aus. |
 | `timecockpit://datamodel` | Kompakter Index des Live-Datenmodells: Entitäten mit Eigenschaften und Beziehungen, Listen mit Spalten, Aktionen mit Berechtigungen, Zusammenfassungen von Triggern und Validierungen. Quellcode wird weggelassen, um den Index klein zu halten. |
 | `timecockpit://datamodel/lists/{listName}` | Vollständige Details einer Liste einschließlich TCQL-Abfrage oder Skriptquelle, Spalten und Bearbeitungseinstellungen. |
 | `timecockpit://datamodel/actions/{actionName}` | Vollständige Details einer Aktion einschließlich ihres IronPython-Quellcodes. Nur lesbare Modellmetadaten: Die Aktion kann nicht über MCP ausgeführt werden. |
