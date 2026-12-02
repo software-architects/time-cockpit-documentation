@@ -68,6 +68,14 @@ Das Feld **Sitzungen suchen** rechts oben filtert alle Sessions des Reiters, auc
 - Während Sie suchen, sagt die Zeile über den Tagen, wie viele Sessions passen, zum Beispiel **3 von 42 Sitzungen passen zur Suche.**, und die Gruppen unter **Erledigt** sind aufgeklappt.
 - **Strg+F** (**⌘F** unter macOS) springt in das Feld. **Esc** leert es, ein zweites **Esc** verlässt es. Nach einem Neustart von sidekick ist die Suche leer.
 
+## Wann der Reiter aktualisiert wird
+
+Solange der Reiter offen und das Fenster von sidekick sichtbar ist, liest sidekick die Sessions auf diesem Rechner alle 3 Sekunden neu, die Sessions eines Remote-Rechners höchstens alle 15 Sekunden. Ist das Fenster verborgen oder ein anderer Reiter offen, liest sidekick nichts und holt es nach, sobald Sie zurückkommen.
+
+- Rechts oben, neben der Suche, steht die Zeit des letzten Lesens, zum Beispiel **Aktualisiert 14:32:05**. Ihr Tooltip nennt die Zeit für diesen Rechner und für jeden Remote-Rechner (getrennt für Claude Code und Codex, wenn sie sich unterscheiden), oder warum ein Rechner nicht gelesen wird: **pausiert**, **nicht erreichbar** oder **Ordner fehlt**, mit der Zeit der Sessions, die er noch zeigt.
+- Schlägt das Lesen fehl, steht die Zeit als **Stand 14:32:05** da, und eine Meldung über der Liste sagt, warum.
+- Die Schaltfläche mit dem Kreispfeil daneben, **Jetzt aktualisieren**, liest alle Sessions sofort neu, auch die der Remote-Rechner, ohne auf das nächste Intervall zu warten. Solange sidekick liest, dreht sich der Pfeil, oder er wird nur blasser, wenn Ihr System Bewegungen reduziert. Ein Remote-Rechner, der länger als 10 Sekunden braucht, zeigt seine Sessions mit der nächsten Aktualisierung.
+
 ## Sessions als erledigt markieren
 
 Eine Session bleibt im oberen Bereich, bis Sie sagen, dass Sie mit ihr fertig sind. Ihre Details anzusehen oder sie in Claude oder Codex zu öffnen, ändert daran nichts.

@@ -67,6 +67,14 @@ The field **Search sessions** at the top right filters all sessions of the tab, 
 - While you search, the line above the days says how many sessions match, for example **3 of 42 sessions match the search.**, and the groups under **Done** are open.
 - **Ctrl+F** (**⌘F** on macOS) jumps to the field. **Esc** clears it, a second **Esc** leaves it. sidekick does not keep the search when it restarts.
 
+## When the Tab Is Updated
+
+While the tab is open and the sidekick window is visible, sidekick reads the sessions on this computer again every 3 seconds, and the sessions of a remote machine at most every 15 seconds. While the window is hidden or another tab is open, sidekick reads nothing and catches up as soon as you come back.
+
+- At the top right, next to the search, the time of the last read is shown, for example **Updated 14:32:05**. Its tooltip lists the time for this computer and for each remote machine (for Claude Code and Codex separately when they differ), or why a machine is not read: **paused**, **not reachable** or **folder missing**, with the time of the sessions it still shows.
+- If reading fails, the time is shown as **As of 14:32:05**, and a message above the list says why.
+- The button with the circular arrow next to it, **Refresh now**, reads all sessions at once, those of the remote machines included, without waiting for the next interval. While sidekick reads, the arrow turns, or only fades if your system is set to reduce motion. A remote machine that takes longer than 10 seconds shows its sessions with the next update.
+
 ## Marking Sessions as Done
 
 A session stays in the upper area until you say you are done with it. Opening its details or opening it in Claude or Codex does not change that.
