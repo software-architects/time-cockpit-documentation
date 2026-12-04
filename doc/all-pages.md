@@ -23,6 +23,7 @@ Every page of the time cockpit documentation on one page, in the order of the na
     - [Hourly Rate Management](project-time-tracking/hourly-rates.md)
   - Employee Management
     - [Working Time / Leave](employee-time-tracking/working-time.md)
+    - [Reduced Planned Hours](employee-time-tracking/reduced-planned-hours.md)
     - [Absence Management](employee-time-tracking/absence-time-management.md)
     - [Prorated Vacation](employee-time-tracking/prorated-vacation.md)
     - [Approval Workflows](employee-time-tracking/approval-workflows.md)
@@ -56,6 +57,9 @@ Every page of the time cockpit documentation on one page, in the order of the na
       - [Sick Leave](reference/lists/sick-leave.md)
       - [Compensatory Time](reference/lists/compensatory-time.md)
       - [Weekly Hours of Work](reference/lists/weekly-hours-of-work.md)
+      - [Working Time Categories](reference/lists/working-time-categories.md)
+      - [Deviating Planned Hours](reference/lists/deviating-planned-hours.md)
+      - [Working Time Window Diagnostics](reference/lists/working-time-window-diagnostics.md)
       - [Working Time Limits](reference/lists/working-time-limits.md)
       - [Working Time Weights](reference/lists/working-time-weights.md)
       - [Working Time Violations](reference/lists/working-time-violations.md)
@@ -96,6 +100,7 @@ Every page of the time cockpit documentation on one page, in the order of the na
     - [Invoice Data Fields](project-time-tracking/invoice-data-fields.md)
 - Attendance Time Tracking
   - [Working Time / Leave Management](employee-time-tracking/working-time.md)
+  - [Reduced Planned Hours](employee-time-tracking/reduced-planned-hours.md)
   - [Absence Time Management](employee-time-tracking/absence-time-management.md)
   - [Working Time Regulations](employee-time-tracking/working-time-regulations.md)
   - [Working From Home](employee-time-tracking/work-from-home.md)
@@ -228,6 +233,8 @@ Every page of the time cockpit documentation on one page, in the order of the na
 ## Release Notes
 
 - [Overview](release-notes/overview.md)
+- 2027
+  - [February](release-notes/2027-02.md)
 - 2026
   - [December](release-notes/2026-12.md)
   - [November](release-notes/2026-11.md)

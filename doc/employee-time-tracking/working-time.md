@@ -26,6 +26,8 @@ Since version 1.7 time cockpit supports historical weekly hours of work. That me
 
 Planned hours of work are stored per week day. You can split the weekly working time equally on all working days (e.g. for full-time employees) or you can define different hours for every day (e.g. for an employee that only works on Monday and Tuesday). For control purposes time cockpit will show you the sum of all days. Additionally you can specify the included overtime hours per month (only relevant if you want to calculate overtime).
 
+Optionally, a weekly hours of work record carries a **Working Time Category** and, on the tab **Normal Working Hours**, the normal working hours of each weekday as up to two working time blocks with start and end. Both are needed only if you reduce the planned hours on specific days, see [Reduced Planned Hours on Specific Days](#reduced-planned-hours-on-specific-days). Without them, weekly hours of work behave as before.
+
 > [!WARNING]
 > Please note, that the validity periods **must not overlap**. It is not allowed to specify 38.5 weekly hours of work for 1/1/2013 until 12/31/2013 and 40 weekly hours of work for 12/1/2013 until 12/31/2014. For December 2013 both values would be valid and time cockpit is not able to calculate the correct planned hours of work.
 
@@ -61,6 +63,10 @@ Vacations that are marked as Special Leave do not reduce the remaining leave. Yo
 
 > [!NOTE]
 > Time cockpit has no rules for automatic expiration of vacation entitlements. You have to solve this manually by entering a negative vacation entitlement.
+
+> [!NOTE]
+> On a day with [reduced planned hours](#reduced-planned-hours-on-specific-days), a vacation consumes only the reduced planned hours of that day. A whole-day vacation on a day that is reduced from 8 to 4 planned hours counts as 4 hours.
+
 For querying vacation data you can use two pre-defined lists in time cockpit:
 
 - The list [User -> Vacation](https://web.timecockpit.com/app/lists/entity/APP_Vacation) shows the history of vacation entitlement, vacation usage and remaining leave for one employee.
@@ -78,6 +84,14 @@ Use [User -> Legal Holidays](https://web.timecockpit.com/app/lists/entity/APP_Le
 
 Each user can then be assigned a holiday calendar in **User Details**. Time cockpit uses the assigned calendar when calculating planned hours of work, overtime, and vacation-related values.
 
+A legal holiday always covers the whole day. For days that are only partly free, use reduced planned hours.
+
+## Reduced Planned Hours on Specific Days
+
+On single days the planned hours of work can be lower than the weekly hours of work say, without the day being a legal holiday: the afternoon of 24 and 31 December, working hours during Ramadan, or a general reduction by a percentage. Enter such days in [User -> Deviating Planned Hours](https://web.timecockpit.com/app/lists/APP_PlannedHoursOfWorkDeviationList) for a working time category, either as a time range without planned work or as a percentage. The deviation applies to all employees whose weekly hours of work valid on that date carry the category.
+
+Planned hours, overtime and the vacation consumption of the day follow the reduced value. Without deviations, nothing changes. See [Reduced Planned Hours on Specific Days](~/doc/employee-time-tracking/reduced-planned-hours.md) for the setup and the calculation rules.
+
 ## Planned Hours of Work
 
 Since version 1.7 time cockpit is able to calculate the planned hours of work for an employee for a specific period of time. The following data is used:
@@ -85,6 +99,7 @@ Since version 1.7 time cockpit is able to calculate the planned hours of work fo
 - The [weekly hours of work](#weekly-hours-of-work) for the employee. Time cockpit is able to calculate the employee's planned hours of work inclusive or exclusive the included overtime per month. The list **User -> Target-Actual Hours Comparison** contains both values.
 - [Used vacation and sick leave](#vacation-management) for the employee.
 - All [legal holidays](#legal-holidays) that are captured in time cockpit.
+- The [planned hours of work deviations](#reduced-planned-hours-on-specific-days) of the working time category in the employee's weekly hours of work. A legal holiday or a whole-day absence on the same day takes precedence.
 
 > [!WARNING]
 > Please note that the date of joining and the date of separation are not considered for the calculation. Only the validity period of the Weekly Hours of Work is used.

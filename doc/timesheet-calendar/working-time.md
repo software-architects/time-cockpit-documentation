@@ -15,6 +15,11 @@ The working time display shows the planned hours of work and actual hours of wor
 ## Determining of planned and actual hours of work
 In the chapters [planned hours of work](~/doc/employee-time-tracking/working-time.md#planned-hours-of-work) and [actual hours of work](~/doc/employee-time-tracking/working-time.md#actual-hours-of-work) you find detailed information on how the time, which is shown in the working time display, are determined.
 
+On a day with [reduced planned hours](~/doc/employee-time-tracking/reduced-planned-hours.md), the display shows the reduced planned hours; the values of the week and the month follow. In the web client, the calendar shades the time range of a reduction by time range as non-working time. A reduction by a percentage below 100 % shades nothing. A day that is reduced to 0 planned hours is shown as a non-working day.
+
+> [!WARNING]
+> Review required: How the shading and the non-working day look in the calendar of the web client was not checked in a live tenant. The values of the working time display are verified against the calculation.
+
 > [!NOTE]
 > In this documentation you find a sample script which shows, how you can [integrate holidays automatically for a given year](~/doc/scripting/add-holidays.md). This sample contains all common holidays. You may adapt them to your concrete needs.
 

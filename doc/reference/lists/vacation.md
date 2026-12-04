@@ -46,6 +46,7 @@ This list is typically relevant for:
 - The list combines different row types such as vacation, entitlement, and deduction.
 - Vacation rows reduce the balance, so they are shown with negative week values.
 - Entitlement rows can add or deduct weeks depending on the value of the entitlement record.
+- The weeks consumed by a vacation row are based on the planned hours of the days it covers. On a day with a planned hours of work deviation, a vacation consumes only the reduced planned hours. See [Reduced Planned Hours on Specific Days](~/doc/employee-time-tracking/reduced-planned-hours.md#effect-on-vacation-and-sick-leave).
 
 ## Related Pages
 

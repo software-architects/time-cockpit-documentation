@@ -45,6 +45,7 @@ This list is typically relevant for:
 - This list is period-based. If you need a single-date snapshot, use [Overtime per Effective Date](overtime-per-effective-date.md).
 - The actual-hours value can change depending on whether working-time weights are included.
 - The deviation is not simply actual minus target hours: the lump sum overtime is taken into account and, with the current overtime calculation, so are a negative balance from earlier months, which is refilled first, and overtime corrections within the period. See [Overtime](~/doc/tcql/functions-for-working-time-and-holidays.md#overtime).
+- Target hours take legal holidays, absences and [reduced planned hours on specific days](~/doc/employee-time-tracking/reduced-planned-hours.md) into account.
 - Hidden users are excluded unless the corresponding filter is enabled.
 
 ## Related Pages

@@ -57,7 +57,7 @@ For offboarding:
 
 ### How do I set up different working time models (full-time, part-time)?
 
-In standard time cockpit, weekly hours of work define planned hours per weekday. They do not define exact normal working times such as `08:00-17:00`.
+In standard time cockpit, weekly hours of work define planned hours per weekday. Exact normal working times such as `08:00-12:00` and `13:00-17:00` are optional: you can enter them as working time blocks on the tab **Normal Working Hours**. They are needed only for reduced planned hours on specific days.
 
 Common setups are for example:
 
@@ -80,11 +80,34 @@ Important standard behavior:
 - weekly hours of work are maintained per employee
 - validity periods must not overlap
 - planned hours are used for target/actual comparison, overtime, and remaining-leave calculation
-- exact normal working times are not maintained in this list
+- normal working times are optional and do not change the planned hours; in a record with a working time category, their duration must equal the planned hours of the weekday
 
 **See Also:**
 - [Working Time / Leave Management](employee-time-tracking/working-time.md)
 - [Time Report](employee-time-tracking/time-report.md)
+
+---
+
+### How do I reduce the planned hours on single days such as 24 or 31 December?
+
+Use planned hours of work deviations. They reduce the planned hours of one calendar date for all employees of a working time category, without making the day a legal holiday.
+
+1. Create a category in **User -> Working Time Categories**.
+2. In **User -> Weekly Hours of Work**, select the **Working Time Category** for the employees concerned and enter their working time blocks on the tab **Normal Working Hours**.
+3. In **User -> Deviating Planned Hours**, create one record per date: rule type **Time Range** with **Time From** `12:00` and an empty **Time To** for "free from noon", or rule type **Percentage** with a **Reduction Percentage** such as 50 %.
+
+Important standard behavior:
+
+- a deviation is valid for one date including the year, so recurring days need one record per year
+- overtime follows the reduced planned hours
+- a whole-day vacation or sick leave on a reduced day consumes only the reduced planned hours
+- a day that is reduced to 0 planned hours, for example by a percentage of 100 %, is not a working day
+- a legal holiday on the same day takes precedence
+- without deviations nothing changes
+
+**See Also:**
+- [Reduced Planned Hours on Specific Days](employee-time-tracking/reduced-planned-hours.md)
+- [Deviating Planned Hours](reference/lists/deviating-planned-hours.md)
 
 ---
 

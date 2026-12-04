@@ -61,6 +61,9 @@ Time cockpit's navigation follows three levels:
 | Management -> Import Definitions | APP_DefaultImportDefinitionList | https://web.timecockpit.com/app/lists/APP_DefaultImportDefinitionList |
 | User -> User Details | APP_UserDetail | https://web.timecockpit.com/app/lists/entity/APP_UserDetail |
 | User -> Weekly Hours of Work | APP_WeeklyHoursOfWork | https://web.timecockpit.com/app/lists/entity/APP_WeeklyHoursOfWork |
+| User -> Working Time Categories | APP_WorkingTimeCategoryList | https://web.timecockpit.com/app/lists/APP_WorkingTimeCategoryList |
+| User -> Deviating Planned Hours | APP_PlannedHoursOfWorkDeviationList | https://web.timecockpit.com/app/lists/APP_PlannedHoursOfWorkDeviationList |
+| User -> Working Time Window Diagnostics | APP_WeeklyHoursOfWorkDiagnosticsList | https://web.timecockpit.com/app/lists/APP_WeeklyHoursOfWorkDiagnosticsList |
 | User -> Departments | APP_Department | https://web.timecockpit.com/app/lists/entity/APP_Department |
 | User -> Legal Holiday Calendars | APP_LegalHolidayCalendar | https://web.timecockpit.com/app/lists/entity/APP_LegalHolidayCalendar |
 | User -> Legal Holidays | APP_LegalHoliday | https://web.timecockpit.com/app/lists/entity/APP_LegalHoliday |
@@ -100,6 +103,7 @@ Time cockpit's navigation follows three levels:
 - User -> User Details, Weekly Hours of Work, Departments, Legal Holidays
 - User -> Vacation, Sick Leave, Compensatory Time
 - User -> Working Time Limits, Working Time Weights
+- User -> Working Time Categories, Deviating Planned Hours, Working Time Window Diagnostics
 
 **Typical Tasks:**
 1. Manage [User Details](https://web.timecockpit.com/app/lists/entity/APP_UserDetail)

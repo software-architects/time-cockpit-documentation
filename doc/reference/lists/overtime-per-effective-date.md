@@ -61,6 +61,7 @@ In practice, this means the result depends on the user's working-time setup and 
 - recorded working time
 - absences such as vacation or sick leave
 - legal holidays
+- [reduced planned hours on specific days](~/doc/employee-time-tracking/reduced-planned-hours.md)
 - overtime corrections
 
 Use this list if you want the current balance on one specific date. Use **Target-Actual Hours Comparison** if you want a period-based comparison.

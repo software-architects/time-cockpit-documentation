@@ -24,6 +24,7 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
     - [Stundensätze](~/doc/projektzeiterfassung/stundensaetze.md)
   - Mitarbeiterverwaltung
     - [Arbeitszeit / Urlaub](~/doc/arbeitszeiterfassung/arbeitszeit.md)
+    - [Reduzierte Sollstunden (EN)](https://docs.timecockpit.com/doc/employee-time-tracking/reduced-planned-hours.html)
     - [Abwesenheitsverwaltung](~/doc/arbeitszeiterfassung/abwesenheitsverwaltung.md)
     - [Aliquoter Urlaub](~/doc/arbeitszeiterfassung/aliquoter-urlaub.md)
     - [Genehmigungsworkflows](~/doc/arbeitszeiterfassung/genehmigungsworkflows.md)
@@ -57,6 +58,9 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
       - [Krankenstand](~/doc/referenz/listen/krankenstand.md)
       - [Zeitausgleich](~/doc/referenz/listen/zeitausgleich.md)
       - [Wochenarbeitszeit](~/doc/referenz/listen/wochenarbeitszeit.md)
+      - [Arbeitszeitkategorien (EN)](https://docs.timecockpit.com/doc/reference/lists/working-time-categories.html)
+      - [Abweichende Sollstunden (EN)](https://docs.timecockpit.com/doc/reference/lists/deviating-planned-hours.html)
+      - [Diagnose Arbeitszeitfenster (EN)](https://docs.timecockpit.com/doc/reference/lists/working-time-window-diagnostics.html)
       - [Höchstarbeitszeit](~/doc/referenz/listen/hoechstarbeitszeit.md)
       - [Arbeitszeitgewichtung](~/doc/referenz/listen/arbeitszeitgewichtung.md)
       - [Arbeitszeitverletzungen](~/doc/referenz/listen/arbeitszeitverletzungen.md)
@@ -97,6 +101,7 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
     - [Rechnungsdatenfelder](~/doc/projektzeiterfassung/rechnungsdatenfelder.md)
 - Anwesenheitszeiterfassung
   - [Arbeitszeit- und Urlaubsverwaltung](~/doc/arbeitszeiterfassung/arbeitszeit.md)
+  - [Reduzierte Sollstunden (EN)](https://docs.timecockpit.com/doc/employee-time-tracking/reduced-planned-hours.html)
   - [Abwesenheitsverwaltung](~/doc/arbeitszeiterfassung/abwesenheitsverwaltung.md)
   - [Arbeitszeitregelungen](~/doc/arbeitszeiterfassung/arbeitszeitregelungen.md)
   - [Homeoffice](~/doc/arbeitszeiterfassung/homeoffice.md)
@@ -229,6 +234,8 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
 ## Release Notes
 
 - [Überblick](~/doc/release-notes/ueberblick.md)
+- 2027
+  - [Februar](~/doc/release-notes/2027-02.md)
 - 2026
   - [Dezember](~/doc/release-notes/2026-12.md)
   - [November](~/doc/release-notes/2026-11.md)

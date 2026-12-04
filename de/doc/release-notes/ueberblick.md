@@ -9,6 +9,10 @@ Eine neue Version von time cockpit erscheint ungefähr am 10. jedes Monats in Pr
 
 <!-- Erzeugt von tools/GenerateReleaseNotesIndex/generate-release-notes-index.ps1 aus den Release Notes. Nicht von Hand bearbeiten. -->
 
+## 2027
+
+- [Februar 2027](~/doc/release-notes/2027-02.md): Reduzierte Sollstunden an einzelnen Tagen, Arbeitszeitblöcke in der Wochenarbeitszeit.
+
 ## 2026
 
 - [Dezember 2026](~/doc/release-notes/2026-12.md): Schnellauswahl und dynamische Datumswerte in Datumsfeldern, alle Zeilen einer Gruppe auswählen, sidekick koppeln.

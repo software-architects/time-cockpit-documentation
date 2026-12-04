@@ -49,6 +49,8 @@ Select New With
 
 Use the function `PlannedHoursOfWork` to calculate the planned hours of work for a given user and time span.
 
+The result takes the weekly hours of work, legal holidays, absences and [planned hours of work deviations](~/doc/employee-time-tracking/reduced-planned-hours.md) into account. A deviation reduces the planned hours of its date for users whose weekly hours of work valid on that date carry the working time category of the deviation.
+
 ### Parameters
 
 Parameter | Description
