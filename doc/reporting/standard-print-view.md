@@ -21,8 +21,28 @@ Show Filter | Indicates whether to show the filter header on top of the report.
 Font Family | Determines the font that is used in the whole report. In the Print View only one font can be used.
 Font Size | Determines the font size that is used for the data rows and the header. The font size does not effect the font size of the title.
 Wrap Mode | Auto Fit: Resizes the width of the columns along the widest text found in the first 500 rows.<br/>Wrap: If the text in a column exceeds a certain width the text is wrapped.<br/>Truncate: If the text in a column exceeds a certain width the text is truncated.
-Color | Determines the color that is used for the header row and separators.
+Color | Determines the color of the line below the column headers. All other lines and the group rows are gray.
 Orientation | Automatic: Determines the orientation according to the width of the data contained in the report.<br/>Portrait: Indicates that the report should be rendered in portrait mode.<br/>Landscape: Indicates that the report should be rendered in landscape mode.
 Page Size | A set of predefined report formats.
 
 Each report can be exported to various output formats, PDF, Excel or Word. To do so, you can use the drop down menu in the **Print View** split button, or the corresponding buttons in the report viewer menu.
+
+## Report Layout
+
+The report shows the title and the active filters at the top of the first page, for example **Customer: Contoso · Billable: Yes**. From the second page on, the title is repeated at the top of every page (in a Word file on every page, including the first). The footer of every page shows when the report was created and the page number, for example **Page 2 of 5**.
+
+Group rows show the caption of the grouped column, the group value and the number of entries, for example **Project Website · 142 entries** on the first level and a short count such as **· 25** on lower levels. Each group level has its own gray background, darkest on the first level. The total row at the end is labeled with the number of entries, for example **Total · 1,280 entries**; averages, minimums and maximums are marked **Avg**, **Min** and **Max**. Yes/no columns show **Yes** or **No**, and an empty value stays empty.
+
+A report downloaded as an Excel file has no page header and footer; the title and the filters are rows above the table.
+
+## Print View and Export in the Web App
+
+In the web app, open the print view of a list with **Views** > **Print view** in the toolbar of the list. The print view uses the current sorting, grouping and filter of the list. While time cockpit creates the report, the report area shows **Creating the report …**. The filters and the toolbar stay usable: click **Cancel** or choose **Views** > **List view** to stop and return to the list. If the report cannot be created, a notification says why and the list is shown again. If the request does not reach the report service at all, for example because your sign-in has expired, the report area shows the page that came back instead; **Views** > **List view** shows the list again.
+
+The **Export** menu in the toolbar offers two kinds of files:
+
+Entry | Result
+--- | ---
+**Print view** and saved reports, with the PDF, Excel and Word icons | Downloads the report as a document in the chosen format, with the layout of the print view. A hint at the bottom right of the list shows **Creating the report …** until the download starts; you can keep working, also start further downloads. If the report cannot be created, a notification says why.
+**Excel (data)** | Downloads the rows of the list as an Excel workbook for further work: the first row holds the column headers, is frozen and has filter buttons, the columns are as wide as their content, and yes/no columns show **Yes** or **No**. Printed, every page repeats the header row and shows the list title, the print date and the page number.
+**CSV (data)** | Downloads the rows of the list as a CSV file without formatting.
