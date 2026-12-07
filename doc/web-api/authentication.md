@@ -4,14 +4,17 @@ description: Learn how to authenticate with time cockpit's Web API using PAT (Pe
 ---
 # Authentication
 
-Three forms of authentication are currently supported:
+Authenticate with a personal access token (PAT). [PAT authentication](https://en.wikipedia.org/wiki/Personal_access_token) is the recommended form of authentication and the one to use for every new integration.
 
-- [Token authentication](http://en.wikipedia.org/wiki/Access_token) offers a simple and efficient way to authenticate web requests. A header is used to transfer the access token and identify the bearer.
-- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password is used by tools that do not offer token authentication (e.g. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)) and to initially acquire authentication tokens.
-- [PAT authentication](https://en.wikipedia.org/wiki/Personal_access_token).
+Two older forms of authentication are deprecated. They still work, but will be disabled:
+
+- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) sends username and password with every request.
+- [Token authentication](http://en.wikipedia.org/wiki/Access_token) uses a token that is acquired from the `/token` endpoint with username and password.
 
 > [!WARNING]
-> We strongly discourage to use token or basic authentication. These methods of authentication will be disabled in the foreseeable future. We strongly recommend authenticating using PATs.
+> Do not use basic authentication or the `/token` endpoint any more. Do not build new integrations on them, and move existing integrations, scripts and tools that still send username and password to a PAT.
+
+To move an existing integration, create a PAT as described below and send it in the `Authorization: Bearer` header instead of username and password or the token from `/token`.
 
 ### Acquire PAT
 

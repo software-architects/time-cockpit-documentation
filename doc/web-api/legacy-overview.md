@@ -12,13 +12,13 @@ The address of our web API is `https://api.timecockpit.com`. It is only accessib
 
 ## Authentication
 
-Three forms of authentication are currently supported:
+This page describes the two deprecated forms of authentication:
 
 - [Token authentication](http://en.wikipedia.org/wiki/Access_token) offers a simple and efficient way to authenticate web requests. A header is used to transfer the access token and identify the bearer.
 - [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password is used by tools that do not offer token authentication (e.g. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)) and to initially acquire authentication tokens.
 
 > [!WARNING]
-> We strongly discourage to use token or basic authentication. These methods of authentication will be disabled in the forseeable future. We strongly recommend to autenticate using PATs.
+> Do not use basic authentication or the `/token` endpoint any more. Both are deprecated and will be disabled. Do not build new integrations on them, and move existing integrations to a PAT as described in [authentication](authentication.md).
 
 The following sample shows how to acquire a token via a simple web request and issue an exemplary service request with token authentication:
 

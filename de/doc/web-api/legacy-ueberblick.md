@@ -13,13 +13,13 @@ Die Adresse unserer Web API ist `https://api.timecockpit.com`. Sie ist nur über
 
 ## Authentifizierung
 
-Derzeit werden drei Arten der Authentifizierung unterstützt:
+Diese Seite beschreibt die zwei veralteten Arten der Authentifizierung:
 
 - [Token-Authentifizierung](http://en.wikipedia.org/wiki/Access_token) bietet eine einfache und effiziente Möglichkeit, Webanfragen zu authentifizieren. Ein Header überträgt das Zugriffstoken und identifiziert den Inhaber (Bearer).
 - [Basic-Authentifizierung](http://en.wikipedia.org/wiki/Basic_access_authentication) mit Benutzername und Passwort wird von Werkzeugen verwendet, die keine Token-Authentifizierung anbieten (z. B. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)), sowie zum erstmaligen Abrufen von Authentifizierungstokens.
 
 > [!WARNING]
-> Wir raten dringend von Token- oder Basic-Authentifizierung ab. Diese Authentifizierungsarten werden in absehbarer Zeit deaktiviert. Wir empfehlen dringend, sich mit PATs zu authentifizieren.
+> Verwenden Sie die Basic-Authentifizierung und den Endpunkt `/token` nicht mehr. Beide sind veraltet und werden deaktiviert. Bauen Sie keine neuen Integrationen darauf auf und stellen Sie bestehende Integrationen auf ein PAT um, wie unter [Authentifizierung](~/doc/web-api/authentifizierung.md) beschrieben.
 
 Das folgende Beispiel zeigt, wie Sie über eine einfache Webanfrage ein Token abrufen und eine beispielhafte Dienstanfrage mit Token-Authentifizierung senden:
 
