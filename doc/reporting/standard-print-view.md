@@ -29,9 +29,9 @@ Each report can be exported to various output formats, PDF, Excel or Word. To do
 
 ## Report Layout
 
-The report shows the title and the active filters at the top of the first page, for example **Customer: Contoso · Billable: Yes**. From the second page on, the title is repeated at the top of every page (in a Word file on every page, including the first). The footer of every page shows when the report was created and the page number, for example **Page 2 of 5**.
+The report shows the title and the active filters at the top of the first page, for example **Customer: Contoso · Project: Website**. From the second page on, the title is repeated at the top of every page (in a Word file on every page, including the first). The footer of every page shows when the report was created and the page number, for example **Page 2 of 5**.
 
-Group rows show the caption of the grouped column, the group value and the number of entries, for example **Project Website · 142 entries** on the first level and a short count such as **· 25** on lower levels. Each group level has its own gray background, darkest on the first level. The total row at the end is labeled with the number of entries, for example **Total · 1,280 entries**; averages, minimums and maximums are marked **Avg**, **Min** and **Max**. Yes/no columns show **Yes** or **No**, and an empty value stays empty.
+Group rows show the caption of the grouped column, the group value and the number of entries, for example **Project Website · 142 entries** on the first level and a short count such as **· 25** on lower levels. Each group level has its own gray background, darkest on the first level. The total row at the end is labeled with the number of entries, for example **Total · 1,280 entries**; averages, minimums and maximums are marked **Avg**, **Min** and **Max**. Yes/no columns show a check mark for yes and an X for no; an empty value shows a dash, like the partly checked checkbox in the list. Where the list shows an empty value as a cleared or checked checkbox, the report shows the X or the check mark instead (in group rows **No** or **Yes**). A yes/no filter in the filter line shows a check mark or an X too.
 
 A report downloaded as an Excel file has no page header and footer; the title and the filters are rows above the table.
 
@@ -43,6 +43,6 @@ The **Export** menu in the toolbar offers two kinds of files:
 
 Entry | Result
 --- | ---
-**Print view** and saved reports, with the PDF, Excel and Word icons | Downloads the report as a document in the chosen format, with the layout of the print view. A hint at the bottom right of the list shows **Creating the report …** until the download starts; you can keep working, also start further downloads. If the report cannot be created, a notification says why.
+**Print view** and saved reports, with the PDF, Excel and Word icons | Downloads the report as a document in the chosen format, with the layout of the print view. A hint at the bottom right of the list shows that the report is being created, for example **Creating the PDF report …**, or **Creating 2 reports …** while several downloads run, until the download starts; you can keep working and start further downloads. If a report took more than a few seconds, a short notification says that it is ready, for example **The PDF report is ready**. If the report cannot be created, a notification says why.
 **Excel (data)** | Downloads the rows of the list as an Excel workbook for further work: the first row holds the column headers, is frozen and has filter buttons, the columns are as wide as their content, and yes/no columns show **Yes** or **No**. Printed, every page repeats the header row and shows the list title, the print date and the page number.
 **CSV (data)** | Downloads the rows of the list as a CSV file without formatting.
