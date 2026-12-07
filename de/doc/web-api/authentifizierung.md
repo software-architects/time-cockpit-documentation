@@ -9,11 +9,11 @@ Authentifizieren Sie sich mit einem Personal Access Token (PAT). Die [PAT-Authen
 
 Zwei ältere Arten der Authentifizierung sind veraltet. Sie funktionieren noch, werden aber deaktiviert:
 
-- [Basic-Authentifizierung](http://en.wikipedia.org/wiki/Basic_access_authentication) sendet Benutzername und Passwort mit jeder Anfrage.
+- [Basic-Authentifizierung](http://en.wikipedia.org/wiki/Basic_access_authentication) mit Benutzername und Passwort sendet beides mit jeder Anfrage.
 - [Token-Authentifizierung](http://en.wikipedia.org/wiki/Access_token) verwendet ein Token, das mit Benutzername und Passwort vom Endpunkt `/token` abgerufen wird.
 
 > [!WARNING]
-> Verwenden Sie die Basic-Authentifizierung und den Endpunkt `/token` nicht mehr. Bauen Sie keine neuen Integrationen darauf auf und stellen Sie bestehende Integrationen, Skripte und Werkzeuge, die noch Benutzername und Passwort senden, auf ein PAT um.
+> Verwenden Sie die Basic-Authentifizierung mit Benutzername und Passwort und den Endpunkt `/token` nicht mehr. Bauen Sie keine neuen Integrationen darauf auf und stellen Sie bestehende Integrationen, Skripte und Werkzeuge, die noch Benutzername und Passwort senden, auf ein PAT um.
 
 Um eine bestehende Integration umzustellen, legen Sie wie unten beschrieben ein PAT an und senden Sie es im Header `Authorization: Bearer` anstelle von Benutzername und Passwort oder des Tokens von `/token`.
 
@@ -74,6 +74,20 @@ public class Startup : FunctionsStartup
 
 > [!NOTE]
 > Wir raten dringend davon ab, das PAT im Quellcode zu speichern. Legen Sie sensible Informationen stattdessen z. B. in Microsoft Key Vault ab
+
+### Mit einem PAT in Werkzeugen authentifizieren, die nur Basic-Authentifizierung anbieten
+
+Manche Werkzeuge können keinen Bearer-Header senden und fragen nur nach Benutzername und Passwort, zum Beispiel der OData-Feed in Excel oder Power BI. Geben Sie in diesen Werkzeugen `pat` als Benutzernamen und das PAT als Passwort ein. Ihr time cockpit Benutzername und Ihr Passwort werden nicht benötigt.
+
+Die Web API behandelt eine solche Anfrage wie eine Anfrage mit `Authorization: Bearer YOUR_PAT`: Es gelten der Geltungsbereich und die Gültigkeitsdauer des PAT. Der Endpunkt `/token` nimmt kein PAT an.
+
+```
+GET https://api.timecockpit.com/odata/$metadata HTTP/1.1
+Authorization: Basic cGF0OllPVVJfUEFU
+Host: api.timecockpit.com
+```
+
+Der Wert nach `Basic` ist die Base64-Kodierung von `pat:YOUR_PAT`.
 
 ### Metadaten abfragen
 

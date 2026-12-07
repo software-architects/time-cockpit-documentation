@@ -8,11 +8,11 @@ Authenticate with a personal access token (PAT). [PAT authentication](https://en
 
 Two older forms of authentication are deprecated. They still work, but will be disabled:
 
-- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) sends username and password with every request.
+- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password sends both with every request.
 - [Token authentication](http://en.wikipedia.org/wiki/Access_token) uses a token that is acquired from the `/token` endpoint with username and password.
 
 > [!WARNING]
-> Do not use basic authentication or the `/token` endpoint any more. Do not build new integrations on them, and move existing integrations, scripts and tools that still send username and password to a PAT.
+> Do not use basic authentication with username and password or the `/token` endpoint any more. Do not build new integrations on them, and move existing integrations, scripts and tools that still send username and password to a PAT.
 
 To move an existing integration, create a PAT as described below and send it in the `Authorization: Bearer` header instead of username and password or the token from `/token`.
 
@@ -73,6 +73,20 @@ public class Startup : FunctionsStartup
 
 > [!NOTE]
 > We strongly discourage to store the PAT in source code, but to persist sensitive information in e.g. Microsoft Key Vault
+
+### Authenticate with a PAT in tools that only offer basic authentication
+
+Some tools cannot send a bearer header and only ask for a username and a password, for example the OData feed in Excel or Power BI. In these tools, enter `pat` as username and the PAT as password. Your time cockpit username and password are not needed.
+
+The Web API treats such a request like a request with `Authorization: Bearer YOUR_PAT`: the scope and the validity of the PAT apply. The `/token` endpoint does not accept a PAT.
+
+```
+GET https://api.timecockpit.com/odata/$metadata HTTP/1.1
+Authorization: Basic cGF0OllPVVJfUEFU
+Host: api.timecockpit.com
+```
+
+The value after `Basic` is the Base64 encoding of `pat:YOUR_PAT`.
 
 ### Query Metadata
 

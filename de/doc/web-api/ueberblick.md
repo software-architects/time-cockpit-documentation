@@ -24,10 +24,12 @@ Authentifizieren Sie sich mit einem Personal Access Token (PAT). Die [PAT-Authen
 
 Zwei ältere Arten der Authentifizierung sind veraltet. Sie funktionieren noch, werden aber deaktiviert:
 
-- [Basic-Authentifizierung](http://en.wikipedia.org/wiki/Basic_access_authentication) sendet Benutzername und Passwort mit jeder Anfrage.
+- [Basic-Authentifizierung](http://en.wikipedia.org/wiki/Basic_access_authentication) mit Benutzername und Passwort sendet beides mit jeder Anfrage.
 - [Token-Authentifizierung](http://en.wikipedia.org/wiki/Access_token) verwendet ein Token, das mit Benutzername und Passwort vom Endpunkt `/token` abgerufen wird.
 
 > [!WARNING]
-> Verwenden Sie die Basic-Authentifizierung und den Endpunkt `/token` nicht mehr. Bauen Sie keine neuen Integrationen darauf auf und stellen Sie bestehende Integrationen, Skripte und Werkzeuge, die noch Benutzername und Passwort senden, auf ein PAT um.
+> Verwenden Sie die Basic-Authentifizierung mit Benutzername und Passwort und den Endpunkt `/token` nicht mehr. Bauen Sie keine neuen Integrationen darauf auf und stellen Sie bestehende Integrationen, Skripte und Werkzeuge, die noch Benutzername und Passwort senden, auf ein PAT um.
+
+Werkzeuge, die nur Basic-Authentifizierung anbieten, können ein PAT anstelle eines Passworts senden, siehe [Authentifizierung](~/doc/web-api/authentifizierung.md#mit-einem-pat-in-werkzeugen-authentifizieren-die-nur-basic-authentifizierung-anbieten).
 
 Wie Sie sich bei unserer Web API authentifizieren, lesen Sie unter [Authentifizierung](~/doc/web-api/authentifizierung.md).

@@ -19,7 +19,7 @@ Diese Seite beschreibt die zwei veralteten Arten der Authentifizierung:
 - [Basic-Authentifizierung](http://en.wikipedia.org/wiki/Basic_access_authentication) mit Benutzername und Passwort wird von Werkzeugen verwendet, die keine Token-Authentifizierung anbieten (z. B. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)), sowie zum erstmaligen Abrufen von Authentifizierungstokens.
 
 > [!WARNING]
-> Verwenden Sie die Basic-Authentifizierung und den Endpunkt `/token` nicht mehr. Beide sind veraltet und werden deaktiviert. Bauen Sie keine neuen Integrationen darauf auf und stellen Sie bestehende Integrationen auf ein PAT um, wie unter [Authentifizierung](~/doc/web-api/authentifizierung.md) beschrieben.
+> Verwenden Sie die Basic-Authentifizierung mit Benutzername und Passwort und den Endpunkt `/token` nicht mehr. Beide sind veraltet und werden deaktiviert. Bauen Sie keine neuen Integrationen darauf auf und stellen Sie bestehende Integrationen auf ein PAT um, wie unter [Authentifizierung](~/doc/web-api/authentifizierung.md) beschrieben.
 
 Das folgende Beispiel zeigt, wie Sie über eine einfache Webanfrage ein Token abrufen und eine beispielhafte Dienstanfrage mit Token-Authentifizierung senden:
 

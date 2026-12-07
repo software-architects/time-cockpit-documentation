@@ -18,7 +18,7 @@ This page describes the two deprecated forms of authentication:
 - [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password is used by tools that do not offer token authentication (e.g. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)) and to initially acquire authentication tokens.
 
 > [!WARNING]
-> Do not use basic authentication or the `/token` endpoint any more. Both are deprecated and will be disabled. Do not build new integrations on them, and move existing integrations to a PAT as described in [authentication](authentication.md).
+> Do not use basic authentication with username and password or the `/token` endpoint any more. Both are deprecated and will be disabled. Do not build new integrations on them, and move existing integrations to a PAT as described in [authentication](authentication.md).
 
 The following sample shows how to acquire a token via a simple web request and issue an exemplary service request with token authentication:
 
