@@ -30,6 +30,6 @@ Zwei ältere Arten der Authentifizierung sind veraltet. Sie funktionieren noch, 
 > [!WARNING]
 > Verwenden Sie die Basic-Authentifizierung mit Benutzername und Passwort und den Endpunkt `/token` nicht mehr. Bauen Sie keine neuen Integrationen darauf auf und stellen Sie bestehende Integrationen, Skripte und Werkzeuge, die noch Benutzername und Passwort senden, auf ein PAT um.
 
-Werkzeuge, die nur Basic-Authentifizierung anbieten, können ein PAT anstelle eines Passworts senden, siehe [Authentifizierung](~/doc/web-api/authentifizierung.md#mit-einem-pat-in-werkzeugen-authentifizieren-die-nur-basic-authentifizierung-anbieten).
+Ab time cockpit 2027.01 können Werkzeuge, die nur Basic-Authentifizierung anbieten, ein PAT anstelle eines Passworts senden, siehe [Authentifizierung](~/doc/web-api/authentifizierung.md#mit-einem-pat-in-werkzeugen-authentifizieren-die-nur-basic-authentifizierung-anbieten).
 
 Wie Sie sich bei unserer Web API authentifizieren, lesen Sie unter [Authentifizierung](~/doc/web-api/authentifizierung.md).

@@ -76,9 +76,9 @@ public class Startup : FunctionsStartup
 
 ### Authenticate with a PAT in tools that only offer basic authentication
 
-Some tools cannot send a bearer header and only ask for a username and a password, for example the OData feed in Excel or Power BI. In these tools, enter `pat` as username and the PAT as password. Your time cockpit username and password are not needed.
+Some tools cannot send a bearer header and only ask for a username and a password, for example the OData feed in Excel or Power BI. In these tools, enter `pat` as username and the PAT as password. Your time cockpit username and password are not needed. This needs time cockpit 2027.01 or later.
 
-The Web API treats such a request like a request with `Authorization: Bearer YOUR_PAT`: the scope and the validity of the PAT apply. The `/token` endpoint does not accept a PAT.
+The Web API treats such a request like a request with `Authorization: Bearer YOUR_PAT`: the scope and the validity of the PAT apply. From time cockpit 2027.01, the `/token` endpoint does not accept a PAT.
 
 ```
 GET https://api.timecockpit.com/odata/$metadata HTTP/1.1
