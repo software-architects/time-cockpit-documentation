@@ -7,7 +7,8 @@ sidekick pictures of 2026-12-01 (pairing, Agents tab). The English pages show 28
 differently).
 
 The Playwright code of these runs (manifest entries, Office 365 mock, account pictures with writes blocked, website videos)
-is in TimeCockpit PR 855 (branch `claude/playwright-screenshots-time-cockpit-e5d10d` to `release/2026.12`, not merged yet).
+is in TimeCockpit PR 855 (branch `claude/playwright-screenshots-time-cockpit-e5d10d`), merged into `release/2026.12` and with
+PR 860 into `main` (state of 2026-12-08).
 Before the next run of the calendar pictures, reseed the demo data: since the week of 2026-11-23 became the "previous week",
 `calendar-share-accept` finds no suggestion and fails.
 
@@ -166,6 +167,19 @@ German tenant and English tenant as usual. "Replaces" names the English file; th
 Still open on 2026-12-01: form-payout, form-article (after F1), customization-menu, sandbox-switch, permission-readonly;
 every other entry is taken and listed in section 1. Added on 2026-12-08: role-setup.
 
+Readiness on 2026-12-08 (sections 3 and 4, open entries only):
+
+- **Can be taken now** (new manifest entries, no product change): form-payout, role-setup, and four of the login portal
+  pictures (`reset-password-1`, `reset-password-2`, `create-pat-1`, `sandbox-login`; auth.timecockpit.com has the new design).
+- **Needs a check first**: `reset-password-3` (needs the link of a reset mail), sandbox-switch (`isSandboxAllowed` of the
+  demo users, a sandbox of the demo tenant), permission-readonly (role, set `MyProjects` and read permissions on
+  `APP_Project` in the demo model).
+- **Blocked**: form-article (F1, the manifest entry is still `skip`), `form-with-simple-expression.png` (F2,
+  `CellController.cs` line 231 unchanged), `calendar-sidekick-pairing-wait` (2026.12 on Prod), customization-menu (the
+  Angular code of the web client has no menu Customization; probably not possible in the web client at all).
+- **Outside the run, any time**: annotated calendar overview, architecture schema, `data-model.png`, AI dashboard example,
+  sidekick settings for `privacy-and-data.md`.
+
 ### Time sheet calendar (`doc/timesheet-calendar/`, DE `zeiterfassungskalender`)
 
 | Prio | Proposed name | Shows | Replaces |
@@ -203,7 +217,7 @@ every other entry is taken and listed in section 1. Added on 2026-12-08: role-se
 | B (done) | list-vacation-effective-date | List "Vacation per Effective Date" with a prorated entitlement. | new for `prorated-vacation.md` (page has no picture) |
 | C (done) | department-leads | Department form, tab Department Leads, with "Receive Notifications for Absence Approval". | `absence-time-management.md`: `department-lead-receive-notification.png` |
 | C (done) | notifications-absence | Notification panel with an approved absence. | `absence-time-management.md`: `absence-time-notification.png` |
-| C | form-payout | The form used to pay off overtime or vacation, as described in the how-to. | new for `getting-started/howtos/pay-off-overtime-vacation.md` (page has no picture) |
+| C | form-payout | The forms used to pay off overtime or vacation, as described in the how-to: an overtime correction (user, effective date, overtime) and a vacation entitlement with -2 weeks. Nothing is saved. | new for `getting-started/howtos/pay-off-overtime-vacation.md` (page has no picture) |
 
 ### Billing (`doc/project-time-tracking/`, DE `projektzeiterfassung`)
 
@@ -232,12 +246,12 @@ every other entry is taken and listed in section 1. Added on 2026-12-08: role-se
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
 | B (done) | list-view-profiles | List with the view menu, setting a view as default. | `ui/lists/entityview-profiles.md`: `wc-profile-default.png` |
-| B | customization-menu | The menu **Customization** with entity, form and permission editing. | `data-model-customization/overview.md`: `wc-edit-entity.png`, `wc-edit-form.png`, `wc-edit-permission.png` (despite the `wc-` prefix these show the Cockpit.Admin window, not the web client) |
+| B | customization-menu | The menu **Customization** with entity, form and permission editing. | `data-model-customization/overview.md`: `wc-edit-entity.png`, `wc-edit-form.png`, `wc-edit-permission.png` (despite the `wc-` prefix these show the Cockpit.Admin window, not the web client; on 2026-12-08 the Angular code had no menu Customization, so check whether the web client offers this at all) |
 | B (done) | menu-search | Menu search for "Invoices" (the picture from 2026-07 still has the old blue app bar). | `ui/menu-search.md`: `menu-search-invoices.png` |
 | B (done) | list-grouping | A list grouped by one column, one group expanded, one collapsed. | new for `ui/lists/grouping.md` (page has no picture) |
 | B (done) | list-filter-dates | A list filter with the date quick picks opened. | new for `ui/lists/filter-dates.md` (page has no picture) |
 | B | sandbox-switch | Account menu with the switch to the sandbox, and the app bar with the sandbox badge. | `data-model-customization/overview.md`: `ws-switch-to-sandbox.png`, `sandbox-badge.png` |
-| C | role-setup | The form of the role **ProjectAdmin** (code PA, description "Can create and close projects") from **User** > **Add Roles** (`APP_UserRole`), and the form of a role assignment (user Smith, Tim, role PA) from **User** > **Assign Roles** (`APP_UserDetailRole`). Nothing is saved. | `data-model-customization/permission.md`: `create-project-admin-role-web.png`, `assign-project-admin-web.png` (despite the `-web` suffix these show Cockpit.Admin from 2023) |
+| C | role-setup | The form of the role **ProjectAdmin** (code PA, description "Can create and close projects") from **User** > **Add Roles** (`APP_UserRole`), and the form of a role assignment (user Smith, Tim, role PA) from **User** > **Assign Roles** (`APP_UserDetailRole`). Nothing is saved. The assignment needs the role PA in the demo data, or shows an existing role. | `data-model-customization/permission.md`: `create-project-admin-role-web.png`, `assign-project-admin-web.png` (despite the `-web` suffix these show Cockpit.Admin from 2023) |
 | C | permission-readonly | Read-only project form and the project list of a user who may only read the projects assigned to them (needs a demo role). | `data-model-customization/permission.md`: `read-only-project-form-web.png`, `read-only-assinged-projects-web.png` |
 | C (done except the simple expression) | form-examples | The example forms of the customization page (sections, columns, expressions); needs the example forms in the demo model. | `data-model-customization/form.md` (7 pictures from 2017) |
 
@@ -249,7 +263,7 @@ every other entry is taken and listed in section 1. Added on 2026-12-08: role-se
 | B | Architecture schema | New drawing: web client, sidekick, MCP server, Azure. The current one shows "Windows Azure" and a client PC. | `getting-started/images/system-architecture.png` |
 | B | Customization picture for the start page | Web client menu Customization or a model schema instead of the Cockpit.Admin window. | `getting-started/images/data-model.png` |
 | B (pairing done) | sidekick pairing and settings | Pairing pictures taken on 2026-12-01 (section 1). Still open: `calendar-sidekick-pairing-wait` (the calendar waiting for **Allow**) names the host it runs on, so retake it on Prod once 2026.12 is there and add it to step 6 of "Pair in One Click"; pictures of the sidekick settings for `privacy-and-data.md`. | `sidekick/installation-and-pairing.md`, `sidekick/privacy-and-data.md` |
-| C | Login, password reset, PAT | Check whether the login portal has a new design; if so, retake. `sandbox-login.jpg` shows the login with the user name `test/<email address>` marked (sandbox without Microsoft Entra). | `getting-started/howtos/images/reset-password-1..3.png`, `web-api/images/create-pat-1.jpg`, `data-model-customization/images/sandbox-login.jpg` |
+| C | Login, password reset, PAT | auth.timecockpit.com has the new design (web client look, TimeCockpit.Identity branch `feat/login-redesign`; live on 2026-12-08). Take as manifest entries on Prod: the login page with the reset link (`reset-password-1`), the reset form filled in but not sent (`reset-password-2`), `auth.timecockpit.com/PAT/Create` with scopes selected but not created (`create-pat-1`; the run is already signed in there), and the login with a typed `test/<email address>`, not sent (`sandbox-login`, sandbox without Microsoft Entra). `reset-password-3` (change password) opens only from the link of a reset mail: needs a mailbox of a demo user or a local Identity instance. After the retake, adapt the texts of `reset-password.md` and `authentication.md` to the new labels ('Reset password', 'Change Password'; step 2 of "Acquire PAT" says "username or password"). | `getting-started/howtos/images/reset-password-1..3.png`, `web-api/images/create-pat-1.jpg`, `data-model-customization/images/sandbox-login.jpg` |
 | C (done) | Account management | Taken in the Playwright run on Prod (account-information, -users, -billing) on 2026-11-30. The customer numbers in the pictures are the real ones of the demo tenants. The user list behind **Manage users** is not taken: it shows the real login addresses of the screenshot users. | `account-management/images/account-overview.png`, `manage-users.png`, `billing-info.png` |
 | C | AI dashboard example | A dashboard an AI assistant built from time cockpit data. | new for `ai-assistants/dashboards.md` |
 
