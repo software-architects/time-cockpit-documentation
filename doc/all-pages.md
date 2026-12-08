@@ -228,6 +228,8 @@ Every page of the time cockpit documentation on one page, in the order of the na
 ## Release Notes
 
 - [Overview](release-notes/overview.md)
+- 2027
+  - [January](release-notes/2027-01.md)
 - 2026
   - [December](release-notes/2026-12.md)
   - [November](release-notes/2026-11.md)

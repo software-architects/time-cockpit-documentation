@@ -56,4 +56,4 @@ A failed request answers with an HTTP status code of 400 or above and a JSON bod
 | `cofx.validationerrors` | Optional. The failed validation rules of a rejected save, as a JSON array in a string. |
 
 > [!NOTE]
-> Up to November 2026, an error also held the member `cofx.netexception` with the serialized .NET exception. It is no longer sent. Read `code` and `message` instead.
+> `cofx.errorid` and `cofx.additionalinfo` are sent from time cockpit 2027.01. Up to time cockpit 2026.12, an error held the member `cofx.netexception` with the serialized .NET exception instead. It is no longer sent. Read `code` and `message` instead.

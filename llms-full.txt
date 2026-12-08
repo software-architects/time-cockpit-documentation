@@ -16079,6 +16079,31 @@ From time cockpit 2027.01, tools that only offer basic authentication can send a
 
 To learn how to authenticate against our Web API refer to [authentication](https://docs.timecockpit.com/doc/web-api/authentication.md).
 
+## Error Responses
+
+A failed request answers with an HTTP status code of 400 or above and a JSON body that holds an `odata.error` object:
+
+```json
+{
+  "odata.error": {
+    "code": "TimeCockpit.Data.DataModel.ValidationException",
+    "message": { "lang": "en-US", "value": "Begin must be before end." },
+    "cofx.errorid": "4bf92f3577b34da6a3ce929d0e0e4736"
+  }
+}
+```
+
+| Member | Content |
+|---|---|
+| `code` | The kind of error. |
+| `message` | The error message; its text is in `value`. |
+| `cofx.errorid` | Optional. The id under which time cockpit logged the error. Include it when you contact our support: it leads us to the failed request. Errors that time cockpit does not log have no id, for example a conflict when creating a record or a rejected write to a system entity. |
+| `cofx.additionalinfo` | Optional. Further text about the error. If a script of your tenant failed, for example a trigger or an [action](https://docs.timecockpit.com/doc/scripting/actions.md), it holds the Python stack trace of that script. |
+| `cofx.validationerrors` | Optional. The failed validation rules of a rejected save, as a JSON array in a string. |
+
+> [!NOTE]
+> `cofx.errorid` and `cofx.additionalinfo` are sent from time cockpit 2027.01. Up to time cockpit 2026.12, an error held the member `cofx.netexception` with the serialized .NET exception instead. It is no longer sent. Read `code` and `message` instead.
+
 ---
 
 # Web API Authentication - PAT, Token & Basic
@@ -19219,6 +19244,18 @@ Click **Save & Close** and the report will be permanently attached to a list. Af
 To update a custom report, click **Download Report Definition** and proceed with the steps as described in [Customize Report](#customize-report). When finished altering a report, click **Upload New Report Definition**. This will replace the current report definition.
 
 ![Save report](https://docs.timecockpit.com/doc/reporting/images/update-report.png "Update report")
+
+---
+
+# Release Notes January 2027
+
+Source: https://docs.timecockpit.com/doc/release-notes/2027-01.md
+
+# January 2027
+
+## Improvements
+
+- **Error ID in Error Messages and in the Web API:** An error message that reports a failure on the server now shows an **Error ID**. Include it when you contact our support: it leads us directly to the failed request. An error report you send with **Send error report** contains it automatically. If a script of your tenant caused the error, for example a trigger, **Additional information** opens the Python stack trace of that script. In the Web API, an error holds the id in `cofx.errorid` and the script stack trace in `cofx.additionalinfo`; the member `cofx.netexception` with the serialized .NET exception is no longer sent. [Learn more](https://docs.timecockpit.com/doc/web-api/overview.md#error-responses)
 
 ---
 
