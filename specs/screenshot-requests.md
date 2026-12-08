@@ -164,7 +164,7 @@ T1 is decided, W3 is done (2026-11-30). Still open: F2.
 German tenant and English tenant as usual. "Replaces" names the English file; the German one has the same name under
 `de/doc/<German folder>/images/`. Priority: A = old design still shown prominently, B = detail page, C = nice to have.
 Still open on 2026-12-01: form-payout, form-article (after F1), customization-menu, sandbox-switch, permission-readonly;
-every other entry is taken and listed in section 1.
+every other entry is taken and listed in section 1. Added on 2026-12-08: role-setup.
 
 ### Time sheet calendar (`doc/timesheet-calendar/`, DE `zeiterfassungskalender`)
 
@@ -232,11 +232,12 @@ every other entry is taken and listed in section 1.
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
 | B (done) | list-view-profiles | List with the view menu, setting a view as default. | `ui/lists/entityview-profiles.md`: `wc-profile-default.png` |
-| B | customization-menu | The menu **Customization** with entity, form and permission editing. | `data-model-customization/overview.md`: `wc-edit-entity.png`, `wc-edit-form.png`, `wc-edit-permission.png` |
+| B | customization-menu | The menu **Customization** with entity, form and permission editing. | `data-model-customization/overview.md`: `wc-edit-entity.png`, `wc-edit-form.png`, `wc-edit-permission.png` (despite the `wc-` prefix these show the Cockpit.Admin window, not the web client) |
 | B (done) | menu-search | Menu search for "Invoices" (the picture from 2026-07 still has the old blue app bar). | `ui/menu-search.md`: `menu-search-invoices.png` |
 | B (done) | list-grouping | A list grouped by one column, one group expanded, one collapsed. | new for `ui/lists/grouping.md` (page has no picture) |
 | B (done) | list-filter-dates | A list filter with the date quick picks opened. | new for `ui/lists/filter-dates.md` (page has no picture) |
 | B | sandbox-switch | Account menu with the switch to the sandbox, and the app bar with the sandbox badge. | `data-model-customization/overview.md`: `ws-switch-to-sandbox.png`, `sandbox-badge.png` |
+| C | role-setup | The form of the role **ProjectAdmin** (code PA, description "Can create and close projects") from **User** > **Add Roles** (`APP_UserRole`), and the form of a role assignment (user Smith, Tim, role PA) from **User** > **Assign Roles** (`APP_UserDetailRole`). Nothing is saved. | `data-model-customization/permission.md`: `create-project-admin-role-web.png`, `assign-project-admin-web.png` (despite the `-web` suffix these show Cockpit.Admin from 2023) |
 | C | permission-readonly | Read-only project form and the project list of a user who may only read the projects assigned to them (needs a demo role). | `data-model-customization/permission.md`: `read-only-project-form-web.png`, `read-only-assinged-projects-web.png` |
 | C (done except the simple expression) | form-examples | The example forms of the customization page (sections, columns, expressions); needs the example forms in the demo model. | `data-model-customization/form.md` (7 pictures from 2017) |
 
@@ -248,11 +249,14 @@ every other entry is taken and listed in section 1.
 | B | Architecture schema | New drawing: web client, sidekick, MCP server, Azure. The current one shows "Windows Azure" and a client PC. | `getting-started/images/system-architecture.png` |
 | B | Customization picture for the start page | Web client menu Customization or a model schema instead of the Cockpit.Admin window. | `getting-started/images/data-model.png` |
 | B (pairing done) | sidekick pairing and settings | Pairing pictures taken on 2026-12-01 (section 1). Still open: `calendar-sidekick-pairing-wait` (the calendar waiting for **Allow**) names the host it runs on, so retake it on Prod once 2026.12 is there and add it to step 6 of "Pair in One Click"; pictures of the sidekick settings for `privacy-and-data.md`. | `sidekick/installation-and-pairing.md`, `sidekick/privacy-and-data.md` |
-| C | Login, password reset, PAT | Check whether the login portal has a new design; if so, retake. | `getting-started/howtos/images/reset-password-1..3.png`, `web-api/images/create-pat-1.jpg` |
+| C | Login, password reset, PAT | Check whether the login portal has a new design; if so, retake. `sandbox-login.jpg` shows the login with the user name `test/<email address>` marked (sandbox without Microsoft Entra). | `getting-started/howtos/images/reset-password-1..3.png`, `web-api/images/create-pat-1.jpg`, `data-model-customization/images/sandbox-login.jpg` |
 | C (done) | Account management | Taken in the Playwright run on Prod (account-information, -users, -billing) on 2026-11-30. The customer numbers in the pictures are the real ones of the demo tenants. The user list behind **Manage users** is not taken: it shows the real login addresses of the screenshot users. | `account-management/images/account-overview.png`, `manage-users.png`, `billing-info.png` |
 | C | AI dashboard example | A dashboard an AI assistant built from time cockpit data. | new for `ai-assistants/dashboards.md` |
 
 Out of scope: pictures of the classic client and Cockpit.Admin (2017 pictures in `data-model-customization/`,
-`reporting/`, `data-exchange/export.md`), the classic signal tracker (`timesheet-calendar/signals.md`,
+`reporting/`, `data-exchange/export.md`; also the Cockpit.Admin pictures of 2019 and 2023: the permission editor in
+`data-model-customization/permission.md` (`entity-vs-property-permission-web.png`, `permission-condition.png`, `read-project-permission-web.png`, named `-web`
+but taken in Cockpit.Admin) and the module link of a dashboard in `data-model-customization/dashboard.md`
+(`dashboard/configure-menu-item.png`)), the classic signal tracker (`timesheet-calendar/signals.md`,
 `signal-details.md`, `signal-tracker/`; replaced by sidekick, so the pages need a decision rather than new pictures),
 e-mails, Excel files and third-party tools (MCP pages).
