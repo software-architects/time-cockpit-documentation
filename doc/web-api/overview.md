@@ -32,3 +32,28 @@ Two older forms of authentication are deprecated. They still work, but will be d
 From time cockpit 2027.01, tools that only offer basic authentication can send a PAT instead of a password, see [authentication](authentication.md#authenticate-with-a-pat-in-tools-that-only-offer-basic-authentication).
 
 To learn how to authenticate against our Web API refer to [authentication](authentication.md).
+
+## Error Responses
+
+A failed request answers with an HTTP status code of 400 or above and a JSON body that holds an `odata.error` object:
+
+```json
+{
+  "odata.error": {
+    "code": "TimeCockpit.Data.DataModel.ValidationException",
+    "message": { "lang": "en-US", "value": "Begin must be before end." },
+    "cofx.errorid": "4bf92f3577b34da6a3ce929d0e0e4736"
+  }
+}
+```
+
+| Member | Content |
+|---|---|
+| `code` | The kind of error. |
+| `message` | The error message; its text is in `value`. |
+| `cofx.errorid` | Optional. The id under which time cockpit logged the error. Include it when you contact our support: it leads us to the failed request. Errors that time cockpit does not log have no id, for example a conflict when creating a record or a rejected write to a system entity. |
+| `cofx.additionalinfo` | Optional. Further text about the error. If a script of your tenant failed, for example a trigger or an [action](~/doc/scripting/actions.md), it holds the Python stack trace of that script. |
+| `cofx.validationerrors` | Optional. The failed validation rules of a rejected save, as a JSON array in a string. |
+
+> [!NOTE]
+> Up to November 2026, an error also held the member `cofx.netexception` with the serialized .NET exception. It is no longer sent. Read `code` and `message` instead.
