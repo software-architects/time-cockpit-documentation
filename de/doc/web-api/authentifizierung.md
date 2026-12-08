@@ -5,14 +5,17 @@ en_page: doc/web-api/authentication.md
 ---
 # Authentifizierung
 
-Derzeit werden drei Arten der Authentifizierung unterstützt:
+Authentifizieren Sie sich mit einem Personal Access Token (PAT). Die [PAT-Authentifizierung](https://en.wikipedia.org/wiki/Personal_access_token) ist die empfohlene Art der Authentifizierung und für jede neue Integration zu verwenden.
 
-- [Token-Authentifizierung](http://en.wikipedia.org/wiki/Access_token) bietet eine einfache und effiziente Möglichkeit, Webanfragen zu authentifizieren. Ein Header überträgt das Zugriffstoken und identifiziert den Inhaber (Bearer).
-- [Basic-Authentifizierung](http://en.wikipedia.org/wiki/Basic_access_authentication) mit Benutzername und Passwort wird von Werkzeugen verwendet, die keine Token-Authentifizierung anbieten (z. B. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)), sowie zum erstmaligen Abrufen von Authentifizierungstokens.
-- [PAT-Authentifizierung](https://en.wikipedia.org/wiki/Personal_access_token).
+Zwei ältere Arten der Authentifizierung sind veraltet. Sie funktionieren noch, werden aber deaktiviert:
+
+- [Basic-Authentifizierung](http://en.wikipedia.org/wiki/Basic_access_authentication) mit Benutzername und Passwort sendet beides mit jeder Anfrage.
+- [Token-Authentifizierung](http://en.wikipedia.org/wiki/Access_token) verwendet ein Token, das mit Benutzername und Passwort vom Endpunkt `/token` abgerufen wird.
 
 > [!WARNING]
-> Wir raten dringend von Token- oder Basic-Authentifizierung ab. Diese Authentifizierungsarten werden in absehbarer Zeit deaktiviert. Wir empfehlen dringend, sich mit PATs zu authentifizieren.
+> Verwenden Sie die Basic-Authentifizierung mit Benutzername und Passwort und den Endpunkt `/token` nicht mehr. Bauen Sie keine neuen Integrationen darauf auf und stellen Sie bestehende Integrationen, Skripte und Werkzeuge, die noch Benutzername und Passwort senden, auf ein PAT um.
+
+Um eine bestehende Integration umzustellen, legen Sie wie unten beschrieben ein PAT an und senden Sie es im Header `Authorization: Bearer` anstelle von Benutzername und Passwort oder des Tokens von `/token`.
 
 ### PAT anlegen
 
@@ -71,6 +74,20 @@ public class Startup : FunctionsStartup
 
 > [!NOTE]
 > Wir raten dringend davon ab, das PAT im Quellcode zu speichern. Legen Sie sensible Informationen stattdessen z. B. in Microsoft Key Vault ab
+
+### Mit einem PAT in Werkzeugen authentifizieren, die nur Basic-Authentifizierung anbieten
+
+Manche Werkzeuge können keinen Bearer-Header senden und fragen nur nach Benutzername und Passwort, zum Beispiel der OData-Feed in Excel oder Power BI. Geben Sie in diesen Werkzeugen `pat` als Benutzernamen und das PAT als Passwort ein. Ihr time cockpit Benutzername und Ihr Passwort werden nicht benötigt. Dafür ist time cockpit 2027.01 oder neuer nötig.
+
+Die Web API behandelt eine solche Anfrage wie eine Anfrage mit `Authorization: Bearer YOUR_PAT`: Es gelten der Geltungsbereich und die Gültigkeitsdauer des PAT. Ab time cockpit 2027.01 nimmt der Endpunkt `/token` kein PAT an.
+
+```
+GET https://api.timecockpit.com/odata/$metadata HTTP/1.1
+Authorization: Basic cGF0OllPVVJfUEFU
+Host: api.timecockpit.com
+```
+
+Der Wert nach `Basic` ist die Base64-Kodierung von `pat:YOUR_PAT`.
 
 ### Metadaten abfragen
 
