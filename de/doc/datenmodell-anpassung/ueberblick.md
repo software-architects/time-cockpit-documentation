@@ -31,7 +31,7 @@ Ihr Testsystem ist vorerst kostenlos. Nur wenn es unsere Systeme erheblich belas
 ### Zugriff auf die Sandbox OHNE Microsoft Entra (AAD)
 Benutzer können sich ganz einfach unter [web.timecockpit.com](https://web.timecockpit.com) am Testsystem anmelden. Verwenden Sie für den Benutzernamen das Format `test/originalemailaddress`. Das Passwort ist dasselbe wie für Ihr produktives time cockpit Konto.
 
-![Sandbox-Anmeldung](/doc/data-model-customization/images/sandbox-login.jpg "Sandbox-Anmeldung")
+<img src="images/sandbox-login.png" alt="Die Anmeldeseite mit dem Benutzernamen test/ gefolgt von der E-Mail-Adresse" title="Sandbox-Anmeldung" width="512" />
 
 Wenn Sie den [OnCockpit Admin](https://update-admin.on-cockpit.com/general/Setup.exe) für Anpassungen und Entwicklung verwenden, können Sie sich mit der Sandbox verbinden, indem Sie im Startdialog des OnCockpit Admin über "Neu konfigurieren" eine Konfiguration hinzufügen. Verwenden Sie für den Benutzernamen unbedingt das Format `test/originalemailaddress`. Das Passwort ist dasselbe wie für Ihr produktives time cockpit Konto.
 

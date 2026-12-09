@@ -7,7 +7,14 @@ sidekick pictures of 2026-12-01 (pairing, Agents tab). The English pages show 28
 differently).
 
 The Playwright code of these runs (manifest entries, Office 365 mock, account pictures with writes blocked, website videos)
-is in TimeCockpit PR 855 (branch `claude/playwright-screenshots-time-cockpit-e5d10d` to `release/2026.12`, not merged yet).
+is in TimeCockpit PR 855 (branch `claude/playwright-screenshots-time-cockpit-e5d10d`), merged into `release/2026.12` and with
+PR 860 into `main` (state of 2026-12-08). The entries of the run of 2026-12-08 (login portal, PAT, payout and role forms)
+and the shot options `signedOut` and `outsideApp` are on the TimeCockpit branch `claude/doc-screenshots-login-payout`
+(from `main`, not pushed yet); that run also lets `POST /odata/<entity>/new` through `blockWrites` (it builds the new
+object in memory and saves nothing). The same branch holds the entries of 2026-12-09 (`login-password-change`,
+`form-project-readonly`, `model-diagram`, `calendar-elements`) and two switches: with `SHOT_SIDEKICK=1`, `SHOT_SIDEKICK_DEMO=0`
+runs the persona's pictures without starting the sidekick demo app (for pictures that do not show sidekick), `SHOT_CALENDAR_MONDAY=<yyyy-mm-dd>` fixes the calendar week
+(`calendar-elements` needs a week with bookings, for example `2026-11-16`).
 Before the next run of the calendar pictures, reseed the demo data: since the week of 2026-11-23 became the "previous week",
 `calendar-share-accept` finds no suggestion and fails.
 
@@ -122,6 +129,18 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | calendar-office365-transform | `timesheet-calendar/images/wc-transform-appointments.png` | none |
 | calendar-office365-view-mode | `timesheet-calendar/images/wc-side-by-side.png` | none |
 | calendar-office365-side-by-side | `timesheet-calendar/images/wc-side-by-side-enabled.png` | none |
+| login-page | `getting-started/howtos/images/reset-password-1.png` | none (login portal signed out, `signedOut` + `outsideApp`, clip to the card + 48 px; page shows it at `width="512"`) |
+| login-password-reset | `getting-started/howtos/images/reset-password-2.png` | as login-page; example login `julia.hofer@example.com` / `grace.whitfield@example.com` typed, not sent |
+| login-password-change | `getting-started/howtos/images/reset-password-3.png` | as login-page; opens the link of a real reset mail of the screenshot user (`SHOT_RESET_LINK_DE` / `_EN` in `.env.screenshots`, valid 4 hours), example password typed in both fields, not sent |
+| login-sandbox | `data-model-customization/images/sandbox-login.png` (replaces `sandbox-login.jpg`) | as login-page; `test/<example login>` typed, not sent |
+| pat-create | `web-api/images/create-pat.png` (replaces `create-pat-1.jpg`) | none (auth.timecockpit.com/PAT/Create, `outsideApp`, clip to the card; the signed-in user is replaced by the example login, nothing created) |
+| form-overtime-correction | `getting-started/howtos/images/pay-off-overtime.png` | none (new form at a 960 px wide window, `blockWrites`, nothing saved) |
+| form-vacation-entitlement | `getting-started/howtos/images/pay-off-vacation.png` | none (new form at a 960 px wide window, `blockWrites`, nothing saved) |
+| form-role | `data-model-customization/images/project-admin-role.png` (replaces `create-project-admin-role-web.png`) | none (new form at a 960 px wide window, nothing saved) |
+| form-role-assignment | `data-model-customization/images/assign-role.png` (replaces `assign-project-admin-web.png`) | none (new form at a 960 px wide window; shows the role Project Manager, the demo tenants have no role PA) |
+| form-project-readonly | `data-model-customization/images/read-only-project-form.png` (replaces `read-only-project-form-web.png`) | the project of form-project opened by the persona P-103 (role User only, the default permissions deny writing `APP_Project`); `account: 'sidekick'`, run with `SHOT_SIDEKICK=1 SHOT_SIDEKICK_DEMO=0 SHOT_LANGS=<lang>`; 960 px window, clipped to tabs, lock banner and fields. The footer is left out: it showed `[object Object]`, "2 Fehler - alle anzeigen" and an untranslated "Save" (product bug, 2026-12-09) |
+| model-diagram | `getting-started/images/data-model.png` (DE `erste-schritte/images/data-model.png`) | none (`/app/admin/model/diagram?entity=APP_Project`; blockWrites aborts only the Application Insights telemetry) |
+| calendar-elements | `timesheet-calendar/images/calendar-elements.png` (replaces `wc-calendar-overview.png` on calendar.md; the overview page keeps the plain picture) | calendar-week with numbered orange labels drawn by the run over the real elements (main menu, date selection, toolbar, user selection, working time, formatting profile, time sheet templates, calendar). The previous week is empty after the reseed of November: taken with `SHOT_CALENDAR_MONDAY=2026-11-16`. The EN picture shows "CW 46" for that week, DE "KW 47" (ISO): the web client numbers weeks with `intlService.firstDay()` and `firstWeekContainsDate` (`get-calendar-week.pipe.ts`), and 46 is what a Sunday start with week 1 containing 4 January gives (not checked in the running app); probably a product issue, retake EN after a fix |
 
 Not used: `form-article` (skipped, see F1), `dashboard-employee`, `calendar-fragment`, `calendar-sidebar-profile`,
 `calendar-sidekick-pane-ai` (no documentation page needs them yet).
@@ -163,8 +182,41 @@ T1 is decided, W3 is done (2026-11-30). Still open: F2.
 
 German tenant and English tenant as usual. "Replaces" names the English file; the German one has the same name under
 `de/doc/<German folder>/images/`. Priority: A = old design still shown prominently, B = detail page, C = nice to have.
-Still open on 2026-12-01: form-payout, form-article (after F1), customization-menu, sandbox-switch, permission-readonly;
-every other entry is taken and listed in section 1.
+Still open on 2026-12-09: form-article (after F1), `form-with-simple-expression.png` (F2), customization-menu, sandbox-switch,
+the assigned projects of permission-readonly, the architecture schema (page rewrite first), `calendar-sidekick-pairing-wait`
+(2026.12 on Prod) and the sidekick settings for `privacy-and-data.md`; every other entry is taken and listed in section 1.
+
+Readiness on 2026-12-08 (sections 3 and 4, open entries only):
+
+- **Taken on 2026-12-08** (section 1): form-payout, role-setup, and the five login portal pictures (`reset-password-1`,
+  `reset-password-2`, `reset-password-3`, `create-pat-1` (now `create-pat.png`), `sandbox-login`).
+- **Checked on 2026-12-08**:
+  - sandbox-switch: not possible with the run's logins. The menu item **Zur Sandbox wechseln** / **Switch to sandbox**
+    needs `isSandboxAllowed`, which the server sets only for users of an external identity provider with a sandbox
+    (`Extensions.cs`: `sandboxAvailable && !localIdp`, password users are excluded on purpose). `/shell/user` returns
+    `isSandboxAllowed: false` for both screenshot logins. The badge shows when the user name starts with `test/` or
+    `sandbox/` (`application-menu.component.ts`); that needs a sandbox of the demo tenant with an activated test user.
+    Options: a Microsoft Entra user with a sandbox, or a mocked `/shell/user` (as the Office 365 mock).
+  - permission-readonly, read-only project form: possible. The default permissions let only **BaseDataAdmin** and
+    **BillingAdmin** write `APP_Project` (`Version_1_83/Feature.cs`). The persona P-103 (Hofer / Whitfield, the
+    sidekick account) has only the role **User**, so a project form opened with `account: 'sidekick'` is
+    read-only. Taken on 2026-12-09 (form-project-readonly, section 1). The page explains the read-only state with its own `PA` permission, but the picture shows the
+    general note of the default permissions, not the permission's error message (the footer, where the message would be,
+    shows `[object Object]` and is clipped); `permission.md` says so in the text.
+  - permission-readonly, only assigned projects in the combo box: not possible without changing the demo model. The
+    demo data scripts define no set `MyProjects` and no user-project assignment, and the default permissions have no
+    read permission on `APP_Project` (not checked live in the demo model).
+- **Blocked**: form-article (F1, the manifest entry is still `skip`), `form-with-simple-expression.png` (F2,
+  `CellController.cs` line 231 unchanged), `calendar-sidekick-pairing-wait` (2026.12 on Prod), customization-menu (the web client has a menu
+  **Anpassungen** / **Customization** with a model editor for menu, dashboards and the model diagram, but entities, forms
+  and permissions are still edited in OnCockpit Admin, so the three pictures cannot come from the web client yet).
+- **Done on 2026-12-09**: annotated calendar overview (calendar-elements), customization picture of the start page
+  (model-diagram), AI dashboard example (`ai-assistants/images/dashboard-project-portfolio.png`, an HTML dashboard built
+  from one aggregating TCQL query on each demo tenant and rendered with Playwright; not a run entry).
+- **Needs a decision**: architecture schema. `system-architecture.md` describes only the classic client (local SQL CE
+  database, synchronization, port 1433); a drawing of web client, sidekick and MCP server would contradict the page.
+  The page needs a rewrite first, with the architecture facts from the team. Still open: sidekick settings for
+  `privacy-and-data.md`.
 
 ### Time sheet calendar (`doc/timesheet-calendar/`, DE `zeiterfassungskalender`)
 
@@ -203,7 +255,7 @@ every other entry is taken and listed in section 1.
 | B (done) | list-vacation-effective-date | List "Vacation per Effective Date" with a prorated entitlement. | new for `prorated-vacation.md` (page has no picture) |
 | C (done) | department-leads | Department form, tab Department Leads, with "Receive Notifications for Absence Approval". | `absence-time-management.md`: `department-lead-receive-notification.png` |
 | C (done) | notifications-absence | Notification panel with an approved absence. | `absence-time-management.md`: `absence-time-notification.png` |
-| C | form-payout | The form used to pay off overtime or vacation, as described in the how-to. | new for `getting-started/howtos/pay-off-overtime-vacation.md` (page has no picture) |
+| C (done) | form-payout | The forms used to pay off overtime or vacation, as described in the how-to: an overtime correction (user, effective date, overtime) and a vacation entitlement with -2 weeks. Nothing is saved. | new for `getting-started/howtos/pay-off-overtime-vacation.md` (page has no picture) |
 
 ### Billing (`doc/project-time-tracking/`, DE `projektzeiterfassung`)
 
@@ -232,27 +284,31 @@ every other entry is taken and listed in section 1.
 | Prio | Proposed name | Shows | Replaces |
 |---|---|---|---|
 | B (done) | list-view-profiles | List with the view menu, setting a view as default. | `ui/lists/entityview-profiles.md`: `wc-profile-default.png` |
-| B | customization-menu | The menu **Customization** with entity, form and permission editing. | `data-model-customization/overview.md`: `wc-edit-entity.png`, `wc-edit-form.png`, `wc-edit-permission.png` |
+| B | customization-menu | The menu **Customization** with entity, form and permission editing. | `data-model-customization/overview.md`: `wc-edit-entity.png`, `wc-edit-form.png`, `wc-edit-permission.png` (despite the `wc-` prefix these show the Cockpit.Admin window, not the web client; the web client's menu Customization edits menu, dashboards and the model diagram, entities, forms and permissions only in OnCockpit Admin, as of 2026-12-08) |
 | B (done) | menu-search | Menu search for "Invoices" (the picture from 2026-07 still has the old blue app bar). | `ui/menu-search.md`: `menu-search-invoices.png` |
 | B (done) | list-grouping | A list grouped by one column, one group expanded, one collapsed. | new for `ui/lists/grouping.md` (page has no picture) |
 | B (done) | list-filter-dates | A list filter with the date quick picks opened. | new for `ui/lists/filter-dates.md` (page has no picture) |
 | B | sandbox-switch | Account menu with the switch to the sandbox, and the app bar with the sandbox badge. | `data-model-customization/overview.md`: `ws-switch-to-sandbox.png`, `sandbox-badge.png` |
-| C | permission-readonly | Read-only project form and the project list of a user who may only read the projects assigned to them (needs a demo role). | `data-model-customization/permission.md`: `read-only-project-form-web.png`, `read-only-assinged-projects-web.png` |
+| C (done) | role-setup | The form of the role **ProjectAdmin** (code PA, description "Can create and close projects") from **User** > **Add Roles** (`APP_UserRole`), and the form of a role assignment (user Smith, Tim, role PA) from **User** > **Assign Roles** (`APP_UserDetailRole`). Nothing is saved. The assignment needs the role PA in the demo data, or shows an existing role. | `data-model-customization/permission.md`: `create-project-admin-role-web.png`, `assign-project-admin-web.png` (despite the `-web` suffix these show Cockpit.Admin from 2023) |
+| C (form done) | permission-readonly | Read-only project form (taken 2026-12-09, section 1) and the project list of a user who may only read the projects assigned to them (needs a demo role). | `data-model-customization/permission.md`: `read-only-project-form-web.png`, `read-only-assinged-projects-web.png` |
 | C (done except the simple expression) | form-examples | The example forms of the customization page (sections, columns, expressions); needs the example forms in the demo model. | `data-model-customization/form.md` (7 pictures from 2017) |
 
 ## 4. Outside the web client run
 
 | Prio | Picture | What is needed | File(s) |
 |---|---|---|---|
-| B | Annotated calendar overview | calendar-week with labels for app bar, date selection, toolbar, user, working time, formatting profile and templates (the old picture had them). Overlay the labels after the run. | `timesheet-calendar/images/wc-calendar-overview.png` |
-| B | Architecture schema | New drawing: web client, sidekick, MCP server, Azure. The current one shows "Windows Azure" and a client PC. | `getting-started/images/system-architecture.png` |
-| B | Customization picture for the start page | Web client menu Customization or a model schema instead of the Cockpit.Admin window. | `getting-started/images/data-model.png` |
+| B (done) | Annotated calendar overview | calendar-week with labels for app bar, date selection, toolbar, user, working time, formatting profile and templates (the old picture had them). Overlay the labels after the run. | `timesheet-calendar/images/wc-calendar-overview.png` |
+| B (needs a page rewrite) | Architecture schema | New drawing: web client, sidekick, MCP server, Azure. The current one shows "Windows Azure" and a client PC. The page text describes only the classic client, see "Needs a decision" above. | `getting-started/images/system-architecture.png` |
+| B (done) | Customization picture for the start page | Web client menu Customization or a model schema instead of the Cockpit.Admin window. | `getting-started/images/data-model.png` |
 | B (pairing done) | sidekick pairing and settings | Pairing pictures taken on 2026-12-01 (section 1). Still open: `calendar-sidekick-pairing-wait` (the calendar waiting for **Allow**) names the host it runs on, so retake it on Prod once 2026.12 is there and add it to step 6 of "Pair in One Click"; pictures of the sidekick settings for `privacy-and-data.md`. | `sidekick/installation-and-pairing.md`, `sidekick/privacy-and-data.md` |
-| C | Login, password reset, PAT | Check whether the login portal has a new design; if so, retake. | `getting-started/howtos/images/reset-password-1..3.png`, `web-api/images/create-pat-1.jpg` |
+| C (done) | Login, password reset, PAT | auth.timecockpit.com has the new design (web client look, TimeCockpit.Identity branch `feat/login-redesign`; live on 2026-12-08). Take as manifest entries on Prod: the login page with the reset link (`reset-password-1`), the reset form filled in but not sent (`reset-password-2`), `auth.timecockpit.com/PAT/Create` with scopes selected but not created (`create-pat-1`; the run is already signed in there), and the login with a typed `test/<email address>`, not sent (`sandbox-login`, sandbox without Microsoft Entra). `reset-password-3` (change password) opens only from the link of a reset mail: requested for the screenshot logins, the links go into `.env.screenshots`. Taken on 2026-12-08 (section 1), page texts adapted. | `getting-started/howtos/images/reset-password-1..3.png`, `web-api/images/create-pat.png` (replaced `create-pat-1.jpg`), `data-model-customization/images/sandbox-login.png` (replaced `sandbox-login.jpg`) |
 | C (done) | Account management | Taken in the Playwright run on Prod (account-information, -users, -billing) on 2026-11-30. The customer numbers in the pictures are the real ones of the demo tenants. The user list behind **Manage users** is not taken: it shows the real login addresses of the screenshot users. | `account-management/images/account-overview.png`, `manage-users.png`, `billing-info.png` |
-| C | AI dashboard example | A dashboard an AI assistant built from time cockpit data. | new for `ai-assistants/dashboards.md` |
+| C (done) | AI dashboard example | A dashboard an AI assistant built from time cockpit data. | new for `ai-assistants/dashboards.md` |
 
 Out of scope: pictures of the classic client and Cockpit.Admin (2017 pictures in `data-model-customization/`,
-`reporting/`, `data-exchange/export.md`), the classic signal tracker (`timesheet-calendar/signals.md`,
+`reporting/`, `data-exchange/export.md`; also the Cockpit.Admin pictures of 2019 and 2023: the permission editor in
+`data-model-customization/permission.md` (`entity-vs-property-permission-web.png`, `permission-condition.png`, `read-project-permission-web.png`, named `-web`
+but taken in Cockpit.Admin) and the module link of a dashboard in `data-model-customization/dashboard.md`
+(`dashboard/configure-menu-item.png`)), the classic signal tracker (`timesheet-calendar/signals.md`,
 `signal-details.md`, `signal-tracker/`; replaced by sidekick, so the pages need a decision rather than new pictures),
 e-mails, Excel files and third-party tools (MCP pages).

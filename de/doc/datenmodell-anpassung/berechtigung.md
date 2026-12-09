@@ -68,9 +68,11 @@ In time cockpit können Berechtigungen für verschiedene Elemente des Datenmodel
 
 Als Voraussetzung für die Anforderungen werden eine neue Rolle ```Projectadmin``` und ein neues Set ```MyProjects``` angelegt. Die Rolle ```Projectadmin``` soll einem Benutzer zugewiesen werden.
 
-![Rolle Projectadmin anlegen](/doc/data-model-customization/images/create-project-admin-role-web.png "Rolle Projectadmin anlegen")
+![Das Formular einer neuen Rolle mit dem Code PA, dem Rollennamen ProjectAdmin und einer Beschreibung](images/project-admin-role.png "Rolle Projectadmin anlegen")
 
-![Projectadmin zuweisen](/doc/data-model-customization/images/assign-project-admin-web.png "Projectadmin zuweisen")
+![Das Formular einer neuen Benutzerrollenzuordnung mit Benutzer und Rolle](images/assign-role.png "Rolle zuweisen")
+
+Das Bild zeigt das Formular der Benutzerrollenzuordnung mit einer anderen Rolle; wählen Sie in diesem Szenario die neue Rolle **ProjectAdmin** (Code PA) aus.
 
 Um das Set ```MyProjects``` umzusetzen, muss eine Mehrfachzuordnung zwischen einem Benutzer (```APP_UserDetail```) und einem Projekt (```APP_Project```) angelegt werden (siehe [M:N-Beziehungen zur Umsetzung von Mehrfachzuordnungen](~/doc/datenmodell-anpassung/entitaet.md)). Das Set ```MyProjects``` ist wie folgt definiert:
 
@@ -101,7 +103,9 @@ Wie eine Validierungsregel hat eine Berechtigung einen ```Name```, eine ```Error
 
 Um sicherzustellen, dass nur Benutzer mit der Rolle ```Projectadmin``` Projekte anlegen dürfen, wird ```WriteProject``` mit der Bedingung ```'PA' In Set ('CurrentUserRoles', 'Code')``` definiert. Diese Berechtigung stellt sicher, dass nur Benutzer mit der Rolle ```Projectadmin``` Projekte anlegen können. **Benutzer ohne die Rolle ```Projectadmin``` haben damit nur Lesezugriff auf Projektdatensätze.**
 
-![Schreibgeschütztes Projektformular](/doc/data-model-customization/images/read-only-project-form-web.png "Schreibgeschütztes Projektformular")
+Das folgende Bild zeigt ein Projektformular, das ein Benutzer ohne Schreibrecht auf Projekte geöffnet hat: Die Felder sind schreibgeschützt, und der Web-Client zeigt darüber einen allgemeinen Hinweis.
+
+![Ein Projektformular, geöffnet von einem Benutzer ohne Schreibrecht: der Hinweis Sie haben keine Berechtigung, diesen Datensatz zu ändern über den schreibgeschützten Feldern](images/read-only-project-form.png "Schreibgeschütztes Projektformular")
 
 > [!NOTE]
 > Wenn Sie die Schreibberechtigung für ein Element allen Benutzern entziehen möchten, müssen Sie als Bedingung einen Ausdruck eingeben, der immer falsch ist (zum Beispiel ```1 = 0```). Die aktuelle Version der TCQL-Ausdruckssprache unterstützt es nicht, ```False``` als Bedingung einzugeben.
@@ -112,7 +116,7 @@ Um die Anforderung zu erfüllen, dass Benutzer nur die ihnen zugeordneten Projek
 
 ![Leseberechtigung für Projekte](/doc/data-model-customization/images/read-project-permission-web.png "Leseberechtigung für Projekte")
 
-Die Leseberechtigung ```Current.Code In Set ('MyProjects') Or 'PA' Set ('CurrentUserRoles')``` prüft, ob ein Projektdatensatz einem Benutzer zugeordnet ist oder ob ein Benutzer ```Projectadmin``` ist. Ist das der Fall, wird der Datensatz in der Projektliste des Benutzers angezeigt. Wie die folgende Abbildung zeigt, werden beim Anlegen einer Zeitbuchung im Auswahlfeld für Projekte nur die Projekte angezeigt, die dem angemeldeten Benutzer zugeordnet sind. Ist die Leseberechtigung ```ReadProject``` aktiviert, werden in der Benutzeroberfläche also nur Projekte angezeigt, die dem angemeldeten Benutzer zugeordnet sind.
+Die Leseberechtigung ```Current.Code In Set ('MyProjects') Or 'PA' In Set ('CurrentUserRoles', 'Code')``` prüft, ob ein Projektdatensatz einem Benutzer zugeordnet ist oder ob ein Benutzer ```Projectadmin``` ist. Ist das der Fall, wird der Datensatz in der Projektliste des Benutzers angezeigt. Wie die folgende Abbildung zeigt, werden beim Anlegen einer Zeitbuchung im Auswahlfeld für Projekte nur die Projekte angezeigt, die dem angemeldeten Benutzer zugeordnet sind. Ist die Leseberechtigung ```ReadProject``` aktiviert, werden in der Benutzeroberfläche also nur Projekte angezeigt, die dem angemeldeten Benutzer zugeordnet sind.
 
 ![Nur zugeordnete Projekte lesen](/doc/data-model-customization/images/read-only-assinged-projects-web.png "Nur zugeordnete Projekte lesen")
 

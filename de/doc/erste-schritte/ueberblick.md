@@ -34,4 +34,4 @@ Sie können neue Tabellen anlegen, bestehende Tabellen um Eigenschaften und Bezi
 
 Mit den Anpassungsmöglichkeiten von time cockpit binden Sie es in Ihre Organisationsstruktur und Ihre Prozesse ein und straffen Ihre Arbeit. Ein auf Ihr Unternehmen zugeschnittenes time cockpit hilft Ihnen, zeitaufwendige Aufgaben zu automatisieren und manuelle Arbeit zu reduzieren. So gewinnen Ihre Mitarbeiter Zeit für wertschöpfende Tätigkeiten, was die Produktivität steigert und Kosten senkt. Wenn Sie mehr erfahren möchten, vereinbaren Sie ein Gespräch unter support@timecockpit.com.
 
-![Datenmodell](/doc/getting-started/images/data-model.png "Datenmodell")
+![Das Datenmodell-Diagramm des Web-Clients mit der ausgewählten Entität APP_Project und ihren hervorgehobenen Nachbarn](images/data-model.png "Datenmodell")
