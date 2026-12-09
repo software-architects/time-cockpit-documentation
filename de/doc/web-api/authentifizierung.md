@@ -22,13 +22,13 @@ Um eine bestehende Integration umzustellen, legen Sie wie unten beschrieben ein 
 So legen Sie ein PAT an:
 
 1. Öffnen Sie https://auth.timecockpit.com/pat
-2. Geben Sie Ihren time cockpit Benutzernamen oder Ihr Passwort ein
-3. Klicken Sie auf "Create new PAT", um ein neues PAT für Ihren Benutzer anzulegen
-4. Geben Sie eine Beschreibung und die Gültigkeitsdauer ein und wählen Sie den Geltungsbereich (Scope) des PAT. Wir unterscheiden zwei Geltungsbereiche:
-   1. Management: Ermöglicht es Ihnen, Benutzer programmgesteuert über die Web API anzulegen und zu deaktivieren
-   2. Data: Ermöglicht es Ihnen, alle Daten in Ihrem Konto zu verwalten. Wenn Sie Berechtigungen in Ihrem Tenant haben, erhalten Sie mit dem PAT dieselben Berechtigungen, die Ihr Benutzer bereits hat.
-![PAT anlegen](/doc/web-api/images/create-pat-1.jpg "PAT anlegen")
-5. Klicken Sie auf "Create". Daraufhin wird Ihnen das erzeugte PAT angezeigt. Kopieren Sie das PAT an einen sicheren Ort, z. B. in einen Passwort-Safe.
+2. Melden Sie sich mit Ihrem time cockpit Benutzernamen und Passwort an
+3. Klicken Sie auf **Create New PAT**, um ein neues PAT für Ihren Benutzer anzulegen
+4. Geben Sie eine Beschreibung ein, wählen Sie die Gültigkeit in Tagen (**Validity Days**) und die Geltungsbereiche (**Scopes**) des PAT. Es gibt zwei Geltungsbereiche:
+   1. **Account Management**: Ermöglicht es Ihnen, Benutzer programmgesteuert über die Web API anzulegen und zu deaktivieren
+   2. **Data API**: Ermöglicht es Ihnen, alle Daten in Ihrem Konto zu verwalten. Wenn Sie Berechtigungen in Ihrem Tenant haben, erhalten Sie mit dem PAT dieselben Berechtigungen, die Ihr Benutzer bereits hat.
+![Die Seite Create New PAT mit Beschreibung, Gültigkeit und dem Geltungsbereich Data API](images/create-pat.png "PAT anlegen")
+5. Klicken Sie auf **Create**. Daraufhin wird Ihnen das erzeugte PAT angezeigt. Kopieren Sie das PAT an einen sicheren Ort, z. B. in einen Passwort-Safe.
 
 ### Mit einem PAT authentifizieren
 
