@@ -11,6 +11,7 @@ Every page of the time cockpit documentation on one page, in the order of the na
 - Getting Started
   - [Overview](getting-started/overview.md)
   - [Web Client](getting-started/web-client.md)
+  - [Reset Password](getting-started/howtos/reset-password.md)
   - [Mobile & Responsive Access](getting-started/mobile-guide.md)
 - [Features](features-overview.md)
   - Project Management
@@ -81,10 +82,12 @@ Every page of the time cockpit documentation on one page, in the order of the na
   - [Time Sheet Templates](timesheet-calendar/timesheet-templates.md)
   - [Time Sheet Suggestions (Share Time Sheet)](timesheet-calendar/timesheet-suggestions-share-timesheet.md)
   - [Default Permissions](employee-time-tracking/default-permissions.md)
-- Activity Tracking with sidekick (Early Preview)
+- Activity Tracking with sidekick (Preview)
   - [Overview](sidekick/overview.md)
   - [Installation & Pairing](sidekick/installation-and-pairing.md)
   - [Signals in the Calendar](sidekick/calendar-signals.md)
+  - [Quick Notes](sidekick/notes.md)
+  - [Agents](sidekick/agents-tab.md)
   - [Privacy & Data](sidekick/privacy-and-data.md)
 - Project-Based Time Tracking
   - [Customer / Project / Task](project-time-tracking/customer-project-task.md)
@@ -130,8 +133,6 @@ Every page of the time cockpit documentation on one page, in the order of the na
     - [Signal Tracking Suspended](getting-started/troubleshooting/signal-tracking-suspended.md)
     - [Network related error](getting-started/troubleshooting/network-related-error.md)
     - [CryptographicException](getting-started/troubleshooting/next-button-missing-configuration-wizard.md)
-  - How To
-    - [Reset Password](getting-started/howtos/reset-password.md)
   - Activity Tracking (Classic Signal Tracker)
     - [Overview](signal-tracker/overview.md)
     - [Signals](timesheet-calendar/signals.md)
@@ -225,6 +226,7 @@ Every page of the time cockpit documentation on one page, in the order of the na
 
 ## Release Notes
 
+- [Overview](release-notes/overview.md)
 - 2026
   - [December](release-notes/2026-12.md)
   - [November](release-notes/2026-11.md)
@@ -281,6 +283,7 @@ Every page of the time cockpit documentation on one page, in the order of the na
 - 2019
   - [December](release-notes/2019-12.md)
   - [October](release-notes/2019-10.md)
+  - [August](release-notes/2019-08.md)
   - [July](release-notes/2019-07.md)
   - [June](release-notes/2019-06.md)
   - [May](release-notes/2019-05.md)
@@ -306,6 +309,9 @@ Every page of the time cockpit documentation on one page, in the order of the na
   - [June](release-notes/2017-06.md)
   - [May](release-notes/2017-05.md)
   - [April](release-notes/2017-04.md)
+  - [March](release-notes/2017-03.md)
+  - [February](release-notes/2017-02.md)
+  - [January](release-notes/2017-01.md)
 
 ## API Reference
 

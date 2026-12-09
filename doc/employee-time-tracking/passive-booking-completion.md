@@ -57,9 +57,9 @@ Opening a closed booking period is subject to the following restrictions:
 
 ## Configuration Example
 
-Below is an example of the global settings screen for configuring the passive booking completion:
+The deviating booking completion date of a user is set in the **Booking Completion** section of the user details:
 
-![Change Booking Completion Date](images/change-booking-completion-date.png "Change Booking Completion Date")
+![Booking Completion section in the user details with a deviating booking completion date](images/change-booking-completion-date.png "Deviating booking completion date of a user")
 
 > [!NOTE]
 > Please be aware that if you have customized your time cockpit UserDetail form, the booking completion fields might not be visible. In that case, please contact support@timecockpit.com.

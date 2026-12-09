@@ -11,7 +11,7 @@ Die Arbeitszeitanzeige zeigt die Soll-Arbeitszeit und die Ist-Arbeitszeit für d
 - die aktuelle Woche und
 - den aktuellen Monat.
 
-![Arbeitszeit](/doc/timesheet-calendar/images/wc-attendance-time-info.png "Arbeitszeit")
+<img src="images/wc-attendance-time-info.png" alt="Arbeitszeit" title="Arbeitszeit" width="247" />
 
 ## Ermittlung von Soll- und Ist-Arbeitszeit
 In den Kapiteln [Soll-Arbeitszeit](~/doc/arbeitszeiterfassung/arbeitszeit.md#soll-arbeitszeit) und [Ist-Arbeitszeit](~/doc/arbeitszeiterfassung/arbeitszeit.md#ist-arbeitszeit) finden Sie ausführliche Informationen dazu, wie die Zeiten in der Arbeitszeitanzeige ermittelt werden.
@@ -28,4 +28,4 @@ In time cockpit cockpit you have the possibility to enter private time sheet ent
 
 If you want to include e.g. times you spend at the University for further education but don’t want them considered in the actual hours of work, assign the working time weight with 0 % to the time sheet entries.
 
-![Private time](/doc/timesheet-calendar/images/private-time.png "Private time") -->
+![Private time](images/private-time.png "Private time") -->

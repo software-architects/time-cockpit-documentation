@@ -4,7 +4,7 @@ description: Create custom dashboards in time cockpit with charts, key figures, 
 ---
 # Dashboards
 
-![Simple Dashboard](images/dashboard/wc-dashboard.png "Simple Dashboard")
+![Example dashboard](images/dashboard/wc-dashboard.png "Example dashboard")
 
 Dashboards allow you to arrange different type of data on a board. The following three types of widgets are allowed:
 
@@ -145,6 +145,19 @@ For key figures a list and a result column of this list has to be specified:
 ```
 
 If no aggregate function is specified, the first row of the result is used.
+
+The following optional properties change how the key figure looks:
+
+| Property | Description |
+| --- | --- |
+| `numberFormat` | Kendo UI number format of the value, for example `n0`, `n2` or `#,##0.0 'h'`. Default: `n0`. |
+| `numberFormatField` | Result column that contains the number format. Takes precedence over `numberFormat`. |
+| `icon` | Font Awesome icon shown left of the value, without the `fa-` prefix, for example `clock`. |
+| `color` | Color of the value and the icon: `accent` (default), `success`, `warning` or `error`. |
+| `colorField` | Result column that contains the color (`accent`, `success`, `warning` or `error`). Takes precedence over `color`. |
+| `footerField` | Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text stays on one line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
+
+`colorField`, `numberFormatField` and `footerField` read the row that the aggregate function selects (`first` or `last`) or, for the other aggregate functions, the first row of the result.
 
 ## List
 

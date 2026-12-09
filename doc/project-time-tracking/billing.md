@@ -87,6 +87,8 @@ The time cockpit default data model contains the list [Management -> Billing -> 
 3. From the **Actions** menu, choose **Create Invoice**.
 4. Enter your invoice details.
 
+![Create Invoice from the unbilled timesheets](images/create-invoice.png "Create Invoice from the unbilled timesheets")
+
 When you execute the **Create Invoice** action, it assigns the selected timesheets to invoice items. 
 
 <div class="tc-video" data-youtube="tnP0-jU6mUQ" data-title="Time Cockpit How-To: Create Invoices from Tracked Time" data-poster="../../images/video-posters/tnP0-jU6mUQ.jpg" style="--bs-aspect-ratio: 56.25%"></div>
@@ -108,11 +110,10 @@ When you create an invoice in time cockpit, it analyzes the selected time sheet 
 
 If time sheet entries represent actual work for a customer, it creates an invoice item for each task within the project, using the "Service" article (Code: serviceTime). The system calculates the total hours for each invoice item from the associated time sheet entries.
 
-The following example shows an invoice with three invoice items.
+The following example shows an invoice with five invoice items.
 
-* Support: An invoice item created for the "Support" task in the given project
-* Meeting: An invoice item created for the "Meeting" task in the given project
-* Travel Costs: An invoice item created for travels in the given project. Travels are not assigned to any task, so the invoice item is not either.
+* PM, WS, ARCH, IMP: One invoice item for each task of the project with time sheet entries (project management, workshops, architecture & review, implementation), quantity in hours
+* Travel Costs: An invoice item created for travels in the given project, quantity in kilometers. Travels are not assigned to any task, so the invoice item is not either.
 
 ![Example Invoice Items](images/invoice-items-example.png "Example Invoice Items")
 

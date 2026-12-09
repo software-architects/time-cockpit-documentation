@@ -7,7 +7,7 @@ en_page: doc/project-time-tracking/invoice-data-fields.md
 
 Dieser Abschnitt gibt einen detaillierten Überblick über die wichtigsten Datenfelder von Rechnungen in time cockpit. Erfahren Sie, wie Sie diese Felder nutzen, um Rechnungen zu erstellen und zu verwalten.
 
-![Rechnung](/doc/project-time-tracking/images/invoice.png "Rechnung")
+![Rechnung](images/invoice.png "Rechnung")
 
 ## Abschnitt Ausgangsrechnung
 
@@ -17,7 +17,7 @@ Wenn Sie die Aktion `Ausgangsrechnung anlegen` verwenden, wird das Feld für das
 ### Rechnungsnummer
 time cockpit kann für Ihre nächste Rechnung automatisch eine Rechnungsnummer erzeugen. Standardmäßig wird eine Rechnungsnummer nach folgendem Muster erzeugt: `:FormatDate(@InvoiceDate, "yyyy") + '-' + :FormatDate(@InvoiceDate, "MM") + '-'`. Wenn Sie also im Oktober 2023 eine Rechnung erstellen, wird das Präfix **2023-10-** erzeugt und eine fortlaufende Nummer für die Rechnung angehängt, z. B. **2023-10-001**. Das Muster der Rechnungsnummer legen Sie in Ihren [globalen Einstellungen](https://web.timecockpit.com/app/lists/entity/APP_GlobalSettings) fest. 
 
-![Rechnung](/doc/project-time-tracking/images/global-settings-invoice-number.png "Rechnung")
+![Rechnung](images/global-settings-invoice-number.png "Rechnung")
 
 Wenn Sie für eine einzelne Rechnung eine eigene Rechnungsnummer festlegen möchten, verwenden Sie die Aktion `Set individual` und geben Sie Ihre eigene Rechnungsnummer ein. 
 

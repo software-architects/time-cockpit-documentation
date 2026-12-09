@@ -33,6 +33,8 @@ Im Filter einer Liste heißt die Schnellauswahl **Dynamisches Datum**. Ein Eintr
 - Der gewählte Eintrag trägt ein Häkchen. Unter der Schnellauswahl steht, dass das Datum bei jedem Öffnen der Liste neu berechnet wird.
 - Wenn Sie ein Listenprofil speichern, speichert es die Regel. Ein Profil, dessen **Von** auf den ersten und dessen **Bis** auf den letzten Tag des Vormonats steht, zeigt immer den vorigen Monat.
 
+![Datumsfilter mit der Schnellauswahl Monatsanfang als dynamisches Datum](images/list-filter-dates.png "Dynamisches Datum im Listenfilter")
+
 **Festes Datum verwenden** neben dem Titel behält das aktuelle Datum und entfernt die Regel. Auch ein im Kalender gewählter Tag oder ein eingetipptes Datum ersetzt ein dynamisches Datum durch ein festes.
 
 ## Eigene Regel

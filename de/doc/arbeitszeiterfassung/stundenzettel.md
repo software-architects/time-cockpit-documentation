@@ -1,6 +1,6 @@
 ---
 title: Stundenzettel - Zusammenfassung der Arbeitszeit
-description: Erstellen Sie in time cockpit Stundenzettel mit Arbeitszeiten, Pausen, Homeoffice-Tagen, Überstunden und Zusammenfassungen für bestimmte Zeiträume.
+description: Stundenzettel in time cockpit listen Arbeitszeit, Pausen, Tage mit Telearbeit und Abwesenheiten pro Tag für einen Mitarbeiter als druckbares PDF.
 en_page: doc/employee-time-tracking/time-report.md
 ---
 # Stundenzettel
@@ -9,52 +9,45 @@ Die Funktion **Stundenzettel** in time cockpit liefert eine detaillierte Zusamme
 
 Sie finden den Bericht unter **BENUTZER --> ARBEITSZEIT --> Stundenzettel**
 
-![Menü Stundenzettel](/doc/employee-time-tracking/images/time-report-menu.png "Menü Stundenzettel")
+![Menü Stundenzettel](images/time-report-menu.png "Menü Stundenzettel")
 
 ## Die wichtigsten Elemente des Berichts
 
-![Stundenzettel](/doc/employee-time-tracking/images/time-report.png "Stundenzettel")
+![Stundenzettel](images/time-report.png "Stundenzettel")
 
-1. **Benutzerinformationen:** Der Bericht beginnt mit dem Namen des Benutzers, sodass Sie leicht erkennen, auf wen sich der Bericht bezieht.
+1. **Kopfzeile:** Der Balken unter dem Titel nennt den Mitarbeiter und den Zeitraum (**Von**, **Bis**).
 
-2. **Datum:** Jede Zeile steht für ein bestimmtes Datum innerhalb des Arbeitszeitraums.
+2. **Datum:** Jede Zeile ist ein Tag des Zeitraums, auch Wochenenden und Tage ohne Zeitbuchungen.
 
-3. **Arbeitszeit:** Zeigt die Arbeitszeit des Benutzers am jeweiligen Datum einschließlich Beginn- und Endzeit.
+3. **Beginn** und **Ende:** Beginn der ersten und Ende der letzten Zeitbuchung des Tages.
 
-4. **Pausen:** Die Summe aller Pausen während der Arbeitszeit, also die gesamte nicht gebuchte Zeit.
+4. **Arbeitszeit [h]:** Die Arbeitszeit des Tages in Stunden.
 
-4. **Pausenzeit:** Der Bericht listet die Pausen des Tages auf, einschließlich der gesamten Pausenzeit an diesem Datum.
+5. **Pause:** Die Pausen des Tages als Zeitbereiche, also die nicht gebuchte Zeit zwischen Beginn und Ende.
 
-5. **Homeoffice:** Manche Benutzer arbeiten von zu Hause. Dieses Feld zeigt, ob der Benutzer an einem bestimmten Datum im Homeoffice gearbeitet hat. Der Bericht berechnet die Homeoffice-Tage immer ab Jahresbeginn. Zusätzlich zeigt er die Anzahl der Homeoffice-Tage im gewählten Zeitraum.
+6. **Pausenzeit:** Die Summe der Pausen des Tages in Stunden.
 
-6. **Anmerkungen:** Enthält zusätzliche Kommentare oder Notizen zur Arbeit oder zu besonderen Umständen wie Urlaub, Zeitausgleich oder Krankenstand. Informationen zu den eigentlichen Zeitbuchungen enthält es nicht.
+7. **Telearbeit:** Zeigt 1 an jedem Tag, an dem der Mitarbeiter von zu Hause gearbeitet hat (siehe [Homeoffice](~/doc/arbeitszeiterfassung/homeoffice.md)).
 
-7. **Zusammenfassung:** Gegen Ende des Berichts zeigt ein Zusammenfassungsbereich die wichtigsten Informationen für den gesamten Berichtszeitraum. Dazu gehören die gesamte Arbeitszeit, die Anzahl der Arbeitstage und gegebenenfalls die Überstunden.
+8. **Anmerkung:** Abwesenheiten des Tages, zum Beispiel **Urlaub**. Informationen zu den Zeitbuchungen selbst enthält sie nicht.
 
-8. **Spalte Überstunden:** Der Bericht informiert Sie über
-* den Überstundensaldo zu Beginn des Zeitraums
-* die Sollstunden des Benutzers
-* die tatsächliche Arbeitszeit des Benutzers
-* die Überstunden im gewählten Zeitraum
-* die inkludierte Überstundenpauschale pro Monat
-* die tatsächlichen Überstunden, die über die inkludierte Überstundenpauschale hinausgehen
+9. **Summen:** Die letzte Zeile summiert die Arbeitszeit und die Tage mit Telearbeit im Zeitraum.
 
-9. **Spalte Urlaub:** Hat der Benutzer im Berichtszeitraum Urlaub genommen, gibt dieser Bereich einen Überblick über verbleibende und genommene Urlaubstage.
+Die Fußzeile zeigt, wann der Bericht erstellt wurde, und die Seitennummer.
 
-9. **Spalte Homeoffice:** Dieser Bereich zeigt, ob der Benutzer im laufenden Jahr oder im gewählten Zeitraum Homeoffice-Tage hat.
-
-10. **Unterschrift:** Dieser Bereich ist für eine digitale Unterschrift oder Bestätigung vorgesehen.
+> [!NOTE]
+> Der Filter des Stundenzettels verlangt **Von** und **Bis** im selben Jahr, weil die Zahl der Tage mit Telearbeit mit jedem Jahr neu beginnt.
 
 > [!NOTE]
 > Wie immer können Sie mit SSRS eigene [Berichte](~/doc/berichte/benutzerdefinierte-berichte.md) erstellen oder uns unter support@timecockpit.com kontaktieren, damit wir Ihren individuellen Bericht für Sie erstellen.
 
 ### Anwendungsfälle
 
-- **Mitarbeiterzeiten nachverfolgen:** Personalabteilung und Management können mit diesem Bericht die täglichen Arbeitszeiten eines Mitarbeiters verfolgen und so die Einhaltung von Arbeitszeitplänen und Vorschriften sicherstellen.
+- **Mitarbeiterzeiten nachverfolgen:** Personalabteilung und Management können mit diesem Bericht die täglichen Arbeitszeiten und Pausen eines Mitarbeiters verfolgen und so die Einhaltung von Arbeitszeitplänen und Vorschriften sicherstellen.
 
-- **Überstunden überwachen:** Der Bericht hilft, die vom Mitarbeiter im angegebenen Zeitraum geleisteten Überstunden zu erkennen.
+- **Telearbeit:** Der Bericht zählt die Tage, an denen ein Mitarbeiter im gewählten Zeitraum von zu Hause gearbeitet hat.
 
-- **Urlaubsverwaltung:** Er vereinfacht die Nachverfolgung von Urlaubstagen und verbleibendem Urlaubsanspruch für Lohnverrechnung und Planung.
+- **Abwesenheiten:** Die Anmerkungen zeigen, an welchen Tagen ein Mitarbeiter abwesend war, zum Beispiel im Urlaub.
 
 ## Stundenzettel für mehrere Benutzer herunterladen [Beta]
 

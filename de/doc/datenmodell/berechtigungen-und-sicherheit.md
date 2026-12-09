@@ -371,12 +371,12 @@ Legen Sie fest, wer bestimmte Aktionen ausführen darf (z. B. Ausgangsrechnung a
 
 ### 1. Prinzip der minimalen Rechte
 
-**❌ Schlecht**: Weitreichenden Zugriff gewähren
+**Schlecht:** Weitreichenden Zugriff gewähren
 ```tcql
 'User' In Set('CurrentUserRoles')  -- Too permissive
 ```
 
-**✅ Gut**: Gezielten Zugriff gewähren
+**Gut:** Gezielten Zugriff gewähren
 ```tcql
 :Iif(
   'BillingAdmin' In Set('CurrentUserRoles'),
@@ -387,7 +387,7 @@ Legen Sie fest, wer bestimmte Aktionen ausführen darf (z. B. Ausgangsrechnung a
 
 ### 2. Named Sets für komplexe Logik verwenden
 
-**❌ Schlecht**: Komplexe Abfragen in jeder Berechtigung wiederholen
+**Schlecht:** Komplexe Abfragen in jeder Berechtigung wiederholen
 ```tcql
 -- Repeated in multiple permissions
 (From DL In APP_DepartmentLead 
@@ -395,7 +395,7 @@ Legen Sie fest, wer bestimmte Aktionen ausführen darf (z. B. Ausgangsrechnung a
  Select DL.APP_Department) Contains Current.APP_Department
 ```
 
-**✅ Gut**: Einmal als Named Set definieren
+**Gut:** Einmal als Named Set definieren
 ```tcql
 Current.APP_Department In Set('APP_MyDepartmentsAsLead')
 ```
@@ -403,11 +403,11 @@ Current.APP_Department In Set('APP_MyDepartmentsAsLead')
 ### 3. Grenzen der Berechtigungen testen
 
 Testen Sie immer:
-- ✅ Benutzer können auf ihre eigenen Daten zugreifen
-- ✅ Benutzer können NICHT auf Daten anderer zugreifen
-- ✅ Vorgesetzte können auf die Daten ihrer Mitarbeiter zugreifen
-- ✅ Vorgesetzte können NICHT auf die Daten gleichrangiger Kollegen zugreifen
-- ✅ Administratoren können auf alles zugreifen
+- Benutzer können auf ihre eigenen Daten zugreifen
+- Benutzer können NICHT auf Daten anderer zugreifen
+- Vorgesetzte können auf die Daten ihrer Mitarbeiter zugreifen
+- Vorgesetzte können NICHT auf die Daten gleichrangiger Kollegen zugreifen
+- Administratoren können auf alles zugreifen
 
 ### 4. Eigene Berechtigungen dokumentieren
 

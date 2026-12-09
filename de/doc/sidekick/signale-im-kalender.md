@@ -1,12 +1,12 @@
 ---
 title: sidekick-Signale im Zeiterfassungskalender
-description: So zeigt der Zeiterfassungskalender die Signale von time cockpit sidekick - Aktivitätsband, Detailspuren, Notizen, Schlagwörter und Buchungsvorschläge.
+description: So zeigt der Zeiterfassungskalender die Signale von time cockpit sidekick - Aktivitätsband, Detailspuren, Notizen, Schlagwörter und der Vorschlag nach Themen.
 en_page: doc/sidekick/calendar-signals.md
 ---
 # sidekick-Signale im Zeiterfassungskalender
 
 > [!WARNING]
-> Early Preview: time cockpit sidekick befindet sich in einer frühen Vorschauphase. Funktionen, Bezeichnungen und Einrichtungsschritte können sich ohne Vorankündigung ändern. sidekick läuft unter Windows 10/11; die macOS-Version wird noch getestet. Während der Preview funktioniert sidekick nur mit `https://web-preview.timecockpit.com`. Feedback: [support@timecockpit.com](mailto:support@timecockpit.com)
+> Preview: time cockpit sidekick befindet sich in einer Vorschauphase. Funktionen, Bezeichnungen und Einrichtungsschritte können sich ohne Vorankündigung ändern. sidekick läuft unter Windows 10/11 und macOS. Während der Preview funktioniert sidekick nur in den Umgebungen Preview und Release Candidate (RC). Sie öffnen beide unter `https://web.timecockpit.com`; welche Sie verwenden, zeigt das Badge rechts oben im Web-Client (**PREVIEW** oder **RC**, siehe [Release-Plan](~/doc/erste-schritte/web-client.md#release-plan)). Feedback: [support@timecockpit.com](mailto:support@timecockpit.com)
 
 Sobald time cockpit sidekick [mit dem Kalender gekoppelt](~/doc/sidekick/installation-und-koppeln.md) ist, zeigt der [Zeiterfassungskalender](~/doc/zeiterfassungskalender/kalender.md) seine Signale neben Ihren Zeitbuchungen an. Diese Seite beschreibt, was Sie sehen und wie Sie damit arbeiten.
 
@@ -24,30 +24,50 @@ Die nicht gebuchte aktive Zeit ist die Zeit, die Sie höchstwahrscheinlich noch 
 
 In der Wochenansicht zeigt der Kalender nur dieses Band. Für die Details eines Tages wechseln Sie in die Tagesansicht, zum Beispiel mit der Schaltfläche für die Tagesansicht (Kalendersymbol) oben im rechten Bereich.
 
+![Wochenansicht mit dem Aktivitätsband neben den Buchungen](images/calendar-activity-band.png "Wochenansicht mit dem Aktivitätsband neben den Buchungen")
+
 ## Detailspuren in der Tagesansicht
 
-In der Tagesansicht zeichnet der Kalender Detailspuren neben Ihre Zeitbuchungen. Der Kopf der Spuren gruppiert sie unter **Präsenz**, **Arbeit** und **Vorschlag** und zeigt für jede Spur eine Kennzahl, zum Beispiel die abgedeckte Zeit oder die Anzahl der Commits.
+In der Tagesansicht zeichnet der Kalender Detailspuren neben Ihre Zeitbuchungen und rechts davon die Spalte **Vorschlag**. Der Kopf nennt jede Spur und zeigt bei einigen eine Kennzahl.
 
 | Spur | Was sie zeigt |
 |---|---|
 | **Aktiv** | Wann Sie am Rechner aktiv waren. |
 | **Mikrofon** | Wann eine Anwendung das Mikrofon benutzt hat. Der Tooltip nennt die Anwendung; sidekick zeichnet niemals Ton auf. |
 | **Claude** | Claude-Code-Sessions, eine Spalte je Session, nach Projekt gruppiert, mit den Zeitpunkten Ihrer Prompts und dem Tokenverbrauch. |
-| **Codex** | Codex-Sessions, genauso wie bei Claude. |
+| **Codex** | Codex-Sessions, genauso wie bei Claude. Nur an Tagen mit einer Session sichtbar. |
 | **Git** | Commits und Branchwechsel. |
 | **Dateien** | Dateiänderungen je Ordner. Ein Klick auf einen Ordnerblock zeigt seinen Ordnerbaum im rechten Bereich. |
 | **WLAN** | Das verbundene WLAN. |
 | **SSH** | Anmeldungen auf entfernten Rechnern. Nur an Tagen mit einer Anmeldung sichtbar. |
-| **Projekte** | Je Viertelstunde die Schablonen, auf die die Signale hindeuten. Eine Schablone ist eine Kombination, die Sie bereits gebucht haben, zum Beispiel ein Projekt und eine Aufgabe. |
-| **Vorschlag** | Die vorgeschlagenen Zeitbuchungen des Tages (siehe unten). |
+| **Vorschlag** | Der Tag, aufgeteilt in Themen (siehe [Die Spalte Vorschlag](#die-spalte-vorschlag)). |
 
-Bewegen Sie die Maus über einen Block, um seine Details in einem Tooltip zu sehen. Die Schaltfläche **Legende** (Palettensymbol) oben im rechten Bereich zeigt die Farben der Detailspuren des Tages. Lokale Kontexte, zum Beispiel ein Claude-Code-Projekt, ein Git-Repository oder ein Ordner, haben im Kalender dieselbe Farbe wie in sidekick. Die Schablonen in den Spuren **Projekte** und **Vorschlag** färbt der Kalender.
+Bewegen Sie die Maus über einen Block, um seine Details in einem Tooltip zu sehen. Die Schaltfläche **Legende** (Palettensymbol) oben im rechten Bereich zeigt die Farben der Detailspuren des Tages. Lokale Kontexte, zum Beispiel ein Claude-Code-Projekt, ein Git-Repository oder ein Ordner, haben im Kalender dieselbe Farbe wie in sidekick.
 
-Zeitbuchungen werden wie gewohnt im Raster des Kalenders angelegt, nie in den Spuren.
+Ein Klick auf einen Block in einer Spur wählt seinen Zeitraum aus, und ein Doppelklick öffnet dann das Formular für eine neue Zeitbuchung über diesen Zeitraum. Ein Doppelklick auf eine leere Stelle der Spuren bewirkt nichts.
+
+![Tagesansicht mit den Detailspuren und der Spalte Vorschlag](images/calendar-detail-lanes.png "Tagesansicht mit den Detailspuren und der Spalte Vorschlag")
+
+## Die Spalte Vorschlag
+
+Die Spalte **Vorschlag** teilt den Tag in Themen auf. sidekick berechnet sie aus dem, was die Signale selbst nennen; es liest keine Buchungen und ordnet weder Projekt noch Tätigkeit zu. Ein Block ist eine dieser Arten:
+
+- **Session**: eine Session eines KI-Agenten.
+- **Besprechung**: eine Besprechung.
+- **Repo**: Arbeit in einem Git-Repository.
+- **Notiz**: eine [Notiz](#notizen) mit Dauer, oder die laufende Notiz bis jetzt, benannt nach der Notiz. In ihrem Zeitraum hat die Notiz Vorrang vor den anderen Signalen. Notizen ohne Dauer werden kein Block.
+- **Offene Gruppe**: Fenstertitel, die ohne Kontext zusammengehören.
+- **Unklar**: Zeit, in der die Signale kein Thema nennen.
+
+Die Wortstatistik hinter den Themen stammt aus dem Tag selbst und den 21 Tagen davor. Der Vorschlag braucht eine aktuelle Version von sidekick; mit einer älteren Version sagt der Reiter **Vorschlag** **Diese Version von time cockpit sidekick berechnet noch keinen Vorschlag.**
+
+- Der Kopf der Spalte zeigt die Summe des Vorschlags und wie viel davon noch nicht gebucht ist (**… ungebucht**).
+- **Blöcke runden auf** im Kopf legt das Raster der Blöcke fest: **Minutengenau** oder eine Anzahl Minuten.
+- Ein Doppelklick oder doppeltes Tippen auf einen Block öffnet das Formular für eine neue Zeitbuchung mit den Zeiten des Blocks und dem Namen seines Themas als Text.
 
 ## Notizen
 
-Eine Notiz ist ein kurzer Text, den Sie in sidekick schreiben, standardmäßig mit **Strg** + **Alt** + **N** (**⌘⌥N** unter macOS). Der Kalender zeigt sie in jeder Ansicht zu ihrer Zeit. Eine Notiz ist eine Information wie ein Termin: Sie muss nicht zu einer Zeitbuchung werden, und nichts kennzeichnet sie als gebucht.
+Eine Notiz ist ein kurzer Text, den Sie in sidekick schreiben, standardmäßig mit **Strg** + **Alt** + **N** (**⌘⌥N** unter macOS); wie Sie Notizen schreiben, beenden und bearbeiten, beschreibt [Notizen mit sidekick](~/doc/sidekick/notizen.md). Der Kalender zeigt sie in jeder Ansicht zu ihrer Zeit. Eine Notiz ist eine Information wie ein Termin: Sie muss nicht zu einer Zeitbuchung werden, und nichts kennzeichnet sie als gebucht.
 
 - Eine Notiz hat eine Kontur in der Farbe ihres Kontexts auf leicht getöntem Grund, eine Notiz ohne Kontext ist hellgelb.
 - Liegt eine Zeitbuchung über einem Teil der Notiz, rückt ihr Text in den freien Teil. Liegen Zeitbuchungen über der ganzen Notiz, rückt sie in den schmalen Streifen rechts der Zeitbuchungen, in dem auch [Outlook-Termine](~/doc/zeiterfassungskalender/outlook-termine.md#so-erscheinen-termine-im-kalender) stehen.
@@ -66,7 +86,7 @@ Ein Eintrag für mehrere Notizen wird nicht als Ganzes gebucht: Sein Tooltip lis
 
 ## Der rechte Bereich
 
-Der rechte Bereich zeigt die Signale eines Tages: den Tag, den Sie in der Wochenansicht ausgewählt haben, sonst heute oder den ersten Tag der Ansicht. Wenn Sie Blöcke in den Spuren oder einen Block in der Spur **Vorschlag** auswählen, wird der rechte Bereich auf deren Zeitbereiche eingeschränkt. Der Bereich hat zwei Reiter.
+Der rechte Bereich zeigt die Signale eines Tages: den Tag, den Sie in der Wochenansicht ausgewählt haben, sonst heute oder den ersten Tag der Ansicht. Wenn Sie Blöcke in den Spuren auswählen, wird der rechte Bereich auf deren Zeitbereiche eingeschränkt. Der Bereich hat zwei Reiter.
 
 ### Signale
 
@@ -90,13 +110,13 @@ Jeder Abschnitt zeigt zuerst, was eine Buchung braucht. Das Reglersymbol im Band
 
 Zeigen Sie auf eine Zeile im Abschnitt **KI**, um ihre Zeit, Tokens und Kosten in einem Tooltip zu sehen. **Strg** + Mausrad über einem Abschnitt zeigt mehr oder weniger Zeilen, bei **Dateien** eine Ebene des Ordnerbaums mehr oder weniger. Die Zahl der offenen Ebenen bleibt erhalten, wenn Sie die Seite neu laden oder zu einem anderen Tag wechseln.
 
+<img src="images/calendar-signals-pane.png" alt="Der Reiter Signale im rechten Bereich" title="Der Reiter Signale im rechten Bereich" width="320" />
+
 ### Vorschlag
 
-Der Reiter **Vorschlag** zeigt die vorgeschlagenen Zeitbuchungen des Tages nach Schablone: wann, was dafür sprach, und eine Schaltfläche **Buchen**. **Buchen** öffnet das Formular für eine neue Zeitbuchung mit Projekt, Tätigkeit und Text der Schablone.
+Der Reiter **Vorschlag** erklärt die [Spalte Vorschlag](#die-spalte-vorschlag). Klicken Sie auf einen Block der Spalte, zeigt der Reiter, woraus er entstanden ist: **Warum dieses Thema**, die Themen **Knapp dahinter** und die **Wörter im Block**. Ohne ausgewählten Block zeigt er **Der Tag nach Themen**: jedes Thema mit seiner minutengenauen Zeit und seiner Zeit im Raster, und die **Summe**.
 
-Der Vorschlag lernt aus Ihren Buchungen der letzten 30 Tage und braucht eine aktuelle Version von sidekick. Passt ein Signal nicht zu einer Schablone, können Sie es für diese Schablone nicht mehr als Beleg zählen lassen; der Reiter listet solche Ausschlüsse, damit Sie sie zurücknehmen können.
-
-Ein Block der Spur **Vorschlag** lässt sich auch mit einem Doppelklick buchen. Fand ein Office 365 Termin statt, während das Mikrofon benutzt wurde, schlägt die Spur ihn als eigenen Block mit dem Betreff des Termins vor. **Termin ignorieren** im Tooltip eines solchen Blocks schlägt ihn nicht mehr vor; ignorierte Termine stehen im Reiter **Vorschlag** unter **Ignorierte Termine**, wo Sie sie wieder vorschlagen lassen können.
+![Der Reiter Vorschlag mit dem Tag nach Themen](images/calendar-proposal.png "Der Reiter Vorschlag mit dem Tag nach Themen")
 
 ## Zeiten markieren
 
@@ -121,4 +141,5 @@ Solange heute im Kalender sichtbar ist, werden die Signale jede Minute neu gelad
 
 - [Zeiterfassungskalender](~/doc/zeiterfassungskalender/kalender.md)
 - [time cockpit sidekick](~/doc/sidekick/ueberblick.md)
+- [Notizen mit sidekick](~/doc/sidekick/notizen.md)
 - [Datenschutz und Daten in sidekick](~/doc/sidekick/datenschutz-und-daten.md)

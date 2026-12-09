@@ -12,6 +12,7 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
 - Erste Schritte
   - [Überblick](~/doc/erste-schritte/ueberblick.md)
   - [Web-Client](~/doc/erste-schritte/web-client.md)
+  - [Passwort zurücksetzen](~/doc/erste-schritte/anleitungen/passwort-zuruecksetzen.md)
   - [Mobiler Zugriff](~/doc/erste-schritte/mobile-zeiterfassung.md)
 - [Funktionen](~/doc/funktionen-im-ueberblick.md)
   - Projektmanagement
@@ -82,10 +83,12 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
   - [Musterbuchungen](~/doc/zeiterfassungskalender/musterbuchungen.md)
   - [Buchungsvorschläge (Zeitbuchungen teilen)](~/doc/zeiterfassungskalender/buchungsvorschlaege-zeitbuchungen-teilen.md)
   - [Standardberechtigungen](~/doc/arbeitszeiterfassung/standardberechtigungen.md)
-- Aktivitäten aufzeichnen mit sidekick (Early Preview)
+- Aktivitäten aufzeichnen mit sidekick (Preview)
   - [Überblick](~/doc/sidekick/ueberblick.md)
   - [Installation & Koppeln](~/doc/sidekick/installation-und-koppeln.md)
   - [Signale im Kalender](~/doc/sidekick/signale-im-kalender.md)
+  - [Notizen](~/doc/sidekick/notizen.md)
+  - [Agenten](~/doc/sidekick/agenten.md)
   - [Datenschutz & Daten](~/doc/sidekick/datenschutz-und-daten.md)
 - Projektzeiterfassung
   - [Kunde / Projekt / Tätigkeit](~/doc/projektzeiterfassung/kunde-projekt-taetigkeit.md)
@@ -131,8 +134,6 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
     - [Signal-Tracking angehalten](~/doc/erste-schritte/problembehebung/signalaufzeichnung-angehalten.md)
     - [Netzwerkfehler](~/doc/erste-schritte/problembehebung/netzwerkfehler.md)
     - [CryptographicException](~/doc/erste-schritte/problembehebung/cryptographicexception-konfigurationsassistent.md)
-  - Anleitungen
-    - [Passwort zurücksetzen](~/doc/erste-schritte/anleitungen/passwort-zuruecksetzen.md)
   - Aktivitäten aufzeichnen (klassischer Signal Tracker)
     - [Überblick](~/doc/signal-tracker/ueberblick.md)
     - [Signale](~/doc/zeiterfassungskalender/signale.md)
@@ -226,6 +227,7 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
 
 ## Release Notes
 
+- [Überblick](~/doc/release-notes/ueberblick.md)
 - 2026
   - [Dezember](~/doc/release-notes/2026-12.md)
   - [November](~/doc/release-notes/2026-11.md)
@@ -282,6 +284,7 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
 - 2019
   - [Dezember](~/doc/release-notes/2019-12.md)
   - [Oktober](~/doc/release-notes/2019-10.md)
+  - [August](~/doc/release-notes/2019-08.md)
   - [Juli](~/doc/release-notes/2019-07.md)
   - [Juni](~/doc/release-notes/2019-06.md)
   - [Mai](~/doc/release-notes/2019-05.md)
@@ -307,6 +310,9 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
   - [Juni](~/doc/release-notes/2017-06.md)
   - [Mai](~/doc/release-notes/2017-05.md)
   - [April](~/doc/release-notes/2017-04.md)
+  - [März](~/doc/release-notes/2017-03.md)
+  - [Februar](~/doc/release-notes/2017-02.md)
+  - [Januar](~/doc/release-notes/2017-01.md)
 
 ## API-Referenz
 

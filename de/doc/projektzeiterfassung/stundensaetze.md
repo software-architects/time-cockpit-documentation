@@ -103,6 +103,8 @@ Am besten geeignet für: einheitliche Sätze für das gesamte Projekt
 - Mischsatz über das ganze Team
 - Einfache Verrechnung nach Aufwand
 
+![Projektformular mit dem Stundensatz des Kunden und einem abweichenden Stundensatz](images/project-form.png "Projektformular mit dem Stundensatz des Kunden und einem abweichenden Stundensatz")
+
 ### Sätze auf Tätigkeitsebene (feine Steuerung)
 
 Am besten geeignet für: unterschiedliche Sätze für unterschiedliche Arten von Arbeit
@@ -131,6 +133,8 @@ Am besten geeignet für: unterschiedliche Sätze für unterschiedliche Arten von
   - Architektur und Design: 200 $/Stunde
   - Standardentwicklung: 150 $/Stunde
   - Fehlerbehebung: 100 $/Stunde
+
+![Tätigkeitsformular mit dem Stundensatz des Projekts und einem abweichenden Stundensatz](images/task-form.png "Tätigkeitsformular mit dem Stundensatz des Projekts und einem abweichenden Stundensatz")
 
 ### Sätze für Mitarbeiter bzw. Benutzer (interne Kosten)
 
@@ -172,9 +176,9 @@ $150,000 / 2,000 billable hours/year = $75/hour internal cost
 4. Klicken Sie auf **Speichern**
 
 **Auswirkung:**
-- ✅ **Künftige Zeitbuchungen:** verwenden den neuen Satz (175 $)
-- ℹ️ **Vergangene, noch nicht verrechnete Einträge:** zeigen weiterhin den ursprünglichen Satz (150 $)
-- 🔒 **Verrechnete Einträge:** sind auf den verrechneten Satz festgeschrieben (keine Änderung möglich)
+- **Künftige Zeitbuchungen:** verwenden den neuen Satz (175 $)
+- **Vergangene, noch nicht verrechnete Einträge:** zeigen weiterhin den ursprünglichen Satz (150 $)
+- **Verrechnete Einträge:** sind auf den verrechneten Satz festgeschrieben (keine Änderung möglich)
 
 ### Noch nicht verrechnete Einträge rückwirkend anpassen
 
@@ -220,13 +224,13 @@ Ein Projekt = ein Satz
 - Kunde B, Projekt 2: Satz 200 $
 
 **Vorteile:**
-- ✅ Einfach zu verwalten
-- ✅ Keine Anpassung nötig
-- ✅ Klare Preise pro Projekt
+- ✓ Einfach zu verwalten
+- ✓ Keine Anpassung nötig
+- ✓ Klare Preise pro Projekt
 
 **Nachteile:**
-- ❌ Wiederholend bei vielen Projekten pro Kunde
-- ❌ Bei Satzänderungen muss jedes Projekt einzeln aktualisiert werden
+- ✗ Wiederholend bei vielen Projekten pro Kunde
+- ✗ Bei Satzänderungen muss jedes Projekt einzeln aktualisiert werden
 
 ### Ansatz 2: Satztabellen pro Kunde (fortgeschritten)
 
@@ -245,14 +249,14 @@ Beim Anlegen einer Zeitbuchung sucht ein Skript den Satz in der Rate Card anhand
 - Stichtag (für historische Sätze)
 
 **Vorteile:**
-- ✅ Zentrale Verwaltung der Sätze
-- ✅ Nachverfolgung historischer Sätze
-- ✅ Unterstützt komplexe Preismodelle
+- ✓ Zentrale Verwaltung der Sätze
+- ✓ Nachverfolgung historischer Sätze
+- ✓ Unterstützt komplexe Preismodelle
 
 **Nachteile:**
-- ❌ Erfordert Entwicklung (Scripting)
-- ❌ Aufwendiger in der Wartung
-- ❌ Erfordert Know-how in der Anpassung
+- ✗ Erfordert Entwicklung (Scripting)
+- ✗ Aufwendiger in der Wartung
+- ✗ Erfordert Know-how in der Anpassung
 
 **Siehe:** [Anpassung des Datenmodells](~/doc/datenmodell-anpassung/ueberblick.md), [Scripting: Aktionen](~/doc/scripting/aktionen.md)
 
@@ -408,11 +412,11 @@ Auch bei Festpreisprojekten sind Stundensätze für die interne Nachverfolgung w
 ### 1. Annahmen zu Sätzen dokumentieren
 
 **Dokumentieren Sie in den Projektnotizen:**
-- ✓ Aktuellen Satz und Stichtag
-- ✓ Verlauf der Satzänderungen
-- ✓ Währung (bei mehreren Währungen)
-- ✓ Gewährten Rabatt (falls vorhanden)
-- ✓ Besondere Preiskonditionen
+- Aktuellen Satz und Stichtag
+- Verlauf der Satzänderungen
+- Währung (bei mehreren Währungen)
+- Gewährten Rabatt (falls vorhanden)
+- Besondere Preiskonditionen
 
 **Beispiel für eine Projektbeschreibung:**
 ```
@@ -448,14 +452,14 @@ Required Billable Rate = $75 / (1 - 0.40) = $125/hour minimum
 ### 4. Detaillierung oder Einfachheit
 
 **Zu einfach:** Ein einziger unternehmensweiter Satz
-- ❌ Nicht wettbewerbsfähig (manche Leistungen zu teuer, manche zu billig)
-- ❌ Niedrige Marge bei komplexer Arbeit
-- ❌ Kunden vergleichen womöglich Angebote
+- Nicht wettbewerbsfähig (manche Leistungen zu teuer, manche zu billig)
+- Niedrige Marge bei komplexer Arbeit
+- Kunden vergleichen womöglich Angebote
 
 **Zu komplex:** Ein eigener Satz für jeden Mitarbeiter und jede Leistung
-- ❌ Nicht verwaltbar
-- ❌ Verwirrend für Kunden
-- ❌ Hoher Verwaltungsaufwand
+- Nicht verwaltbar
+- Verwirrend für Kunden
+- Hoher Verwaltungsaufwand
 
 **Optimal:** 3 bis 5 Satzstufen
 - Senior/Spezialisiert: 200-250 $/Stunde
@@ -465,11 +469,11 @@ Required Billable Rate = $75 / (1 - 0.40) = $125/hour minimum
 ### 5. Transparenz gegenüber Kunden
 
 **Kommunikation der Sätze:**
-- ✅ Sätze klar in Verträgen bzw. Leistungsbeschreibungen angeben
-- ✅ Satzstufen erklären (bei rollenbasierten Sätzen)
-- ✅ Satzübersicht vorab bereitstellen
-- ✅ Satzerhöhungen rechtzeitig ankündigen
-- ✅ Schriftlich dokumentieren (keine Überraschungen)
+- Sätze klar in Verträgen bzw. Leistungsbeschreibungen angeben
+- Satzstufen erklären (bei rollenbasierten Sätzen)
+- Satzübersicht vorab bereitstellen
+- Satzerhöhungen rechtzeitig ankündigen
+- Schriftlich dokumentieren (keine Überraschungen)
 
 ## Satzbezogene Felder in Zeitbuchungen
 
@@ -574,10 +578,10 @@ if timesheet.HourlyRateActual == 0:
 4. Korrigieren Sie sie vor der Verrechnung
 
 **Häufige Probleme:**
-- ❌ Mitarbeiter hat die falsche Tätigkeit gewählt (falscher Satz angewendet)
-- ❌ Projektsatz nach Vertragsänderung nicht aktualisiert
-- ❌ Manuelle Überschreibung falsch angewendet
-- ❌ Fehlender Satz (Einträge mit einem Satz von null)
+- Mitarbeiter hat die falsche Tätigkeit gewählt (falscher Satz angewendet)
+- Projektsatz nach Vertragsänderung nicht aktualisiert
+- Manuelle Überschreibung falsch angewendet
+- Fehlender Satz (Einträge mit einem Satz von null)
 
 ## Verwandte Funktionen
 

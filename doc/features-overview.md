@@ -11,7 +11,7 @@ Explore time cockpit's comprehensive feature set organized by capability. Find d
 > [!TIP]
 > **Want a business-focused overview?** Visit our [features page](https://www.timecockpit.com/) to see how time cockpit solves specific business challenges. This page provides detailed technical documentation for using each feature.
 
-## 📅 Core Time Tracking
+## Core Time Tracking
 
 ### Time Sheet Calendar
 Intuitive graphical interface for tracking daily working hours.
@@ -27,7 +27,7 @@ Intuitive graphical interface for tracking daily working hours.
 Track time anywhere, on any device.
 
 - **[Web Client](getting-started/web-client.md)** - Browser-based access with PWA support
-- **[Mobile Guide](getting-started/mobile-guide.md)** - 📱 **NEW!** Using time cockpit on phones and tablets
+- **[Mobile Guide](getting-started/mobile-guide.md)** - Using time cockpit on phones and tablets
 - **[Full Client Installation](getting-started/installation-instructions.md)** - Desktop application for Windows
 
 ### Calendar Integrations
@@ -36,7 +36,7 @@ Connect your existing calendars and tools.
 - **[Outlook Appointments](timesheet-calendar/outlook-appointments.md)** - Sync with Microsoft Outlook/Office 365
 - **[Office 365 Integration](timesheet-calendar/office365.md)** - Calendar synchronization
 
-## 📊 Project Management
+## Project Management
 
 ### Project Structure & Setup
 Organize work by customers, projects, and tasks.
@@ -49,7 +49,7 @@ Organize work by customers, projects, and tasks.
 ### Budget & Profitability
 Keep projects profitable and on budget.
 
-- **[Budget Tracking & Profitability Analysis](project-time-tracking/budget-tracking.md)** - 💰 **NEW!** Monitor project budgets, track costs vs. revenue, forecast completion
+- **[Budget Tracking & Profitability Analysis](project-time-tracking/budget-tracking.md)** - Monitor project budgets, track costs vs. revenue, forecast completion
 - **[Budgetary Control Use Case](use-cases/budgetary-control.md)** - Technical deep dive into budget calculation logic
 
 **Key capabilities:**
@@ -61,7 +61,7 @@ Keep projects profitable and on budget.
 
 **Learn more:** [Boost project profitability](https://www.timecockpit.com/blog/benefits-of-project-time-tracking/) | [Track project KPIs](https://www.timecockpit.com/blog/key-business-kpis-project-time-tracking/)
 
-## 💰 Invoicing & Billing
+## Invoicing & Billing
 
 ### Invoice Creation
 Convert tracked time into customer invoices.
@@ -79,7 +79,7 @@ Convert tracked time into customer invoices.
 ### Pricing & Rates
 Configure billing rates and pricing strategies.
 
-- **[Hourly Rate Management & Pricing](project-time-tracking/hourly-rates.md)** - 💵 **NEW!** Complete rate configuration guide
+- **[Hourly Rate Management & Pricing](project-time-tracking/hourly-rates.md)** - Complete rate configuration guide
   - Rate hierarchy (task → project → user → company)
   - Customer-specific pricing strategies
   - Role-based and service-based rates
@@ -93,7 +93,7 @@ Configure billing rates and pricing strategies.
 - Manage rate changes mid-project
 - Ensure profitability through margin analysis
 
-## 👥 Employee Time Tracking
+## Employee Time Tracking
 
 ### Working Time Management
 Track employee hours, absences, and compliance.
@@ -109,7 +109,7 @@ Track employee hours, absences, and compliance.
 ### Approval Workflows
 Structured approval processes for absences and timesheets.
 
-- **[Approval Workflows](employee-time-tracking/approval-workflows.md)** - ✅ **NEW!** Complete workflow guide
+- **[Approval Workflows](employee-time-tracking/approval-workflows.md)** - Complete workflow guide
   - Vacation approval process
   - Sick leave and compensatory time approval
   - Role-based permissions (Department Lead, HR Admin)
@@ -129,7 +129,7 @@ Control who can see and do what.
 - **[Default Permissions Guide](employee-time-tracking/default-permissions.md)** - Role-based access control
 - **[Permissions Reference](data-model/permissions-guide.md)** - Comprehensive permissions documentation
 
-## 📈 Reporting & Analytics
+## Reporting & Analytics
 
 ### Built-In Reports
 Pre-configured reports for common analysis needs.
@@ -154,7 +154,7 @@ Create tailored reports for your specific needs.
 - **[TCQL Query Language](tcql/overview.md)** - Query data programmatically
 - **[Data Export](data-exchange/export.md)** - Export to Excel for analysis
 
-## 🤖 Activity Tracking (Desktop Only)
+## Activity Tracking (Desktop Only)
 
 ### Automatic Time Capture
 Let time cockpit track your computer activity automatically.
@@ -172,7 +172,7 @@ Let time cockpit track your computer activity automatically.
 > [!NOTE]
 > Signal tracking requires the **Windows desktop client**. View captured signals in the web client.
 
-## 🔗 Integration & Data Exchange
+## Integration & Data Exchange
 
 ### Import & Export
 Connect time cockpit with external systems.
@@ -192,7 +192,7 @@ Integrate time cockpit with your workflow.
 - **[Execute Actions](web-api/executeaction.md)** - Trigger actions via API
 - **[Reporting API](web-api/reporting.md)** - Generate reports programmatically
 
-## ⚙️ Customization
+## Customization
 
 ### Data Model Customization
 Adapt time cockpit to your business processes.
@@ -214,7 +214,7 @@ Automate business logic with Python scripts.
 - **[Triggers](scripting/triggers.md)** - Event-driven automation
 - **[Automating Scripts](scripting/automating-scripts.md)** - Scheduled automation
 
-## 🏢 Enterprise Features
+## Enterprise Features
 
 ### Azure Active Directory Integration
 Enterprise-grade authentication and user management.
@@ -225,7 +225,7 @@ Enterprise-grade authentication and user management.
 
 **Learn more:** [Enterprise features](https://www.timecockpit.com/enterprise-time-tracking/) | [Security features](https://www.timecockpit.com/security-data-protection/)
 
-## 🎓 Learning Resources
+## Learning Resources
 
 ### Getting Started
 New to time cockpit? Start here.
@@ -253,7 +253,7 @@ Understand time cockpit's data structure.
 - **[Entity Relationships](data-model/entity-relationships.md)** - ER diagrams with Mermaid
 - **[Standard Entities](data-model/standard-entities.md)** - Entity reference documentation
 
-## 🔍 Find Features by Use Case
+## Find Features by Use Case
 
 ### "I need to..."
 
@@ -293,45 +293,25 @@ Understand time cockpit's data structure.
 **...generate custom reports**
 → [Custom Reports](reporting/custom-reports.md) | [TCQL](tcql/overview.md)
 
-## 📱 Feature Highlights
+## Advanced Features
 
-### New & Recently Enhanced
-Features recently added or significantly improved.
+Advanced capabilities for experienced users:
 
-- 💰 **[Budget Tracking](project-time-tracking/budget-tracking.md)** - Comprehensive budget monitoring and profitability analysis
-- 💵 **[Hourly Rates](project-time-tracking/hourly-rates.md)** - Advanced rate management and pricing strategies
-- ✅ **[Approval Workflows](employee-time-tracking/approval-workflows.md)** - Structured absence and timesheet approvals
-- 📱 **[Mobile Guide](getting-started/mobile-guide.md)** - Enhanced mobile and responsive experience
-
-### Most Popular Features
-
-**Top 5 by usage:**
-1. Time Sheet Calendar - Daily time tracking
-2. Project Time Tracking - Customer project work
-3. Invoicing - Billing customers
-4. Absence Management - Vacation and sick leave
-5. Reporting - Time and budget reports
-
-### Power User Features
-
-**Advanced capabilities for experienced users:**
 - [Budgetary Control](use-cases/budgetary-control.md) - Deep dive into budget calculations
 - [TCQL](tcql/overview.md) - Advanced query language
 - [Data Model Customization](data-model-customization/overview.md) - Tailor data structure
 - [Scripting](scripting/overview.md) - Python-based automation
 - [Web API](web-api/overview.md) - Programmatic integration
 
-## 🛠️ Support & Resources
+## Support & Resources
 
 ### Documentation
 - **[For Users](for-users.md)** - User-focused documentation hub
 - **[For Developers](for-developers.md)** - Developer & API documentation
-- **[Release Notes](release-notes/2026-10.md)** - What's new in each version
+- **[Release Notes](release-notes/overview.md)** - What's new in each version
 
 ### Getting Help
-- **Email
-
-:** [support@timecockpit.com](mailto:support@timecockpit.com)
+- **Email:** [support@timecockpit.com](mailto:support@timecockpit.com)
 - **FAQs:** See role-specific FAQ pages above
 - **Website:** [www.timecockpit.com](https://www.timecockpit.com/)
 

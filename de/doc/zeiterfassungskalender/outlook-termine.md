@@ -13,23 +13,23 @@ Wenn Sie time cockpit mit Ihrem Office 365-Konto verbinden, erhalten Sie ein umf
 
 * Klicken Sie im Zeiterfassungskalender auf **Einstellungen** und aktivieren Sie **Office 365 Kalendereinträge anzeigen** und **Office 365 gesendete E-Mails anzeigen**.
 
-![Office 365 aktivieren](/doc/timesheet-calendar/images/wc-enable-office365.png "Office 365 aktivieren")
+![Office 365 aktivieren](images/wc-enable-office365.png "Office 365 aktivieren")
 
-* Klicken Sie in der Symbolleiste von time cockpit auf **Sign In** und geben Sie Ihre Office 365-Anmeldedaten ein.
+* Klicken Sie in der Symbolleiste von time cockpit auf **Sign In** und wählen Sie im Anmeldefenster von Microsoft Ihr Office 365-Konto.
 
-![Bei Office 365 anmelden](/doc/timesheet-calendar/images/wc-office365-login.png "Bei Office 365 anmelden")
+![Bei Office 365 anmelden](images/wc-office365-login.png "Bei Office 365 anmelden")
 
 > [!NOTE]
-> Die Anmeldung kann sich im Hintergrund öffnen. Prüfen Sie Ihre Fenster daher mit Alt + Tab, wenn Sie die Office 365-Anmeldung nicht sofort sehen.
+> Die Anmeldung öffnet sich als eigenes Fenster. Sehen Sie es nicht, liegt es vielleicht hinter dem Browserfenster: Prüfen Sie Ihre Fenster (Alt+Tab unter Windows, Cmd+Tab auf dem Mac). Hat Ihr Browser das Fenster blockiert, erlauben Sie Pop-ups für die Adresse, unter der Sie time cockpit öffnen (meist web.timecockpit.com), und klicken Sie erneut auf **Sign In**.
 
-* Klicken Sie in der Symbolleiste von time cockpit auf **Aktualisieren**, um Outlook-Termine und E-Mails aus Office 365 abzurufen.
+* Nach der Anmeldung lädt time cockpit die Outlook-Termine und gesendeten E-Mails der angezeigten Tage. **Aktualisieren** in der Symbolleiste lädt sie erneut.
 
-![Office 365-Daten](/doc/timesheet-calendar/images/wc-office365-enabled.png "Office 365-Daten")
+![Office 365-Daten](images/wc-office365-enabled.png "Office 365-Daten")
 
 > [!NOTE]
 > Um einen Outlook-Termin in eine Zeitbuchung umzuwandeln, doppelklicken Sie einfach darauf und ergänzen Sie die fehlenden Daten.
 
-![Doppelklick auf Termin](/doc/timesheet-calendar/images/wc-transform-appointments.png "Doppelklick auf Termin")
+![Doppelklick auf Termin](images/wc-transform-appointments.png "Doppelklick auf Termin")
 
 ## So erscheinen Termine im Kalender
 
@@ -43,7 +43,7 @@ Standardmäßig liegen Zeitbuchungen über den Terminen derselben Zeit, und ein 
 
 Der Streifen wird nur freigehalten, wenn an einem der angezeigten Tage ein Termin mit Beginn und Ende oder eine Notiz liegt.
 
-Um Zeitbuchungen und Termine stattdessen nebeneinander anzuzeigen, klicken Sie in der Symbolleiste des Zeiterfassungskalenders auf **Kalender Ansicht Office 365 ändern** oder drücken Sie Strg + Alt + O.
+Um Zeitbuchungen und Termine stattdessen nebeneinander anzuzeigen, klicken Sie in der Symbolleiste des Zeiterfassungskalenders auf **Kalender Ansicht Office 365 ändern** oder drücken Sie Strg + Alt + O. Die Schaltfläche erscheint nur, solange **Office 365 Kalendereinträge anzeigen** aktiviert ist.
 
 ## Mit einem Termin arbeiten
 

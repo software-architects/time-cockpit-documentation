@@ -13,9 +13,6 @@ Diese FAQ beantwortet häufige Fragen von HR-Administratoren, die in time cockpi
 > [!NOTE]
 > Allgemeine Fragen zur Zeiterfassung beantwortet die [Anwender-FAQ](~/doc/anwender-faq.md). Fragen zu Entwicklung und API beantwortet die [Entwickler-FAQ](~/doc/entwickler-faq.md).
 
-> [!NOTE]
-> Überprüft im April 2026.
-
 ## Mitarbeiterverwaltung und Onboarding
 
 ### Wie lege ich einen neuen Mitarbeiter in time cockpit an?
@@ -202,7 +199,7 @@ Der Genehmigungsworkflow kann für jede Abwesenheitsart separat aktiviert werden
 
 Die wichtigsten Standardansichten für HR-Administratoren sind:
 
-- **Stundenzettel** für Arbeitszeit, Pausen, Bemerkungen und Überstunden in einem gewählten Zeitraum
+- **Stundenzettel** für Arbeitszeit, Pausen, Tage mit Telearbeit und Anmerkungen in einem gewählten Zeitraum
 - **Soll-Ist-Vergleich** für Soll- und Iststunden über einen Zeitraum
 - **Arbeitszeitsaldo** für eine Momentaufnahme der Überstunden zu einem Datum
 - **Arbeitszeitverletzungen**, wenn Ihr Mandant Arbeitszeitregelungen verwendet

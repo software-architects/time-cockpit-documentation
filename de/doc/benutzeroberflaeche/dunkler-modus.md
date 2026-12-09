@@ -17,6 +17,8 @@ Der dunkle Modus stellt den Web-Client von time cockpit auf ein dunkles Farbsche
    - **Wie System** – folgt der hellen oder dunklen Einstellung Ihres Betriebssystems und wechselt mit ihr.
 3. Der Web-Client übernimmt die Auswahl sofort.
 
+   ![Zeiterfassungskalender im dunklen Modus](images/calendar-week-dark.png "Zeiterfassungskalender im dunklen Modus")
+
 **Wie System** ist die Voreinstellung. Wenn Sie den dunklen Modus vor dem Release vom November 2026 eingeschaltet hatten, startet der Web-Client mit **Dunkel**.
 
 Der Web-Client merkt sich Ihre Auswahl im verwendeten Browser. Wählen Sie die Darstellung in einem anderen Browser oder auf einem anderen Gerät dort ebenfalls.

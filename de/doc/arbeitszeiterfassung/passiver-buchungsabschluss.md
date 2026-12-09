@@ -11,7 +11,7 @@ Im Zuge der Einführung der neuen Standardberechtigungen wurde den globalen Eins
 
 Standardmäßig setzt der vorkonfigurierte TCQL-Ausdruck das Buchungsabschlussdatum ab dem **15. jedes Monats** auf den letzten Tag des Vormonats. Ab dem 15. des aktuellen Monats können Zeitbuchungen und Abwesenheiten des Vormonats also nicht mehr geändert werden.
 
-![Buchungsabschlussdatum konfigurieren](/doc/employee-time-tracking/images/booking-completion-date-config.png "Buchungsabschlussdatum konfigurieren")
+![Buchungsabschlussdatum konfigurieren](images/booking-completion-date-config.png "Buchungsabschlussdatum konfigurieren")
 
 > [!NOTE]
 > Derzeit ist die Funktion **Buchungsabschluss** technisch an die Funktion **Standardberechtigungen** gekoppelt (Details finden Sie in unserem [Migrationsleitfaden](~/doc/migrationsleitfaeden/standardberechtigungen.md)).
@@ -58,9 +58,9 @@ Für das Öffnen eines abgeschlossenen Buchungszeitraums gelten folgende Einschr
 
 ## Konfigurationsbeispiel
 
-Das folgende Beispiel zeigt die Maske der globalen Einstellungen zum Konfigurieren des passiven Buchungsabschlusses:
+Das abweichende Buchungsabschlussdatum eines Benutzers setzen Sie im Abschnitt **Buchungsschluss** der Benutzerdetails:
 
-![Buchungsabschlussdatum ändern](/doc/employee-time-tracking/images/change-booking-completion-date.png "Buchungsabschlussdatum ändern")
+![Abschnitt Buchungsschluss in den Benutzerdetails mit abweichendem Buchungsabschlussdatum](images/change-booking-completion-date.png "Abweichendes Buchungsabschlussdatum eines Benutzers")
 
 > [!NOTE]
 > Bitte beachten Sie: Wenn Sie das Formular UserDetail in time cockpit angepasst haben, sind die Felder für den Buchungsabschluss möglicherweise nicht sichtbar. Wenden Sie sich in diesem Fall an support@timecockpit.com.

@@ -1,6 +1,6 @@
 ---
 title: Zeiterfassungskalender - Zeitbuchungen anlegen und verwalten
-description: "Der grafische Kalender von time cockpit: Tages-, Wochen- und Monatsansicht, Navigation, Zoom und Benutzerauswahl für die Zeiterfassung."
+description: "Der grafische Kalender von time cockpit: Tages-, Arbeitswochen- und Wochenansicht, Navigation, Zoom und Benutzerauswahl für die Zeiterfassung."
 en_page: doc/timesheet-calendar/calendar.md
 ---
 # Zeiterfassungskalender
@@ -12,35 +12,37 @@ Der Zeiterfassungskalender ist das zentrale Werkzeug, um in time cockpit Zeitbuc
 
 ## Elemente des Zeiterfassungskalenders
 
-![Zeiterfassungskalender](/doc/timesheet-calendar/images/wc-calendar-overview.png "Zeiterfassungskalender")
+![Der Zeiterfassungskalender mit nummerierten Beschriftungen: 1 Hauptmenü, 2 Datumsauswahl, 3 Symbolleiste, 4 Benutzerauswahl, 5 Arbeitszeit, 6 Formatprofil, 7 Musterbuchungen, 8 Zeiterfassungskalender](images/calendar-elements.png "Elemente des Zeiterfassungskalenders")
 
-Der Zeiterfassungskalender besteht aus folgenden Bereichen:
+Der Zeiterfassungskalender besteht aus folgenden Bereichen (die Nummern beziehen sich auf das Bild):
 
-- [Zeiterfassungskalender](#zeiterfassungskalender)
-  - [Elemente des Zeiterfassungskalenders](#elemente-des-zeiterfassungskalenders)
-  - [Hauptmenü](#hauptmenü)
-  - [Symbolleiste](#symbolleiste)
-  - [Benutzerauswahl](#benutzerauswahl)
-  - [Zeiterfassungskalender](#zeiterfassungskalender-1)
-    - [Tagesansicht, Arbeitswochenansicht, Wochenansicht und Monatsansicht](#tagesansicht-arbeitswochenansicht-wochenansicht-und-monatsansicht)
-    - [Zoom](#zoom)
-    - [Navigation](#navigation)
+1. [Hauptmenü](#hauptmenü): Module wie Zeiterfassung, Verwaltung, Benutzer und Anpassungen.
+2. Datumsauswahl: wählt das Datum, das der Kalender anzeigt, siehe [Navigation](#navigation).
+3. [Symbolleiste](#symbolleiste): Befehle für den Kalender und die ausgewählten Zeitbuchungen.
+4. [Benutzerauswahl](#benutzerauswahl): der Benutzer, dessen Zeitbuchungen angezeigt werden.
+5. [Arbeitszeit](~/doc/zeiterfassungskalender/arbeitszeit.md): Soll- und Ist-Arbeitszeit für den aktuellen Tag, die aktuelle Woche und den aktuellen Monat, der Arbeitszeitsaldo und der Resturlaub.
+6. [Formatprofil](~/doc/zeiterfassungskalender/formatprofil.md): Regeln, die steuern, wie Zeitbuchungen im Kalender dargestellt werden.
+7. [Musterbuchungen](~/doc/zeiterfassungskalender/musterbuchungen.md): vorkonfigurierte Zeitbuchungen, die Sie in Ihre Zeiterfassung übernehmen.
+8. [Zeiterfassungskalender](#zeiterfassungskalender-1): Zeitbuchungen, Abwesenheiten, Outlook-Termine und Notizen.
+
+Siehe auch [Tagesansicht, Arbeitswochenansicht und Wochenansicht](#tagesansicht-arbeitswochenansicht-und-wochenansicht), [Tooltips](#tooltips), [Zoom](#zoom) und [Navigation](#navigation).
 
 ## Hauptmenü
 
-Das Hauptmenü besteht aus sogenannten Modulen (Zeiterfassung, Verwaltung, Benutzer).
+Das Hauptmenü besteht aus Modulen wie Zeiterfassung, Verwaltung, Benutzer und Anpassungen.
 
-![Hauptmenü](/doc/timesheet-calendar/images/wc-menu.png "Hauptmenü")
+![Hauptmenü](images/wc-menu.png "Hauptmenü")
 
 * Das Modul **Zeiterfassung** öffnet den Zeiterfassungskalender.
 * Das Modul **Verwaltung** enthält Listen zur Verwaltung Ihrer Stammdaten (Kunden, Projekte, Tätigkeiten usw.).
 * Das Modul **Benutzer** enthält Listen zur Verwaltung aller Daten rund um Benutzer und Mitarbeiter.
+* Das Modul **Anpassungen** enthält das Datenmodell-Diagramm und die Editoren für Menü und Dashboards.
 
 ## Symbolleiste
 
 Die Symbolleiste enthält Befehle, die für den Zeiterfassungskalender oder für ausgewählte Zeitbuchungen verfügbar sind.
 
-![Symbolleiste](/doc/timesheet-calendar/images/wc-toolbar.png "Symbolleiste")
+![Symbolleiste](images/wc-toolbar.png "Symbolleiste")
 
 ## Benutzerauswahl
 
@@ -51,7 +53,7 @@ In der Benutzerauswahl wählen Sie den Benutzer, dessen Zeitbuchungen angezeigt 
 > [!NOTE]
 > Standardmäßig liefert time cockpit keine Berechtigungen aus. Alle Benutzer dürfen alles sehen.
 
-![Benutzerauswahl](/doc/timesheet-calendar/images/wc-user-selection.png "Benutzerauswahl")
+![Benutzerauswahl](images/wc-user-selection.png "Benutzerauswahl")
 
 Seit Version 1.7 von time cockpit können Sie Benutzer in der Benutzerauswahl ausblenden. Wechseln Sie im Hauptmenü zu **Benutzer** und öffnen Sie die Liste **Benutzerdetails**. Öffnen Sie den Benutzer, den Sie ausblenden möchten, und aktivieren Sie das Kontrollkästchen **Ausgeblendet**.
 
@@ -64,31 +66,31 @@ Der Zeiterfassungskalender zeigt verschiedene Arten von Informationen:
 * Outlook-Termine und gesendete E-Mails aus Ihrem Office 365-Konto. Siehe auch [Office 365](~/doc/zeiterfassungskalender/office-365-integration.md).
 * Notizen aus time cockpit sidekick. Siehe auch [Notizen](~/doc/sidekick/signale-im-kalender.md#notizen).
 
-Sie können Zeitbuchungen manuell anlegen, ändern oder löschen, oder Sie legen sie mithilfe von Signalen oder Microsoft Office Outlook-Terminen an. Der Zeiterfassungskalender besteht aus folgenden Bereichen:
+Sie können Zeitbuchungen manuell anlegen, ändern oder löschen, oder Sie legen sie mithilfe von Signalen oder Microsoft Office Outlook-Terminen an. Die folgende Woche zeigt einen ganztägigen Urlaub am Montag, einen Krankenstand am Dienstag, Zeitausgleich für einen halben Tag am Donnerstag und für den ganzen Freitag, daneben Zeitbuchungen:
 
-![Zeiterfassungskalender](/doc/timesheet-calendar/images/wc-timesheet-calendar.png "Zeiterfassungskalender")
+![Zeiterfassungskalender](images/wc-timesheet-calendar.png "Zeiterfassungskalender")
 
-### Tagesansicht, Arbeitswochenansicht, Wochenansicht und Monatsansicht
+### Tagesansicht, Arbeitswochenansicht und Wochenansicht
 
 Über die Symbolleiste wechseln Sie im Zeiterfassungskalender zwischen den folgenden Ansichten.
 
-![Ansicht auswählen](/doc/timesheet-calendar/images/wc-select-view.png "Ansicht auswählen")
+![Ansicht auswählen](images/wc-select-view.png "Ansicht auswählen")
 
 Verwenden Sie die Tagesansicht zum Beispiel, wenn Sie Ihre Zeitbuchungen auf Basis Ihrer Microsoft Office Outlook-Termine anlegen möchten. Die Wochenansicht und die Arbeitswochenansicht geben Ihnen einen Überblick über Ihre Arbeitszeit, Sie können in diesen Ansichten aber auch Zeitbuchungen anlegen und ändern. Diese beiden Ansichten sind auch praktisch, wenn Sie eine Zeitbuchung auf einen anderen Tag derselben Woche kopieren oder verschieben möchten.
 
-![Tagesansicht](/doc/timesheet-calendar/images/wc-day-view.png "Tagesansicht")
+![Tagesansicht](images/wc-day-view.png "Tagesansicht")
 
-![Arbeitswochenansicht](/doc/timesheet-calendar/images/wc-work-week-view.png "Arbeitswochenansicht")
+![Arbeitswochenansicht](images/wc-work-week-view.png "Arbeitswochenansicht")
 
-![Wochenansicht](/doc/timesheet-calendar/images/wc-week-view.png "Wochenansicht")
+![Wochenansicht](images/wc-week-view.png "Wochenansicht")
 
-Neben der Granularität des Zeiterfassungskalenders können Sie auch wählen, wie Ihre Daten dargestellt werden. Wenn Sie die Office 365-Integration aktiviert haben, können Sie Outlook-Termine und Zeitbuchungen nebeneinander anzeigen.
+Neben der Granularität des Zeiterfassungskalenders können Sie auch wählen, wie Ihre Daten dargestellt werden. Wenn Sie Office 365-Kalendereinträge anzeigen (siehe [Arbeiten mit Outlook-Terminen](~/doc/zeiterfassungskalender/outlook-termine.md)), hat die Symbolleiste neben **Sign In** bzw. dem Menü **Outlook** die Schaltfläche **Kalender Ansicht Office 365 ändern** (Strg + Alt + O).
 
-![Ansicht nebeneinander](/doc/timesheet-calendar/images/wc-side-by-side.png "Ansicht nebeneinander")
+![Ansicht nebeneinander](images/wc-side-by-side.png "Ansicht nebeneinander")
 
-Wenn Sie diese Option aktivieren, werden Zeitbuchungen und Outlook-Termine nebeneinander angezeigt.
+Ein Klick darauf zeigt Zeitbuchungen und Outlook-Termine nebeneinander; ein weiterer Klick wechselt zurück zur Standardansicht, in der Zeitbuchungen über den Terminen liegen.
 
-![Ansicht nebeneinander aktiviert](/doc/timesheet-calendar/images/wc-side-by-side-enabled.png "Ansicht nebeneinander aktiviert")
+![Ansicht nebeneinander aktiviert](images/wc-side-by-side-enabled.png "Ansicht nebeneinander aktiviert")
 
 ### Tooltips
 
@@ -120,4 +122,4 @@ Sie können im Kalender auf folgende Arten zwischen Tagen und Wochen wechseln:
 
 Um ein bestimmtes Datum auszuwählen, verwenden Sie die Datumsauswahl oben im Zeiterfassungskalender.
 
-![Datumsauswahl](/doc/timesheet-calendar/images/wc-date-picker.png "Datumsauswahl")
+![Datumsauswahl](images/wc-date-picker.png "Datumsauswahl")

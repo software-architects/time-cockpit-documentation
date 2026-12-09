@@ -20,13 +20,16 @@ Die Basisadresse unserer Web API ist https://api.timecockpit.com. Sie ist nur ü
 
 ## Authentifizierung
 
-Derzeit werden drei Arten der Authentifizierung unterstützt:
+Authentifizieren Sie sich mit einem Personal Access Token (PAT). Die [PAT-Authentifizierung](https://en.wikipedia.org/wiki/Personal_access_token) ist die empfohlene Art der Authentifizierung und für jede neue Integration zu verwenden.
 
-- [Token-Authentifizierung](http://en.wikipedia.org/wiki/Access_token) bietet eine einfache und effiziente Möglichkeit, Webanfragen zu authentifizieren. Ein Header überträgt das Zugriffstoken und identifiziert den Inhaber (Bearer).
-- [Basic-Authentifizierung](http://en.wikipedia.org/wiki/Basic_access_authentication) mit Benutzername und Passwort wird von Werkzeugen verwendet, die keine Token-Authentifizierung anbieten (z. B. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)), sowie zum erstmaligen Abrufen von Authentifizierungstokens.
-- [PAT-Authentifizierung](https://en.wikipedia.org/wiki/Personal_access_token).
+Zwei ältere Arten der Authentifizierung sind veraltet. Sie funktionieren noch, werden aber deaktiviert:
+
+- [Basic-Authentifizierung](http://en.wikipedia.org/wiki/Basic_access_authentication) mit Benutzername und Passwort sendet beides mit jeder Anfrage.
+- [Token-Authentifizierung](http://en.wikipedia.org/wiki/Access_token) verwendet ein Token, das mit Benutzername und Passwort vom Endpunkt `/token` abgerufen wird.
 
 > [!WARNING]
-> Wir raten dringend von Token- oder Basic-Authentifizierung ab. Diese Authentifizierungsarten werden in absehbarer Zeit deaktiviert. Wir empfehlen dringend, sich mit PATs zu authentifizieren.
+> Verwenden Sie die Basic-Authentifizierung mit Benutzername und Passwort und den Endpunkt `/token` nicht mehr. Bauen Sie keine neuen Integrationen darauf auf und stellen Sie bestehende Integrationen, Skripte und Werkzeuge, die noch Benutzername und Passwort senden, auf ein PAT um.
+
+Ab time cockpit 2027.01 können Werkzeuge, die nur Basic-Authentifizierung anbieten, ein PAT anstelle eines Passworts senden, siehe [Authentifizierung](~/doc/web-api/authentifizierung.md#mit-einem-pat-in-werkzeugen-authentifizieren-die-nur-basic-authentifizierung-anbieten).
 
 Wie Sie sich bei unserer Web API authentifizieren, lesen Sie unter [Authentifizierung](~/doc/web-api/authentifizierung.md).

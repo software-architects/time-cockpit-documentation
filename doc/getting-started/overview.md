@@ -19,7 +19,7 @@ We want to make life easier for employees by providing a graphical calendar for 
 
 Effective project management requires accurate time tracking, which helps managers understand the time and effort needed to complete a project, allocate resources, and create realistic timelines. Time cockpit simplifies project-based time tracking, providing insights into project progress and resource utilization. For further information refer to [Working with Timesheet Entries](~/doc/timesheet-calendar/working-with-timesheet-entries.md) and  [Project-based Time Tracking](~/doc/project-time-tracking/customer-project-task.md).
 
-![Budgetary Control of Tasks](images/wc-budgetary-control-of-tasks.png "Budgetary Control of Tasks")
+![Budgetary Control of Projects](images/budgetary-control-of-projects.png "Budgetary Control of Projects")
 
 ### Attendance Time Tracking
 
@@ -39,4 +39,4 @@ You can add new tables, complement existing tables with properties and relations
 
 With time cockpit's customization capabilities, you can integrate it into your organizational structure and processes to streamline your work. Tailoring time cockpit to your unique business needs can help you automate time-consuming tasks and reduce the need for manual work. Free up time for employees to focus on more high-value activities, ultimately improving productivity and reducing costs. If you want to learn more please schedule a call at support@timecockpit.com
 
-![Data model](images/data-model.png "Data model")
+![The data model diagram of the web client with the entity APP_Project selected and its related entities highlighted](images/data-model.png "Data model")

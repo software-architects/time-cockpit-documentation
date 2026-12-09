@@ -5,7 +5,7 @@ en_page: doc/data-model-customization/dashboard.md
 ---
 # Dashboards
 
-![Einfaches Dashboard](/doc/data-model-customization/images/dashboard/wc-dashboard.png "Einfaches Dashboard")
+![Beispiel-Dashboard](images/dashboard/wc-dashboard.png "Beispiel-Dashboard")
 
 Mit Dashboards können Sie verschiedene Arten von Daten auf einer Übersichtsseite anordnen. Folgende drei Arten von Widgets sind möglich:
 
@@ -146,6 +146,19 @@ Für Kennzahlen müssen eine Liste und eine Ergebnisspalte dieser Liste angegebe
 ```
 
 Ist keine Aggregatfunktion angegeben, wird die erste Zeile des Ergebnisses verwendet.
+
+Die folgenden optionalen Eigenschaften verändern das Aussehen der Kennzahl:
+
+| Eigenschaft | Beschreibung |
+| --- | --- |
+| `numberFormat` | Kendo-UI-Zahlenformat des Werts, zum Beispiel `n0`, `n2` oder `#,##0.0 'h'`. Standard: `n0`. |
+| `numberFormatField` | Ergebnisspalte mit dem Zahlenformat. Hat Vorrang vor `numberFormat`. |
+| `icon` | Font-Awesome-Symbol links neben dem Wert, ohne das Präfix `fa-`, zum Beispiel `clock`. |
+| `color` | Farbe von Wert und Symbol: `accent` (Standard), `success`, `warning` oder `error`. |
+| `colorField` | Ergebnisspalte mit der Farbe (`accent`, `success`, `warning` oder `error`). Hat Vorrang vor `color`. |
+| `footerField` | Ergebnisspalte mit einem kurzen Text unter dem Wert, zum Beispiel `von 160 h Soll`. Damit bekommt der Wert seinen Zusammenhang. Der Text bleibt einzeilig; längere Texte werden abgeschnitten und vollständig als Tooltip angezeigt. Steht in der Zeile kein Text, erscheint keine Fußzeile. |
+
+`colorField`, `numberFormatField` und `footerField` lesen die Zeile, die die Aggregatfunktion auswählt (`first` oder `last`), bei den übrigen Aggregatfunktionen die erste Zeile des Ergebnisses.
 
 ## Liste
 

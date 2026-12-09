@@ -33,7 +33,7 @@ Die Profilfunktion ergänzt jede Liste in time cockpit um eine zusätzliche Scha
 - Ist ein Profil als Standard festgelegt, öffnet sich die Liste mit den Einstellungen dieses Profils.
 - Ist kein Standardprofil ausgewählt, öffnet sich die Liste in der von time cockpit bereitgestellten Standardansicht, und Benutzer können manuell ein Profil auswählen.
 
-![Profil als Standard festlegen](/doc/ui/lists/images/wc-profile-default.png "Profil als Standard festlegen")
+![Profil als Standard festlegen](images/wc-profile-default.png "Profil als Standard festlegen")
 
 ## Anwendungsfälle
 

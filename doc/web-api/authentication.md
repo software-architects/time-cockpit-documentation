@@ -4,27 +4,30 @@ description: Learn how to authenticate with time cockpit's Web API using PAT (Pe
 ---
 # Authentication
 
-Three forms of authentication are currently supported:
+Authenticate with a personal access token (PAT). [PAT authentication](https://en.wikipedia.org/wiki/Personal_access_token) is the recommended form of authentication and the one to use for every new integration.
 
-- [Token authentication](http://en.wikipedia.org/wiki/Access_token) offers a simple and efficient way to authenticate web requests. A header is used to transfer the access token and identify the bearer.
-- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password is used by tools that do not offer token authentication (e.g. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)) and to initially acquire authentication tokens.
-- [PAT authentication](https://en.wikipedia.org/wiki/Personal_access_token).
+Two older forms of authentication are deprecated. They still work, but will be disabled:
+
+- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password sends both with every request.
+- [Token authentication](http://en.wikipedia.org/wiki/Access_token) uses a token that is acquired from the `/token` endpoint with username and password.
 
 > [!WARNING]
-> We strongly discourage to use token or basic authentication. These methods of authentication will be disabled in the foreseeable future. We strongly recommend authenticating using PATs.
+> Do not use basic authentication with username and password or the `/token` endpoint any more. Do not build new integrations on them, and move existing integrations, scripts and tools that still send username and password to a PAT.
+
+To move an existing integration, create a PAT as described below and send it in the `Authorization: Bearer` header instead of username and password or the token from `/token`.
 
 ### Acquire PAT
 
 To acquire a PAT follow these steps:
 
 1. Navigate to https://auth.timecockpit.com/pat
-2. Provide your time cockpit username or password
-3. Click "Create new PAT" to create a new PAT for your user
-4. Enter a description, the validity and select the scope of the PAT. We distinguish between two different scopes:
-   1. Management: Allows you to programmatically create and disable users via the Web API
-   2. Data: Allows you to manage all data in your account. If you have permissions in your tenant, you get the same permissions with the PAT as your user already has.
-![Create PAT](images/create-pat-1.jpg "Create PAT")
-5. Click "Create" and you are presented with the generated PAT. Copy the PAT to a save location e.g. a password safe.
+2. Sign in with your time cockpit username and password
+3. Click **Create New PAT** to create a new PAT for your user
+4. Enter a description, choose the validity in days (**Validity Days**) and select the scopes (**Scopes**) of the PAT. There are two scopes:
+   1. **Account Management**: Allows you to programmatically create and disable users via the Web API
+   2. **Data API**: Allows you to manage all data in your account. If you have permissions in your tenant, you get the same permissions with the PAT as your user already has.
+![The page Create New PAT with description, validity days and the scope Data API selected](images/create-pat.png "Create PAT")
+5. Click **Create** and you are presented with the generated PAT. Copy the PAT to a safe location, e.g. a password safe.
 
 ### Authenticate using a PAT
 
@@ -70,6 +73,20 @@ public class Startup : FunctionsStartup
 
 > [!NOTE]
 > We strongly discourage to store the PAT in source code, but to persist sensitive information in e.g. Microsoft Key Vault
+
+### Authenticate with a PAT in tools that only offer basic authentication
+
+Some tools cannot send a bearer header and only ask for a username and a password, for example the OData feed in Excel or Power BI. In these tools, enter `pat` as username and the PAT as password. Your time cockpit username and password are not needed. This needs time cockpit 2027.01 or later.
+
+The Web API treats such a request like a request with `Authorization: Bearer YOUR_PAT`: the scope and the validity of the PAT apply. From time cockpit 2027.01, the `/token` endpoint does not accept a PAT.
+
+```
+GET https://api.timecockpit.com/odata/$metadata HTTP/1.1
+Authorization: Basic cGF0OllPVVJfUEFU
+Host: api.timecockpit.com
+```
+
+The value after `Basic` is the Base64 encoding of `pat:YOUR_PAT`.
 
 ### Query Metadata
 

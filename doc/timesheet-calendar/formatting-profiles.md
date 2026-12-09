@@ -24,13 +24,13 @@ Formatting profiles influence three areas in the time sheet calendar:
 - In the main area of the calendar the active formatting profile specifies how time cockpit generates caption and footer texts as well as background color of time sheet entries.
 - Template bookings in the navigation pane are also colored based on the currently active formatting profile.
 
-![Billable formatting profile](images/wc-formatting-profile-billable.png "Billable formatting profile")
+![Formatting profile Billable in the time sheet calendar](images/wc-formatting-profile-billable.png "Formatting profile Billable in the time sheet calendar")
 
 ## Formatting Profile Settings
 
 ## Edit Formatting Profiles
 
-You configure the settings for formatting profiles in the navigation pane in the left area of the time sheet calendar. Select a formatting profile you want to edit and click the ✏️ **icon**.
+You configure the settings for formatting profiles in the navigation pane in the left area of the time sheet calendar. Select a formatting profile you want to edit and click the pencil icon.
 
 ![Edit formatting profile](images/edit-formatting-profile.png "Edit formatting profile")
 

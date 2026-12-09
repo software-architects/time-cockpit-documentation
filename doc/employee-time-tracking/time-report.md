@@ -1,6 +1,6 @@
 ---
 title: Time Reports - Working Time Summary
-description: Generate detailed time reports in time cockpit showing working hours, breaks, home office days, overtime, and summaries for specific periods.
+description: Time reports in time cockpit list working time, breaks, telework days and absences per day for one user and period, as a printable PDF.
 ---
 # Time Reports
 
@@ -14,46 +14,39 @@ The report is located at **USERS --> WORKING TIME --> Time Report**
 
 ![Time Report](images/time-report.png "Time Report")
 
-1. **User Information:** The report begins with the user's name, allowing you to easily identify the individual to whom the report pertains.
+1. **Header:** The bar below the title names the user and the period (**From**, **To**).
 
-2. **Date:** Each row represents a specific date within the working period.
+2. **Date:** Each row is one day of the period, including weekends and days without time sheet entries.
 
-3. **Working Time:** It shows the user's working hours for the corresponding date, including the start and end times.
+3. **Start** and **End:** The begin of the first and the end of the last time sheet entry of the day.
 
-4. **Breaks:** The sum of all breaks during the working time. That is all unbooked time.
+4. **Working Time [h]:** The working hours of the day.
 
-4. **Break Time:** The report lists the breaks taken during the day, including the total break time for that date.
+5. **Breaks:** The breaks of the day as time ranges, that is the unbooked time between start and end.
 
-5. **Home Office:** In some cases, users may work from home. This field indicates whether the user worked from home on a particular date. The report always calculates the home office days since the beginning of the year. Additionally it gives you the number of home offices days for the selected period of time.
+6. **Break Time:** The sum of the breaks of the day in hours.
 
-6. **Remarks:** Holds additional comments or notes about the work or any special circumstances, like vacations, compensatory times or sick leaves. It does not hold information about actual time sheet entries.
+7. **Telework:** Shows 1 on each day the user worked from home (see [Work From Home](work-from-home.md)).
 
-7. **Summary Section:** Towards the end of the report, a summary section displays essential information for the entire reporting period. This includes the total working hours, number of working days, and overtime (if applicable).
+8. **Remark:** Absences of the day, for example **Vacation**. It does not hold information about the time sheet entries themselves.
 
-8. **Overtime Column:** The report gives you information about 
-* the overtime balance at the start of the period
-* the planned hours of the user
-* the actual working hours of the user
-* the overtime in the selected period of time
-* the included lump sum overtime per month
-* the acutal overtime that goes beyond the included lump sum overtime
+9. **Totals:** The last row sums the working time and the telework days of the period.
 
-9. **Vacation Column:** If the user has taken any vacation days during the reporting period, this section provides an overview of remaining and taken vacation days.
+The footer shows when the report was created and the page number.
 
-9. **Home Office Column:** This section provides information, if the user has any home office days in the current year or the selected period.
-
-10. **Signature:** This area is intended for a digital signature or acknowledgment.
+> [!NOTE]
+> The filter of the time report requires **From** and **To** in the same year, because the number of telework days starts again at the beginning of each year.
 
 > [!NOTE]
 > As always, you can create your own report using SSRS [reporting](~/doc/reporting/custom-reports.md) or contact us at support@timecockpit.com to create your custom report for you.
 
 ### Use Cases
 
-- **Employee Tracking:** Human resources and management can use this report to keep track of an employee's daily work hours, ensuring adherence to work schedules and regulations.
+- **Employee Tracking:** Human resources and management can use this report to keep track of an employee's daily work hours and breaks, ensuring adherence to work schedules and regulations.
 
-- **Overtime Monitoring:** The report helps in identifying overtime hours worked by the employee during the specified period.
+- **Telework:** The report counts the days an employee worked from home in the selected period.
 
-- **Leave Management:** It simplifies tracking vacation days and remaining leave entitlement for payroll and scheduling purposes.
+- **Absences:** The remarks show on which days an employee was absent, for example on vacation.
 
 ## Download Time Reports for Multiple Users [Beta]
 

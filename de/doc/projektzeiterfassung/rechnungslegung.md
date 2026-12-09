@@ -29,7 +29,7 @@ Eine Rechnungsposition besteht aus folgenden Daten:
 - **Total:** Die Gesamtkosten dieser Position (Preis x Menge).
 - **Total (incl. VAT):** Die Gesamtkosten einschließlich Umsatzsteuer.
 
-![Rechnungsposition](/doc/project-time-tracking/images/invoice-item.png "Rechnungsposition")
+![Rechnungsposition](images/invoice-item.png "Rechnungsposition")
 
 > [!NOTE]
 > Rechnungspositionen innerhalb einer Rechnung können unterschiedliche Umsatzsteuersätze haben, die im Rechnungsdokument entsprechend ausgewiesen werden. Außerdem können Sie mit negativen Werten Gutschriften erstellen.
@@ -88,6 +88,8 @@ Das Standarddatenmodell von time cockpit enthält die Liste [Verwaltung -> Verre
 3. Wählen Sie im Menü **Aktionen** den Eintrag **Ausgangsrechnung anlegen**.
 4. Geben Sie die Rechnungsdaten ein.
 
+![Ausgangsrechnung aus den nicht verrechneten Zeitbuchungen anlegen](images/create-invoice.png "Ausgangsrechnung aus den nicht verrechneten Zeitbuchungen anlegen")
+
 Wenn Sie die Aktion **Ausgangsrechnung anlegen** ausführen, ordnet sie die ausgewählten Zeitbuchungen Rechnungspositionen zu. 
 
 <div class="tc-video" data-youtube="tnP0-jU6mUQ" data-title="Rechnungslegung" data-poster="/images/video-posters/tnP0-jU6mUQ.jpg" style="--bs-aspect-ratio: 56.25%"></div>
@@ -105,17 +107,16 @@ Stundensätze für Kunden oder Projekte können sich im Lauf der Zeit ändern. D
 
 Wenn Sie in time cockpit eine Rechnung erstellen, analysiert time cockpit die ausgewählten Zeitbuchungen eines Projekts, um Rechnungspositionen zu generieren. Betreffen die Einträge Reisen, verwendet time cockpit den Artikel "travel time" als Grundlage für die Rechnungsposition. Eine Zeitbuchung wird als Reise interpretiert, wenn in der Zeitbuchung `Distance Relevant for Mileage Allowance` ausgefüllt ist. Beim Generieren einer Rechnung werden alle gefahrenen Kilometer der ausgewählten Zeitbuchungen summiert. Beschreibung, Einheit, Preis und Umsatzsteuer der Rechnungsposition werden auf Basis des Standardartikels "Travel Costs" (Code: travelCosts) gesetzt.
 
-![Zeitbuchung für eine Reise](/doc/project-time-tracking/images/travel-timesheet.png "Zeitbuchung für eine Reise")
+![Zeitbuchung für eine Reise](images/travel-timesheet.png "Zeitbuchung für eine Reise")
 
 Stellen Zeitbuchungen tatsächliche Arbeit für einen Kunden dar, legt time cockpit für jede Tätigkeit innerhalb des Projekts eine Rechnungsposition an und verwendet dabei den Artikel "Service" (Code: serviceTime). Das System berechnet die Gesamtstunden jeder Rechnungsposition aus den zugehörigen Zeitbuchungen.
 
-Das folgende Beispiel zeigt eine Rechnung mit drei Rechnungspositionen.
+Das folgende Beispiel zeigt eine Rechnung mit fünf Rechnungspositionen.
 
-* Support: Eine Rechnungsposition, die für die Tätigkeit "Support" im jeweiligen Projekt angelegt wurde
-* Meeting: Eine Rechnungsposition, die für die Tätigkeit "Meeting" im jeweiligen Projekt angelegt wurde
-* Travel Costs: Eine Rechnungsposition, die für Reisen im jeweiligen Projekt angelegt wurde. Reisen sind keiner Tätigkeit zugeordnet, daher ist es auch die Rechnungsposition nicht.
+* ARCH, IMP, PM, WS: Je eine Rechnungsposition für jede Tätigkeit des Projekts mit Zeitbuchungen (Architektur & Review, Umsetzung, Projektleitung, Workshops), Menge in Stunden
+* Reisekosten: Eine Rechnungsposition, die für Reisen im jeweiligen Projekt angelegt wurde, Menge in Kilometern. Reisen sind keiner Tätigkeit zugeordnet, daher ist es auch die Rechnungsposition nicht.
 
-![Beispiel für Rechnungspositionen](/doc/project-time-tracking/images/invoice-items-example.png "Beispiel für Rechnungspositionen")
+![Beispiel für Rechnungspositionen](images/invoice-items-example.png "Beispiel für Rechnungspositionen")
 
 > [!NOTE]
 > Die Berechnung des Rechnungsbetrags (**Nettoumsatz** in der Rechnung) basiert daher auf der Summe aller Rechnungspositionen.
@@ -171,7 +172,7 @@ In time cockpit können Sie bei Bedarf flexibel manuelle Rechnungen erstellen. D
 
 time cockpit kann für eine bestimmte Rechnung ein umfassendes PDF-Dokument erstellen, das die wesentlichen Angaben einer gültigen Rechnung enthält. Dazu gehören Kundenadresse, Rechnungsnummer, Rechnungsdatum und Leistungszeitraum. 
 
-![Rechnungsdokument](/doc/project-time-tracking/images/invoice-report.png "Rechnungsdokument")
+![Rechnungsdokument](images/invoice-report.png "Rechnungsdokument")
 
 Außerdem listet das Dokument alle zugeordneten Rechnungspositionen einzeln auf. Jede Rechnungsposition wird mit Menge, Einheit, Preis, Gesamtbetrag und dem zugehörigen Umsatzsteuersatz dargestellt. So erhalten Sie einen vollständigen Überblick über den Inhalt der Rechnung und können die verrechneten Positionen leicht prüfen und nachvollziehen.
 
@@ -206,7 +207,7 @@ Werden Rechnungspositionen mit der Aktion `Ausgangsrechnung anlegen` automatisch
 
 In der Fußzeile des Rechnungsdokuments werden die Unternehmensdaten des Rechnungsstellers angezeigt. Diese Daten verwalten Sie unter [**Verwaltung --> Verrechnung --> Gesellschaften**](https://web.timecockpit.com/app/lists/entity/APP_Company).
 
-![Formular Gesellschaft](/doc/project-time-tracking/images/company-form.png "Formular Gesellschaft")
+![Formular Gesellschaft](images/company-form.png "Formular Gesellschaft")
 
 
 >[!NOTE]
@@ -220,7 +221,7 @@ Gelegentlich wurde eine Zeitbuchung nicht in eine Rechnung aufgenommen. In diese
 2. Wählen Sie die Zeitbuchung aus, die Sie einer bestehenden Rechnung hinzufügen möchten.
 3. Führen Sie die Aktion 'Zu vorhandener Ausgangsrechnung zuordnen' aus.
 
-![Einer bestehenden Rechnung zuordnen](/doc/project-time-tracking/images/assign-to-existing-invoice.png "Einer bestehenden Rechnung zuordnen")
+![Einer bestehenden Rechnung zuordnen](images/assign-to-existing-invoice.png "Einer bestehenden Rechnung zuordnen")
 
 >[!NOTE]
 > Beachten Sie, dass diese Aktion die Zeitbuchung der bestehenden Rechnung hinzufügt, ohne die Rechnungspositionen oder den Gesamtbetrag der Rechnung zu aktualisieren.

@@ -15,13 +15,13 @@ Time cockpit offers an intuitive interface for managing account details, includi
 
 To add users to your time cockpit account, follow these steps:
 
-![Manage Users](images/manage-users.png "Manage Users")
+<img src="images/manage-users.png" alt="Users block of the account summary with the link Manage users" title="Manage Users" width="221" />
 
 1. Access the account management module by navigating to [Account Information](https://web.timecockpit.com/app/account/account-information).
-2. On the main page, find the option to add users by clicking on "Manage users."
-3. time cockpit will present a list of users, showing enabled and visible users by default.
+2. In the summary at the top of the page, click **Manage users**. The same block shows your customer number and the number of active users.
+3. time cockpit opens the list **Users**, showing enabled and visible users by default.
 4. Configure the filter to display disabled and hidden users if required.
-5. To add a user, click "Add" and enter the necessary information.
+5. To add a user, click **Add** and enter the necessary information.
 6. Mandatory fields include "User Name," "First Name," and "Last Name."
 7. Set the "Enabled" and "Tenant Admin" properties
    - Enabling a user will bill them based on their active days in a month.
@@ -54,6 +54,9 @@ To ensure seamless billing and account management, time cockpit requires specifi
      - **VAT ID:** Provide your VAT identification number.
      - **Additional Address Info:** Include any supplementary information regarding your address.
 
+4. **Saving:**
+   - Click **Save**.
+
 >[!NOTE]
 > If you have any questions concerning billing please drop us a mail at [support@timecockpit.com](mailto:support@timecockpit.com)
 
@@ -65,6 +68,14 @@ Stripe is a global technology company that builds economic infrastructure for th
 
 Stripe supports a wide range of payment methods, including credit and debit cards (Visa, Mastercard, American Express), bank transfers, and more. This diverse array of payment options offers users flexibility and convenience in managing their billing preferences. 
 
+## Pricing Plan and Payment Method
+
+Below the billing information, **Pricing Plan** shows the plans Freelancer, Starter and Business with their prices, each with a **Select Plan** button. **Payment Method** shows how you pay, for example **Invoice**; **Update payment method** changes it. The box **Payment Information** at the end of the page explains monthly billing, the plans and cancellation, and links to the full pricing details.
+
+## Cancelling the Account
+
+Under **Cancel Account**, you can close your time cockpit account. The account is closed by the end of the day, and you are only charged for the days from the first of the month until then. Download all data and invoices you need before you cancel. In **Your Feedback (optional)**, you can tell us why you are leaving.
+
 ## Invoice Download
 
-Time cockpit provides downloads for all past invoices directly from the account management module. Users can access and download their invoices for accounting and record-keeping purposes.
+Time cockpit provides downloads for all past invoices directly on the **Account Information** page, in the invoices block of the summary at the top. Users can access and download their invoices for accounting and record-keeping purposes.

@@ -14,6 +14,8 @@ Beim Gruppieren ordnet time cockpit die Zeilen einer Liste in Gruppen mit je ein
 
 Jede Gruppierungsebene erscheint als Eintrag im Gruppierungsbereich, in der Reihenfolge der Ebenen. Gruppieren Sie nach weiteren Spalten, um Ebenen unter den bestehenden hinzuzufügen. Das **x** eines Eintrags entfernt diese Gruppierung.
 
+![Arbeitszeitverletzungen nach Benutzer gruppiert, darüber der Gruppierungsbereich](images/list-grouping.png "Liste nach Benutzer gruppiert")
+
 ## Auf- und zuklappen
 
 | Was | Wie |

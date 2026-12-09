@@ -16,6 +16,8 @@ Dark mode changes the time cockpit web client to a dark color theme. It can redu
    - **System** – follows the light or dark setting of your operating system and switches along with it.
 3. The web client applies the choice immediately.
 
+   ![Timesheet calendar in dark mode](images/calendar-week-dark.png "Timesheet calendar in dark mode")
+
 **System** is the default. If you had switched dark mode on before the November 2026 release, the web client starts with **Dark**.
 
 The web client remembers your choice in the browser you use. In another browser or on another device, choose the appearance there as well.

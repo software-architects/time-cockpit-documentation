@@ -158,13 +158,13 @@ This guide shows how different user types can efficiently navigate the reorganiz
 - **Developers**: [Permissions & Security Guide](data-model/permissions-guide.md)
 
 ### Data Model
-- **Developers only**: [Data Model section](for-developers.md#-data-model)
+- **Developers only**: [Data Model section](for-developers.md#data-model)
 
 ### Automation
-- **Developers only**: [Scripting & Automation](for-developers.md#%EF%B8%8F-scripting--automation)
+- **Developers only**: [Scripting & Automation](for-developers.md#scripting--automation)
 
 ### Integration
-- **Developers only**: [Web API section](for-developers.md#-web-api)
+- **Developers only**: [Web API section](for-developers.md#web-api)
 
 ---
 
@@ -176,7 +176,7 @@ This guide shows how different user types can efficiently navigate the reorganiz
 
 ### Looking for code examples?
 → Start at [Developer FAQ](developer-faq.md) for common scenarios  
-→ Then check [Use Cases](for-developers.md#-use-cases--examples) for complete implementations
+→ Then check [Use Cases](for-developers.md#use-cases--examples) for complete implementations
 
 ### Looking for how-to guides?
 → **Users**: [For Users](for-users.md) - Common Tasks section  

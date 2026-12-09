@@ -26,11 +26,11 @@ Time cockpit supports approval workflows for two main areas:
 - Billable hours verification
 
 Approval workflows provide:
-- ✅ **Compliance & Audit Trail**: Document who approved what and when
-- ✅ **Workforce Planning**: Visibility into upcoming absences before approval
-- ✅ **Accountability**: Clear approval responsibility by role
-- ✅ **Automated Notifications**: Automatic alerts for pending approvals and decisions
-- ✅ **Team Visibility**: Absence calendar shows approved time off to whole team
+- **Compliance & Audit Trail**: Document who approved what and when
+- **Workforce Planning**: Visibility into upcoming absences before approval
+- **Accountability**: Clear approval responsibility by role
+- **Automated Notifications**: Automatic alerts for pending approvals and decisions
+- **Team Visibility**: Absence calendar shows approved time off to whole team
 
 ## Absence Approval Workflow
 
@@ -60,9 +60,9 @@ When absence approval is enabled, employees create absence requests (vacation, s
 
 1. Navigate to **[Global Settings](https://web.timecockpit.com/app/forms/entity/APP_GlobalSettings)**
 2. Enable approvals per absence type:
-   - ☑ **Enable Vacation Approval**
-   - ☑ **Enable Compensatory Time Off Approval**
-   - ☑ **Enable Sick Leave Approval** (retroactive approval)
+   - **Enable Vacation Approval**
+   - **Enable Compensatory Time Off Approval**
+   - **Enable Sick Leave Approval** (retroactive approval)
 3. Click **Save**
 
 **Per-User Configuration:**
@@ -71,7 +71,7 @@ Not all employees may require approval (executives, managers):
 
 1. Navigate to **User** → **[User Details](https://web.timecockpit.com/app/lists/APP_DefaultUserDetailList)**
 2. Open employee record
-3. Check or uncheck **☑ Absence Approval Required**
+3. Check or uncheck **Absence Approval Required**
 4. Save
 
 **Result:**
@@ -128,6 +128,8 @@ Not all employees may require approval (executives, managers):
 4. Select a row to preview absence in calendar below
 5. Calendar automatically jumps to the absence date for context
 
+![Absence calendar with the pending approvals above the calendar](images/absence-time-calendar.png "Absence calendar with the pending approvals above the calendar")
+
 **Alternative: List View**
 
 1. Navigate to **User** → **[Vacation](https://web.timecockpit.com/app/lists/APP_DefaultVacationList)** (or Sick Leave, Comp Time)
@@ -139,7 +141,7 @@ Not all employees may require approval (executives, managers):
 **As HR Administrator:**
 
 1. Navigate to **[Absence Calendar](https://web.timecockpit.com/app/absence-time-calendar)**
-2. Enable **☑ Show All Users** checkbox
+2. Select the **Show All Users** checkbox
 3. Optionally filter by:
    - **Department:** Specific department
    - **User:** Specific employee
@@ -184,9 +186,9 @@ If dates need adjustment:
 
 | Role | Can See | Can Approve | Pending Approvals Shown |
 |------|---------|-------------|-------------------------|
-| **Time Tracking User** | Own department absences (no absence type for privacy) | ❌ No | Own only |
-| **Department Lead** | Own dept + departments where they're lead | ✅ Yes (own depts) | Own + department members |
-| **HR Administrator** | All users (with "Show all users" filter) | ✅ Yes (on behalf of leads) | All (with filter enabled) |
+| **Time Tracking User** | Own department absences (no absence type for privacy) | ✗ No | Own only |
+| **Department Lead** | Own dept + departments where they're lead | ✓ Yes (own depts) | Own + department members |
+| **HR Administrator** | All users (with "Show all users" filter) | ✓ Yes (on behalf of leads) | All (with filter enabled) |
 
 **Privacy Protection:**
 Regular users see that colleagues are absent, but NOT whether it's vacation, sick leave, or compensatory time. This prevents stigma around sick leave.
@@ -202,7 +204,7 @@ Regular users see that colleagues are absent, but NOT whether it's vacation, sic
 1. Navigate to **[Department master data](https://web.timecockpit.com/app/lists/APP_DefaultDepartmentList)**
 2. Open department record
 3. Find department lead's settings
-4. Uncheck **☑ Receive Notification** for that department lead
+4. Clear **Receive Notification** for that department lead
 5. Save
 
 **When Absence is Approved/Rejected:**
@@ -247,7 +249,7 @@ Regular users see that colleagues are absent, but NOT whether it's vacation, sic
 **Approval decision:**
 - ✓ Approve if: Coverage available, non-critical period
 - ✗ Reject if: Critical deadline, insufficient coverage, policy violation
-- 💬 Discuss if: Borderline case, may need date adjustment
+- ⚠ Discuss if: Borderline case, may need date adjustment
 
 **Scenario 3: Retroactive Sick Leave Approval**
 
@@ -358,11 +360,11 @@ Create custom action: "Approve Timesheet"
 ### 1. Define Clear Policies
 
 **Document policies for:**
-- ✓ Advance notice requirements (vacation: 2 weeks, sick leave: same day)
-- ✓ Approval turnaround time (manager responds within 24-48 hours)
-- ✓ Appeal process (rejected requests can be appealed to HR)
-- ✓ Blackout periods (no vacation during fiscal year-end closing)
-- ✓ Capacity limits (max 30% of team absent simultaneously)
+- Advance notice requirements (vacation: 2 weeks, sick leave: same day)
+- Approval turnaround time (manager responds within 24-48 hours)
+- Appeal process (rejected requests can be appealed to HR)
+- Blackout periods (no vacation during fiscal year-end closing)
+- Capacity limits (max 30% of team absent simultaneously)
 
 **Communicate policies:**
 - Employee handbook

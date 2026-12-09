@@ -5,7 +5,8 @@
 #   - the EN | DE language switch (a.tc-lang-link[data-lang]) points at the counterpart
 # The pair comes from <meta name="docfx:en-page" content="doc/x.md"> which the template
 # emits from the en_page front matter of German pages. Pages without a counterpart keep the
-# template defaults (self hreflang, switch to the other language's start page).
+# template defaults (self hreflang, switch to the other language's start page). Pairs with a
+# noindex page lose all hreflang links and keep only the language switch.
 
 [CmdletBinding()]
 param(
@@ -25,6 +26,9 @@ if (-not (Test-Path -LiteralPath $deDoc)) { Write-Host "fix-hreflang: no German 
 $utf8 = New-Object System.Text.UTF8Encoding $false
 $paired = 0
 $missing = 0
+$noIndexPairs = 0
+$noIndexPattern = '<meta name="robots"\s+content="noindex'
+$hreflangPattern = '\r?\n?[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">'
 
 # Windows PowerShell 5.1 has no count argument for -replace; use .NET Regex.Replace(input, replacement, count).
 function Replace-First([string]$html, [string]$pattern, [string]$replacement) {
@@ -57,6 +61,19 @@ foreach ($deFile in Get-ChildItem -LiteralPath $deDoc -Recurse -Filter *.html -F
     $enUrl = $EnBase + $enPage
     $deUrl = $DeBase + $dePath
 
+    # A noindex page (front matter _noindex: true, on either side) gets no hreflang at all:
+    # search engines ignore hreflang clusters with noindex pages and report them as errors.
+    # The language switch still leads to the counterpart. Same check as tools/FixSitemap.
+    $enHtml = [System.IO.File]::ReadAllText($enFile)
+    if ($deHtml -match $noIndexPattern -or $enHtml -match $noIndexPattern) {
+        $deHtml = Set-SwitchHref ($deHtml -replace $hreflangPattern, '') 'en' ('/' + $enPage)
+        $enHtml = Set-SwitchHref ($enHtml -replace $hreflangPattern, '') 'de' ('/de/' + $dePath)
+        [System.IO.File]::WriteAllText($deFile.FullName, $deHtml, $utf8)
+        [System.IO.File]::WriteAllText($enFile, $enHtml, $utf8)
+        $noIndexPairs++
+        continue
+    }
+
     if ($deHtml -notmatch '<link rel="alternate" hreflang="en"') {
         $deHtml = Add-AfterSelfHreflang $deHtml 'de' ('<link rel="alternate" hreflang="en" href="' + $enUrl + '">' + "`n      " + '<link rel="alternate" hreflang="x-default" href="' + $enUrl + '">')
         $deHtml = Set-SwitchHref $deHtml 'en' ('/' + $enPage)
@@ -64,7 +81,6 @@ foreach ($deFile in Get-ChildItem -LiteralPath $deDoc -Recurse -Filter *.html -F
         [System.IO.File]::WriteAllText($deFile.FullName, $deHtml, $utf8)
     }
 
-    $enHtml = [System.IO.File]::ReadAllText($enFile)
     if ($enHtml -notmatch '<link rel="alternate" hreflang="de"') {
         $enHtml = Add-AfterSelfHreflang $enHtml 'en' ('<link rel="alternate" hreflang="de" href="' + $deUrl + '">')
         $enHtml = Set-SwitchHref $enHtml 'de' ('/de/' + $dePath)
@@ -73,4 +89,4 @@ foreach ($deFile in Get-ChildItem -LiteralPath $deDoc -Recurse -Filter *.html -F
     }
     $paired++
 }
-Write-Host "fix-hreflang: $paired page pairs linked, $missing German pages without English counterpart"
+Write-Host "fix-hreflang: $paired page pairs linked, $noIndexPairs noindex pairs without hreflang, $missing German pages without English counterpart"

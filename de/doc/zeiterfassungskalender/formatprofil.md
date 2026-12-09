@@ -25,15 +25,15 @@ Formatprofile beeinflussen drei Bereiche im Zeiterfassungskalender:
 - Im Hauptbereich des Kalenders legt das aktive Formatprofil fest, wie time cockpit die Titel- und Fußzeilentexte sowie die Hintergrundfarbe von Zeitbuchungen erzeugt.
 - Auch die Musterbuchungen im Navigationsbereich werden auf Basis des aktuell aktiven Formatprofils eingefärbt.
 
-![Formatprofil für verrechenbare Zeiten](/doc/timesheet-calendar/images/wc-formatting-profile-billable.png "Formatprofil für verrechenbare Zeiten")
+![Formatprofil Verrechenbar im Zeiterfassungskalender](images/wc-formatting-profile-billable.png "Formatprofil Verrechenbar im Zeiterfassungskalender")
 
 ## Einstellungen von Formatprofilen
 
 ## Formatprofile bearbeiten
 
-Die Einstellungen für Formatprofile konfigurieren Sie im Navigationsbereich links im Zeiterfassungskalender. Wählen Sie das Formatprofil aus, das Sie bearbeiten möchten, und klicken Sie auf das ✏️ **Symbol**.
+Die Einstellungen für Formatprofile konfigurieren Sie im Navigationsbereich links im Zeiterfassungskalender. Wählen Sie das Formatprofil aus, das Sie bearbeiten möchten, und klicken Sie auf das Stiftsymbol.
 
-![Formatprofil bearbeiten](/doc/timesheet-calendar/images/edit-formatting-profile.png "Formatprofil bearbeiten")
+![Formatprofil bearbeiten](images/edit-formatting-profile.png "Formatprofil bearbeiten")
 
 Der Konfigurationsdialog für Formatprofile besteht aus drei Bereichen:
 
@@ -41,7 +41,7 @@ Der Konfigurationsdialog für Formatprofile besteht aus drei Bereichen:
 - Kennzahl (für die Balkendiagramme)
 - Farbeinstellungen
 
-![Dialog zum Bearbeiten eines Formatprofils](/doc/timesheet-calendar/images/edit-formatting-profile-dialog.png "Dialog zum Bearbeiten eines Formatprofils")
+![Dialog zum Bearbeiten eines Formatprofils](images/edit-formatting-profile-dialog.png "Dialog zum Bearbeiten eines Formatprofils")
 
 ## Allgemeine Einstellungen
 In den allgemeinen Einstellungen von Formatprofilen können Sie Folgendes festlegen:
@@ -111,10 +111,10 @@ Wenn Sie dieses Kontrollkästchen aktivieren, sehen Sie neben den Balken nicht d
 
 Dieses Kontrollkästchen können Sie nur aktivieren, wenn Sie die Kennzahl in Prozent anzeigen. Es legt fest, dass die Basis des Prozentwerts nicht die Summe aller Kennzahlwerte ist, sondern die geplante Arbeitszeit für den ausgewählten Monat, die ausgewählte Woche oder das ausgewählte Jahr. Wenn Sie am dritten Arbeitstag eines Monats 27 Stunden gearbeitet haben und davon 24 verrechenbar sind, haben Sie 100 % verrechenbare Stunden, sofern Sie acht Stunden pro Tag arbeiten möchten. Wenn Sie die geplante Arbeitszeit nicht als Basis verwenden, haben Sie nur 88 % verrechenbare Stunden von 27 Stunden. Diese Option ist nur sinnvoll, wenn Sie eine Kennzahl verwenden, die Stunden liefert. Bei Kennzahlen wie `APP_Revenue`, die einen Geldbetrag liefern, wäre der berechnete Prozentwert nicht sinnvoll.
 
-![Kennzahlen im Formatprofil](/doc/timesheet-calendar/images/formatting-profile-key-figures.png "Kennzahlen im Formatprofil")
+![Kennzahlen im Formatprofil](images/formatting-profile-key-figures.png "Kennzahlen im Formatprofil")
 
 ## Farbeinstellungen
 
 Im Bereich Farben weisen Sie den eindeutigen Werten des Gruppierungsausdrucks Farben zu. Sie müssen nicht für jeden Wert eine Farbe angeben. time cockpit wählt automatisch eine Farbe für jeden Wert, sobald es eine für den Kalender braucht. Die automatisch zugewiesenen Farben können sich bei jedem Start von time cockpit ändern. Wenn Sie für einen bestimmten Wert immer dieselbe Farbe erhalten möchten, müssen Sie sie manuell zuweisen.
 
-![Farben im Formatprofil](/doc/timesheet-calendar/images/formatting-profile-colors-web.png "Farben im Formatprofil")
+![Farben im Formatprofil](images/formatting-profile-colors-web.png "Farben im Formatprofil")

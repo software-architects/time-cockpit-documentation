@@ -19,7 +19,7 @@ Jedes Formular muss mindestens einen Tab enthalten. Jeder Tab muss mindestens ei
 
 Innerhalb dieser Abschnittsspalten werden [TimeCockpit.Data.DataModel.View.BoundCell](/api/TimeCockpit.Data.DataModel.View.BoundCell.html)s oder davon abgeleitete Zellen verwendet, um Daten aus einer [TimeCockpit.Data.DataModel.ModelEntity](/api/TimeCockpit.Data.DataModel.ModelEntity.html) anzuzeigen.
 
-![Formularlayout](/doc/data-model-customization/images/form-layout.png "Formularlayout")
+![Formularlayout](images/form-layout.png "Formularlayout")
 
 ## Neues Formular generieren
 
@@ -66,7 +66,7 @@ Wenn Sie ein neues Formular für eine [TimeCockpit.Data.DataModel.ModelEntity](/
 </Form>
 ```
 
-![Standardlayout eines Formulars](/doc/data-model-customization/images/form-default-layout.png "Standardlayout eines Formulars")
+![Standardlayout eines Formulars](images/form-default-layout.png "Standardlayout eines Formulars")
 
 [TimeCockpit.Data.DataModel.View.BoundCell](/api/TimeCockpit.Data.DataModel.View.BoundCell.html) versucht, für jede Eigenschaft und Beziehung der [TimeCockpit.Data.DataModel.ModelEntity](/api/TimeCockpit.Data.DataModel.ModelEntity.html) das passende Eingabesteuerelement zu erzeugen.
 
@@ -110,7 +110,7 @@ Um das Formular zu gliedern, können Sie jedem Tab mehrere Abschnitte hinzufüge
 </Form>
 ```
 
-![Formular mit Abschnitten](/doc/data-model-customization/images/form-with-sections.png "Formular mit Abschnitten")
+![Formular mit Abschnitten](images/form-with-sections.png "Formular mit Abschnitten")
 
 ## Abschnittsspalten
 
@@ -154,7 +154,7 @@ Mit [TimeCockpit.Data.DataModel.View.SectionColumn](/api/TimeCockpit.Data.DataMo
 </Form>
 ```
 
-![Formular mit Abschnittsspalten](/doc/data-model-customization/images/form-with-section-columns.png "Formular mit Abschnittsspalten")
+![Formular mit Abschnittsspalten](images/form-with-section-columns.png "Formular mit Abschnittsspalten")
 
 ## Ausdrücke in Zellen
 
@@ -189,9 +189,9 @@ Die Ausdrücke können mit `Current` auch auf das aktuelle [TimeCockpit.Data.Ent
 </Form>
 ```
 
-![Formular mit Ausdruck](/doc/data-model-customization/images/form-with-expression-1.png "Formular mit Ausdruck")
+![Formular mit Ausdruck](images/form-with-expression-1.png "Formular mit Ausdruck")
 
-![Formular mit Ausdruck](/doc/data-model-customization/images/form-with-expression-2.png "Formular mit Ausdruck")
+![Formular mit Ausdruck](images/form-with-expression-2.png "Formular mit Ausdruck")
 
 ## Cell und BoundCell
 

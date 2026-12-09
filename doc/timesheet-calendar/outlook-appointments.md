@@ -10,18 +10,18 @@ By connecting time cockpit with your Office 365 account, you can gain a more hol
 
 ## Configure the Office 365 Connection
 
-* In the time sheet calendar, click **Settings** and enable **Show Office 365 calendar items** and **Show Office 365** sent mails. 
+* In the time sheet calendar, click **Settings** and enable **Show Office 365 calendar items** and **Show Office 365 sent emails**.
 
 ![Enable Office 365](images/wc-enable-office365.png "Enable Office 365")
 
-* Click **Sign In** in the time cockpit toolbar and enter your Office 365 credentials
+* Click **Sign In** in the time cockpit toolbar and choose your Office 365 account in the Microsoft sign-in window.
 
 ![Log In Office 365](images/wc-office365-login.png "Log In Office 365")
 
 > [!NOTE]
-> The login might open in the background. So check your windows with Alt + Tab if you are not immediately seeing the Office 365 prompt
+> The sign-in opens in a window of its own. If you do not see it, it may be behind your browser window: check your open windows (Alt+Tab on Windows, Cmd+Tab on Mac). If your browser blocked the window, allow pop-ups for the address you open time cockpit with (usually web.timecockpit.com) and click **Sign In** again.
 
-* Click **Refresh** in the time cockpit toolbar to fetch Outlook appointments and mails from Office 365.
+* After the sign-in, time cockpit loads the Outlook appointments and sent emails of the days shown. **Refresh** in the toolbar loads them again.
 
 ![Office 365 Data](images/wc-office365-enabled.png "Office 365 Data")
 
@@ -42,7 +42,7 @@ By default, timesheets lie over the appointments of the same time, and an appoin
 
 The strip is only reserved when an appointment with a start and end time or a quick note is on one of the days shown.
 
-To show timesheets and appointments side by side instead, click **Change office 365 calendar view mode** in the toolbar of the time sheet calendar, or press Ctrl + Alt + O.
+To show timesheets and appointments side by side instead, click **Change office 365 calendar view mode** in the toolbar of the time sheet calendar, or press Ctrl + Alt + O. The button shows only while **Show Office 365 calendar items** is on.
 
 ## Working With an Appointment
 

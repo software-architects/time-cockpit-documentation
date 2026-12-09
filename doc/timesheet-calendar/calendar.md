@@ -1,6 +1,6 @@
 ---
 title: Time Sheet Calendar - Create & Manage Entries
-description: Master time cockpit's graphical calendar interface. Learn day, week, and month views, navigation, zoom controls, and user selection for time tracking.
+description: Master time cockpit's graphical calendar interface. Learn day, work week and week views, navigation, zoom controls, and user selection for time tracking.
 ---
 # Time Sheet Calendar
 
@@ -11,29 +11,31 @@ The time sheet calendar is the main tool to create timesheet entries in time coc
 
 ## Elements of the Time Sheet Calendar
 
-![Timesheet calendar](images/wc-calendar-overview.png "Timesheet calendar")
+![The time sheet calendar with numbered labels: 1 main menu, 2 date selection, 3 toolbar, 4 user selection, 5 working time, 6 formatting profile, 7 time sheet templates, 8 time sheet calendar](images/calendar-elements.png "Elements of the time sheet calendar")
 
-The time sheet calendar consists of the following parts:
+The time sheet calendar consists of the following parts (the numbers refer to the picture):
 
-- [Time Sheet Calendar](#time-sheet-calendar)
-  - [Elements of the Time Sheet Calendar](#elements-of-the-time-sheet-calendar)
-  - [Main menu](#main-menu)
-  - [Toolbar](#toolbar)
-  - [User Selection](#user-selection)
-  - [Time Sheet Calendar](#time-sheet-calendar-1)
-    - [Day, Work Week, Week and Month View](#day-work-week-week-and-month-view)
-    - [Zoom](#zoom)
-    - [Navigation](#navigation)
+1. [Main menu](#main-menu): modules such as Time Sheet, Management, Users and Customization.
+2. Date selection: selects the date the calendar shows, see [Navigation](#navigation).
+3. [Toolbar](#toolbar): commands for the calendar and the selected time sheet entries.
+4. [User selection](#user-selection): the user whose time sheet entries are shown.
+5. [Working time](working-time.md): planned and actual hours of work for the current day, week and month, the working time balance and the remaining leave.
+6. [Formatting profile](formatting-profiles.md): rules that control how time sheet entries are displayed in the calendar.
+7. [Time sheet templates](timesheet-templates.md): preconfigured time sheet entries that you apply to your time sheet.
+8. [Time sheet calendar](#time-sheet-calendar-1): time sheet entries, absence times, Outlook appointments and quick notes.
+
+See also [Day, Work Week and Week View](#day-work-week-and-week-view), [Tooltips](#tooltips), [Zoom](#zoom) and [Navigation](#navigation).
 
 ## Main menu
 
-The main menu consists of so called modules (Timesheet, Management, User). 
+The main menu consists of modules such as Time Sheet, Management, Users and Customization.
 
 ![Main Menu](images/wc-menu.png "Main Menu")
 
-* The Timesheet module opens the timesheet calendar.
-* The Management module provides lists to manage your base data (customer, projects, tasks, etc.).
-* The User module provides lists to manage all user/employee related data.
+* The **Time Sheet** module opens the time sheet calendar.
+* The **Management** module provides lists to manage your base data (customers, projects, tasks, etc.).
+* The **Users** module provides lists to manage all user/employee related data.
+* The **Customization** module contains the data model diagram and the editors for the menu and dashboards.
 
 ## Toolbar
 
@@ -63,11 +65,11 @@ The time sheet calendar shows different types of information:
 * Outlook Appointments and Sent Mails from your Office 365 account. See also [Office 365](office365.md).
 * Quick notes from time cockpit sidekick. See also [Quick Notes](~/doc/sidekick/calendar-signals.md#quick-notes).
 
-You can manually create, change or delete time sheet entries, or you can create them with help of signals or Microsoft Office Outlook appointments. The time sheet calendar consists of the following parts:
+You can manually create, change or delete time sheet entries, or you can create them with help of signals or Microsoft Office Outlook appointments. The following week shows a whole-day vacation on Monday, sick leave on Tuesday, compensatory time for half a day on Thursday and for the whole Friday, next to time sheet entries:
 
 ![Timesheet calendar](images/wc-timesheet-calendar.png "Timesheet calendar")
 
-### Day, Work Week, Week and Month View
+### Day, Work Week and Week View
 
 You can switch between the following views in the time sheet calendar using the toolbar.
 
@@ -85,11 +87,11 @@ You can also switch views without the toolbar: double-click a day head in the we
 
 A narrow calendar shows one day at a time, because several days no longer fit side by side. This happens on a phone, and on a small window with wide side panes. The week and work week views are then unavailable: the toolbar greys them out and notes that the calendar is too narrow for more than one day, and the shortcuts and the double-click say the same. Your chosen view is kept, so it comes back as soon as there is room for it again.
 
-Besides changing the granularity of the time sheet calendar, you can also choose how to view your data. If you have enabled the Office365 integration, you can choose to display Outlook appointments and timesheet entries side-by-side.
+Besides changing the granularity of the time sheet calendar, you can also choose how to view your data. If you show Office 365 calendar items (see [Working With Outlook Appointments](~/doc/timesheet-calendar/outlook-appointments.md)), the toolbar has the button **Change office 365 calendar view mode** next to **Sign In** or the **Outlook** menu (Ctrl + Alt + O).
 
 ![Side-by-Side View](images/wc-side-by-side.png "Side-by-Side View")
 
-Enabling this option shows timesheet entries and Outlook appointments side-by-side.
+Click it to show timesheet entries and Outlook appointments side by side; click it again to go back to the default view, where timesheets lie over the appointments.
 
 ![Side-by-Side View Enabled](images/wc-side-by-side-enabled.png "Side-by-Side View Enabled")
 

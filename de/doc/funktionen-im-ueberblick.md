@@ -12,7 +12,7 @@ Entdecken Sie den umfassenden Funktionsumfang von time cockpit, geordnet nach Be
 > [!TIP]
 > **Sie suchen einen geschäftlich orientierten Überblick?** Auf unserer [Funktionsseite](https://www.timecockpit.com/de/) sehen Sie, wie time cockpit konkrete geschäftliche Herausforderungen löst. Diese Seite bietet die ausführliche technische Dokumentation zur Verwendung jeder Funktion.
 
-## 📅 Kernfunktionen der Zeiterfassung
+## Kernfunktionen der Zeiterfassung
 
 ### Zeiterfassungskalender
 Intuitive grafische Oberfläche zur Erfassung der täglichen Arbeitszeiten.
@@ -28,7 +28,7 @@ Intuitive grafische Oberfläche zur Erfassung der täglichen Arbeitszeiten.
 Erfassen Sie Zeiten überall und auf jedem Gerät.
 
 - **[Web-Client](~/doc/erste-schritte/web-client.md)** - Zugriff im Browser mit PWA-Unterstützung
-- **[Mobiler Zugriff](~/doc/erste-schritte/mobile-zeiterfassung.md)** - 📱 **NEU!** time cockpit auf Smartphones und Tablets verwenden
+- **[Mobiler Zugriff](~/doc/erste-schritte/mobile-zeiterfassung.md)** - time cockpit auf Smartphones und Tablets verwenden
 - **[Installation des Fullclients](~/doc/erste-schritte/installationsanleitung.md)** - Desktop-Anwendung für Windows
 
 ### Kalenderintegrationen
@@ -37,7 +37,7 @@ Verbinden Sie Ihre bestehenden Kalender und Werkzeuge.
 - **[Outlook-Termine](~/doc/zeiterfassungskalender/outlook-termine.md)** - Synchronisierung mit Microsoft Outlook/Office 365
 - **[Office-365-Integration](~/doc/zeiterfassungskalender/office-365-integration.md)** - Kalendersynchronisierung
 
-## 📊 Projektmanagement
+## Projektmanagement
 
 ### Projektstruktur & Einrichtung
 Organisieren Sie die Arbeit nach Kunden, Projekten und Tätigkeiten.
@@ -50,7 +50,7 @@ Organisieren Sie die Arbeit nach Kunden, Projekten und Tätigkeiten.
 ### Budget & Rentabilität
 Halten Sie Projekte rentabel und im Budget.
 
-- **[Budgetkontrolle und Rentabilitätsanalyse](~/doc/projektzeiterfassung/budgetkontrolle.md)** - 💰 **NEU!** Projektbudgets überwachen, Kosten und Umsatz vergleichen, den Projektabschluss prognostizieren
+- **[Budgetkontrolle und Rentabilitätsanalyse](~/doc/projektzeiterfassung/budgetkontrolle.md)** - Projektbudgets überwachen, Kosten und Umsatz vergleichen, den Projektabschluss prognostizieren
 - **[Anwendungsfall Budgetkontrolle](~/doc/anwendungsfaelle/budgetkontrolle.md)** - Technischer Einblick in die Logik der Budgetberechnung
 
 **Wichtige Funktionen:**
@@ -62,7 +62,7 @@ Halten Sie Projekte rentabel und im Budget.
 
 **Mehr erfahren:** [Projektrentabilität steigern](https://www.timecockpit.com/de/blog/vorteile-projekt-zeiterfassung/) | [Projekt-KPIs verfolgen](https://www.timecockpit.com/de/blog/wichtige-unternehmenskennzahlen-projektzeiterfassung/)
 
-## 💰 Rechnungslegung & Verrechnung
+## Rechnungslegung & Verrechnung
 
 ### Rechnungen erstellen
 Machen Sie aus erfassten Zeiten Kundenrechnungen.
@@ -80,7 +80,7 @@ Machen Sie aus erfassten Zeiten Kundenrechnungen.
 ### Preise & Stundensätze
 Konfigurieren Sie Stundensätze und Preisstrategien.
 
-- **[Stundensätze verwalten & Preisgestaltung](~/doc/projektzeiterfassung/stundensaetze.md)** - 💵 **NEU!** Vollständiger Leitfaden zur Konfiguration von Stundensätzen
+- **[Stundensätze verwalten & Preisgestaltung](~/doc/projektzeiterfassung/stundensaetze.md)** - Vollständiger Leitfaden zur Konfiguration von Stundensätzen
   - Hierarchie der Stundensätze (Tätigkeit → Projekt → Benutzer → Unternehmen)
   - Kundenspezifische Preisstrategien
   - Rollen- und leistungsbasierte Stundensätze
@@ -94,7 +94,7 @@ Konfigurieren Sie Stundensätze und Preisstrategien.
 - Stundensatzänderungen während eines Projekts verwalten
 - Rentabilität durch Margenanalyse sicherstellen
 
-## 👥 Arbeitszeiterfassung
+## Arbeitszeiterfassung
 
 ### Arbeitszeitverwaltung
 Erfassen Sie Arbeitszeiten und Abwesenheiten von Mitarbeitern und stellen Sie die Einhaltung von Vorschriften sicher.
@@ -110,7 +110,7 @@ Erfassen Sie Arbeitszeiten und Abwesenheiten von Mitarbeitern und stellen Sie di
 ### Genehmigungsworkflows
 Strukturierte Genehmigungsprozesse für Abwesenheiten und Zeitbuchungen.
 
-- **[Genehmigungsworkflows](~/doc/arbeitszeiterfassung/genehmigungsworkflows.md)** - ✅ **NEU!** Vollständiger Leitfaden zu den Workflows
+- **[Genehmigungsworkflows](~/doc/arbeitszeiterfassung/genehmigungsworkflows.md)** - Vollständiger Leitfaden zu den Workflows
   - Genehmigungsprozess für Urlaub
   - Genehmigung von Krankenstand und Zeitausgleich
   - Rollenbasierte Berechtigungen (Abteilungsleiter, HR-Administrator)
@@ -130,7 +130,7 @@ Legen Sie fest, wer was sehen und tun darf.
 - **[Leitfaden zu Standardberechtigungen](~/doc/arbeitszeiterfassung/standardberechtigungen.md)** - Rollenbasierte Zugriffskontrolle
 - **[Referenz zu Berechtigungen](~/doc/datenmodell/berechtigungen-und-sicherheit.md)** - Umfassende Dokumentation der Berechtigungen
 
-## 📈 Berichte & Analysen
+## Berichte & Analysen
 
 ### Integrierte Berichte
 Vorkonfigurierte Berichte für häufige Auswertungen.
@@ -155,7 +155,7 @@ Erstellen Sie Berichte, die genau auf Ihre Anforderungen zugeschnitten sind.
 - **[Abfragesprache TCQL](~/doc/tcql/ueberblick.md)** - Daten programmgesteuert abfragen
 - **[Datenexport](~/doc/datenaustausch/export.md)** - Für Auswertungen nach Excel exportieren
 
-## 🤖 Aktivitätserfassung (nur Desktop)
+## Aktivitätserfassung (nur Desktop)
 
 ### Automatische Zeiterfassung
 Lassen Sie time cockpit Ihre Computeraktivität automatisch aufzeichnen.
@@ -173,7 +173,7 @@ Lassen Sie time cockpit Ihre Computeraktivität automatisch aufzeichnen.
 > [!NOTE]
 > Die Signalerfassung erfordert den **Windows-Desktop-Client**. Die erfassten Signale können Sie im Web-Client ansehen.
 
-## 🔗 Integration & Datenaustausch
+## Integration & Datenaustausch
 
 ### Import & Export
 Verbinden Sie time cockpit mit externen Systemen.
@@ -193,7 +193,7 @@ Integrieren Sie time cockpit in Ihre Abläufe.
 - **[Aktionen ausführen](~/doc/web-api/executeaction-endpunkt.md)** - Aktionen über die API auslösen
 - **[Reporting-API](~/doc/web-api/reporting-endpunkt.md)** - Berichte programmgesteuert erzeugen
 
-## ⚙️ Anpassung
+## Anpassung
 
 ### Anpassung des Datenmodells
 Passen Sie time cockpit an Ihre Geschäftsprozesse an.
@@ -215,7 +215,7 @@ Automatisieren Sie Geschäftslogik mit Python-Skripten.
 - **[Trigger](~/doc/scripting/trigger.md)** - Ereignisgesteuerte Automatisierung
 - **[Skripte automatisieren](~/doc/scripting/skripte-automatisieren.md)** - Zeitgesteuerte Automatisierung
 
-## 🏢 Enterprise-Funktionen
+## Enterprise-Funktionen
 
 ### Integration mit Azure Active Directory
 Authentifizierung und Benutzerverwaltung auf Unternehmensniveau.
@@ -226,7 +226,7 @@ Authentifizierung und Benutzerverwaltung auf Unternehmensniveau.
 
 **Mehr erfahren:** [Enterprise-Funktionen](https://www.timecockpit.com/de/enterprise-zeiterfassung/) | [Sicherheitsfunktionen](https://www.timecockpit.com/de/sicherheit-datenschutz/)
 
-## 🎓 Lernressourcen
+## Lernressourcen
 
 ### Erste Schritte
 Neu bei time cockpit? Beginnen Sie hier.
@@ -254,7 +254,7 @@ Verstehen Sie die Datenstruktur von time cockpit.
 - **[Entitätsbeziehungen](~/doc/datenmodell/entitaetsbeziehungen.md)** - ER-Diagramme mit Mermaid
 - **[Standardentitäten](~/doc/datenmodell/standardentitaeten.md)** - Referenzdokumentation der Entitäten
 
-## 🔍 Funktionen nach Anwendungsfall finden
+## Funktionen nach Anwendungsfall finden
 
 ### „Ich möchte …"
 
@@ -294,45 +294,25 @@ Verstehen Sie die Datenstruktur von time cockpit.
 **… eigene Berichte erstellen**
 → [Eigene Berichte](~/doc/berichte/benutzerdefinierte-berichte.md) | [TCQL](~/doc/tcql/ueberblick.md)
 
-## 📱 Highlights
+## Erweiterte Funktionen
 
-### Neu & kürzlich verbessert
-Kürzlich hinzugefügte oder deutlich verbesserte Funktionen.
+Erweiterte Möglichkeiten für erfahrene Anwender:
 
-- 💰 **[Budgetkontrolle](~/doc/projektzeiterfassung/budgetkontrolle.md)** - Umfassende Budgetüberwachung und Rentabilitätsanalyse
-- 💵 **[Stundensätze](~/doc/projektzeiterfassung/stundensaetze.md)** - Erweiterte Verwaltung von Stundensätzen und Preisstrategien
-- ✅ **[Genehmigungsworkflows](~/doc/arbeitszeiterfassung/genehmigungsworkflows.md)** - Strukturierte Genehmigung von Abwesenheiten und Zeitbuchungen
-- 📱 **[Mobiler Zugriff](~/doc/erste-schritte/mobile-zeiterfassung.md)** - Verbesserte mobile und responsive Nutzung
-
-### Beliebteste Funktionen
-
-**Top 5 nach Nutzung:**
-1. Zeiterfassungskalender - Tägliche Zeiterfassung
-2. Projektbezogene Zeiterfassung - Arbeit an Kundenprojekten
-3. Rechnungslegung - Kunden verrechnen
-4. Abwesenheitsverwaltung - Urlaub und Krankenstand
-5. Berichte - Zeit- und Budgetberichte
-
-### Funktionen für Power-User
-
-**Erweiterte Möglichkeiten für erfahrene Anwender:**
 - [Budgetkontrolle](~/doc/anwendungsfaelle/budgetkontrolle.md) - Detaillierter Einblick in Budgetberechnungen
 - [TCQL](~/doc/tcql/ueberblick.md) - Erweiterte Abfragesprache
 - [Anpassung des Datenmodells](~/doc/datenmodell-anpassung/ueberblick.md) - Die Datenstruktur anpassen
 - [Scripting](~/doc/scripting/ueberblick.md) - Automatisierung mit Python
 - [Web API](~/doc/web-api/ueberblick.md) - Programmgesteuerte Integration
 
-## 🛠️ Support & Ressourcen
+## Support & Ressourcen
 
 ### Dokumentation
 - **[Für Anwender](~/doc/fuer-anwender.md)** - Einstiegsseite der Anwenderdokumentation
 - **[Für Entwickler](~/doc/fuer-entwickler.md)** - Dokumentation für Entwickler & API
-- **[Release Notes](~/doc/release-notes/2026-10.md)** - Neuerungen jeder Version
+- **[Release Notes](~/doc/release-notes/ueberblick.md)** - Neuerungen jeder Version
 
 ### Hilfe erhalten
-- **E-Mail
-
-:** [support@timecockpit.com](mailto:support@timecockpit.com)
+- **E-Mail:** [support@timecockpit.com](mailto:support@timecockpit.com)
 - **FAQs:** Siehe die rollenspezifischen FAQ-Seiten oben
 - **Website:** [www.timecockpit.com](https://www.timecockpit.com/de/)
 

@@ -13,7 +13,7 @@ In time cockpit können Sie eigene Listen anlegen. Um diese eigenen Listen für 
 
 Die oberste Ebene eines Menüs in time cockpit ist ein Modul. Module befinden sich oben in time cockpit. Standardmäßig wird time cockpit mit 3 vordefinierten Modulen ausgeliefert. Das Modul Zeiterfassung enthält den Zeiterfassungskalender. Im Modul Verwaltung verwalten Benutzer ihre Stammdaten. Das Modul Benutzer fasst alle benutzerbezogenen Informationen zusammen 
 
-![Modulbereich](/doc/data-model-customization/images/wc-menu.png "Modulbereich")
+![Modulbereich](images/wc-menu.png "Modulbereich")
 
 Module werden im Modul Anpassungen angelegt. Im Folgenden zeigen wir nur, wie Sie die häufigste Art von Modulen anlegen, ein Navigation Module. In einem Navigation Module können Sie Links auf Listen definieren, um beispielsweise durch Ihre Stammdaten zu navigieren. Im Folgenden definieren wir ein eigenes Modul für die Rechnungslegung (Invoicing).
 

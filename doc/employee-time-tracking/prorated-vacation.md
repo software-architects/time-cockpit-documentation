@@ -13,6 +13,8 @@ Without proration, the remaining vacation balance includes the full entitlement 
 
 The proration applies to the **Vacation per Effective Date** list. You can switch it on or off using the **Prorate** filter on that list.
 
+![Vacation per Effective Date list (titled Remaining Leave) with the Effective Date and Prorate filters](images/vacation-effective-date.png "Prorate filter in the Vacation per Effective Date list")
+
 ## How It Works
 
 1. The remaining vacation balance is calculated as usual (without proration).

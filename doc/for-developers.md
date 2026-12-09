@@ -7,7 +7,7 @@ description: Technical documentation for customizing time cockpit, building inte
 
 Welcome to the developer documentation for time cockpit! This section covers everything you need to customize the data model, build integrations, automate workflows, and extend time cockpit's functionality.
 
-## 🚀 Quick Start
+## Quick Start
 
 ### New to Time Cockpit Development?
 
@@ -23,7 +23,7 @@ Welcome to the developer documentation for time cockpit! This section covers eve
 - [JIRA Integration](developer-faq.md#how-do-i-access-time-cockpit-from-external-applications)
 - [Custom Workflow Automation](developer-faq.md#how-do-i-implement-approval-or-notification-workflows)
 
-## 📊 Data Model
+## Data Model
 
 Understand time cockpit's data structure and relationships.
 
@@ -55,7 +55,7 @@ Understand time cockpit's data structure and relationships.
 - **[Dashboards](data-model-customization/dashboard.md)**
 - **[Feature Flags](data-model-customization/feature-flags.md)**
 
-## 🔍 TCQL - Time Cockpit Query Language
+## TCQL - Time Cockpit Query Language
 
 TCQL is the expression-based query language for accessing and manipulating time cockpit data.
 
@@ -101,7 +101,7 @@ Select T
 
 More examples → [Developer FAQ](developer-faq.md)
 
-## 🔌 Web API
+## Web API
 
 Access time cockpit data via REST/OData API.
 
@@ -155,7 +155,7 @@ Content-Type: application/json
 
 More examples → [Web API Documentation](web-api/overview.md)
 
-## ⚙️ Scripting & Automation
+## Scripting & Automation
 
 Automate workflows and extend functionality using Python (IronPython).
 
@@ -195,7 +195,7 @@ def approveVacationTrigger(actionContext):
 
 More examples → [Scripting How-To Guides](scripting/overview.md)
 
-## 📈 Reporting
+## Reporting
 
 Create custom reports and data visualizations.
 
@@ -204,7 +204,7 @@ Create custom reports and data visualizations.
 - **[Custom Reports](reporting/custom-reports.md)** - Create your own
 - **[Built-In Reports](reporting/built-in-reports.md)** - Available reports
 
-## 💡 Use Cases & Examples
+## Use Cases & Examples
 
 Real-world implementation examples:
 
@@ -214,9 +214,7 @@ Real-world implementation examples:
   - Effective billing rates
   - Python-based list implementation
 
-More use cases coming soon!
-
-## 📦 Integration Patterns
+## Integration Patterns
 
 ### Common Integration Scenarios
 
@@ -240,19 +238,19 @@ More use cases coming soon!
 - Build real-time dashboards
 → [OData Endpoint](web-api/odata.md)
 
-## 🔐 Security for Developers
+## Security for Developers
 
 - **[Permissions Guide](data-model/permissions-guide.md)** - Implement custom security
 - **[Default Permissions Migration](migration-guides/default-permissions.md)** - Enable new security model
 - **[AAD Integration](enterprise/aad.md)** - Enterprise authentication
 
-## 🛠️ Development Tools
+## Development Tools
 
 ### Testing Your Changes
 
-**TCQL Console**: Test queries interactively in the web client
-**Script Debugger**: Available in full client for script development
-**API Testing**: Use Postman or similar tools with Bearer authentication
+- **TCQL Console:** Test queries interactively in the web client
+- **Script Debugger:** Available in full client for script development
+- **API Testing:** Use Postman or similar tools with Bearer authentication
 
 ### Best Practices
 
@@ -262,17 +260,12 @@ More use cases coming soon!
 4. **Document custom code** - Add comments explaining business logic
 5. **Version control** - Export data model changes regularly
 
-## 📞 Getting Help
+## Getting Help
 
 ### Resources
 - **[Developer FAQ](developer-faq.md)** - Quick answers to common questions
-- **Release Notes** - Stay updated on API changes
-- **Support** - Contact time cockpit support for technical assistance
-
-### Community
-- Share custom scripts and solutions
-- Learn from others' implementations
-- Contribute use cases and examples
+- **[Release Notes](release-notes/overview.md)** - Stay updated on API changes
+- **Support** - Contact [support@timecockpit.com](mailto:support@timecockpit.com) for technical assistance
 
 ---
 

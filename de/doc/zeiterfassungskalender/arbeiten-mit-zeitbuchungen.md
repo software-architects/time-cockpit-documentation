@@ -20,7 +20,7 @@ Unabhängig vom gewählten Weg erhalten Sie das Formular für eine neue Zeitbuch
 
 In der Standardkonfiguration von time cockpit müssen Sie eine Beschreibung eingeben. Zusätzlich stehen Felder wie Ort, Homeoffice, Projekt, Tätigkeit usw. zur Verfügung.
 
-![Formular für Zeitbuchungen](/doc/timesheet-calendar/images/wc-first-timesheet-entry.png "Formular für Zeitbuchungen")
+![Formular für Zeitbuchungen](images/wc-first-timesheet-entry.png "Formular für Zeitbuchungen")
 
 > [!NOTE]
 > Wenn die Standardeigenschaften nicht zu Ihrem Unternehmen passen, schreiben Sie uns an support@timecockpit.com. Mit den Anpassungsmöglichkeiten von time cockpit können Sie eigene Eigenschaften, Formulare, Listen usw. hinzufügen, um time cockpit in Ihre Organisationsstruktur und Ihre Prozesse zu integrieren und Ihre Arbeit zu vereinfachen. Einen Überblick über die Anpassungsmöglichkeiten von time cockpit finden Sie unter [Anpassung des Datenmodells](~/doc/datenmodell-anpassung/ueberblick.md)
@@ -38,7 +38,7 @@ Farbe und Text einer Zeitbuchung im Kalender hängen von Ihrem gewählten Format
 
 Im Formular der Zeitbuchung können Sie alle Details einer Zeitbuchung ändern. Beginn- und Endzeit lassen sich auch im Zeiterfassungskalender mit der Maus ändern. Dazu bewegen Sie den Mauszeiger auf den oberen oder unteren Rand der Zeitbuchung, klicken, halten die Maustaste gedrückt und bewegen die Maus.
 
-![Endzeit ändern](/doc/timesheet-calendar/images/wc-drag-end-time.png "Endzeit ändern")
+![Endzeit ändern](images/wc-drag-end-time.png "Endzeit ändern")
 
 Um eine Zeitbuchung zu verschieben, klicken Sie auf die Zeitbuchung, halten die Maustaste gedrückt und bewegen die Maus.
 
@@ -49,7 +49,7 @@ Um eine Zeitbuchung zu verschieben, klicken Sie auf die Zeitbuchung, halten die 
 
 Sie können Zeitbuchungen mit der Maus nicht nur verschieben, sondern auch kopieren. Gehen Sie genau wie beim Verschieben von Zeitbuchungen vor, halten Sie aber zusätzlich die Taste STRG gedrückt. Neben dem Mauszeiger erscheint ein kleines Pluszeichen (+). Wenn Sie die Maustaste loslassen (STRG weiterhin gedrückt halten), wird die Zeitbuchung an die gewählte Zeit kopiert.
 
-![Zeitbuchung kopieren](/doc/timesheet-calendar/images/copy-drag-drop.png "Zeitbuchung kopieren")
+![Zeitbuchung kopieren](images/copy-drag-drop.png "Zeitbuchung kopieren")
 
 ## Löschen
 
@@ -64,4 +64,4 @@ Sie können Zeitbuchungen auf folgende Arten löschen:
 
 Wenn Sie wiederkehrende Aufgaben im Zeiterfassungskalender erledigen möchten, können Sie in time cockpit Aktionen anlegen. Wie Sie eine neue Aktion erstellen, lesen Sie unter [Aktionen](~/doc/scripting/aktionen.md). Benötigt die Aktion kein Input-Set, ist sie immer verfügbar. Erwartet die Aktion eine oder mehrere Zeitbuchungen als Input-Set, können Sie sie nur aufrufen, wenn Sie im Kalender eine oder mehrere Zeitbuchungen ausgewählt haben.
 
-![Aktionen](/doc/timesheet-calendar/images/wc-action-in-calendar.png "Aktionen")
+![Aktionen](images/wc-action-in-calendar.png "Aktionen")

@@ -6,9 +6,6 @@ en_page: doc/employee-time-tracking/absence-time-management.md
 
 # Genehmigungsworkflow für Abwesenheiten (Urlaub, Zeitausgleich, Krankenstand)
 
-> [!NOTE]
-> Überprüft im April 2026.
-
 time cockpit unterstützt einen Genehmigungsworkflow für Abwesenheiten, den Sie in den [Globalen Einstellungen](https://web.timecockpit.com/app/forms/entity/APP_GlobalSettings) pro Abwesenheitsart aktivieren und im [Abwesenheitskalender](https://web.timecockpit.com/app/absence-time-calendar) prüfen können.
 
 Urlaub, Krankenstand und Zeitausgleich können unter [Benutzer -> Urlaub](https://web.timecockpit.com/app/lists/entity/APP_Vacation), [Benutzer -> Krankenstand](https://web.timecockpit.com/app/lists/entity/APP_SickLeave) und [Benutzer -> Zeitausgleich](https://web.timecockpit.com/app/lists/entity/APP_CompensatoryTime) sowie im Zeiterfassungskalender angelegt werden. Alle drei Abwesenheitsarten unterstützen ganztägige und stundenweise Einträge.
@@ -91,7 +88,7 @@ Vor dem Genehmigen oder Ablehnen können Sie eine Zeile auswählen, um die Abwes
 
 Ansicht als HR-Administrator:
 
-![Abwesenheitskalender](/doc/employee-time-tracking/images/absence-time-calendar.png "Abwesenheitskalender")
+![Abwesenheitskalender](images/absence-time-calendar.png "Abwesenheitskalender")
 
 ## Automatische Benachrichtigungen im Genehmigungsworkflow
 
@@ -99,7 +96,7 @@ Wenn ein Benutzer eine neue Abwesenheit anlegt, werden die Abteilungsleiter dies
 
 Bei Bedarf können Benachrichtigungen für Abteilungsleiter pro Abteilungsleiter in den Stammdaten der Abteilung deaktiviert werden.
 
-![Benachrichtigung deaktivieren](/doc/employee-time-tracking/images/department-lead-receive-notification.png "Benachrichtigung deaktivieren")
+![Benachrichtigung deaktivieren](images/department-lead-receive-notification.png "Benachrichtigung deaktivieren")
 
 Wird eine Abwesenheit genehmigt oder abgelehnt, werden die für die Abteilungsleiter erstellten Benachrichtigungen automatisch gelöscht.
 
@@ -110,4 +107,4 @@ Zusätzlich wird eine abgelehnte Abwesenheit gelöscht. Benachrichtigungen zu ge
 > [!WARNING]
 > Abgelehnte Abwesenheiten werden gelöscht. Benachrichtigungen zu genehmigten Abwesenheiten bleiben erhalten und können als schriftliche Bestätigung dienen.
 
-![Benachrichtigung zur Abwesenheit](/doc/employee-time-tracking/images/absence-time-notification.png "Benachrichtigung zur Abwesenheit")
+<img src="images/absence-time-notification.png" alt="Benachrichtigung über einen genehmigten Urlaub mit der genehmigenden Person" title="Benachrichtigung zur Abwesenheit" width="376" />

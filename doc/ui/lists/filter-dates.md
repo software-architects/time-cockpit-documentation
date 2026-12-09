@@ -32,6 +32,8 @@ In the filter of a list the quick picks are titled **Dynamic date**. Choosing on
 - The chosen quick pick is marked with a check mark. Below the quick picks, a line says that the date is recalculated every time the list opens.
 - When you save a list profile, it saves the rule. A profile with **From** set to the first day of last month and **To** set to the last day of last month always shows the previous month.
 
+![Date filter with the quick pick Start of month chosen as a dynamic date](images/list-filter-dates.png "Dynamic date in a list filter")
+
 **Use fixed date** next to the title keeps the current date and removes the rule. Picking a day in the calendar or typing a date also replaces a dynamic date with a fixed one.
 
 ## Custom Rule

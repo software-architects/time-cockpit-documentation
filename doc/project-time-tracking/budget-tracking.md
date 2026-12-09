@@ -78,6 +78,8 @@ Time cockpit provides two powerful built-in views:
 
 **[Budgetary Control of Projects](https://web.timecockpit.com/app/lists/APP_BudgetaryControlOfProjectsList)**
 
+![Budgetary Control of Projects](images/budgetary-control-of-projects.png "Budgetary Control of Projects")
+
 Navigate to **Management** → **Projects** → Select list view **Budgetary Control**
 
 **Key Columns:**
@@ -95,10 +97,10 @@ Similar to project-level view but shows task-level detail for granular monitorin
 
 ### Visual Indicators
 
-Budget consumption status is typically indicated by:
-- **🟢 Green**: On track, under budget (< 80% consumed)
-- **🟡 Yellow**: Approaching limit (80-100% consumed)
-- **🔴 Red**: Over budget or projected overrun (> 100%)
+The budgetary control lists show the budget consumption with colors and bars:
+- **Billable Hours [%]** and **Worked [%]**: A bar per project shows the share of the budget used. The scale in the totals row runs from 0 to 150 %.
+- **Billable Open [h]**: Hours left in the budget are green.
+- Red values and red bars: The project has used more than its budget, and **Billable Open [h]** is negative.
 
 ### Key Metrics Explained
 
@@ -287,7 +289,7 @@ Forecast = (Actual Hours / Days Elapsed) × Total Project Days
 
 ### Early Warning Signs
 
-**🚨 Budget Risk Indicators:**
+These signs indicate a budget risk:
 - **Forecast > Planned Budget**: Will exceed budget at current pace
 - **Velocity decreasing**: Team slowing down (complexity, blockers, fatigue)
 - **Non-billable time increasing**: Overhead growing, efficiency declining
@@ -388,11 +390,11 @@ Use permissions to restrict time entry when budgets are exceeded:
 ### Cultural Approach
 
 Rather than rigid controls, foster budget awareness:
-- ✅ Make budgets visible and transparent
-- ✅ Celebrate teams that deliver under budget
-- ✅ Discuss budget variances in retrospectives (learning focus, not blame)
-- ✅ Treat budgets as planning tools, not punishment mechanisms
-- ✅ Encourage early escalation of budget concerns
+- Make budgets visible and transparent
+- Celebrate teams that deliver under budget
+- Discuss budget variances in retrospectives (learning focus, not blame)
+- Treat budgets as planning tools, not punishment mechanisms
+- Encourage early escalation of budget concerns
 
 ## Invoice Data Cross-Reference
 

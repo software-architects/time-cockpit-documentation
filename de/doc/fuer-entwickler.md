@@ -8,7 +8,7 @@ en_page: doc/for-developers.md
 
 Willkommen in der Entwicklerdokumentation von time cockpit! Dieser Bereich enthält alles, was Sie brauchen, um das Datenmodell anzupassen, Integrationen zu erstellen, Abläufe zu automatisieren und die Funktionalität von time cockpit zu erweitern.
 
-## 🚀 Schnellstart
+## Schnellstart
 
 ### Neu in der Entwicklung mit time cockpit?
 
@@ -24,7 +24,7 @@ Willkommen in der Entwicklerdokumentation von time cockpit! Dieser Bereich enth�
 - [JIRA-Integration](~/doc/entwickler-faq.md#wie-greife-ich-aus-externen-anwendungen-auf-time-cockpit-zu)
 - [Eigene Workflows automatisieren](~/doc/entwickler-faq.md#wie-setze-ich-genehmigungs--oder-benachrichtigungsabläufe-um)
 
-## 📊 Datenmodell
+## Datenmodell
 
 Verstehen Sie die Datenstruktur und die Beziehungen in time cockpit.
 
@@ -56,7 +56,7 @@ Verstehen Sie die Datenstruktur und die Beziehungen in time cockpit.
 - **[Dashboards](~/doc/datenmodell-anpassung/dashboard.md)**
 - **[Feature Flags](~/doc/datenmodell-anpassung/feature-flags.md)**
 
-## 🔍 TCQL - Time Cockpit Query Language
+## TCQL - Time Cockpit Query Language
 
 TCQL ist die ausdrucksbasierte Abfragesprache, mit der Sie auf Daten in time cockpit zugreifen und sie bearbeiten.
 
@@ -102,7 +102,7 @@ Select T
 
 Weitere Beispiele → [Entwickler-FAQ](~/doc/entwickler-faq.md)
 
-## 🔌 Web API
+## Web API
 
 Greifen Sie über die REST/OData-API auf Daten in time cockpit zu.
 
@@ -156,7 +156,7 @@ Content-Type: application/json
 
 Weitere Beispiele → [Web-API-Dokumentation](~/doc/web-api/ueberblick.md)
 
-## ⚙️ Scripting & Automatisierung
+## Scripting & Automatisierung
 
 Automatisieren Sie Abläufe und erweitern Sie die Funktionalität mit Python (IronPython).
 
@@ -196,7 +196,7 @@ def approveVacationTrigger(actionContext):
 
 Weitere Beispiele → [Scripting-Anleitungen](~/doc/scripting/ueberblick.md)
 
-## 📈 Berichte
+## Berichte
 
 Erstellen Sie eigene Berichte und Datenvisualisierungen.
 
@@ -205,7 +205,7 @@ Erstellen Sie eigene Berichte und Datenvisualisierungen.
 - **[Eigene Berichte](~/doc/berichte/benutzerdefinierte-berichte.md)** - Selbst erstellen
 - **[Integrierte Berichte](~/doc/berichte/integrierte-berichte.md)** - Verfügbare Berichte
 
-## 💡 Anwendungsfälle & Beispiele
+## Anwendungsfälle & Beispiele
 
 Umsetzungsbeispiele aus der Praxis:
 
@@ -215,9 +215,7 @@ Umsetzungsbeispiele aus der Praxis:
   - Effektive Stundensätze
   - Listenimplementierung auf Python-Basis
 
-Weitere Anwendungsfälle folgen in Kürze!
-
-## 📦 Integrationsmuster
+## Integrationsmuster
 
 ### Häufige Integrationsszenarien
 
@@ -241,19 +239,19 @@ Weitere Anwendungsfälle folgen in Kürze!
 - Echtzeit-Dashboards erstellen
 → [OData-Endpunkt](~/doc/web-api/odata-endpunkt.md)
 
-## 🔐 Sicherheit für Entwickler
+## Sicherheit für Entwickler
 
 - **[Leitfaden zu Berechtigungen](~/doc/datenmodell/berechtigungen-und-sicherheit.md)** - Eigene Sicherheitslogik umsetzen
 - **[Migration der Standardberechtigungen](~/doc/migrationsleitfaeden/standardberechtigungen.md)** - Das neue Sicherheitsmodell aktivieren
 - **[AAD-Integration](~/doc/enterprise/azure-active-directory.md)** - Authentifizierung für Unternehmen
 
-## 🛠️ Entwicklungswerkzeuge
+## Entwicklungswerkzeuge
 
 ### Änderungen testen
 
-**TCQL-Konsole**: Abfragen interaktiv im Web-Client testen
-**Skript-Debugger**: Im Fullclient für die Skriptentwicklung verfügbar
-**API-Tests**: Postman oder ähnliche Werkzeuge mit Bearer-Authentifizierung verwenden
+- **TCQL-Konsole:** Abfragen interaktiv im Web-Client testen
+- **Skript-Debugger:** Im Fullclient für die Skriptentwicklung verfügbar
+- **API-Tests:** Postman oder ähnliche Werkzeuge mit Bearer-Authentifizierung verwenden
 
 ### Best Practices
 
@@ -263,17 +261,12 @@ Weitere Anwendungsfälle folgen in Kürze!
 4. **Eigenen Code dokumentieren** - Erklären Sie die Geschäftslogik in Kommentaren
 5. **Versionsverwaltung** - Exportieren Sie Änderungen am Datenmodell regelmäßig
 
-## 📞 Hilfe erhalten
+## Hilfe erhalten
 
 ### Ressourcen
 - **[Entwickler-FAQ](~/doc/entwickler-faq.md)** - Kurze Antworten auf häufige Fragen
-- **Release Notes** - Bleiben Sie über Änderungen an der API auf dem Laufenden
-- **Support** - Wenden Sie sich für technische Unterstützung an den time cockpit Support
-
-### Community
-- Eigene Skripte und Lösungen teilen
-- Von den Umsetzungen anderer lernen
-- Anwendungsfälle und Beispiele beitragen
+- **[Release Notes](~/doc/release-notes/ueberblick.md)** - Bleiben Sie über Änderungen an der API auf dem Laufenden
+- **Support** - Wenden Sie sich für technische Unterstützung an [support@timecockpit.com](mailto:support@timecockpit.com)
 
 ---
 

@@ -67,9 +67,11 @@ Time cockpit allows users to assign permissions to different elements of the dat
 
 A new role ```Projectadmin``` and a new set ```MyProjects``` is created as a prerequisite for the requirements. The ```Projectadmin``` role should be assigned to a user.
 
-![Create Project Admin Role](images/create-project-admin-role-web.png "Create Project Admin Role")
+![The form of a new role with the code PA, the role name ProjectAdmin and a description](images/project-admin-role.png "Create Project Admin Role")
 
-![Assign Project Admin](images/assign-project-admin-web.png "Assign Project Admin")
+![The form of a new role assignment with a user and a role](images/assign-role.png "Assign a Role")
+
+The picture shows the role assignment form with another role selected; in this scenario, select the new role **ProjectAdmin** (code PA).
 
 To implement the ```MyProjects``` set, a multiple assignment between a user (```APP_UserDetail```) and a project (```APP_Project```) must be created (see [M: N relationships for the implementation of multiple assignments](~/doc/data-model-customization/entity.md)). The definition of the ```MyProjects``` set is as follows:
 
@@ -100,7 +102,9 @@ Like a validation rule, a permission has a ```Name```, an ```Error message```, a
 
 To ensure that only users assigned to the ```Projectadmin``` role are allowed to create projects, ```WriteProject``` is defined with the condition ```'PA' In Set ('CurrentUserRoles', 'Code')```. This permission ensures that only users in the ```Projectadmin``` role can create projects. **Users who do not have the ```Projectadmin``` role thus have only read access on project records.**
 
-![Read-only Project Form](images/read-only-project-form-web.png "Read-only Project Form")
+The following picture shows a project form opened by a user without write permission on projects: the fields are read-only and the web client shows a general note above them.
+
+![A project form opened by a user without write permission: the note You are not allowed to change this record above the read-only fields](images/read-only-project-form.png "Read-only Project Form")
 
 > [!NOTE]
 > If you wanted to remove the write permissions for an element for all users, an expression which is always false (for example, ```1 = 0```) must be entered as a condition. The current version of the TCQL expression language does not support that you enter ```False``` as condition.
@@ -111,7 +115,7 @@ To meet the requirement that users can only read the projects assigned to them, 
 
 ![Read Project Permission](images/read-project-permission-web.png "Read Project Permission")
 
-The read permission ```Current.Code In Set ('MyProjects') Or 'PA' Set ('CurrentUserRoles')``` checks whether a project record is assigned to a user or whether a user is ```Projectadmin```. If so, the record is displayed in the project list of a user. As can be seen in the following figure, only those projects that are assigned to the logged-on user are displayed in the selection combo box of the projects when creating a time sheet entry. This means that when the read permission ```ReadProject``` is enabled, only projects are displayed in the user interface which are assigned to the logged-on user.
+The read permission ```Current.Code In Set ('MyProjects') Or 'PA' In Set ('CurrentUserRoles', 'Code')``` checks whether a project record is assigned to a user or whether a user is ```Projectadmin```. If so, the record is displayed in the project list of a user. As can be seen in the following figure, only those projects that are assigned to the logged-on user are displayed in the selection combo box of the projects when creating a time sheet entry. This means that when the read permission ```ReadProject``` is enabled, only projects are displayed in the user interface which are assigned to the logged-on user.
 
 ![Read Only Assigned Projects](images/read-only-assinged-projects-web.png "Read Only Assigned Projects")
 
@@ -123,7 +127,7 @@ A write permission for a property and relation is added or edited in the customi
 
 <!-- ## Requirement 3
 
-For requirement 3, it is necessary to define an permission for the ```Budget``` property on the entity ```APP_Project```. The budget property should only be read by users who are assigned to the ```Projectadmin``` role. This requirement is implemented by the permission expression ```'PA' In Set ('CurrentUserRoles', 'Code')```. This condition states that the budget of a project is readable only if the logged-on user has the ```Projectadmin``` role. This applies to both custom lists and forms.
+For requirement 3, it is necessary to define a permission for the ```Budget``` property on the entity ```APP_Project```. The budget property should only be read by users who are assigned to the ```Projectadmin``` role. This requirement is implemented by the permission expression ```'PA' In Set ('CurrentUserRoles', 'Code')```. This condition states that the budget of a project is readable only if the logged-on user has the ```Projectadmin``` role. This applies to both custom lists and forms.
 
 The following figure shows two project lists. The left project list has been opened with ```Projectadmin``` permission, and the right project list with the permissions of a conventional user. Budget is displayed in the project list of the user in the ```Projectadmin``` role. Budget is not displayed in the right list without the ```Projectadmin``` role. In addition, the figure shows input form of a project that was opened without ```Projectadmin``` role. Budget is not visible in the form.
 

@@ -27,11 +27,11 @@ time cockpit unterstützt Genehmigungsworkflows für zwei Hauptbereiche:
 - Prüfung verrechenbarer Stunden
 
 Genehmigungsworkflows bieten:
-- ✅ **Compliance und Nachvollziehbarkeit**: Dokumentiert, wer was wann genehmigt hat
-- ✅ **Personalplanung**: Überblick über anstehende Abwesenheiten vor der Genehmigung
-- ✅ **Verantwortlichkeit**: Klare Zuständigkeit für Genehmigungen nach Rolle
-- ✅ **Automatische Benachrichtigungen**: Automatische Hinweise auf offene Genehmigungen und Entscheidungen
-- ✅ **Transparenz im Team**: Der Abwesenheitskalender zeigt dem ganzen Team genehmigte Abwesenheiten
+- **Compliance und Nachvollziehbarkeit**: Dokumentiert, wer was wann genehmigt hat
+- **Personalplanung**: Überblick über anstehende Abwesenheiten vor der Genehmigung
+- **Verantwortlichkeit**: Klare Zuständigkeit für Genehmigungen nach Rolle
+- **Automatische Benachrichtigungen**: Automatische Hinweise auf offene Genehmigungen und Entscheidungen
+- **Transparenz im Team**: Der Abwesenheitskalender zeigt dem ganzen Team genehmigte Abwesenheiten
 
 ## Genehmigungsworkflow für Abwesenheiten
 
@@ -61,9 +61,9 @@ Ist die Genehmigung von Abwesenheiten aktiviert, legen Mitarbeiter Abwesenheitsa
 
 1. Öffnen Sie die **[Globalen Einstellungen](https://web.timecockpit.com/app/forms/entity/APP_GlobalSettings)**.
 2. Aktivieren Sie die Genehmigung pro Abwesenheitsart:
-   - ☑ **Enable Vacation Approval**
-   - ☑ **Enable Compensatory Time Off Approval**
-   - ☑ **Enable Sick Leave Approval** (nachträgliche Genehmigung)
+   - **Enable Vacation Approval**
+   - **Enable Compensatory Time Off Approval**
+   - **Enable Sick Leave Approval** (nachträgliche Genehmigung)
 3. Klicken Sie auf **Speichern**.
 
 **Konfiguration pro Benutzer:**
@@ -72,7 +72,7 @@ Nicht alle Mitarbeiter benötigen unbedingt eine Genehmigung (etwa Geschäftsfü
 
 1. Öffnen Sie **Benutzer** → **[Benutzerdetails](https://web.timecockpit.com/app/lists/APP_DefaultUserDetailList)**.
 2. Öffnen Sie den Datensatz des Mitarbeiters.
-3. Aktivieren oder deaktivieren Sie **☑ Abwesenheitsgenehmigung erforderlich**.
+3. Aktivieren oder deaktivieren Sie **Abwesenheitsgenehmigung erforderlich**.
 4. Speichern Sie.
 
 **Ergebnis:**
@@ -129,6 +129,8 @@ Nicht alle Mitarbeiter benötigen unbedingt eine Genehmigung (etwa Geschäftsfü
 4. Wählen Sie eine Zeile aus, um die Abwesenheit im Kalender darunter in einer Vorschau zu sehen.
 5. Der Kalender springt zur besseren Einordnung automatisch zum Datum der Abwesenheit.
 
+![Abwesenheitskalender mit den offenen Genehmigungen über dem Kalender](images/absence-time-calendar.png "Abwesenheitskalender mit den offenen Genehmigungen über dem Kalender")
+
 **Alternative: Listenansicht**
 
 1. Öffnen Sie **Benutzer** → **[Urlaub](https://web.timecockpit.com/app/lists/APP_DefaultVacationList)** (oder Krankenstand, Zeitausgleich).
@@ -140,7 +142,7 @@ Nicht alle Mitarbeiter benötigen unbedingt eine Genehmigung (etwa Geschäftsfü
 **Als HR-Administrator:**
 
 1. Öffnen Sie den **[Abwesenheitskalender](https://web.timecockpit.com/app/absence-time-calendar)**.
-2. Aktivieren Sie das Kontrollkästchen **☑ Alle Benutzer anzeigen**.
+2. Aktivieren Sie das Kontrollkästchen **Alle Benutzer anzeigen**.
 3. Filtern Sie optional nach:
    - **Abteilung:** eine bestimmte Abteilung
    - **Benutzer:** ein bestimmter Mitarbeiter
@@ -185,9 +187,9 @@ Wenn die Termine angepasst werden müssen:
 
 | Rolle | Sieht | Kann genehmigen | Angezeigte offene Genehmigungen |
 |------|---------|-------------|-------------------------|
-| **Zeiterfassungsbenutzer** | Abwesenheiten der eigenen Abteilung (aus Datenschutzgründen ohne Abwesenheitsart) | ❌ Nein | Nur eigene |
-| **Abteilungsleiter** | Eigene Abteilung + Abteilungen, deren Leiter er ist | ✅ Ja (eigene Abteilungen) | Eigene + Mitglieder der Abteilung |
-| **HR-Administrator** | Alle Benutzer (mit dem Filter „Alle Benutzer anzeigen“) | ✅ Ja (im Namen der Abteilungsleiter) | Alle (bei aktiviertem Filter) |
+| **Zeiterfassungsbenutzer** | Abwesenheiten der eigenen Abteilung (aus Datenschutzgründen ohne Abwesenheitsart) | ✗ Nein | Nur eigene |
+| **Abteilungsleiter** | Eigene Abteilung + Abteilungen, deren Leiter er ist | ✓ Ja (eigene Abteilungen) | Eigene + Mitglieder der Abteilung |
+| **HR-Administrator** | Alle Benutzer (mit dem Filter „Alle Benutzer anzeigen“) | ✓ Ja (im Namen der Abteilungsleiter) | Alle (bei aktiviertem Filter) |
 
 **Schutz der Privatsphäre:**
 Normale Benutzer sehen, dass Kollegen abwesend sind, aber NICHT, ob es sich um Urlaub, Krankenstand oder Zeitausgleich handelt. Das verhindert eine Stigmatisierung von Krankenständen.
@@ -203,7 +205,7 @@ Normale Benutzer sehen, dass Kollegen abwesend sind, aber NICHT, ob es sich um U
 1. Öffnen Sie die **[Stammdaten der Abteilung](https://web.timecockpit.com/app/lists/APP_DefaultDepartmentList)**.
 2. Öffnen Sie den Datensatz der Abteilung.
 3. Suchen Sie die Einstellungen des Abteilungsleiters.
-4. Deaktivieren Sie **☑ Benachrichtigungen zur Abwesenheitsgenehmigung erhalten** für diesen Abteilungsleiter.
+4. Deaktivieren Sie **Benachrichtigungen zur Abwesenheitsgenehmigung erhalten** für diesen Abteilungsleiter.
 5. Speichern Sie.
 
 **Wenn eine Abwesenheit genehmigt/abgelehnt wird:**
@@ -248,7 +250,7 @@ Normale Benutzer sehen, dass Kollegen abwesend sind, aber NICHT, ob es sich um U
 **Entscheidung:**
 - ✓ Genehmigen, wenn: Vertretung verfügbar, kein kritischer Zeitraum
 - ✗ Ablehnen, wenn: kritische Deadline, keine ausreichende Vertretung, Verstoß gegen Richtlinien
-- 💬 Besprechen, wenn: Grenzfall, eventuell Terminanpassung nötig
+- ⚠ Besprechen, wenn: Grenzfall, eventuell Terminanpassung nötig
 
 **Szenario 3: Nachträgliche Genehmigung eines Krankenstands**
 
@@ -359,11 +361,11 @@ Legen Sie eine eigene Aktion „Approve Timesheet“ an:
 ### 1. Klare Richtlinien festlegen
 
 **Dokumentieren Sie Richtlinien für:**
-- ✓ Vorlaufzeiten (Urlaub: 2 Wochen, Krankenstand: am selben Tag)
-- ✓ Bearbeitungszeit für Genehmigungen (Führungskraft antwortet innerhalb von 24–48 Stunden)
-- ✓ Einspruchsverfahren (abgelehnte Anträge können bei HR beeinsprucht werden)
-- ✓ Sperrzeiten (kein Urlaub während des Geschäftsjahresabschlusses)
-- ✓ Kapazitätsgrenzen (höchstens 30 % des Teams gleichzeitig abwesend)
+- Vorlaufzeiten (Urlaub: 2 Wochen, Krankenstand: am selben Tag)
+- Bearbeitungszeit für Genehmigungen (Führungskraft antwortet innerhalb von 24–48 Stunden)
+- Einspruchsverfahren (abgelehnte Anträge können bei HR beeinsprucht werden)
+- Sperrzeiten (kein Urlaub während des Geschäftsjahresabschlusses)
+- Kapazitätsgrenzen (höchstens 30 % des Teams gleichzeitig abwesend)
 
 **Kommunizieren Sie die Richtlinien über:**
 - Mitarbeiterhandbuch
