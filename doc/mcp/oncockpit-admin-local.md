@@ -178,7 +178,8 @@ The server publishes the connected tenant's model as MCP resources. Clients with
 
 | URI | Content |
 |-----|---------|
-| `timecockpit://ServerInstructions.md` | How the assistant should work with time cockpit: tool precedence, TCQL reference. Read first. |
+| `timecockpit://ServerInstructions.md` | The server instructions the assistant also receives when it connects: the skills the server delivers, the rules for confirmation and row limits, and the local-only tools and resources. |
+| `skill://{skill}/SKILL.md` | The [companion skills](companion-skills.md#skills-delivered-by-the-mcp-server), delivered by the server itself. Their reference files are under `skill://{skill}/references/`. The remote server delivers the same skills. |
 | `timecockpit://datamodel` | Compact index of the live data model: entities with properties and relations, lists with columns, actions with permissions, trigger and validation summaries. Source code is left out to keep it small. |
 | `timecockpit://datamodel/lists/{listName}` | Full details of one list including its TCQL query or script source, columns and edit settings. |
 | `timecockpit://datamodel/actions/{actionName}` | Full details of one action including its IronPython source. Read-only model metadata: the action cannot be run through MCP. |
