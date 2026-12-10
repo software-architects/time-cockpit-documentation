@@ -184,6 +184,119 @@ You need the addresses under **Targeted test** only if you want to try a particu
 
 ---
 
+# System Architecture - Web Client, sidekick and Data Storage
+
+Source: https://docs.timecockpit.com/doc/getting-started/system-architecture.md
+
+# System Architecture
+
+time cockpit is a SaaS (software as a service) solution that runs in Microsoft Azure. You work with it in the web client in your browser; nothing has to be installed. The optional desktop app [time cockpit sidekick](https://docs.timecockpit.com/doc/sidekick/overview.md) records work signals on your computer and shows them in your Time Sheet Calendar. AI assistants and your own programs reach your data through the MCP server and the Web API.
+
+This page describes this architecture. The classic [full client](#full-client-classic), a Windows desktop app with its own local database, is described at the end.
+
+## Overview
+
+```mermaid
+flowchart LR
+    AI["AI assistant<br/>Claude, ChatGPT, Copilot ..."]
+    Apps["Your scripts<br/>and integrations"]
+    subgraph PC["Your computer"]
+        Sidekick["time cockpit sidekick<br/>signals and notes"]
+        Browser["Web client<br/>in the browser"]
+    end
+    subgraph Azure["Microsoft Azure, region North Europe"]
+        Mcp["mcp.timecockpit.com<br/>MCP server"]
+        Api["api.timecockpit.com<br/>Web API"]
+        Web["web.timecockpit.com<br/>web client"]
+        Db[("Your tenant's database<br/>Azure SQL")]
+    end
+    Sidekick -- "signals via<br/>127.0.0.1" --> Browser
+    AI -- HTTPS --> Mcp
+    Apps -- HTTPS --> Api
+    Browser -- HTTPS --> Web
+    Mcp --> Api
+    Api --> Db
+    Web --> Db
+```
+
+## Components
+
+- **Web client:** the time cockpit application in the browser at `https://web.timecockpit.com`. It covers time tracking, project management, invoicing, reporting and the customization of menus and dashboards. See [Web Client](https://docs.timecockpit.com/doc/getting-started/web-client.md).
+- **Web API:** the OData and REST interface at `https://api.timecockpit.com` for your own scripts and integrations. See [Web API](https://docs.timecockpit.com/doc/web-api/overview.md).
+- **MCP server:** the interface for AI assistants at `https://mcp.timecockpit.com`. It reads and changes data through the Web API, signed in as the user who connected the assistant, so the assistant only sees what that user is allowed to see. See [MCP Server](https://docs.timecockpit.com/doc/mcp/overview.md).
+- **time cockpit sidekick:** a desktop app for Windows and macOS that records work signals, for example active applications and Git commits, and keeps quick notes. See [time cockpit sidekick](https://docs.timecockpit.com/doc/sidekick/overview.md).
+
+## Where Your Data Is Stored
+
+- **time cockpit data:** master data, time sheet entries, invoices and your customizations of the data model are stored in Microsoft Azure in the region North Europe. Every tenant has its own Azure SQL database.
+- **sidekick signals and notes:** they stay on your computer, in a local database of sidekick. The calendar requests them directly from sidekick at `127.0.0.1` and processes them only in your browser; they are never sent to the time cockpit server. Only the time sheet entries you create from them are saved in time cockpit. See [sidekick Privacy and Data](https://docs.timecockpit.com/doc/sidekick/privacy-and-data.md).
+
+## Full Client (Classic)
+
+The following sections describe the classic full client, a Windows desktop app. Unlike the web client, it keeps a copy of your data in a local database and synchronizes it with the server.
+
+The full client works offline: you can work with it no matter if you have internet access. As long as you are connected, the full client synchronizes your data automatically with the server every 15 minutes by default. In this way you have your latest data available on all your devices. Besides you will not lose data if your computer gets broken or lost.
+
+### Local Data Store
+
+Local Data Store | Path
+--- | ---
+Time tracking database | `%LocalAppData%\software architects\time cockpit\data\time cockpit.tic`
+BLOB storage | `%LocalAppData%\software architects\time cockpit\data\time cockpit blob store`
+
+### Application Configuration
+
+Application Configuration | Path
+--- | ---
+General settings | `%ProgramFiles%\software architects\time cockpit\time cockpit 2010\TimeCockpit.UI.exe.config`
+User-specific settings | `%LocalAppData%\software architects\time cockpit\Time Cockpit.config`
+
+### Time Tracking Database and Blob Storage
+
+Data in time cockpit can be divided into two categories:
+
+- Master and time tracking data (e.g. customers, projects, tasks, time sheet entries, invoices, etc.)
+- Blob data (e.g. signals, file attachments)
+
+Master and time tracking data is stored in a relational database on the client pc. Tracked signals (e.g. computer activity, active window title) are stored as blobs (binary large objects) in the file system. We treat signal data other than master data because the amount of data can become much larger and because we think your private data is worth protecting still more. For these reasons signals are encrypted and compressed with your special [signal data password](https://docs.timecockpit.com/doc/getting-started/configuration-wizard.md#step-5---choose-your-signal-data-password). This way we can minimize the amount of data and your data is protected strong because your signal data password never leaves your pc.
+
+You can [extend the data model](https://docs.timecockpit.com/doc/data-model-customization/entity.md) for time cockpit. There are various types of properties that you can add. Most of them are stored in the database. If you want to store data as a blob you can use the <xref:TimeCockpit.Data.DataModel.BinaryProperty> (see also [How To: Add a FileProperty](https://docs.timecockpit.com/doc/scripting/add-file-property.md)).
+
+### Local Data Storage
+
+When starting time cockpit the first time the configuration wizard creates a new, local SQL Server CE database by executing the following steps (the specified paths can be changed in the [configuration wizard](https://docs.timecockpit.com/doc/getting-started/configuration-wizard.md)):
+
+1. The local database file `time cockpit.tic` will be created in directory `%LocalAppData%\software architects\time cockpit\data`.
+1. In the same directory a subdirectory named `time cockpit blob store` will be created. It contains the blobs.
+1. The storage location of the database will be saved in the file `%LocalAppData%\software architects\Time Cockpit\Time Cockpit.config`*. This file also contains your encrypted username and password which are used to connect to the time cockpit server. Note: this configuration file cannot be transferred to another user. The encrypted username and password can only be encrypted by the Microsoft Windows user who created the file.
+
+*) The name of the configuration file can be changed in the global configuration file `%ProgramFiles%\software architects\time cockpit\time cockpit 2010\TimeCockpit.UI.exe.config`. If setting `configuration/appSettings/Configuration` is empty, we call it a default configuration. If it contains a value, we call it a named configuration. For named configurations the configuration file will contain the name: e.g. Time Cockpit.Test.config for a configuration name "Test". Please note that the configuration name is case sensitive. You can use this setting to run multiple time cockpit instances on one computer simultaneously. Find detailed information in the [installation instructions](https://docs.timecockpit.com/doc/getting-started/installation-instructions.md).
+
+### Central Data Storage
+
+In the cloud your time cockpit data will be stored in the [Microsoft Windows Azure Platform](http://www.microsoft.com/windowsazure/). Like on your local computer we use a relational database (SQL Azure) for your master and time tracking data and blobs (Microsoft Windows Azure Blob Storage) for your signals.
+
+We do not save the access data for the central data storage on your computer, but we determine it at runtime with your username and password. Please note that we do not support accessing the central data storage with other tools than time cockpit. If you want to access your server database read-only with e.g. reporting tools, please contact [support@timecockpit.com](mailto:support@timecockpit.com) for further information.
+
+On the server we only store encrypted and compressed signals. Your signal data password will never be transferred to the server, so there is no way to decrypt your signal data.
+
+To connect to the central data store SQL Azure you need to configure your environment to allow outbound TCP connections over port TCP/1433. Microsoft publishes [Security Guidelines for SQL Azure](http://social.technet.microsoft.com/wiki/contents/articles/security-guidelines-for-sql-azure.aspx). You can [download the IP ranges for all Windows Azure data centers](https://www.microsoft.com/en-us/download/details.aspx?id=56519). If possible you should restrict the firewall rule to these IP ranges. If you prefer we can also give you the DNS name of your time cockpit database.
+
+### Synchronization
+
+If you have internet access time cockpit periodically tries to sync the local and the central data storage. Your data is synchronized in the following steps:
+
+1. Synchronizing schema changes (e.g. new entities, properties, relations)
+1. Synchronizing new and changed records
+1. Synchronizing deleted records
+1. Synchronizing BLOBs
+
+If one step of the synchronization fails all changes will be undone, so your database will never be left in an inconsistent state.
+
+If two users change a record at the same time, the user that synchronizes last will override data from the users that has synchronized before (last client wins). We do versioning on row level and not on column level.
+
+---
+
 # Reset Password - Password Recovery
 
 Source: https://docs.timecockpit.com/doc/getting-started/howtos/reset-password.md
@@ -9920,80 +10033,6 @@ An alternative way of resetting the configuration is to manually delete the loca
 
 ---
 
-# System Architecture - Offline-Capable SaaS
-
-Source: https://docs.timecockpit.com/doc/getting-started/system-architecture.md
-
-# System Architecture
-
-time cockpit is an offline-capable SaaS (software as a server) solution. You can work with time cockpit no matter if you have internet access. As long as you are connected time cockpit synchronizes your data automatically with the server every 15 minutes by default. In this way you have your latest data available on all your devices. Besides you will not lose data if your computer gets broken or lost.
-
-## Overview
-
-The following illustration shows how data is stored in time cockpit:
-
-![System architecture](https://docs.timecockpit.com/doc/getting-started/images/system-architecture.png "System architecture")
-
-### Local Data Store
-
-Local Data Store | Path
---- | ---
-Time tracking database | `%LocalAppData%\software architects\time cockpit\data\time cockpit.tic`
-BLOB storage | `%LocalAppData%\software architects\time cockpit\data\time cockpit blob store`
-
-### Application Configuration
-
-Application Configuration | Path
---- | ---
-General settings | `%ProgramFiles%\software architects\time cockpit\time cockpit 2010\TimeCockpit.UI.exe.config`
-User-specific settings | `%LocalAppData%\software architects\time cockpit\Time Cockpit.config`
-
-## Time Tracking Database and Blob Storage
-
-Data in time cockpit can be divided into two categories:
-
-- Master and time tracking data (e.g. customers, projects, tasks, time sheet entries, invoices, etc.)
-- Blob data (e.g. signals, file attachments)
-
-Master and time tracking data is stored in a relational database on the client pc. Tracked signals (e.g. computer activity, active window title) are stored as blobs (binary large objects) in the file system. We treat signal data other than master data because the amount of data can become much larger and because we think your private data is worth protecting still more. For these reasons signals are encrypted and compressed with your special [signal data password](https://docs.timecockpit.com/doc/getting-started/configuration-wizard.md#step-5---choose-your-signal-data-password). This way we can minimize the amount of data and your data is protected strong because your signal data password never leaves your pc.
-
-You can [extend the data model](https://docs.timecockpit.com/doc/data-model-customization/entity.md) for time cockpit. There are various types of properties that you can add. Most of them are stored in the database. If you want to store data as a blob you can use the <xref:TimeCockpit.Data.DataModel.BinaryProperty> (see also [How To: Add a FileProperty](https://docs.timecockpit.com/doc/scripting/add-file-property.md)).
-
-## Local Data Storage
-
-When starting time cockpit the first time the configuration wizard creates a new, local SQL Server CE database by executing the following steps (the specified paths can be changed in the [configuration wizard](https://docs.timecockpit.com/doc/getting-started/configuration-wizard.md)):
-
-1. The local database file `time cockpit.tic` will be created in directory `%LocalAppData%\software architects\time cockpit\data`.
-1. In the same directory a subdirectory named `time cockpit blob store` will be created. It contains the blobs.
-1. The storage location of the database will be saved in the file `%LocalAppData%\software architects\Time Cockpit\Time Cockpit.config`*. This file also contains your encrypted username and password which are used to connect to the time cockpit server. Note: this configuration file cannot be transferred to another user. The encrypted username and password can only be encrypted by the Microsoft Windows user who created the file.
-
-*) The name of the configuration file can be changed in the global configuration file `%ProgramFiles%\software architects\time cockpit\time cockpit 2010\TimeCockpit.UI.exe.config`. If setting `configuration/appSettings/Configuration` is empty, we call it a default configuration. If it contains a value, we call it a named configuration. For named configurations the configuration file will contain the name: e.g. Time Cockpit.Test.config for a configuration name "Test". Please note that the configuration name is case sensitive. You can use this setting to run multiple time cockpit instances on one computer simultaneously. Find detailed information in the [installation instructions](https://docs.timecockpit.com/doc/getting-started/installation-instructions.md).
-
-## Central Data Storage
-
-In the cloud your time cockpit data will be stored in the [Microsoft Windows Azure Platform](http://www.microsoft.com/windowsazure/). Like on your local computer we use a relational database (SQL Azure) for your master and time tracking data and blobs (Microsoft Windows Azure Blob Storage) for your signals.
-
-We do not save the access data for the central data storage on your computer, but we determine it at runtime with your username and password. Please note that we do not support accessing the central data storage with other tools than time cockpit. If you want to access your server database read-only with e.g. reporting tools, please contact [support@timecockpit.com](mailto:support@timecockpit.com) for further information.
-
-On the server we only store encrypted and compressed signals. Your signal data password will never be transferred to the server, so there is no way to decrypt your signal data.
-
-To connect to the central data store SQL Azure you need to configure your environment to allow outbound TCP connections over port TCP/1433. Microsoft publishes [Security Guidelines for SQL Azure](http://social.technet.microsoft.com/wiki/contents/articles/security-guidelines-for-sql-azure.aspx). You can [download the IP ranges for all Windows Azure data centers](https://www.microsoft.com/en-us/download/details.aspx?id=56519). If possible you should restrict the firewall rule to these IP ranges. If you prefer we can also give you the DNS name of your time cockpit database.
-
-## Synchronization
-
-If you have internet access time cockpit periodically tries to sync the local and the central data storage. Your data is synchronized in the following steps:
-
-1. Synchronizing schema changes (e.g. new entities, properties, relations)
-1. Synchronizing new and changed records
-1. Synchronizing deleted records
-1. Synchronizing BLOBs
-
-If one step of the synchronization fails all changes will be undone, so your database will never be left in an inconsistent state.
-
-If two users change a record at the same time, the user that synchronizes last will override data from the users that has synchronized before (last client wins). We do versioning on row level and not on column level.
-
----
-
 # Send Log Files - Diagnostic Information
 
 Source: https://docs.timecockpit.com/doc/getting-started/troubleshooting/send-log-files.md
@@ -12753,12 +12792,12 @@ If you are using Microsoft Entra (AAD) for federated authentication you cannot u
 2. Click on your user name in the right corner of time cockpit.
 3. Click on "Switch to sandbox". Time cockpit will reload and forward you to the sandbox.
 
-![Switch to Sandbox (AAD)](https://docs.timecockpit.com/doc/data-model-customization/images/ws-switch-to-sandbox.png "Switch to Sandbox (AAD)")
+![The user menu with Switch to sandbox under Settings](https://docs.timecockpit.com/doc/data-model-customization/images/sandbox-switch.png "Switch to sandbox")
 
 >[!NOTE]
 > You know that you are in the sandbox if time cockpit shows you the sandbox badge next to your user name.
 
-![Sandbox Badge](https://docs.timecockpit.com/doc/data-model-customization/images/sandbox-badge.png "Sandbox Badge")
+<img src="https://docs.timecockpit.com/doc/data-model-customization/images/sandbox-badge.png" alt="The badge SANDBOX next to the user name in the app bar" title="Sandbox badge" width="434" />
 
 ## Entities, Properties, Relations etc
 
@@ -12770,7 +12809,7 @@ Time cockpit is a commercial of the shelf product, but still, it is completely c
 
 Also you can customize the user interface the way you want. Using customizations you can adapt time cockpit to your organizational structure and processes. Also you can create customized printable reports or dashboards that give you unique insights into your data. See [Customizing Forms](https://docs.timecockpit.com/doc/data-model-customization/form.md)
 
-![Edit Entity](https://docs.timecockpit.com/doc/data-model-customization/images/wc-edit-form.png "Edit Entity")
+![The form editor with the XML definition of a form and its preview](https://docs.timecockpit.com/doc/data-model-customization/images/wc-edit-form.png "Edit Form")
 
 ## Permissions
 
@@ -13584,7 +13623,20 @@ To meet the requirement that users can only read the projects assigned to them, 
 
 The read permission ```Current.Code In Set ('MyProjects') Or 'PA' In Set ('CurrentUserRoles', 'Code')``` checks whether a project record is assigned to a user or whether a user is ```Projectadmin```. If so, the record is displayed in the project list of a user. As can be seen in the following figure, only those projects that are assigned to the logged-on user are displayed in the selection combo box of the projects when creating a time sheet entry. This means that when the read permission ```ReadProject``` is enabled, only projects are displayed in the user interface which are assigned to the logged-on user.
 
-![Read Only Assigned Projects](https://docs.timecockpit.com/doc/data-model-customization/images/read-only-assinged-projects-web.png "Read Only Assigned Projects")
+![A new time sheet entry of a user with the role User only: the project combo box lists the seven projects assigned to her](https://docs.timecockpit.com/doc/data-model-customization/images/assigned-projects-combo.png "Only assigned projects")
+
+The picture comes from a data model in which an entity `USR_ProjectMember` with the relations `USR_Project` and `USR_UserDetail` assigns users to projects. The named set `USR_MyProjects` returns the projects of the logged-on user:
+
+```
+From M In USR_ProjectMember
+Where M.USR_UserDetail = Environment.CurrentUser.UserDetailUuid
+Select New With
+{
+	M.USR_Project.APP_ProjectUuid
+}
+```
+
+The read permission on `APP_Project` then starts with `Current.APP_ProjectUuid In Set('USR_MyProjects')`, followed by `Or '<role>' In Set('CurrentUserRoles')` for every role that may still read all projects. The user in the picture has only the role `User` and is assigned to seven of the sixteen projects.
 
 <!-- ## Permissions on Properties and Relations
 

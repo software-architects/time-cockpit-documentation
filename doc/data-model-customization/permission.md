@@ -117,7 +117,20 @@ To meet the requirement that users can only read the projects assigned to them, 
 
 The read permission ```Current.Code In Set ('MyProjects') Or 'PA' In Set ('CurrentUserRoles', 'Code')``` checks whether a project record is assigned to a user or whether a user is ```Projectadmin```. If so, the record is displayed in the project list of a user. As can be seen in the following figure, only those projects that are assigned to the logged-on user are displayed in the selection combo box of the projects when creating a time sheet entry. This means that when the read permission ```ReadProject``` is enabled, only projects are displayed in the user interface which are assigned to the logged-on user.
 
-![Read Only Assigned Projects](images/read-only-assinged-projects-web.png "Read Only Assigned Projects")
+![A new time sheet entry of a user with the role User only: the project combo box lists the seven projects assigned to her](images/assigned-projects-combo.png "Only assigned projects")
+
+The picture comes from a data model in which an entity `USR_ProjectMember` with the relations `USR_Project` and `USR_UserDetail` assigns users to projects. The named set `USR_MyProjects` returns the projects of the logged-on user:
+
+```
+From M In USR_ProjectMember
+Where M.USR_UserDetail = Environment.CurrentUser.UserDetailUuid
+Select New With
+{
+	M.USR_Project.APP_ProjectUuid
+}
+```
+
+The read permission on `APP_Project` then starts with `Current.APP_ProjectUuid In Set('USR_MyProjects')`, followed by `Or '<role>' In Set('CurrentUserRoles')` for every role that may still read all projects. The user in the picture has only the role `User` and is assigned to seven of the sixteen projects.
 
 <!-- ## Permissions on Properties and Relations
 

@@ -45,12 +45,12 @@ Wenn Sie Microsoft Entra (AAD) für die föderierte Authentifizierung verwenden,
 2. Klicken Sie rechts oben in time cockpit auf Ihren Benutzernamen.
 3. Klicken Sie auf "Zur Sandbox wechseln". time cockpit wird neu geladen und leitet Sie zur Sandbox weiter.
 
-![Zur Sandbox wechseln (AAD)](/doc/data-model-customization/images/ws-switch-to-sandbox.png "Zur Sandbox wechseln (AAD)")
+![Das Benutzermenü mit Zur Sandbox wechseln unter Einstellungen](images/sandbox-switch.png "Zur Sandbox wechseln")
 
 >[!NOTE]
 > Dass Sie sich in der Sandbox befinden, erkennen Sie am Sandbox-Kennzeichen, das time cockpit neben Ihrem Benutzernamen anzeigt.
 
-![Sandbox-Kennzeichen](/doc/data-model-customization/images/sandbox-badge.png "Sandbox-Kennzeichen")
+<img src="images/sandbox-badge.png" alt="Das Kennzeichen SANDBOX neben dem Benutzernamen in der Menüleiste" title="Sandbox-Kennzeichen" width="440" />
 
 ## Entitäten, Eigenschaften, Beziehungen usw.
 
@@ -62,7 +62,7 @@ time cockpit ist ein Standardprodukt, lässt sich aber dennoch vollständig anpa
 
 Auch die Benutzeroberfläche können Sie ganz nach Ihren Wünschen anpassen. Mit Anpassungen können Sie time cockpit an Ihre Organisationsstruktur und Ihre Abläufe anpassen. Außerdem können Sie eigene druckbare Berichte oder Dashboards erstellen, die Ihnen einzigartige Einblicke in Ihre Daten geben. Siehe [Formulare anpassen](~/doc/datenmodell-anpassung/formular.md)
 
-![Entität bearbeiten](/doc/data-model-customization/images/wc-edit-form.png "Entität bearbeiten")
+![Der Formulareditor mit der XML-Definition eines Formulars und seiner Vorschau](/doc/data-model-customization/images/wc-edit-form.png "Formular bearbeiten")
 
 ## Berechtigungen
 

@@ -118,7 +118,20 @@ Um die Anforderung zu erfüllen, dass Benutzer nur die ihnen zugeordneten Projek
 
 Die Leseberechtigung ```Current.Code In Set ('MyProjects') Or 'PA' In Set ('CurrentUserRoles', 'Code')``` prüft, ob ein Projektdatensatz einem Benutzer zugeordnet ist oder ob ein Benutzer ```Projectadmin``` ist. Ist das der Fall, wird der Datensatz in der Projektliste des Benutzers angezeigt. Wie die folgende Abbildung zeigt, werden beim Anlegen einer Zeitbuchung im Auswahlfeld für Projekte nur die Projekte angezeigt, die dem angemeldeten Benutzer zugeordnet sind. Ist die Leseberechtigung ```ReadProject``` aktiviert, werden in der Benutzeroberfläche also nur Projekte angezeigt, die dem angemeldeten Benutzer zugeordnet sind.
 
-![Nur zugeordnete Projekte lesen](/doc/data-model-customization/images/read-only-assinged-projects-web.png "Nur zugeordnete Projekte lesen")
+![Eine neue Zeitbuchung einer Benutzerin, die nur die Rolle User hat: das Auswahlfeld Projekt zeigt die sieben ihr zugeordneten Projekte](images/assigned-projects-combo.png "Nur zugeordnete Projekte")
+
+Die Abbildung stammt aus einem Datenmodell, in dem eine Entität `USR_ProjectMember` mit den Relationen `USR_Project` und `USR_UserDetail` Benutzer Projekten zuordnet. Das benannte Set `USR_MyProjects` liefert die Projekte des angemeldeten Benutzers:
+
+```
+From M In USR_ProjectMember
+Where M.USR_UserDetail = Environment.CurrentUser.UserDetailUuid
+Select New With
+{
+	M.USR_Project.APP_ProjectUuid
+}
+```
+
+Die Leseberechtigung auf `APP_Project` beginnt dann mit `Current.APP_ProjectUuid In Set('USR_MyProjects')`, gefolgt von `Or '<Rolle>' In Set('CurrentUserRoles')` für jede Rolle, die weiterhin alle Projekte lesen darf. Die Benutzerin in der Abbildung hat nur die Rolle `User` und ist sieben der sechzehn Projekte zugeordnet.
 
 <!-- ## Berechtigungen auf Eigenschaften und Beziehungen
 

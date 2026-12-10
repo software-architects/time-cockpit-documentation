@@ -11,6 +11,7 @@ Every page of the time cockpit documentation on one page, in the order of the na
 - Getting Started
   - [Overview](getting-started/overview.md)
   - [Web Client](getting-started/web-client.md)
+  - [System Architecture](getting-started/system-architecture.md)
   - [Reset Password](getting-started/howtos/reset-password.md)
   - [Mobile & Responsive Access](getting-started/mobile-guide.md)
 - [Features](features-overview.md)
@@ -125,7 +126,6 @@ Every page of the time cockpit documentation on one page, in the order of the na
 - Full Client (Desktop)
   - [Installation Instructions](getting-started/installation-instructions.md)
   - [Configuration Wizard](getting-started/configuration-wizard.md)
-  - [System Architecture](getting-started/system-architecture.md)
   - Troubleshooting
     - [Send Log Files](getting-started/troubleshooting/send-log-files.md)
     - [Force Initial Sync](getting-started/troubleshooting/force-initial-sync.md)
