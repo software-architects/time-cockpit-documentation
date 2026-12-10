@@ -112,6 +112,8 @@ In sidekick under **Settings**:
 - By default, password managers and private browser windows are recorded without their titles, and the window of sidekick itself is not recorded. The calendar shows windows without titles as **redacted**.
 - **Watch file changes** in the area **Files** is off by default, and without folders nothing is watched. sidekick records which files change, never their content.
 
+![The settings of sidekick, area Windows: Record the foreground window, Record window titles and the exclusions for password managers, private browser windows and the window of sidekick](images/settings-windows.png "Settings, area Windows")
+
 To pause the recording, use **Pause** in the menu of the tray icon (**15 min**, **1 h** or **until resumed**). While paused, sidekick still records whether the computer was on and whether it was locked, so the pause shows up as a gap in your activity.
 
 ## Deleting Data
@@ -121,6 +123,8 @@ In sidekick, open the tab **Data**. In the area **Delete data**:
 - **Delete today…** deletes the signals of today.
 - **Delete period…** deletes the signals between two days.
 - **Delete everything…** deletes all signals.
+
+![The card Delete data in the tab Data: Delete today, a period from and to, Delete everything and Delete notes as well](images/data-delete.png "The card Delete data")
 
 Your notes are kept by every delete unless you select **Delete notes as well** (off by default). With it, the notes that begin in the chosen range are deleted too, and **Delete everything…** deletes all notes. The question before deleting says how many notes will be deleted, or that notes are kept.
 

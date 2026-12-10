@@ -62,6 +62,9 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | calendar-sidekick-pane | `sidekick/images/calendar-signals-pane.png` | none (page shows it at `width="320"`) |
 | calendar-sidekick-pairing | `sidekick/images/pairing-calendar-pane.png` | white area below the pane cut off, 8 px of the splitter on the left removed; taken on web-rc (`SHOT_BASE_URL`) until Prod has the one-click pairing of 2026.12 (page shows it at `width="316"`) |
 | calendar-sidekick-settings | `sidekick/images/pairing-calendar-settings.png` | none; taken on web-rc like calendar-sidekick-pairing (page shows it at `width="600"`) |
+| calendar-sidekick-pairing-wait | `sidekick/images/pairing-calendar-wait.png` | as calendar-sidekick-pairing; taken on Prod (`web.timecockpit.com`, 2026.12) on 2026-12-10, step 6 of "Pair in One Click" (page shows it at `width="316"`) |
+| sidekick demo shot settings-windows | `sidekick/images/settings-windows.png` | scaled to 1600x1000 (new entry of `DEMO_SHOTS` in the worktree, `--demo-preset website`, 2026-12-10) |
+| sidekick demo shot data-delete | `sidekick/images/data-delete.png` | the card "Delete data" alone (the rest of the tab shows the temporary profile path), scaled to half |
 | sidekick demo shot pairing-prompt | `sidekick/images/pairing-question-window.png` | none (sidekick run `--demo-shots --demo-preset website`, output `web/Tools/SignalTracker/docs/demo-handbook/out/website`; page shows it at `width="417"`; captured hidden, never shown on screen) |
 | sidekick demo shot pairing | `sidekick/images/pairing-tab.png` | scaled from 3200x2000 to 1600x1000 |
 | sidekick demo shot pairing-steps | `sidekick/images/pairing-manual.png` | scaled to 1600x1000; shows the free port of the run instead of 41337 |
@@ -157,11 +160,11 @@ Taken on 2026-11-29 but not used yet:
 Done in the run of 2026-11-24: W1 and W2. F1 is skipped in the manifest until the web client renders the cell.
 T1 is decided, W3 is done (2026-11-30). Still open: F2.
 
-- **F1 form-article**: the field **Name** shows "Cells of type MultiLanguageTextCell are not supported yet." in both
+- **F1 form-article** (bug 6043): the field **Name** shows "Cells of type MultiLanguageTextCell are not supported yet." in both
   tenants. The web client cannot render the multi-language name of an article; until that is fixed the picture cannot
   replace `project-time-tracking/images/article.png` and `custom-article.png`. Either fix the cell in the web client or
   skip the entry (`skip`).
-- **F2 form-example-simple-expression** (product bug, 2026-11-29): a cell whose constant expression does not return a
+- **F2 form-example-simple-expression** (product bug, 2026-11-29, bug 6196): a cell whose constant expression does not return a
   string stays empty in the web client. The server evaluates `=2 + 2 * 4` to 10 (`DataModelHtmlHelper.ResolveExpression`),
   but `CellController.cs` (web/Source/CockpitFramework.Web.UI.Common/Areas/Data/Controllers/Cells, about line 228)
   writes it back with `Content = result.Value as string`, which is null for a number. The picture shows 0.00 (EN) or
@@ -185,8 +188,9 @@ T1 is decided, W3 is done (2026-11-30). Still open: F2.
 
 German tenant and English tenant as usual. "Replaces" names the English file; the German one has the same name under
 `de/doc/<German folder>/images/`. Priority: A = old design still shown prominently, B = detail page, C = nice to have.
-Still open on 2026-12-10: form-article (after F1), `form-with-simple-expression.png` (F2), `calendar-sidekick-pairing-wait`
-(2026.12 on Prod) and the sidekick settings for `privacy-and-data.md`; every other entry is taken and listed in section 1.
+Still open on 2026-12-10: form-article (after F1, bug 6043) and `form-with-simple-expression.png` (F2, bug 6196); every
+other entry is taken and listed in section 1. `calendar-sidekick-pairing-wait` and the sidekick settings for
+`privacy-and-data.md` were taken on 2026-12-10.
 
 Decided on 2026-12-10:
 
@@ -220,17 +224,14 @@ Readiness on 2026-12-08 (sections 3 and 4, open entries only):
   - permission-readonly, only assigned projects in the combo box: not possible without changing the demo model. The
     demo data scripts define no set `MyProjects` and no user-project assignment, and the default permissions have no
     read permission on `APP_Project` (not checked live in the demo model).
-- **Blocked**: form-article (F1, the manifest entry is still `skip`), `form-with-simple-expression.png` (F2,
-  `CellController.cs` line 231 unchanged), `calendar-sidekick-pairing-wait` (2026.12 on Prod), customization-menu (the web client has a menu
+- **Blocked**: form-article (F1, bug 6043, the manifest entry is still `skip`), `form-with-simple-expression.png` (F2,
+  bug 6196, `CellController.cs` line 231 unchanged), customization-menu (the web client has a menu
   **Anpassungen** / **Customization** with a model editor for menu, dashboards and the model diagram, but entities, forms
   and permissions are still edited in OnCockpit Admin, so the three pictures cannot come from the web client yet).
 - **Done on 2026-12-09**: annotated calendar overview (calendar-elements), customization picture of the start page
   (model-diagram), AI dashboard example (`ai-assistants/images/dashboard-project-portfolio.png`, an HTML dashboard built
   from one aggregating TCQL query on each demo tenant and rendered with Playwright; not a run entry).
-- **Needs a decision**: architecture schema. `system-architecture.md` describes only the classic client (local SQL CE
-  database, synchronization, port 1433); a drawing of web client, sidekick and MCP server would contradict the page.
-  The page needs a rewrite first, with the architecture facts from the team. Still open: sidekick settings for
-  `privacy-and-data.md`.
+- **Decided on 2026-12-10**: architecture schema, see "Decided on 2026-12-10" above.
 
 ### Time sheet calendar (`doc/timesheet-calendar/`, DE `zeiterfassungskalender`)
 
@@ -312,9 +313,9 @@ Readiness on 2026-12-08 (sections 3 and 4, open entries only):
 | Prio | Picture | What is needed | File(s) |
 |---|---|---|---|
 | B (done) | Annotated calendar overview | calendar-week with labels for app bar, date selection, toolbar, user, working time, formatting profile and templates (the old picture had them). Overlay the labels after the run. | `timesheet-calendar/images/wc-calendar-overview.png` |
-| B (done: Mermaid diagram, page rewritten 2026-12-10) | Architecture schema | New drawing: web client, sidekick, MCP server, Azure. The current one shows "Windows Azure" and a client PC. The page text describes only the classic client, see "Needs a decision" above. | `getting-started/images/system-architecture.png` |
+| B (done: Mermaid diagram, page rewritten 2026-12-10) | Architecture schema | New drawing: web client, sidekick, MCP server, Azure. The current one shows "Windows Azure" and a client PC. The page now describes web client, sidekick and MCP server, see "Decided on 2026-12-10" above. | `getting-started/images/system-architecture.png` |
 | B (done) | Customization picture for the start page | Web client menu Customization or a model schema instead of the Cockpit.Admin window. | `getting-started/images/data-model.png` |
-| B (pairing done) | sidekick pairing and settings | Pairing pictures taken on 2026-12-01 (section 1). Still open: `calendar-sidekick-pairing-wait` (the calendar waiting for **Allow**) names the host it runs on, so retake it on Prod once 2026.12 is there and add it to step 6 of "Pair in One Click"; pictures of the sidekick settings for `privacy-and-data.md`. | `sidekick/installation-and-pairing.md`, `sidekick/privacy-and-data.md` |
+| B (done) | sidekick pairing and settings | Pairing pictures taken on 2026-12-01 (section 1). `calendar-sidekick-pairing-wait` (the calendar waiting for **Allow**) taken on Prod on 2026-12-10, in step 6 of "Pair in One Click"; the sidekick settings (area Windows) and the card "Delete data" in `privacy-and-data.md` on 2026-12-10. | `sidekick/installation-and-pairing.md`, `sidekick/privacy-and-data.md` |
 | C (done) | Login, password reset, PAT | auth.timecockpit.com has the new design (web client look, TimeCockpit.Identity branch `feat/login-redesign`; live on 2026-12-08). Take as manifest entries on Prod: the login page with the reset link (`reset-password-1`), the reset form filled in but not sent (`reset-password-2`), `auth.timecockpit.com/PAT/Create` with scopes selected but not created (`create-pat-1`; the run is already signed in there), and the login with a typed `test/<email address>`, not sent (`sandbox-login`, sandbox without Microsoft Entra). `reset-password-3` (change password) opens only from the link of a reset mail: requested for the screenshot logins, the links go into `.env.screenshots`. Taken on 2026-12-08 (section 1), page texts adapted. | `getting-started/howtos/images/reset-password-1..3.png`, `web-api/images/create-pat.png` (replaced `create-pat-1.jpg`), `data-model-customization/images/sandbox-login.png` (replaced `sandbox-login.jpg`) |
 | C (done) | Account management | Taken in the Playwright run on Prod (account-information, -users, -billing) on 2026-11-30. The customer numbers in the pictures are the real ones of the demo tenants. The user list behind **Manage users** is not taken: it shows the real login addresses of the screenshot users. | `account-management/images/account-overview.png`, `manage-users.png`, `billing-info.png` |
 | C (done) | AI dashboard example | A dashboard an AI assistant built from time cockpit data. | new for `ai-assistants/dashboards.md` |

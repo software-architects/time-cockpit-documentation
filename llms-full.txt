@@ -8039,6 +8039,9 @@ As long as the calendar is not paired, its right pane shows the two steps **Inst
 4. The right pane asks **What did you work on today?** and shows two steps: **Install sidekick** and **Pair the calendar**. If sidekick is not installed yet, install it first: on Windows, **Download for Windows** downloads the installer; on other systems, **Go to the download** opens this page.
 5. Under **Pair the calendar**, click **Pair with sidekick**. The calendar looks for sidekick on this computer and asks it. Your browser may first ask whether the page may access devices on the local network. Allow it; the calendar needs it to reach sidekick.
 6. While the calendar waits, it says **Click “Allow” in the sidekick window.** Below, it names the address the window shows and that the request is valid for two minutes, and where the sidekick icon is if no window appears. **Cancel** stops the pairing and withdraws the question from sidekick.
+
+   <img src="https://docs.timecockpit.com/doc/sidekick/images/pairing-calendar-wait.png" alt="The right pane while the calendar waits: Click Allow in the sidekick window, the address web.timecockpit.com, valid for two minutes, and Cancel" title="The calendar waits for Allow" width="316" />
+
 7. In sidekick, check the question and click **Allow** (see [The Question in sidekick](#the-question-in-sidekick)).
 
 The calendar receives the token, saves it together with the address of sidekick and says **Paired. Your signals now appear in the calendar.** The right pane then shows the signals; there is nothing to copy.
@@ -8719,6 +8722,8 @@ In sidekick under **Settings**:
 - By default, password managers and private browser windows are recorded without their titles, and the window of sidekick itself is not recorded. The calendar shows windows without titles as **redacted**.
 - **Watch file changes** in the area **Files** is off by default, and without folders nothing is watched. sidekick records which files change, never their content.
 
+![The settings of sidekick, area Windows: Record the foreground window, Record window titles and the exclusions for password managers, private browser windows and the window of sidekick](https://docs.timecockpit.com/doc/sidekick/images/settings-windows.png "Settings, area Windows")
+
 To pause the recording, use **Pause** in the menu of the tray icon (**15 min**, **1 h** or **until resumed**). While paused, sidekick still records whether the computer was on and whether it was locked, so the pause shows up as a gap in your activity.
 
 ## Deleting Data
@@ -8728,6 +8733,8 @@ In sidekick, open the tab **Data**. In the area **Delete data**:
 - **Delete today…** deletes the signals of today.
 - **Delete period…** deletes the signals between two days.
 - **Delete everything…** deletes all signals.
+
+![The card Delete data in the tab Data: Delete today, a period from and to, Delete everything and Delete notes as well](https://docs.timecockpit.com/doc/sidekick/images/data-delete.png "The card Delete data")
 
 Your notes are kept by every delete unless you select **Delete notes as well** (off by default). With it, the notes that begin in the chosen range are deleted too, and **Delete everything…** deletes all notes. The question before deleting says how many notes will be deleted, or that notes are kept.
 
@@ -9440,6 +9447,8 @@ The Profile feature introduces an additional button labeled "Profile" to every l
 - Users have the option to set a profile as the default view for a list.
 - When a profile is set as the default, the list opens with the profile's settings.
 - If no default profile is selected, the list opens in the standard view provided by time cockpit, and users can manually select a profile.
+- A list that does not load its data when it opens lists its profiles right away as well. Selecting a profile there fills in the profile's filter values; the list loads its data when you click **Apply Filter**.
+- A link that opens the list with filter values, for example a hyperlink in another list or on a dashboard, keeps those filter values; the other settings of your default profile, such as columns and sorting, still apply. A link to a profile someone shared with you opens that profile in full.
 
 ![Set Profile to Default](https://docs.timecockpit.com/doc/ui/lists/images/wc-profile-default.png "Set Profile to Default")
 
@@ -19336,6 +19345,8 @@ Source: https://docs.timecockpit.com/doc/release-notes/2026-12.md
 - **Scripts Know Their Own Path:** A script run from a file gets the full path of that file in the Python variable `__file__`: a saved script without unsaved changes in the script editor, a script that ExecuteScript or OnCockpit Admin runs, and the local MCP tool `execute_script_file`. A script can now read files next to itself without a fixed path. A selection, or a script with unsaved changes, still runs as text with the placeholder `<module>`. See [Scripting](https://docs.timecockpit.com/doc/scripting/overview.md#the-built-in-script-editor).
 
 ## Bug Fixes
+
+- **List Profiles Before a List Has Loaded:** In the web client, the **View** menu of a list showed the saved profiles only once the list had loaded its data, so a list that does not load on open offered none until you clicked **Apply Filter**. The profiles are now there as soon as the list opens. Selecting one in a list that has not loaded yet fills in its filter values, and **Apply Filter** loads the list. A list with a default profile now loads its data once, with the filter values of the profile, instead of first with the standard filter values and then again. A link that opens a list with filter values, such as a hyperlink in another list or on a dashboard, now keeps those filter values instead of replacing them with the filter values of your default profile. [Learn more](https://docs.timecockpit.com/doc/ui/lists/entityview-profiles.md#setting-a-profile-as-default)
 
 - **Codex Sessions in sidekick After a Codex Update:** Newer versions of Codex compress the files of finished sessions. The tab **Agents** of time cockpit sidekick no longer loses these sessions, and the day view and the Time Sheet Calendar also get the Codex activity of sessions that were compressed before sidekick read them.
 

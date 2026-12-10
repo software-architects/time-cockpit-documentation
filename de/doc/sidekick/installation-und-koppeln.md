@@ -88,6 +88,9 @@ Solange der Kalender nicht gekoppelt ist, zeigt sein rechter Bereich die zwei Sc
 4. Der rechte Bereich fragt **Woran haben Sie heute gearbeitet?** und zeigt zwei Schritte: **sidekick installieren** und **Kalender koppeln**. Ist sidekick noch nicht installiert, installieren Sie es zuerst: Unter Windows lädt **Für Windows herunterladen** das Installationsprogramm herunter; auf anderen Systemen öffnet **Zum Download** diese Seite.
 5. Klicken Sie unter **Kalender koppeln** auf **Mit sidekick koppeln**. Der Kalender sucht sidekick auf diesem Rechner und fragt an. Ihr Browser fragt möglicherweise zuerst, ob die Seite auf Geräte im lokalen Netzwerk zugreifen darf. Erlauben Sie es; nur so erreicht der Kalender sidekick.
 6. Während der Kalender wartet, meldet er **Klicken Sie im sidekick-Fenster auf „Erlauben“.** Darunter nennt er die Adresse, die das Fenster zeigt, und dass die Anfrage zwei Minuten gilt, und wo das sidekick-Symbol ist, falls kein Fenster erscheint. **Abbrechen** beendet das Koppeln und zieht die Anfrage in sidekick zurück.
+
+   <img src="images/pairing-calendar-wait.png" alt="Der rechte Bereich, während der Kalender wartet: Klicken Sie im sidekick-Fenster auf Erlauben, die Adresse web.timecockpit.com, zwei Minuten gültig, und Abbrechen" title="Der Kalender wartet auf Erlauben" width="316" />
+
 7. Prüfen Sie in sidekick die Anfrage und klicken Sie auf **Erlauben** (siehe [Die Anfrage in sidekick](#die-anfrage-in-sidekick)).
 
 Der Kalender erhält das Token, speichert es zusammen mit der Adresse von sidekick und meldet **Gekoppelt. Ihre Signale erscheinen jetzt im Kalender.** Der rechte Bereich zeigt dann die Signale; zu kopieren gibt es nichts.
