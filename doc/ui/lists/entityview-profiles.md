@@ -31,6 +31,8 @@ The Profile feature introduces an additional button labeled "Profile" to every l
 - Users have the option to set a profile as the default view for a list.
 - When a profile is set as the default, the list opens with the profile's settings.
 - If no default profile is selected, the list opens in the standard view provided by time cockpit, and users can manually select a profile.
+- A list that does not load its data when it opens lists its profiles right away as well. Selecting a profile there fills in the profile's filter values; the list loads its data when you click **Apply Filter**.
+- A link that opens the list with filter values, for example a hyperlink in another list or on a dashboard, keeps those filter values; the other settings of your default profile, such as columns and sorting, still apply. A link to a profile someone shared with you opens that profile in full.
 
 ![Set Profile to Default](images/wc-profile-default.png "Set Profile to Default")
 
