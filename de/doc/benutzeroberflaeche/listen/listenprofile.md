@@ -32,6 +32,8 @@ Die Profilfunktion ergänzt jede Liste in time cockpit um eine zusätzliche Scha
 - Benutzer können ein Profil als Standardansicht für eine Liste festlegen.
 - Ist ein Profil als Standard festgelegt, öffnet sich die Liste mit den Einstellungen dieses Profils.
 - Ist kein Standardprofil ausgewählt, öffnet sich die Liste in der von time cockpit bereitgestellten Standardansicht, und Benutzer können manuell ein Profil auswählen.
+- Auch eine Liste, die ihre Daten beim Öffnen nicht lädt, zeigt ihre Profile sofort an. Wählen Sie dort ein Profil aus, werden dessen Filterwerte eingetragen; die Liste lädt ihre Daten, wenn Sie auf **Filter anwenden** klicken.
+- Ein Link, der die Liste mit Filterwerten öffnet, etwa ein Hyperlink in einer anderen Liste oder auf einem Dashboard, behält diese Filterwerte; die übrigen Einstellungen Ihres Standardprofils, etwa Spalten und Sortierung, gelten weiterhin. Ein Link auf ein Profil, das jemand mit Ihnen geteilt hat, öffnet dieses Profil vollständig.
 
 ![Profil als Standard festlegen](images/wc-profile-default.png "Profil als Standard festlegen")
 
