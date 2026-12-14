@@ -11,29 +11,31 @@ The time sheet calendar is the main tool to create timesheet entries in time coc
 
 ## Elements of the Time Sheet Calendar
 
-![Timesheet calendar](images/wc-calendar-overview.png "Timesheet calendar")
+![The time sheet calendar with numbered labels: 1 main menu, 2 date selection, 3 toolbar, 4 user selection, 5 working time, 6 formatting profile, 7 time sheet templates, 8 time sheet calendar](images/calendar-elements.png "Elements of the time sheet calendar")
 
-The time sheet calendar consists of the following parts:
+The time sheet calendar consists of the following parts (the numbers refer to the picture):
 
-- [Time Sheet Calendar](#time-sheet-calendar)
-  - [Elements of the Time Sheet Calendar](#elements-of-the-time-sheet-calendar)
-  - [Main menu](#main-menu)
-  - [Toolbar](#toolbar)
-  - [User Selection](#user-selection)
-  - [Time Sheet Calendar](#time-sheet-calendar-1)
-    - [Day, Work Week and Week View](#day-work-week-and-week-view)
-    - [Zoom](#zoom)
-    - [Navigation](#navigation)
+1. [Main menu](#main-menu): modules such as Time Sheet, Management, Users and Customization.
+2. Date selection: selects the date the calendar shows, see [Navigation](#navigation).
+3. [Toolbar](#toolbar): commands for the calendar and the selected time sheet entries.
+4. [User selection](#user-selection): the user whose time sheet entries are shown.
+5. [Working time](working-time.md): planned and actual hours of work for the current day, week and month, the working time balance and the remaining leave.
+6. [Formatting profile](formatting-profiles.md): rules that control how time sheet entries are displayed in the calendar.
+7. [Time sheet templates](timesheet-templates.md): preconfigured time sheet entries that you apply to your time sheet.
+8. [Time sheet calendar](#time-sheet-calendar-1): time sheet entries, absence times, Outlook appointments and quick notes.
+
+See also [Day, Work Week and Week View](#day-work-week-and-week-view), [Tooltips](#tooltips), [Zoom](#zoom) and [Navigation](#navigation).
 
 ## Main menu
 
-The main menu consists of so called modules (Timesheet, Management, User). 
+The main menu consists of modules such as Time Sheet, Management, Users and Customization.
 
 ![Main Menu](images/wc-menu.png "Main Menu")
 
-* The Timesheet module opens the timesheet calendar.
-* The Management module provides lists to manage your base data (customer, projects, tasks, etc.).
-* The User module provides lists to manage all user/employee related data.
+* The **Time Sheet** module opens the time sheet calendar.
+* The **Management** module provides lists to manage your base data (customers, projects, tasks, etc.).
+* The **Users** module provides lists to manage all user/employee related data.
+* The **Customization** module contains the data model diagram and the editors for the menu and dashboards.
 
 ## Toolbar
 

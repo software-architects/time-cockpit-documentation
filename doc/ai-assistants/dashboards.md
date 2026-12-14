@@ -21,6 +21,10 @@ Replace the placeholders in curly braces with your values.
 
 > Create a project portfolio dashboard for all open projects as a single HTML file. Load the data via the time cockpit MCP server: per project the budget hours, booked hours in the period {FROM} to {TO}, billable hours, and remaining budget, aggregated with TCQL. Show KPI tiles at the top (number of projects, total budget, total booked, number of projects above 80 % consumption), below that a horizontal bar chart of budget consumption per project with traffic-light colors (green < 80 %, yellow 80–100 %, red > 100 %) and a sortable table. Write data timestamp, period, and filters into the header. Use only standard entities and point out truncated results in the dashboard.
 
+An example result, built by an AI assistant from the time cockpit demo data with one aggregating TCQL query:
+
+![A project portfolio dashboard: four KPI tiles, a bar chart of budget consumption per project in traffic-light colors and a table with budget, booked, billable and remaining hours](images/dashboard-project-portfolio.png "Project portfolio dashboard")
+
 ## Controlling dashboard as Excel with charts
 
 *Data used:* timesheets, customers, projects, invoices, TCQL → Excel

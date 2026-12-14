@@ -20,6 +20,20 @@ The public package **software-architects/timecockpit-agents** on GitHub ([github
 | `timecockpit-lists-and-actions` | Discover and execute named lists; model actions are not available over MCP and are run in the time cockpit UI |
 | Agents (`agents/*.agent.md`) | time cockpit Time Assistant, Reporting Analyst, Tenant Admin — **not** deployed by `apm install`; use the Claude Code plugin / ChatGPT plugin or copy manually |
 
+## Skills Delivered by the MCP Server
+
+The time cockpit MCP server, remote and local, also delivers the skills of this package itself, through the MCP skills extension. A client that supports the extension needs no installation: the skills arrive with the connection, always in the version that matches the server, and the assistant loads one only when a task needs it.
+
+| Client | What happens |
+|--------|--------------|
+| Claude Code v2.1.331 or later (terminal, Code tab of the desktop app) | The skills appear as `<server name>:<skill>`, for example `/timecockpit:timecockpit-tcql`, and Claude loads them on its own when a task matches. Depending on the permission mode, Claude asks before it loads a skill for the first time and again after the skill changed. On Team and Enterprise plans an administrator may have to enable skills from MCP servers first. |
+| Clients with MCP resources but without the skills extension | The same files are available as resources, `skill://<skill>/SKILL.md`; the server instructions name every skill. Ask the assistant to read the resource, or install the package as described below. |
+| All other clients | Install the package as described below. |
+
+The server delivers the skills only, as Markdown text without scripts. The agent definitions and the MCP server declaration still come from the package. Installing the package in addition does no harm; the assistant then sees a skill twice, once per source.
+
+## Installing the Package
+
 Skills are installed per project (repository) and end up in the client folders (`.claude/skills/`, `.agents/skills/`), so all clients see the same instructions. The recommended tool is **Microsoft APM** (Agent Package Manager), which fetches the skills from GitHub, deploys them to the right folders, versions them (`apm.lock.yaml`) and updates them. Alternatively copy `skills/` and `agents/` manually.
 
 ## Install APM

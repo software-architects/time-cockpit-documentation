@@ -12,6 +12,8 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
 - Erste Schritte
   - [Überblick](~/doc/erste-schritte/ueberblick.md)
   - [Web-Client](~/doc/erste-schritte/web-client.md)
+  - [Systemarchitektur](~/doc/erste-schritte/systemarchitektur.md)
+  - [Passwort zurücksetzen](~/doc/erste-schritte/anleitungen/passwort-zuruecksetzen.md)
   - [Mobiler Zugriff](~/doc/erste-schritte/mobile-zeiterfassung.md)
 - [Funktionen](~/doc/funktionen-im-ueberblick.md)
   - Projektmanagement
@@ -125,7 +127,6 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
 - Fullclient (Desktop)
   - [Installationsanleitung](~/doc/erste-schritte/installationsanleitung.md)
   - [Konfigurationsassistent](~/doc/erste-schritte/konfigurationsassistent.md)
-  - [Systemarchitektur](~/doc/erste-schritte/systemarchitektur.md)
   - Problembehebung
     - [Logdateien senden](~/doc/erste-schritte/problembehebung/logdateien-senden.md)
     - [Initiale Synchronisierung erzwingen](~/doc/erste-schritte/problembehebung/initiale-synchronisierung-erzwingen.md)
@@ -133,8 +134,6 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
     - [Signal-Tracking angehalten](~/doc/erste-schritte/problembehebung/signalaufzeichnung-angehalten.md)
     - [Netzwerkfehler](~/doc/erste-schritte/problembehebung/netzwerkfehler.md)
     - [CryptographicException](~/doc/erste-schritte/problembehebung/cryptographicexception-konfigurationsassistent.md)
-  - Anleitungen
-    - [Passwort zurücksetzen](~/doc/erste-schritte/anleitungen/passwort-zuruecksetzen.md)
   - Aktivitäten aufzeichnen (klassischer Signal Tracker)
     - [Überblick](~/doc/signal-tracker/ueberblick.md)
     - [Signale](~/doc/zeiterfassungskalender/signale.md)
