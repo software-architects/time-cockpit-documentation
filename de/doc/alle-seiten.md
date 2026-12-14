@@ -228,6 +228,8 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
 ## Release Notes
 
 - [Überblick](~/doc/release-notes/ueberblick.md)
+- 2027
+  - [Januar](~/doc/release-notes/2027-01.md)
 - 2026
   - [Dezember](~/doc/release-notes/2026-12.md)
   - [November](~/doc/release-notes/2026-11.md)
