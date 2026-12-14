@@ -19395,6 +19395,8 @@ Source: https://docs.timecockpit.com/doc/release-notes/2026-12.md
 
 - **Averages, Minimum and Maximum in List Footers:** In the web client, the footer of a list showed the sum where it should show the average, compared minimum and maximum as text, so 9 was the maximum of 9 and 10, and showed the minimum or maximum of a date as a number. The footer and the header rows of a grouped list now compute average, minimum and maximum correctly and leave empty values out. In a grouped list the footer counts the rows of collapsed groups as well, and it shows dates in the format of the column. In an editable list, the header rows of the groups and the footer update as soon as you change a value.
 
+- **Website Links to time cockpit Itself:** A hyperlink or navigation command with an `https` address and no `Target` shows the page embedded in the web client. If the address points to a page of time cockpit under `/app` on the same website, for example a list or a dashboard, the web client now opens that page directly instead of showing time cockpit inside itself. Addresses of the same website that cannot be shown embedded, such as the start page or the sign-in pages of time cockpit, show the message "This link cannot be shown here." instead. The embedded view also no longer accepts addresses that are not `https`, such as `javascript:` or `data:` in a link built by hand. Links to other websites are not affected.
+
 ---
 
 # Release Notes November 2026
