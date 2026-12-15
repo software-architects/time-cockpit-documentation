@@ -241,15 +241,15 @@ Zusätzlich können Sie bei [TimeCockpit.Data.DataModel.View.RelationCell](/api/
 
 ### BulletGraphCell
 
-Die `BulletGraphCell` zeigt eine Zahl als waagrechten Balken. In Formularen des Web-Clients ist sie schreibgeschützt. Sie zeigt den Bereich von `Minimum` bis `Maximum` als helle Spur hinter den Balken und darunter eine Legende mit einem Eintrag je gesetztem Wert: die Farbe seines Balkens, eine Beschriftung und den formatierten Wert.
+Die `BulletGraphCell` zeigt eine Zahl als waagrechten Balken. In Listen und Formularen des Web-Clients zeigt sie den Bereich von `Minimum` bis `Maximum` als helle Spur hinter den Balken. In Formularen ist sie schreibgeschützt und zeigt unter den Balken eine Legende mit einem Eintrag je gesetztem Wert: die Farbe seines Balkens, eine Beschriftung und den formatierten Wert.
 
 Name | Beschreibung
 --- | ---
 `Value` | Der Wert, der als Hauptbalken gezeichnet wird.
 `ProjectedValue` | Ein zweiter Wert, der als hellerer Balken hinter dem Hauptbalken gezeichnet wird, zum Beispiel die Summe einschließlich des Anteils anderer Personen.
-`ComparativeValue` | Ein Zielwert, der als schmale Markierung gezeichnet wird.
+`ComparativeValue` | Ein Zielwert, der als schmale Linie über die Balken hinaus gezeichnet wird. Listen zeichnen für den Wert 0 keine Linie.
 `Minimum`, `Maximum` | Der Bereich des Balkens. `Minimum` ist standardmäßig 0.
-`BackgroundColor`, `ProjectedValueBackgroundColor` | Die Farben des Haupt- und des Prognosebalkens.
+`BackgroundColor`, `ProjectedValueBackgroundColor` | Die Farben des Haupt- und des Prognosebalkens. Ohne Angabe hat der Hauptbalken die Theme-Farbe (die Akzentfarbe Ihres Mandanten oder Blau) und der Prognosebalken einen hellen Ton davon.
 `NumberFormatPattern` | Das Zahlenformat der Werte in der Legende. Standard ist `#,##0.00`.
 
 Jede Eigenschaft nimmt eine Konstante oder einen Ausdruck wie `=Current.USR_Budget`. Die Beschriftungen der Legende setzen Sie mit den `web:`-Attributen `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` und `web:MaximumLabel`, als Text oder als Ausdruck. Ohne Beschriftung zeigt die Legende den Standardtext **Wert**, **Prognose**, **Vergleichswert** oder **Maximum**. Das Präfix `web:` braucht die Namespace-Deklarationen am Wurzelelement des Formulars. Im Beispiel hat die Entität die numerischen Eigenschaften `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` und `USR_Maximum` und die Texteigenschaft `USR_TestCase`:
