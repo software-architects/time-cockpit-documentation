@@ -42,7 +42,7 @@ Fehlende Tools sind meist eine Frage der Konfiguration:
 
 - `access=readonly` blendet alle schreibenden Tools aus.
 - `scope=owndata` blendet alles aus, was sich nicht auf den aktuellen Benutzer einschränken lässt.
-- Die Tools für benannte Listen (`get_lists`, `describe_list`, `execute_list`) hängen von optionalen Serverfunktionen ab und können in einer Bereitstellung fehlen.
+- Die Tools für benannte Listen (`get_lists`, `describe_list`, `execute_list`) und für Formulare (`get_forms`, `describe_form`) hängen von optionalen Serverfunktionen ab und können in einer Bereitstellung fehlen.
 - Modellaktionen sind über den MCP-Server nicht verfügbar; führen Sie sie in der Oberfläche von time cockpit aus.
 
 Wie diese Werte übergeben werden, lesen Sie unter [Verbindungseinstellungen](~/doc/mcp/ueberblick.md#verbindungseinstellungen-header-oder-url-segment).

@@ -159,6 +159,8 @@ The local server offers the same shared tools as the remote server, with the sam
 | `get_lists` | no | | List the named lists available to the user. |
 | `describe_list` | no | | Parameters and result columns of a named list. |
 | `execute_list` | no | yes | Run a named list, optionally with an additional TCQL condition. Prefer an existing list over a hand-written query when one fits. |
+| `get_forms` | no | | List the forms available to the user. A form is the view that shows and edits one record. |
+| `describe_form` | no | | The definition of a form: its entity and its tabs, sections and fields with their expressions. Reads the definition only; no record is loaded. |
 | `execute_tcql_query` | no | yes | Run a bounded read-only TCQL query with optional named parameters (`@Name`). |
 | `create_object`, `update_object`, `delete_object` | **yes** | yes | Create, update or delete an object of a visible entity. Need `confirmed=true`. |
 | `get_resource` | no | | **Local only.** Read one of the resources below for clients that do not support MCP resources natively. |
@@ -182,6 +184,7 @@ The server publishes the connected tenant's model as MCP resources. Clients with
 | `skill://{skill}/SKILL.md` | The [companion skills](companion-skills.md#skills-delivered-by-the-mcp-server), delivered by the server itself. Their reference files are under `skill://{skill}/references/`. The remote server delivers the same skills. |
 | `timecockpit://datamodel` | Compact index of the live data model: entities with properties and relations, lists with columns, actions with permissions, trigger and validation summaries. Source code is left out to keep it small. |
 | `timecockpit://datamodel/lists/{listName}` | Full details of one list including its TCQL query or script source, columns and edit settings. |
+| `timecockpit://datamodel/forms/{formName}` | The definition of one form, the same content `describe_form` returns. The index does not list forms; find their names with `get_forms`. |
 | `timecockpit://datamodel/actions/{actionName}` | Full details of one action including its IronPython source. Read-only model metadata: the action cannot be run through MCP. |
 | `timecockpit://datamodel/entities/{entityName}/triggers/{triggerName}` | Full details of one trigger including its IronPython source and whether it is disabled. |
 | `timecockpit://currentUser` | The signed-in user (`APP_UserDetail`). |

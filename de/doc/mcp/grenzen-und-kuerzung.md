@@ -38,6 +38,7 @@ Manche Tools haben keine Argumente, mit denen sich die Abfrage sinnvoll eingrenz
 - `get_environment` lässt Teile der Antwort in einer festen Reihenfolge weg – zuerst Zeilen von Named Sets, dann die globalen Einstellungen des Mandanten, dann die am wenigsten wichtigen Teile des Datensatzes des handelnden Benutzers – und meldet jedes Weglassen über `truncated` und `warnings`. Nichts wird stillschweigend weggelassen.
 - `get_current_user` kürzt einen übergroßen Datensatz auf dieselbe Weise und behält dabei immer die Identität und den Anzeigewert des Datensatzes.
 - `describe_entity` lässt zuerst Beschreibungen und dann Eigenschaften weg. Eine gekürzte Entitätsbeschreibung ist daher **keine** vollständige Eigenschaftsliste – gut zu wissen, bevor Sie schließen, dass eine Eigenschaft nicht existiert.
+- `describe_form` lässt zuerst die zusätzlichen Einstellungen (`attributes`) des Formulars, seiner Tabs und seiner Felder weg und behält dabei jedes Feld mit seiner Bindung; danach Felder vom Ende des Formulars. Eine gekürzte Formularbeschreibung ist daher **nicht** das vollständige Formular.
 
 ## Named Sets haben ein eigenes, viel größeres Budget
 
