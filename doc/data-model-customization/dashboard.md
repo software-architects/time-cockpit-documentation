@@ -1,16 +1,17 @@
 ---
 title: Dashboards - Custom Data Visualization
-description: Create custom dashboards in time cockpit with charts, key figures, and lists. Arrange widgets in a 12-column grid layout for data visualization.
+description: Create custom dashboards in time cockpit with charts, key figures, lists, and Markdown. Arrange widgets in a 12-column grid layout for data visualization.
 ---
 # Dashboards
 
 ![Example dashboard](images/dashboard/wc-dashboard.png "Example dashboard")
 
-Dashboards allow you to arrange different type of data on a board. The following three types of widgets are allowed:
+Dashboards allow you to arrange different type of data on a board. The following four types of widgets are allowed:
 
 - Chart
 - Key Figure
 - List
+- Markdown
 
 Widgets can be arranged in 12 columns that are distributed evenly per line. Each line has a height of 140px.
 
@@ -59,7 +60,7 @@ All widgets share some common information like `title` or `type`:
 {
    "title": "Title of the widget",
    "infoTooltip": "Tooltip that is displayed in the title bar of the widget",
-   "type": "chart" | "list" | "keyFigure",
+   "type": "chart" | "list" | "keyFigure" | "markdown",
    "layoutXs": { ... },
    "layoutSm": { ... },
    "layoutMd": { ... },
@@ -95,7 +96,7 @@ If not all layout sizes are specified, a layout is used for the specified size a
 
 ## Chart
 
-For charts the name of a list has to specified as data source. Additionally, `series`, `seriesDefaults`, `categoryAxis`, `valueAxis` and `legend` can be specified according to the [Kendo UI for Angular documentaion](https://www.telerik.com/kendo-angular-ui/components/charts/api/).
+For charts the name of a list has to specified as data source. Additionally, `series`, `seriesDefaults`, `categoryAxis`, `valueAxis`, `legend` and `tooltip` can be specified according to the [Kendo UI for Angular documentaion](https://www.telerik.com/kendo-angular-ui/components/charts/api/).
 
 ```
 {
@@ -127,6 +128,22 @@ For charts the name of a list has to specified as data source. Additionally, `se
 
 In `series` there is one additional field `groupField` that does not exist in the Kendo UI API. It allows you to specify a field for grouping data within a category.
 
+`tooltip` with `"visible": true` and `"shared": true` shows one tooltip per category instead of one per point: the category, for example the month, is its heading, and below it every series with its value in the format of the series tooltip.
+
+`categoryMarkerField` names a result column with a short text, for example `End` in the row of the month in which a project ends. Every category whose row has a text in this column gets a light band over the whole category with the text at its top. Rows without a text are not marked.
+
+```
+{
+   ...,
+   "configuration": {
+      "listDataSource": "USR_Dashboard_BurnUp",
+      "categoryMarkerField": "USR_Marker",
+      "tooltip": { "visible": true, "shared": true },
+      ...
+   }
+}
+```
+
 Chart texts use the font of the web client unless the configuration sets a `font`. Set `font` only to change the size or weight, and name the web client's font family `'Mulish Variable'` in it, as in the example above. A font that the web client does not load, for example `Roboto`, is replaced by the browser's default sans-serif font.
 
 ## Key Figure
@@ -155,9 +172,43 @@ The following optional properties change how the key figure looks:
 | `icon` | Font Awesome icon shown left of the value, without the `fa-` prefix, for example `clock`. |
 | `color` | Color of the value and the icon: `accent` (default), `success`, `warning` or `error`. |
 | `colorField` | Result column that contains the color (`accent`, `success`, `warning` or `error`). Takes precedence over `color`. |
-| `footerField` | Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text stays on one line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
+| `footerField` | Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text takes up to two lines, and a line break in the text starts a new line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
 
-`colorField`, `numberFormatField` and `footerField` read the row that the aggregate function selects (`first` or `last`) or, for the other aggregate functions, the first row of the result.
+`colorField`, `numberFormatField`, `footerField` and `linkField` read the row that the aggregate function selects (`first` or `last`) or, for the other aggregate functions, the first row of the result.
+
+### Link to the Records Behind the Value
+
+A key figure can open the list its value comes from, so a user who sees an unexpected value can look at the records behind it. The whole tile is then the link: it opens the address in a new tab, an arrow next to the title marks it, and hovering highlights the tile.
+
+| Property | Description |
+| --- | --- |
+| `link` | Fixed address: a path in the web application that starts with `/app/`, for example `/app/lists/APP_DefaultTimesheetList`, or an `https:` URL. |
+| `linkField` | Result column that contains the address. Takes precedence over `link`. If the column is empty in the row, the tile has no link. |
+| `linkLabel` | Name of the link target, used in the tooltip and for screen readers, for example `Time Bookings` gives "Open Time Bookings (new tab)". Without it the tooltip reads "Open list (new tab)". |
+
+Any other address, such as an `http:` URL, is ignored, and the tile shows no link.
+
+A result column is the way to pass the filter of the dashboard on to the target list. The list script builds the address with the `parameters` query string that [hyperlinks to lists](~/doc/data-model-customization/list.md#hyperlinks-in-lists) use: each value is URL-encoded, then the whole `Name=value&Name=value` string is URL-encoded once more. Dates are written as `yyyy-MM-dd`, relations as their UUID, and an empty value clears the default of that filter field:
+
+```python
+from System import Uri
+
+def listLink(listName, parameters):
+	parts = [ name + '=' + Uri.EscapeDataString(text) for name, text in parameters ]
+	return '/app/lists/' + listName + '?parameters=' + Uri.EscapeDataString('&'.join(parts))
+
+row.USR_TimesheetLink = listLink('APP_DefaultTimesheetList',
+	[ ('UserDetail', str(userUuid)), ('BeginTime', begin.ToString('yyyy-MM-dd')), ('EndTime', end.ToString('yyyy-MM-dd')) ])
+```
+
+```
+"configuration": {
+   "listDataSource": "USR_Dashboard_EmployeeKPIs",
+   "valueField": "USR_ActualHours",
+   "linkField": "USR_TimesheetLink",
+   "linkLabel": "Time Bookings"
+}
+```
 
 ## List
 
@@ -171,3 +222,59 @@ For lists the name of the list has to be specified:
    }
 }
 ```
+
+A list in a dashboard has no toolbar and nothing acts on selected rows, so it shows no selection checkboxes and its rows cannot be selected.
+
+## Markdown
+
+A Markdown widget shows text that a list computes, for example a summary card for the project or employee the dashboard is filtered by. The widget shows the field `contentField` of the first row of the list `listDataSource` and renders it as Markdown:
+
+```
+{
+   "type": "markdown",
+   ...,
+   "configuration": {
+      "listDataSource": "USR_Dashboard_EmployeeSummary",
+      "contentField": "USR_MarkdownContent"
+   }
+}
+```
+
+The content may contain HTML elements. Scripts and `style` attributes are removed, so use the classes below for layout instead of inline styles.
+
+A Markdown widget without `title` has no title bar, and its content starts at the top of the tile.
+
+### Card Layout
+
+Wrap the content in `<div class="tc-card">` to lay it out as a card: a head with name and subtitle, one fact per line with an icon in front, and the last paragraph (usually links) at the bottom edge of the tile. The card uses only the following classes; they adapt to dark mode and need no other classes:
+
+| Class | Use |
+|-------|-----|
+| `tc-card` | The card itself. Wraps the whole content of the widget. |
+| `tc-card-head` | First block of the card. Contains the title and the subtitle. |
+| `tc-card-title` | The name in the head, large and bold. |
+| `tc-card-subtitle` | Additional information below the name, small and muted. |
+| `tc-card-row` | One fact per line: an icon followed by the text. Wrapped text stays aligned with the text, not with the icon. |
+| `tc-card-icon` | The icon of a row, for example `<i class="tc-card-icon fa-regular fa-calendar"></i>`. Shown in a fixed-width column in a muted colour. |
+| `tc-card-warning` | Add to `tc-card-icon` on a row that asks for action, for example missing bookings. The icon is shown in the warning colour; the text keeps its colour. |
+
+Paragraphs group the rows. The last paragraph of the card is placed at the bottom edge of the tile.
+
+```html
+<div class="tc-card">
+  <div class="tc-card-head">
+    <div class="tc-card-title">Doe, Jane</div>
+    <div class="tc-card-subtitle">Employee no. 007 · Development</div>
+  </div>
+  <p>
+    <span class="tc-card-row"><i class="tc-card-icon fa-regular fa-calendar"></i><span>Since 01/01/2026</span></span>
+    <span class="tc-card-row"><i class="tc-card-icon fa-regular fa-clock"></i><span>Mon–Fri 7.7 h</span></span>
+  </p>
+  <p>
+    <span class="tc-card-row"><i class="tc-card-icon tc-card-warning fa-regular fa-calendar-xmark"></i><span><a href="/app/lists/...">21 days without bookings</a></span></span>
+  </p>
+  <p><a href="/app/lists/...">Time bookings</a> · <a href="/app/lists/...">Vacations</a></p>
+</div>
+```
+
+Without `tc-card`, the content is shown as plain Markdown text.
