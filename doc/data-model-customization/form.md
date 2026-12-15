@@ -248,7 +248,7 @@ Name | Description
 `ProjectedValue` | A second value drawn as a lighter bar behind the main bar, for example the total including other people's share.
 `ComparativeValue` | A target drawn as a thin line that reaches beyond the bars. Lists draw no line for the value 0.
 `Minimum`, `Maximum` | The range of the bar. `Minimum` defaults to 0.
-`BackgroundColor`, `ProjectedValueBackgroundColor` | The colours of the main and the projected bar. Without them the main bar has the theme colour (the accent colour of your tenant, or blue) and the projected bar a light tone of it.
+`BackgroundColor`, `ProjectedValueBackgroundColor` | The colours of the main and the projected bar. Without them the main bar has the theme colour (the accent colour of your tenant, or blue) and the projected bar a light tone of it. A very light accent colour is shown darker in light mode, so the bar stays visible against the track.
 `NumberFormatPattern` | The number format of the values in the legend. The default is `#,##0.00`.
 
 Every property accepts a constant or an expression such as `=Current.USR_Budget`. The legend labels are set with the `web:` attributes `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`, as text or as an expression. Without a label the legend shows the default text **Value**, **Projected**, **Comparative** or **Maximum**. The `web:` prefix needs the namespace declarations on the root element of the form. In this example the entity has the numeric properties `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` and `USR_Maximum` and the text property `USR_TestCase`:
