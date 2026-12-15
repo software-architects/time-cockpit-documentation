@@ -239,6 +239,40 @@ Zusätzlich können Sie bei [TimeCockpit.Data.DataModel.View.RelationCell](/api/
 </Section>
 ```
 
+### BulletGraphCell
+
+Die `BulletGraphCell` zeigt eine Zahl als waagrechten Balken. In Formularen des Web-Clients ist sie schreibgeschützt. Sie zeigt den Bereich von `Minimum` bis `Maximum` als helle Spur hinter den Balken und darunter eine Legende mit einem Eintrag je gesetztem Wert: die Farbe seines Balkens, eine Beschriftung und den formatierten Wert.
+
+Name | Beschreibung
+--- | ---
+`Value` | Der Wert, der als Hauptbalken gezeichnet wird.
+`ProjectedValue` | Ein zweiter Wert, der als hellerer Balken hinter dem Hauptbalken gezeichnet wird, zum Beispiel die Summe einschließlich des Anteils anderer Personen.
+`ComparativeValue` | Ein Zielwert, der als schmale Markierung gezeichnet wird.
+`Minimum`, `Maximum` | Der Bereich des Balkens. `Minimum` ist standardmäßig 0.
+`BackgroundColor`, `ProjectedValueBackgroundColor` | Die Farben des Haupt- und des Prognosebalkens.
+`NumberFormatPattern` | Das Zahlenformat der Werte in der Legende. Standard ist `#,##0.00`.
+
+Jede Eigenschaft nimmt eine Konstante oder einen Ausdruck wie `=Current.USR_Budget`. Die Beschriftungen der Legende setzen Sie mit den `web:`-Attributen `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` und `web:MaximumLabel`, als Text oder als Ausdruck. Ohne Beschriftung zeigt die Legende den Standardtext **Wert**, **Prognose**, **Vergleichswert** oder **Maximum**. Das Präfix `web:` braucht die Namespace-Deklarationen am Wurzelelement des Formulars. Im Beispiel hat die Entität die numerischen Eigenschaften `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` und `USR_Maximum` und die Texteigenschaft `USR_TestCase`:
+
+```xml
+<Form xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  ...
+  <BulletGraphCell Header="Legend labels"
+    Value="=Current.USR_BulletValue"
+    Minimum="=Current.USR_Minimum"
+    Maximum="=Current.USR_Maximum"
+    ProjectedValue="=Current.USR_ProjectedValue"
+    ComparativeValue="=Current.USR_ComparativeValue"
+    web:ValueLabel="Eigener Verbrauch"
+    web:ProjectedValueLabel="Gesamtverbrauch"
+    web:ComparativeValueLabel="=Current.USR_TestCase" />
+```
+
+Für einen Datensatz mit Wert 75, Prognose 90, Vergleichswert 80, Minimum 0, Maximum 100 und dem Text „with all values“ zeigt die Legende **Eigener Verbrauch** 75,00, **Gesamtverbrauch** 90,00, **with all values** 80,00 und **Maximum** 100,00. Das Maximum hat keine eigene Beschriftung und zeigt deshalb den Standardtext.
+
 ### Weitere Zelltypen
 
 time cockpit bietet noch weitere [TimeCockpit.Data.DataModel.View.Cell](/api/TimeCockpit.Data.DataModel.View.Cell.html)s. Alle verfügbaren Zelltypen finden Sie in der API-Dokumentation ([TimeCockpit.Data.DataModel.View.Cell](/api/TimeCockpit.Data.DataModel.View.Cell.html)).

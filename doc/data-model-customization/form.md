@@ -238,6 +238,40 @@ Additionally, <xref:TimeCockpit.Data.DataModel.View.RelationCell>s allow you to 
 </Section>
 ```
 
+### BulletGraphCell
+
+The `BulletGraphCell` shows a number as a horizontal bar. In forms of the web client it is read-only and shows the range from `Minimum` to `Maximum` as a light track behind the bars, and below them a legend with one entry per value that is set: the colour of its bar, a label and the formatted value.
+
+Name | Description
+--- | ---
+`Value` | The value drawn as the main bar.
+`ProjectedValue` | A second value drawn as a lighter bar behind the main bar, for example the total including other people's share.
+`ComparativeValue` | A target drawn as a thin marker.
+`Minimum`, `Maximum` | The range of the bar. `Minimum` defaults to 0.
+`BackgroundColor`, `ProjectedValueBackgroundColor` | The colours of the main and the projected bar.
+`NumberFormatPattern` | The number format of the values in the legend. The default is `#,##0.00`.
+
+Every property accepts a constant or an expression such as `=Current.USR_Budget`. The legend labels are set with the `web:` attributes `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`, as text or as an expression. Without a label the legend shows the default text **Value**, **Projected**, **Comparative** or **Maximum**. The `web:` prefix needs the namespace declarations on the root element of the form. In this example the entity has the numeric properties `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` and `USR_Maximum` and the text property `USR_TestCase`:
+
+```xml
+<Form xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  ...
+  <BulletGraphCell Header="Legend labels"
+    Value="=Current.USR_BulletValue"
+    Minimum="=Current.USR_Minimum"
+    Maximum="=Current.USR_Maximum"
+    ProjectedValue="=Current.USR_ProjectedValue"
+    ComparativeValue="=Current.USR_ComparativeValue"
+    web:ValueLabel="Own usage"
+    web:ProjectedValueLabel="Total usage"
+    web:ComparativeValueLabel="=Current.USR_TestCase" />
+```
+
+For a record with value 75, projected value 90, comparative value 80, minimum 0, maximum 100 and the text "with all values", the legend shows **Own usage** 75.00, **Total usage** 90.00, **with all values** 80.00 and **Maximum** 100.00. The maximum has no label of its own, so it shows the default text.
+
 ### Other Cell Types
 
 Time cockpit offers some more <xref:TimeCockpit.Data.DataModel.View.Cell>s. You can find all available cell types in the API Documentation(<xref:TimeCockpit.Data.DataModel.View.Cell>).
