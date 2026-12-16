@@ -157,13 +157,13 @@ Taken on 2026-11-29 but not used yet:
 
 ## 2. Fixes to existing manifest entries
 
-Done in the run of 2026-11-24: W1 and W2. F1 is skipped in the manifest until the web client renders the cell.
-T1 is decided, W3 is done (2026-11-30). Still open: F2.
+Done in the run of 2026-11-24: W1 and W2. T1 is decided, W3 is done (2026-11-30). Still open: F1 (picture not taken
+yet) and F2.
 
-- **F1 form-article** (bug 6043): the field **Name** shows "Cells of type MultiLanguageTextCell are not supported yet." in both
-  tenants. The web client cannot render the multi-language name of an article; until that is fixed the picture cannot
-  replace `project-time-tracking/images/article.png` and `custom-article.png`. Either fix the cell in the web client or
-  skip the entry (`skip`).
+- **F1 form-article** (bug 6043): the field **Name** showed "Cells of type MultiLanguageTextCell are not supported yet."
+  in both tenants. The web client renders the multi-language name since the fix of bug 6043, and the manifest no longer
+  skips the entry. Still to do: take the picture in the next run and let it replace
+  `project-time-tracking/images/article.png` and `custom-article.png`.
 - **F2 form-example-simple-expression** (product bug, 2026-11-29, bug 6196): a cell whose constant expression does not return a
   string stays empty in the web client. The server evaluates `=2 + 2 * 4` to 10 (`DataModelHtmlHelper.ResolveExpression`),
   but `CellController.cs` (web/Source/CockpitFramework.Web.UI.Common/Areas/Data/Controllers/Cells, about line 228)

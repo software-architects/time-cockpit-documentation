@@ -50,6 +50,8 @@ Ein Artikel besteht aus folgenden Feldern:
 - **Ausgeblendet:** Gibt an, ob der Artikel in der Combobox ausgeblendet oder sichtbar ist.
 - **Total (incl. VAT):** Der Gesamtpreis des Artikels einschließlich Umsatzsteuer.
 
+Name und Beschreibung sind mehrsprachig, das heißt, für jede Sprache gibt es einen eigenen Text. In der Web-App bearbeiten Sie den Text in Ihrer Sprache, was eine Weltkugel am Ende des Felds anzeigt; die Texte in den anderen Sprachen bleiben unverändert.
+
 ![Artikel](/doc/project-time-tracking/images/article.png "Artikel")
 
 > [!NOTE]
@@ -60,7 +62,7 @@ Ein Artikel besteht aus folgenden Feldern:
 Rechnungspositionen und Artikel verweisen auf eine Maßeinheit. Eine Einheit besteht aus folgenden Feldern:
 
 - **Code:** Ein eindeutiger Code zur Identifikation der Einheit.
-- **Name:** Der Name der Einheit. Er wird in der Spalte Einheit des Rechnungsdokuments gedruckt.
+- **Name:** Der Name der Einheit. Er wird in der Spalte Einheit des Rechnungsdokuments gedruckt. Der Name ist wie der Name eines Artikels mehrsprachig (siehe oben).
 - **Ausgeblendet:** Gibt an, ob die Einheit in der Combobox ausgeblendet oder sichtbar ist.
 - **E-Rechnungs-Einheitencode:** Der Einheitencode nach UN/ECE Recommendation 20, der in die ZUGFeRD-Daten des Rechnungs-PDFs geschrieben wird. Rechnungspositionen, deren Einheit keinen E-Rechnungs-Einheitencode hat, werden mit `HUR` geschrieben. time cockpit akzeptiert jeden Einheitencode der ZUGFeRD-Codeliste, in Großbuchstaben geschrieben, zum Beispiel `LTR` (Liter) oder `KGM` (Kilogramm). Häufige Codes für Rechnungen:
 
