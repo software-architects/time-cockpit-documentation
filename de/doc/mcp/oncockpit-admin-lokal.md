@@ -160,6 +160,8 @@ Der lokale Server bietet dieselben gemeinsamen Tools wie der Remote-Server, mit 
 | `get_lists` | nein | | Die für den Benutzer verfügbaren benannten Listen auflisten. |
 | `describe_list` | nein | | Parameter und Ergebnisspalten einer benannten Liste. |
 | `execute_list` | nein | ja | Eine benannte Liste ausführen, optional mit einer zusätzlichen TCQL-Bedingung. Bevorzugen Sie eine vorhandene Liste gegenüber einer selbst geschriebenen Abfrage, wenn eine passt. |
+| `get_forms` | nein | | Die für den Benutzer verfügbaren Formulare auflisten. Ein Formular ist die Ansicht, die einen Datensatz anzeigt und bearbeitet. |
+| `describe_form` | nein | | Die Definition eines Formulars: seine Entität, seine Abfragen mit ihrem TCQL-Quelltext sowie seine Tabs, Abschnitte und Felder mit ihren Ausdrücken. Liest nur die Definition; es wird kein Datensatz geladen. |
 | `execute_tcql_query` | nein | ja | Eine begrenzte, lesende TCQL-Abfrage mit optionalen benannten Parametern (`@Name`) ausführen. |
 | `create_object`, `update_object`, `delete_object` | **ja** | ja | Ein Objekt einer sichtbaren Entität anlegen, ändern oder löschen. Benötigen `confirmed=true`. |
 | `get_resource` | nein | | **Nur lokal.** Eine der unten aufgeführten Ressourcen lesen, für Clients, die MCP-Ressourcen nicht nativ unterstützen. |
@@ -183,6 +185,7 @@ Der Server veröffentlicht das Modell des verbundenen Mandanten als MCP-Ressourc
 | `skill://{skill}/SKILL.md` | Die [begleitenden Skills](~/doc/mcp/begleitende-skills.md#skills-die-der-mcp-server-ausliefert), vom Server selbst ausgeliefert. Ihre Referenzdateien liegen unter `skill://{skill}/references/`. Der Remote-Server liefert dieselben Skills aus. |
 | `timecockpit://datamodel` | Kompakter Index des Live-Datenmodells: Entitäten mit Eigenschaften und Beziehungen, Listen mit Spalten, Aktionen mit Berechtigungen, Zusammenfassungen von Triggern und Validierungen. Quellcode wird weggelassen, um den Index klein zu halten. |
 | `timecockpit://datamodel/lists/{listName}` | Vollständige Details einer Liste einschließlich TCQL-Abfrage oder Skriptquelle, Spalten und Bearbeitungseinstellungen. |
+| `timecockpit://datamodel/forms/{formName}` | Die Definition eines Formulars, derselbe Inhalt, den `describe_form` liefert. Der Index führt keine Formulare auf; ihre Namen liefert `get_forms`. |
 | `timecockpit://datamodel/actions/{actionName}` | Vollständige Details einer Aktion einschließlich ihres IronPython-Quellcodes. Nur lesbare Modellmetadaten: Die Aktion kann nicht über MCP ausgeführt werden. |
 | `timecockpit://datamodel/entities/{entityName}/triggers/{triggerName}` | Vollständige Details eines Triggers einschließlich seines IronPython-Quellcodes. |
 | `timecockpit://currentUser` | Der angemeldete Benutzer (`APP_UserDetail`). |
