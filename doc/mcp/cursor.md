@@ -45,7 +45,7 @@ Cursor uses fixed callback URLs that do not depend on the server URL. Register t
 | Surface | Redirect URI | Platform type in Entra |
 |---------|--------------|------------------------|
 | Cursor desktop app (and CLI) | `http://localhost:8787/callback` | Mobile and desktop |
-| Cursor web / cloud agents | `https://www.cursor.com/agents/mcp/oauth/callback` | Web — not tested; would likely require a confidential client |
+| Cursor web / cloud agents | `https://www.cursor.com/agents/mcp/oauth/callback` | Web (confidential client with secret) — not tested |
 
 See [Redirect URIs per Client](entra-id-setup.md#redirect-uris-per-client). Port `8787` is fixed, so another process holding that port blocks the sign-in.
 
@@ -84,7 +84,7 @@ MCP logs: **Output panel** (Ctrl+Shift+U) → select **MCP Logs** in the drop-do
 |-------------------|------------------|
 | Sign-in fails with a client registration error | `auth.CLIENT_ID` is missing; Cursor falls back to Dynamic Client Registration, which the time cockpit MCP server does not support. |
 | `AADSTS50011: redirect URI … does not match` | `http://localhost:8787/callback` is not registered on your app registration, or is registered as *Web* instead of *Mobile and desktop*. |
-| `AADSTS7000218` / *client secret required* | The app registration is treated as a confidential client. Set **Allow public client flows** to *Yes*, see [Entra ID Setup](entra-id-setup.md). |
+| `AADSTS7000218` / *client secret required* | The redirect URI `http://localhost:8787/callback` is registered under *Web*, so Entra treats the app registration as a confidential client. Register it under *Mobile and desktop applications* instead and set **Allow public client flows** to *Yes*; the setting alone does not help while the URI is under *Web*. See [Entra ID Setup](entra-id-setup.md#redirect-uris-per-client). |
 | `AADSTS9010010` / `invalid_target` | Entra rejects the `resource` parameter or the requested scope. Set `auth.scopes` explicitly to `["https://mcp.timecockpit.com/mcp.access"]`. Contact support if it persists. |
 | Sign-in does not complete | Port `8787` is in use by another process. Close it and retry. |
 | Server not shown in chat | The server is disabled in **Customize**, or `mcp.json` contains a JSON error (see MCP Logs). |
