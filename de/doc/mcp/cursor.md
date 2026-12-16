@@ -46,7 +46,7 @@ Cursor verwendet feste Callback-URLs, die nicht von der Server-URL abhängen. Tr
 | Oberfläche | Redirect-URI | Plattformtyp in Entra |
 |---------|--------------|------------------------|
 | Cursor-Desktop-App (und CLI) | `http://localhost:8787/callback` | Mobile and desktop |
-| Cursor Web / Cloud Agents | `https://www.cursor.com/agents/mcp/oauth/callback` | Web – nicht getestet; würde vermutlich einen Confidential Client erfordern |
+| Cursor Web / Cloud Agents | `https://www.cursor.com/agents/mcp/oauth/callback` | Web (Confidential Client mit Secret) – nicht getestet |
 
 Siehe [Redirect-URIs pro Client](~/doc/mcp/entra-id-einrichtung.md#redirect-uris-pro-client). Port `8787` ist fest, daher blockiert ein anderer Prozess, der diesen Port belegt, die Anmeldung.
 
@@ -85,7 +85,7 @@ MCP-Protokolle: **Output panel** (STRG+UMSCHALT+U) → in der Dropdown-Liste **M
 |-------------------|------------------|
 | Anmeldung schlägt mit einem Fehler bei der Client-Registrierung fehl | `auth.CLIENT_ID` fehlt; Cursor greift auf Dynamic Client Registration zurück, die der MCP-Server von time cockpit nicht unterstützt. |
 | `AADSTS50011: redirect URI … does not match` | `http://localhost:8787/callback` ist in Ihrer App-Registrierung nicht eingetragen oder als *Web* statt als *Mobile and desktop* eingetragen. |
-| `AADSTS7000218` / *client secret required* | Die App-Registrierung wird als Confidential Client behandelt. Setzen Sie **Allow public client flows** auf *Yes*, siehe [Einrichtung in Entra ID](~/doc/mcp/entra-id-einrichtung.md). |
+| `AADSTS7000218` / *client secret required* | Die Redirect-URI `http://localhost:8787/callback` ist unter *Web* eingetragen, daher behandelt Entra die App-Registrierung als Confidential Client. Tragen Sie sie stattdessen unter *Mobile and desktop applications* ein und setzen Sie **Allow public client flows** auf *Yes*; die Einstellung allein hilft nicht, solange die URI unter *Web* steht. Siehe [Einrichtung in Entra ID](~/doc/mcp/entra-id-einrichtung.md#redirect-uris-pro-client). |
 | `AADSTS9010010` / `invalid_target` | Entra lehnt den `resource`-Parameter oder den angeforderten Scope ab. Setzen Sie `auth.scopes` explizit auf `["https://mcp.timecockpit.com/mcp.access"]`. Wenden Sie sich an den Support, wenn der Fehler bestehen bleibt. |
 | Anmeldung wird nicht abgeschlossen | Port `8787` wird von einem anderen Prozess belegt. Beenden Sie ihn und versuchen Sie es erneut. |
 | Server wird im Chat nicht angezeigt | Der Server ist in **Customize** deaktiviert, oder `mcp.json` enthält einen JSON-Fehler (siehe MCP Logs). |
