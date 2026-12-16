@@ -49,6 +49,8 @@ An article consists of the following fields:
 - **Hidden:** Indicates whether the article is hidden or visible in the combobox.
 - **Total (incl. VAT):** The total price, including VAT, for the article.
 
+Name and description are multilingual: they hold a separate text for each language. In the web app you edit the text in your language, which a globe at the end of the field indicates; the texts in the other languages stay unchanged.
+
 ![Article](images/article.png "Article")
 
 > [!NOTE]
@@ -59,7 +61,7 @@ An article consists of the following fields:
 Invoice items and articles refer to a unit of measurement. A unit consists of the following fields:
 
 - **Code:** A unique code identifier for the unit.
-- **Name:** The name of the unit. It is printed in the unit column of the invoice document.
+- **Name:** The name of the unit. It is printed in the unit column of the invoice document. The name is multilingual like the name of an article (see above).
 - **Hidden:** Indicates whether the unit is hidden or visible in the combobox.
 - **E-Invoice Unit Code:** The unit code according to UN/ECE Recommendation 20 that is written to the ZUGFeRD data of the invoice PDF. Invoice items whose unit has no e-invoice unit code are written with `HUR`. Time cockpit accepts every unit code of the ZUGFeRD code list, written in capital letters, for example `LTR` (liter) or `KGM` (kilogram). Common codes for invoices:
 

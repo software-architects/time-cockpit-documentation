@@ -21,7 +21,7 @@ A local stdio server (`OnCockpit.Admin.exe --mcp`, Windows only) exists for admi
 | Server URL | `https://mcp.timecockpit.com` (production; see [Environments](#environments) for preview) |
 | Transport | Streamable HTTP (`http`) — not SSE, not stdio |
 | Authentication | OAuth 2.1 Authorization Code + PKCE (S256) against Microsoft Entra ID, per user |
-| OAuth client | An app registration **in your own Entra tenant** — you create it and hand its client ID to your users. No Dynamic Client Registration; public client for native tools, confidential client (secret) for hosted clients such as ChatGPT and Copilot Studio. See [Entra ID Setup](entra-id-setup.md). |
+| OAuth client | An app registration **in your own Entra tenant** — you create it and hand its client ID to your users. No Dynamic Client Registration; public client for native tools, confidential client (secret) for hosted clients such as the Claude app (claude.ai, Claude Desktop, Cowork), ChatGPT and Copilot Studio. See [Entra ID Setup](entra-id-setup.md). |
 | OAuth scope | `https://mcp.timecockpit.com/mcp.access` (per environment, see below). Advertised by the server through its protected-resource metadata; usually does not need to be configured. |
 | Metadata | `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` on the server. Clients discover Entra ID from these documents — but not the client ID. |
 
@@ -69,7 +69,7 @@ Every client has its own configuration. A server registered in Claude Code is in
 | Client | Configuration | Own client ID | Headers | Status |
 |--------|---------------|---------------|---------|--------|
 | [Claude Code (CLI)](claude-code.md) | `%USERPROFILE%\.claude.json` or `.mcp.json` in the project | yes (`oauth.clientId`) | yes | tested |
-| [Claude app / claude.ai / Cowork](claude-app.md) | Custom connector in the app settings | yes (own OAuth client) | standard headers only (beta) — use URL segments | tested |
+| [Claude app / claude.ai / Cowork](claude-app.md) | Custom connector in the app settings | yes (own OAuth client, with client secret) | standard headers only (beta) — use URL segments | tested |
 | [OpenAI Codex (CLI, app, IDE)](codex.md) | `codex mcp add … --oauth-client-id` (writes `%USERPROFILE%\.codex\config.toml`) | yes | via TOML only — use URL segments | tested |
 | [Visual Studio Code (Copilot agent mode)](vscode.md) | `.vscode/mcp.json` or user `mcp.json` | yes since VS Code 1.123 (`oauth.clientId`) | yes | tested |
 | [GitHub Copilot CLI](copilot-cli.md) | `%USERPROFILE%\.copilot\mcp-config.json` | unclear (client ID reportedly ignored) | yes | not verified |
