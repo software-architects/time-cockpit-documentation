@@ -161,7 +161,7 @@ Der lokale Server bietet dieselben gemeinsamen Tools wie der Remote-Server, mit 
 | `describe_list` | nein | | Parameter und Ergebnisspalten einer benannten Liste. |
 | `execute_list` | nein | ja | Eine benannte Liste ausführen, optional mit einer zusätzlichen TCQL-Bedingung. Bevorzugen Sie eine vorhandene Liste gegenüber einer selbst geschriebenen Abfrage, wenn eine passt. |
 | `get_forms` | nein | | Die für den Benutzer verfügbaren Formulare auflisten. Ein Formular ist die Ansicht, die einen Datensatz anzeigt und bearbeitet. |
-| `describe_form` | nein | | Die Definition eines Formulars: seine Entität sowie seine Tabs, Abschnitte und Felder mit ihren Ausdrücken. Liest nur die Definition; es wird kein Datensatz geladen. |
+| `describe_form` | nein | | Die Definition eines Formulars: seine Entität, seine Abfragen mit ihrem TCQL-Quelltext sowie seine Tabs, Abschnitte und Felder mit ihren Ausdrücken. Liest nur die Definition; es wird kein Datensatz geladen. |
 | `execute_tcql_query` | nein | ja | Eine begrenzte, lesende TCQL-Abfrage mit optionalen benannten Parametern (`@Name`) ausführen. |
 | `create_object`, `update_object`, `delete_object` | **ja** | ja | Ein Objekt einer sichtbaren Entität anlegen, ändern oder löschen. Benötigen `confirmed=true`. |
 | `get_resource` | nein | | **Nur lokal.** Eine der unten aufgeführten Ressourcen lesen, für Clients, die MCP-Ressourcen nicht nativ unterstützen. |

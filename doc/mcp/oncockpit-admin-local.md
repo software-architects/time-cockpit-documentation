@@ -160,7 +160,7 @@ The local server offers the same shared tools as the remote server, with the sam
 | `describe_list` | no | | Parameters and result columns of a named list. |
 | `execute_list` | no | yes | Run a named list, optionally with an additional TCQL condition. Prefer an existing list over a hand-written query when one fits. |
 | `get_forms` | no | | List the forms available to the user. A form is the view that shows and edits one record. |
-| `describe_form` | no | | The definition of a form: its entity and its tabs, sections and fields with their expressions. Reads the definition only; no record is loaded. |
+| `describe_form` | no | | The definition of a form: its entity, its queries with their TCQL source, and its tabs, sections and fields with their expressions. Reads the definition only; no record is loaded. |
 | `execute_tcql_query` | no | yes | Run a bounded read-only TCQL query with optional named parameters (`@Name`). |
 | `create_object`, `update_object`, `delete_object` | **yes** | yes | Create, update or delete an object of a visible entity. Need `confirmed=true`. |
 | `get_resource` | no | | **Local only.** Read one of the resources below for clients that do not support MCP resources natively. |
