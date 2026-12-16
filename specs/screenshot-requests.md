@@ -119,6 +119,7 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | form-example-layout | `data-model-customization/images/form-layout.png` | none |
 | form-example-sections | `data-model-customization/images/form-with-sections.png` | none |
 | form-example-section-columns | `data-model-customization/images/form-with-section-columns.png` | none |
+| form-example-simple-expression | `data-model-customization/images/form-with-simple-expression.png` | none (taken on 2026-12-16 against a local web app with the fix of bug 6196, after the reseed of both demo tenants) |
 | form-example-expression-billable | `data-model-customization/images/form-with-expression-1.png` | none |
 | form-example-expression-unbillable | `data-model-customization/images/form-with-expression-2.png` | none |
 | list-import-definitions | `data-exchange/images/wc-import-definitions-list.png` | crop below the grid (top 629 px) |
@@ -151,14 +152,12 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 Not used: `form-article` (skipped, see F1), `dashboard-employee`, `calendar-fragment`, `calendar-sidebar-profile`,
 `calendar-sidekick-pane-ai` (no documentation page needs them yet).
 
-Taken on 2026-11-29 but not used yet:
-
-- `form-example-simple-expression`: blocked by F2, the page keeps the 2017 picture.
+Taken on 2026-11-29 but not used yet: none (`form-example-simple-expression` is in use since 2026-12-16, see F2).
 
 ## 2. Fixes to existing manifest entries
 
 Done in the run of 2026-11-24: W1 and W2. F1 is skipped in the manifest until the web client renders the cell.
-T1 is decided, W3 is done (2026-11-30). Still open: F2.
+T1 is decided, W3 is done (2026-11-30), F2 is done (2026-12-16).
 
 - **F1 form-article** (bug 6043): the field **Name** shows "Cells of type MultiLanguageTextCell are not supported yet." in both
   tenants. The web client cannot render the multi-language name of an article; until that is fixed the picture cannot
@@ -169,6 +168,7 @@ T1 is decided, W3 is done (2026-11-30). Still open: F2.
   but `CellController.cs` (web/Source/CockpitFramework.Web.UI.Common/Areas/Data/Controllers/Cells, about line 228)
   writes it back with `Content = result.Value as string`, which is null for a number. The picture shows 0.00 (EN) or
   nothing (DE). Retake `form-with-simple-expression.png` once that is fixed.
+  Done on 2026-12-16: fixed in the web app (bug 6196, TimeCockpit pull request 945), picture retaken in EN and DE.
 - **W1 calendar-work-week**: a variant of calendar-week clipped to the calendar without app bar and sidebar
   (toolbar, day headers, grid), so `wc-work-week-view.png` needs no manual crop.
 - **W2 form clips**: the form pictures (form-customer, form-project, form-weekly-hours, form-invoice-detail, form-article)
@@ -188,7 +188,7 @@ T1 is decided, W3 is done (2026-11-30). Still open: F2.
 
 German tenant and English tenant as usual. "Replaces" names the English file; the German one has the same name under
 `de/doc/<German folder>/images/`. Priority: A = old design still shown prominently, B = detail page, C = nice to have.
-Still open on 2026-12-10: form-article (after F1, bug 6043) and `form-with-simple-expression.png` (F2, bug 6196); every
+Still open on 2026-12-16: form-article (after F1, bug 6043); `form-with-simple-expression.png` (F2, bug 6196) was taken on 2026-12-16. Every
 other entry is taken and listed in section 1. `calendar-sidekick-pairing-wait` and the sidekick settings for
 `privacy-and-data.md` were taken on 2026-12-10.
 
@@ -224,8 +224,7 @@ Readiness on 2026-12-08 (sections 3 and 4, open entries only):
   - permission-readonly, only assigned projects in the combo box: not possible without changing the demo model. The
     demo data scripts define no set `MyProjects` and no user-project assignment, and the default permissions have no
     read permission on `APP_Project` (not checked live in the demo model).
-- **Blocked**: form-article (F1, bug 6043, the manifest entry is still `skip`), `form-with-simple-expression.png` (F2,
-  bug 6196, `CellController.cs` line 231 unchanged), customization-menu (the web client has a menu
+- **Blocked**: form-article (F1, bug 6043, the manifest entry is still `skip`), customization-menu (the web client has a menu
   **Anpassungen** / **Customization** with a model editor for menu, dashboards and the model diagram, but entities, forms
   and permissions are still edited in OnCockpit Admin, so the three pictures cannot come from the web client yet).
 - **Done on 2026-12-09**: annotated calendar overview (calendar-elements), customization picture of the start page
