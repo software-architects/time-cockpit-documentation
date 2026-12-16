@@ -37,7 +37,7 @@ Some tools take no arguments worth narrowing, so failing on a size limit would l
 - `get_environment` drops parts of the answer in a fixed order — named-set rows first, then the tenant's global settings, then the least important parts of the acting user's record — and reports every drop through `truncated` and `warnings`. Nothing is dropped silently.
 - `get_current_user` shortens an oversized record the same way, always keeping the record's identity and display value.
 - `describe_entity` drops descriptions first and then properties. A truncated entity description is therefore **not** a complete property list — worth knowing before concluding that a property does not exist.
-- `describe_form` drops the additional settings (`attributes`) of the form, its tabs and its fields first, keeping every field with its binding, then fields from the end of the form, and last the form's queries. A truncated form description is therefore **not** the complete form.
+- `describe_form` drops the additional settings (`attributes`) of the form, its tabs and its fields first, keeping every field with its binding, then fields from the end of the form, then the form's queries, and as a last step all tabs. A truncated form description is therefore **not** the complete form, and an empty `tabs` with a warning does not mean that the form has no tabs.
 
 ## Named sets have their own, much larger budget
 
