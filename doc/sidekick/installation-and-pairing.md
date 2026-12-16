@@ -87,6 +87,9 @@ As long as the calendar is not paired, its right pane shows the two steps **Inst
 4. The right pane asks **What did you work on today?** and shows two steps: **Install sidekick** and **Pair the calendar**. If sidekick is not installed yet, install it first: on Windows, **Download for Windows** downloads the installer; on other systems, **Go to the download** opens this page.
 5. Under **Pair the calendar**, click **Pair with sidekick**. The calendar looks for sidekick on this computer and asks it. Your browser may first ask whether the page may access devices on the local network. Allow it; the calendar needs it to reach sidekick.
 6. While the calendar waits, it says **Click “Allow” in the sidekick window.** Below, it names the address the window shows and that the request is valid for two minutes, and where the sidekick icon is if no window appears. **Cancel** stops the pairing and withdraws the question from sidekick.
+
+   <img src="images/pairing-calendar-wait.png" alt="The right pane while the calendar waits: Click Allow in the sidekick window, the address web.timecockpit.com, valid for two minutes, and Cancel" title="The calendar waits for Allow" width="316" />
+
 7. In sidekick, check the question and click **Allow** (see [The Question in sidekick](#the-question-in-sidekick)).
 
 The calendar receives the token, saves it together with the address of sidekick and says **Paired. Your signals now appear in the calendar.** The right pane then shows the signals; there is nothing to copy.

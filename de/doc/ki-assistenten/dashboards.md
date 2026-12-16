@@ -22,6 +22,10 @@ Ersetzen Sie die Platzhalter in geschweiften Klammern durch Ihre Werte.
 
 > Erstelle ein Projektportfolio-Dashboard für alle offenen Projekte als einzelne HTML-Datei. Lade die Daten über den MCP-Server von time cockpit: pro Projekt die Budgetstunden, die gebuchten Stunden im Zeitraum {FROM} bis {TO}, die verrechenbaren Stunden und das Restbudget, aggregiert mit TCQL. Zeige oben KPI-Kacheln (Anzahl der Projekte, Gesamtbudget, gesamt gebucht, Anzahl der Projekte mit mehr als 80 % Verbrauch), darunter ein horizontales Balkendiagramm des Budgetverbrauchs pro Projekt in Ampelfarben (grün < 80 %, gelb 80–100 %, rot > 100 %) und eine sortierbare Tabelle. Schreibe Datenstand, Zeitraum und Filter in die Kopfzeile. Verwende nur Standardentitäten und weise im Dashboard auf abgeschnittene Ergebnisse hin.
 
+Ein Beispielergebnis, das ein KI-Assistent mit einer aggregierenden TCQL-Abfrage aus den Demodaten von time cockpit erstellt hat:
+
+![Ein Projektportfolio-Dashboard: vier Kennzahlen-Kacheln, ein Balkendiagramm des Budgetverbrauchs je Projekt in Ampelfarben und eine Tabelle mit Budget, gebuchten, verrechenbaren und verbleibenden Stunden](images/dashboard-project-portfolio.png "Projektportfolio-Dashboard")
+
 ## Controlling-Dashboard als Excel mit Diagrammen
 
 *Verwendete Daten:* Zeitbuchungen, Kunden, Projekte, Rechnungen, TCQL → Excel

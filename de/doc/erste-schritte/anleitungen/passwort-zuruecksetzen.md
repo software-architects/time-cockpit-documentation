@@ -1,24 +1,24 @@
 ---
 title: Passwort zurücksetzen - Passwort wiederherstellen
-description: Setzen Sie Ihr time cockpit-Passwort über den Web-Client zurück. So funktioniert das Zurücksetzen mit Ihrer registrierten E-Mail-Adresse.
+description: "Setzen Sie Ihr time cockpit-Passwort auf der Anmeldeseite zurück: Zurücksetzen mit dem Benutzernamen anfordern, neues Passwort über den Link in der E-Mail."
 en_page: doc/getting-started/howtos/reset-password.md
 ---
 # Passwort zurücksetzen
 
-Um Ihr Passwort zurückzusetzen, öffnen Sie die Anmeldeseite unseres time cockpit Web-Clients [web.timecockpit.com](https://web.timecockpit.com/) und klicken Sie auf den Link 'Passwort zurücksetzen'.
+Um Ihr Passwort zurückzusetzen, öffnen Sie die Anmeldeseite des time cockpit Web-Clients [web.timecockpit.com](https://web.timecockpit.com/) und klicken Sie auf **Passwort vergessen?**.
 
-![Anmeldeseite](/doc/getting-started/howtos/images/reset-password-1.png "Anmeldeseite")
+<img src="images/reset-password-1.png" alt="Die Anmeldeseite mit dem Link Passwort vergessen? unter dem Passwort" title="Anmeldeseite" width="512" />
 
-Geben Sie die E-Mail-Adresse ein, mit der Sie bei time cockpit registriert sind, und klicken Sie auf die Schaltfläche 'Passwort zurücksetzen'.
+Geben Sie den Benutzernamen ein, mit dem Sie sich anmelden, in der Regel Ihre E-Mail-Adresse, und klicken Sie auf **Zurücksetzen anfordern**.
 
-![Passwort zurücksetzen](/doc/getting-started/howtos/images/reset-password-2.png "Passwort zurücksetzen")
+<img src="images/reset-password-2.png" alt="Die Seite Passwort zurücksetzen mit eingetragenem Benutzernamen und der Schaltfläche Zurücksetzen anfordern" title="Passwort zurücksetzen" width="512" />
 
 > [!NOTE]
-> Wenn Ihnen der Benutzername nicht bekannt ist, wenden Sie sich bitte an Ihren time cockpit-Administrator, um Ihre registrierte E-Mail-Adresse zu erfahren. Wenn Sie selbst der time cockpit-Administrator sind, wenden Sie sich an [support@timecockpit.com](mailto:support@timecockpit.com), um Ihre gültige E-Mail-Adresse zu erfragen.
+> Wenn Ihnen Ihr Benutzername nicht bekannt ist, wenden Sie sich an Ihren time cockpit-Administrator. Wenn Sie selbst der time cockpit-Administrator sind, wenden Sie sich an [support@timecockpit.com](mailto:support@timecockpit.com).
 
-Nach einigen Minuten erhalten Sie eine E-Mail an die eingegebene Adresse. Um ein neues Passwort festzulegen, klicken Sie in der E-Mail auf die Schaltfläche 'Change password!'.
+Nach einigen Minuten erhalten Sie eine E-Mail an die für diesen Benutzer hinterlegte E-Mail-Adresse. Um ein neues Passwort festzulegen, klicken Sie auf den Link in der E-Mail.
 
-Füllen Sie auf der sich öffnenden Webseite die Felder aus und klicken Sie auf die Schaltfläche 'Change Password'
+Geben Sie auf der sich öffnenden Seite Ihr neues Passwort in **Passwort** und **Passwort bestätigen** ein und klicken Sie auf **Passwort ändern**.
 
-![Passwort ändern](/doc/getting-started/howtos/images/reset-password-3.png "Passwort ändern")
+<img src="images/reset-password-3.png" alt="Die Seite Passwort zurücksetzen mit den Feldern Passwort und Passwort bestätigen, der Option Bestehende Sitzungen abmelden und der Schaltfläche Passwort ändern" title="Neues Passwort festlegen" width="512" />
 

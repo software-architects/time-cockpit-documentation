@@ -1,23 +1,23 @@
 ---
 title: Reset Password - Password Recovery
-description: Reset your time cockpit password via the web client. Follow the password reset process using your registered email address.
+description: "Reset your time cockpit password on the sign-in page: request a reset with your username and set a new password from the link in the mail."
 ---
 # Reset Password
 
-To reset your password just navigate to the login-page of our time cockpit web client [web.timecockpit.com](https://web.timecockpit.com/) and click at the link 'Reset password'.
+To reset your password, open the sign-in page of the time cockpit web client [web.timecockpit.com](https://web.timecockpit.com/) and click **Forgot password?**.
 
-![Login Page](images/reset-password-1.png "Login Page")
+<img src="images/reset-password-1.png" alt="The sign-in page with the link Forgot password? below the password" title="Sign-in page" width="512" />
 
-Enter your e-mail address you were registered at timecockpit and click the Button 'Reset Password'.
+Enter the username you sign in with, usually your e-mail address, and click **Request password reset**.
 
-![Reset Password](images/reset-password-2.png "Reset Password")
+<img src="images/reset-password-2.png" alt="The page Reset password with the username filled in and the button Request password reset" title="Reset password" width="512" />
 
 > [!NOTE]
-> In case of an unknown username please contact your time cockpit administrator to find out your registered e-mail address. If you are the time cockpit administrator please contact us at [support@timecockpit.com](mailto:support@timecockpit.com) to ask for your valid e-mail address.
+> If you do not know your username, ask your time cockpit administrator. If you are the time cockpit administrator, contact us at [support@timecockpit.com](mailto:support@timecockpit.com).
 
-After a few minutes you will receive a mail at your entered e-mail address. To set a new password click on the button 'Change password!' inside the mail.
+After a few minutes you will receive a mail at the e-mail address registered for this user. To set a new password, click the link in the mail.
 
-Fill in the fields in the opening web site and click on the button 'Change Password'
+On the page that opens, enter your new password in **Password** and **Confirm password**, and click **Update password**.
 
-![Change Password](images/reset-password-3.png "Change Password")
+<img src="images/reset-password-3.png" alt="The page Reset password with the fields Password and Confirm password, the option Sign out existing sessions and the button Update password" title="Set a new password" width="512" />
 

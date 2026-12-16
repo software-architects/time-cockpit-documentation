@@ -133,7 +133,7 @@ You can add new tables, complement existing tables with properties and relations
 
 With time cockpit's customization capabilities, you can integrate it into your organizational structure and processes to streamline your work. Tailoring time cockpit to your unique business needs can help you automate time-consuming tasks and reduce the need for manual work. Free up time for employees to focus on more high-value activities, ultimately improving productivity and reducing costs. If you want to learn more please schedule a call at support@timecockpit.com
 
-![Data model](https://docs.timecockpit.com/doc/getting-started/images/data-model.png "Data model")
+![The data model diagram of the web client with the entity APP_Project selected and its related entities highlighted](https://docs.timecockpit.com/doc/getting-started/images/data-model.png "Data model")
 
 ---
 
@@ -181,6 +181,144 @@ You need the addresses under **Targeted test** only if you want to try a particu
 | **Preview** | <img src="https://docs.timecockpit.com/doc/getting-started/images/environment-badge-preview.en.png" alt="Badge PREVIEW" title="Badge PREVIEW" width="410" /><br>Gets a new version before the release candidate. Considerably more stable than Dev but can still change. Use Preview to prepare your team for a new version and to give us feedback.<br><br>Targeted test: <https://web-preview.timecockpit.com> |
 | **Release candidate (RC)** | <img src="https://docs.timecockpit.com/doc/getting-started/images/environment-badge-rc.en.png" alt="Badge RC" title="Badge RC" width="410" /><br>The version that goes to Prod next, ideally one to two weeks before the Prod release. Considerably more users work in the RC than in Preview.<br><br>Targeted test: <https://web-rc.timecockpit.com> |
 | **Prod** | <img src="https://docs.timecockpit.com/doc/getting-started/images/environment-badge-prod.en.png" alt="No badge in Prod" title="No badge in Prod" width="410" /><br>No badge. The stable production environment. A new version arrives around the 10th of each month, together with our newsletter. During the month, we update Prod only for critical fixes.<br><br>Targeted test: <https://web-prod.timecockpit.com> |
+
+---
+
+# System Architecture - Web Client, sidekick and Data Storage
+
+Source: https://docs.timecockpit.com/doc/getting-started/system-architecture.md
+
+# System Architecture
+
+time cockpit is a SaaS (software as a service) solution that runs in Microsoft Azure. You work with it in the web client in your browser; nothing has to be installed. The optional desktop app [time cockpit sidekick](https://docs.timecockpit.com/doc/sidekick/overview.md) records work signals on your computer and shows them in your Time Sheet Calendar. AI assistants and your own programs reach your data through the MCP server and the Web API.
+
+This page describes this architecture. The classic [full client](#full-client-classic), a Windows desktop app with its own local database, is described at the end.
+
+## Overview
+
+```mermaid
+flowchart LR
+    AI["AI assistant<br/>Claude, ChatGPT, Copilot ..."]
+    Apps["Your scripts<br/>and integrations"]
+    subgraph PC["Your computer"]
+        Sidekick["time cockpit sidekick<br/>signals and notes"]
+        Browser["Web client<br/>in the browser"]
+    end
+    subgraph Azure["Microsoft Azure, region North Europe"]
+        Mcp["mcp.timecockpit.com<br/>MCP server"]
+        Api["api.timecockpit.com<br/>Web API"]
+        Web["web.timecockpit.com<br/>web client"]
+        Db[("Your tenant's database<br/>Azure SQL")]
+    end
+    Sidekick -- "signals via<br/>127.0.0.1" --> Browser
+    AI -- HTTPS --> Mcp
+    Apps -- HTTPS --> Api
+    Browser -- HTTPS --> Web
+    Mcp --> Api
+    Api --> Db
+    Web --> Db
+```
+
+## Components
+
+- **Web client:** the time cockpit application in the browser at `https://web.timecockpit.com`. It covers time tracking, project management, invoicing, reporting and the customization of menus and dashboards. See [Web Client](https://docs.timecockpit.com/doc/getting-started/web-client.md).
+- **Web API:** the OData and REST interface at `https://api.timecockpit.com` for your own scripts and integrations. See [Web API](https://docs.timecockpit.com/doc/web-api/overview.md).
+- **MCP server:** the interface for AI assistants at `https://mcp.timecockpit.com`. It reads and changes data through the Web API, signed in as the user who connected the assistant, so the assistant only sees what that user is allowed to see. See [MCP Server](https://docs.timecockpit.com/doc/mcp/overview.md).
+- **time cockpit sidekick:** a desktop app for Windows and macOS that records work signals, for example active applications and Git commits, and keeps quick notes. See [time cockpit sidekick](https://docs.timecockpit.com/doc/sidekick/overview.md).
+
+## Where Your Data Is Stored
+
+- **time cockpit data:** master data, time sheet entries, invoices and your customizations of the data model are stored in Microsoft Azure in the region North Europe. Every tenant has its own Azure SQL database.
+- **sidekick signals and notes:** they stay on your computer, in a local database of sidekick. The calendar requests them directly from sidekick at `127.0.0.1` and processes them only in your browser; they are never sent to the time cockpit server. Only the time sheet entries you create from them are saved in time cockpit. See [sidekick Privacy and Data](https://docs.timecockpit.com/doc/sidekick/privacy-and-data.md).
+
+## Full Client (Classic)
+
+The following sections describe the classic full client, a Windows desktop app. Unlike the web client, it keeps a copy of your data in a local database and synchronizes it with the server.
+
+The full client works offline: you can work with it no matter if you have internet access. As long as you are connected, the full client synchronizes your data automatically with the server every 15 minutes by default. In this way you have your latest data available on all your devices. Besides you will not lose data if your computer gets broken or lost.
+
+### Local Data Store
+
+Local Data Store | Path
+--- | ---
+Time tracking database | `%LocalAppData%\software architects\time cockpit\data\time cockpit.tic`
+BLOB storage | `%LocalAppData%\software architects\time cockpit\data\time cockpit blob store`
+
+### Application Configuration
+
+Application Configuration | Path
+--- | ---
+General settings | `%ProgramFiles%\software architects\time cockpit\time cockpit 2010\TimeCockpit.UI.exe.config`
+User-specific settings | `%LocalAppData%\software architects\time cockpit\Time Cockpit.config`
+
+### Time Tracking Database and Blob Storage
+
+Data in time cockpit can be divided into two categories:
+
+- Master and time tracking data (e.g. customers, projects, tasks, time sheet entries, invoices, etc.)
+- Blob data (e.g. signals, file attachments)
+
+Master and time tracking data is stored in a relational database on the client pc. Tracked signals (e.g. computer activity, active window title) are stored as blobs (binary large objects) in the file system. We treat signal data other than master data because the amount of data can become much larger and because we think your private data is worth protecting still more. For these reasons signals are encrypted and compressed with your special [signal data password](https://docs.timecockpit.com/doc/getting-started/configuration-wizard.md#step-5---choose-your-signal-data-password). This way we can minimize the amount of data and your data is protected strong because your signal data password never leaves your pc.
+
+You can [extend the data model](https://docs.timecockpit.com/doc/data-model-customization/entity.md) for time cockpit. There are various types of properties that you can add. Most of them are stored in the database. If you want to store data as a blob you can use the <xref:TimeCockpit.Data.DataModel.BinaryProperty> (see also [How To: Add a FileProperty](https://docs.timecockpit.com/doc/scripting/add-file-property.md)).
+
+### Local Data Storage
+
+When starting time cockpit the first time the configuration wizard creates a new, local SQL Server CE database by executing the following steps (the specified paths can be changed in the [configuration wizard](https://docs.timecockpit.com/doc/getting-started/configuration-wizard.md)):
+
+1. The local database file `time cockpit.tic` will be created in directory `%LocalAppData%\software architects\time cockpit\data`.
+1. In the same directory a subdirectory named `time cockpit blob store` will be created. It contains the blobs.
+1. The storage location of the database will be saved in the file `%LocalAppData%\software architects\Time Cockpit\Time Cockpit.config`*. This file also contains your encrypted username and password which are used to connect to the time cockpit server. Note: this configuration file cannot be transferred to another user. The encrypted username and password can only be encrypted by the Microsoft Windows user who created the file.
+
+*) The name of the configuration file can be changed in the global configuration file `%ProgramFiles%\software architects\time cockpit\time cockpit 2010\TimeCockpit.UI.exe.config`. If setting `configuration/appSettings/Configuration` is empty, we call it a default configuration. If it contains a value, we call it a named configuration. For named configurations the configuration file will contain the name: e.g. Time Cockpit.Test.config for a configuration name "Test". Please note that the configuration name is case sensitive. You can use this setting to run multiple time cockpit instances on one computer simultaneously. Find detailed information in the [installation instructions](https://docs.timecockpit.com/doc/getting-started/installation-instructions.md).
+
+### Central Data Storage
+
+In the cloud your time cockpit data will be stored in the [Microsoft Windows Azure Platform](http://www.microsoft.com/windowsazure/). Like on your local computer we use a relational database (SQL Azure) for your master and time tracking data and blobs (Microsoft Windows Azure Blob Storage) for your signals.
+
+We do not save the access data for the central data storage on your computer, but we determine it at runtime with your username and password. Please note that we do not support accessing the central data storage with other tools than time cockpit. If you want to access your server database read-only with e.g. reporting tools, please contact [support@timecockpit.com](mailto:support@timecockpit.com) for further information.
+
+On the server we only store encrypted and compressed signals. Your signal data password will never be transferred to the server, so there is no way to decrypt your signal data.
+
+To connect to the central data store SQL Azure you need to configure your environment to allow outbound TCP connections over port TCP/1433. Microsoft publishes [Security Guidelines for SQL Azure](http://social.technet.microsoft.com/wiki/contents/articles/security-guidelines-for-sql-azure.aspx). You can [download the IP ranges for all Windows Azure data centers](https://www.microsoft.com/en-us/download/details.aspx?id=56519). If possible you should restrict the firewall rule to these IP ranges. If you prefer we can also give you the DNS name of your time cockpit database.
+
+### Synchronization
+
+If you have internet access time cockpit periodically tries to sync the local and the central data storage. Your data is synchronized in the following steps:
+
+1. Synchronizing schema changes (e.g. new entities, properties, relations)
+1. Synchronizing new and changed records
+1. Synchronizing deleted records
+1. Synchronizing BLOBs
+
+If one step of the synchronization fails all changes will be undone, so your database will never be left in an inconsistent state.
+
+If two users change a record at the same time, the user that synchronizes last will override data from the users that has synchronized before (last client wins). We do versioning on row level and not on column level.
+
+---
+
+# Reset Password - Password Recovery
+
+Source: https://docs.timecockpit.com/doc/getting-started/howtos/reset-password.md
+
+# Reset Password
+
+To reset your password, open the sign-in page of the time cockpit web client [web.timecockpit.com](https://web.timecockpit.com/) and click **Forgot password?**.
+
+<img src="https://docs.timecockpit.com/doc/getting-started/howtos/images/reset-password-1.png" alt="The sign-in page with the link Forgot password? below the password" title="Sign-in page" width="512" />
+
+Enter the username you sign in with, usually your e-mail address, and click **Request password reset**.
+
+<img src="https://docs.timecockpit.com/doc/getting-started/howtos/images/reset-password-2.png" alt="The page Reset password with the username filled in and the button Request password reset" title="Reset password" width="512" />
+
+> [!NOTE]
+> If you do not know your username, ask your time cockpit administrator. If you are the time cockpit administrator, contact us at [support@timecockpit.com](mailto:support@timecockpit.com).
+
+After a few minutes you will receive a mail at the e-mail address registered for this user. To set a new password, click the link in the mail.
+
+On the page that opens, enter your new password in **Password** and **Confirm password**, and click **Update password**.
+
+<img src="https://docs.timecockpit.com/doc/getting-started/howtos/images/reset-password-3.png" alt="The page Reset password with the fields Password and Confirm password, the option Sign out existing sessions and the button Update password" title="Set a new password" width="512" />
 
 ---
 
@@ -4071,29 +4209,31 @@ The time sheet calendar is the main tool to create timesheet entries in time coc
 
 ## Elements of the Time Sheet Calendar
 
-![Timesheet calendar](https://docs.timecockpit.com/doc/timesheet-calendar/images/wc-calendar-overview.png "Timesheet calendar")
+![The time sheet calendar with numbered labels: 1 main menu, 2 date selection, 3 toolbar, 4 user selection, 5 working time, 6 formatting profile, 7 time sheet templates, 8 time sheet calendar](https://docs.timecockpit.com/doc/timesheet-calendar/images/calendar-elements.png "Elements of the time sheet calendar")
 
-The time sheet calendar consists of the following parts:
+The time sheet calendar consists of the following parts (the numbers refer to the picture):
 
-- [Time Sheet Calendar](#time-sheet-calendar)
-  - [Elements of the Time Sheet Calendar](#elements-of-the-time-sheet-calendar)
-  - [Main menu](#main-menu)
-  - [Toolbar](#toolbar)
-  - [User Selection](#user-selection)
-  - [Time Sheet Calendar](#time-sheet-calendar-1)
-    - [Day, Work Week and Week View](#day-work-week-and-week-view)
-    - [Zoom](#zoom)
-    - [Navigation](#navigation)
+1. [Main menu](#main-menu): modules such as Time Sheet, Management, Users and Customization.
+2. Date selection: selects the date the calendar shows, see [Navigation](#navigation).
+3. [Toolbar](#toolbar): commands for the calendar and the selected time sheet entries.
+4. [User selection](#user-selection): the user whose time sheet entries are shown.
+5. [Working time](https://docs.timecockpit.com/doc/timesheet-calendar/working-time.md): planned and actual hours of work for the current day, week and month, the working time balance and the remaining leave.
+6. [Formatting profile](https://docs.timecockpit.com/doc/timesheet-calendar/formatting-profiles.md): rules that control how time sheet entries are displayed in the calendar.
+7. [Time sheet templates](https://docs.timecockpit.com/doc/timesheet-calendar/timesheet-templates.md): preconfigured time sheet entries that you apply to your time sheet.
+8. [Time sheet calendar](#time-sheet-calendar-1): time sheet entries, absence times, Outlook appointments and quick notes.
+
+See also [Day, Work Week and Week View](#day-work-week-and-week-view), [Tooltips](#tooltips), [Zoom](#zoom) and [Navigation](#navigation).
 
 ## Main menu
 
-The main menu consists of so called modules (Timesheet, Management, User). 
+The main menu consists of modules such as Time Sheet, Management, Users and Customization.
 
 ![Main Menu](https://docs.timecockpit.com/doc/timesheet-calendar/images/wc-menu.png "Main Menu")
 
-* The Timesheet module opens the timesheet calendar.
-* The Management module provides lists to manage your base data (customer, projects, tasks, etc.).
-* The User module provides lists to manage all user/employee related data.
+* The **Time Sheet** module opens the time sheet calendar.
+* The **Management** module provides lists to manage your base data (customers, projects, tasks, etc.).
+* The **Users** module provides lists to manage all user/employee related data.
+* The **Customization** module contains the data model diagram and the editors for the menu and dashboards.
 
 ## Toolbar
 
@@ -8311,6 +8451,9 @@ As long as the calendar is not paired, its right pane shows the two steps **Inst
 4. The right pane asks **What did you work on today?** and shows two steps: **Install sidekick** and **Pair the calendar**. If sidekick is not installed yet, install it first: on Windows, **Download for Windows** downloads the installer; on other systems, **Go to the download** opens this page.
 5. Under **Pair the calendar**, click **Pair with sidekick**. The calendar looks for sidekick on this computer and asks it. Your browser may first ask whether the page may access devices on the local network. Allow it; the calendar needs it to reach sidekick.
 6. While the calendar waits, it says **Click “Allow” in the sidekick window.** Below, it names the address the window shows and that the request is valid for two minutes, and where the sidekick icon is if no window appears. **Cancel** stops the pairing and withdraws the question from sidekick.
+
+   <img src="https://docs.timecockpit.com/doc/sidekick/images/pairing-calendar-wait.png" alt="The right pane while the calendar waits: Click Allow in the sidekick window, the address web.timecockpit.com, valid for two minutes, and Cancel" title="The calendar waits for Allow" width="316" />
+
 7. In sidekick, check the question and click **Allow** (see [The Question in sidekick](#the-question-in-sidekick)).
 
 The calendar receives the token, saves it together with the address of sidekick and says **Paired. Your signals now appear in the calendar.** The right pane then shows the signals; there is nothing to copy.
@@ -8819,6 +8962,10 @@ A session stays in the upper area until you say you are done with it. Opening it
 
 Below the days, the area **Done** holds every session that rests, in the groups **Today**, **This week**, **Older** and **Dismissed**. Click **Done** to open or fold it.
 
+### Archived Sessions
+
+A session you archived in the Claude desktop app or in Codex moves to **Done** as soon as its turn has ended, also if you have not looked at its answer or it left a question open, and rests in the group of its day. Instead of its state, its row says **Archived**, with a box as its icon. It has no check, no **Mark as not done** and no cross: only the agent's app brings an archived session back, which the hint of **Archived** and the details say as well, for example **Archived in Codex. Only Codex can bring the session back.** Only while an archived session is working does it stay in the upper area like any other. Once a group holds archived sessions, its head says how many of its sessions are archived and how many are done, for example **This week · 8 · 1 archived · 7 done**; the head of **Done** says the same for all of them.
+
 ### Your First Visit
 
 On your first visit, only sessions whose turn ended in the last 24 hours count as yours. Older endings rest under **Done** from the start, so the board does not open with every session you ever had.
@@ -8846,12 +8993,15 @@ For Claude Code, a small mark next to the title shows how many commands or subag
 
 - Claude Code and Codex sessions on this computer that changed in the last 30 days.
 - Claude Code and Codex sessions on the [remote machines](https://docs.timecockpit.com/doc/sidekick/overview.md#what-sidekick-records) you added in sidekick that changed in the last 30 days, for each agent that is switched on for that machine. A Codex thread shows the name you gave it in Codex, otherwise its first message.
-- Not archived sessions, and not the subagent threads of Codex.
+- Archived sessions, under **Done** (see [Archived Sessions](#archived-sessions)). They are read after all others, so the first read of a large archive does not hold up the sessions you work with.
+- Not the subagent threads of Codex.
 - Not the sessions of an agent you switched off in sidekick under **Settings**.
 
 The first time you open the tab after starting sidekick, reading all sessions can take a moment. The newest appear first, and a line above the list says how many sessions are still being read.
 
 If the file of a session cannot be read for a moment, for example because a virus scanner locks it, the card is greyed and shows the last known state.
+
+If you run a second Claude desktop app with its own data folder, for example for another account (started with `--user-data-dir`), sidekick finds that folder while the app runs and remembers it. From then on its sessions show their titles and whether they are archived, also while that app is closed. sidekick looks for such an app when it starts, every few minutes and when you click **Refresh now**.
 
 The sessions of a remote machine are read again about every 15 seconds. While recording is paused or your computer sleeps, sidekick does not connect to the machine. When the machine cannot be reached, or its Claude Code or Codex folder cannot be found (for example because its home folder is not mounted yet after a restart), its cards are greyed and show their last known state. A line above the list names the machine and says why. Your marks stay in all these cases, also while a machine is switched off in sidekick. When you remove a machine from sidekick, the marks of its sessions are forgotten.
 
@@ -8991,6 +9141,8 @@ In sidekick under **Settings**:
 - By default, password managers and private browser windows are recorded without their titles, and the window of sidekick itself is not recorded. The calendar shows windows without titles as **redacted**.
 - **Watch file changes** in the area **Files** is off by default, and without folders nothing is watched. sidekick records which files change, never their content.
 
+![The settings of sidekick, area Windows: Record the foreground window, Record window titles and the exclusions for password managers, private browser windows and the window of sidekick](https://docs.timecockpit.com/doc/sidekick/images/settings-windows.png "Settings, area Windows")
+
 To pause the recording, use **Pause** in the menu of the tray icon (**15 min**, **1 h** or **until resumed**). While paused, sidekick still records whether the computer was on and whether it was locked, so the pause shows up as a gap in your activity.
 
 ## Deleting Data
@@ -9000,6 +9152,8 @@ In sidekick, open the tab **Data**. In the area **Delete data**:
 - **Delete today…** deletes the signals of today.
 - **Delete period…** deletes the signals between two days.
 - **Delete everything…** deletes all signals.
+
+![The card Delete data in the tab Data: Delete today, a period from and to, Delete everything and Delete notes as well](https://docs.timecockpit.com/doc/sidekick/images/data-delete.png "The card Delete data")
 
 Your notes are kept by every delete unless you select **Delete notes as well** (off by default). With it, the notes that begin in the chosen range are deleted too, and **Delete everything…** deletes all notes. The question before deleting says how many notes will be deleted, or that notes are kept.
 
@@ -9257,16 +9411,18 @@ To pay off overtime, insert a new overtime correction. When you insert a new ove
 | -------------- | ------------------------------------------------------------------- |
 | User           | the employee whose overtime is paid out                                  |
 | Effective Date | the date from which the overtime correction applies (beginning of the day) |
-| Overtime       | the desired overtime balance as of the effective date                    |
+| Working Time Balance [h] | the desired overtime balance as of the effective date          |
 
 > [!IMPORTANT]
 > The **Effective Date** applies from the beginning of the specified day. To correct the overtime balance at the end of a day, use the following calendar day as the **Effective Date**.
 
 ### Example: Pay off overtime at the end of a month
-Tim Smith has 44 hours of overtime at the end of April 2017 and wants to be paid for 24 hours. Create an overtime correction with an **Effective Date** of 2017-05-01 and an **Overtime** value of 20 hours (44 - 24).
+Tim Smith has 44 hours of overtime at the end of April 2017 and wants to be paid for 24 hours. Create an overtime correction with an **Effective Date** of 2017-05-01 and a **Working Time Balance [h]** of 20 hours (44 - 24).
+
+![A new overtime correction with user, effective date on the first day of the month, a working time balance of 20 hours and a remark](https://docs.timecockpit.com/doc/getting-started/howtos/images/pay-off-overtime.png "Overtime correction")
 
 ### Example: Set the balance to zero on the last employment day
-If an employee leaves on July 15 and the overtime balance should be zero at the end of that day, create the correction with an **Effective Date** of July 16 and an **Overtime** value of 0 hours. The correction applies from 00:00 on July 16 and therefore sets the balance at the end of July 15 to 0 hours.
+If an employee leaves on July 15 and the overtime balance should be zero at the end of that day, create the correction with an **Effective Date** of July 16 and a **Working Time Balance [h]** of 0 hours. The correction applies from 00:00 on July 16 and therefore sets the balance at the end of July 15 to 0 hours.
 
 
 ## How to Pay Off Vacation
@@ -9280,6 +9436,8 @@ To pay off vacation, insert a negative vacation entitlement. When you insert a n
 
 ### Example
 Tim Smith has 2 weeks of vacation at the end of June 2017 and wants to be paid for these 2 weeks because his employment ends in June 2017. In this case, create a vacation entitlement with a **Number of Weeks** value of -2 and a **Date of Entitlement** of 2017-06-30.
+
+![A new vacation entitlement with user, date of entitlement on the last day of the month, -2 weeks and a remark](https://docs.timecockpit.com/doc/getting-started/howtos/images/pay-off-vacation.png "Vacation entitlement")
 
 ---
 
@@ -9550,6 +9708,10 @@ Replace the placeholders in curly braces with your values.
 
 > Create a project portfolio dashboard for all open projects as a single HTML file. Load the data via the time cockpit MCP server: per project the budget hours, booked hours in the period {FROM} to {TO}, billable hours, and remaining budget, aggregated with TCQL. Show KPI tiles at the top (number of projects, total budget, total booked, number of projects above 80 % consumption), below that a horizontal bar chart of budget consumption per project with traffic-light colors (green < 80 %, yellow 80–100 %, red > 100 %) and a sortable table. Write data timestamp, period, and filters into the header. Use only standard entities and point out truncated results in the dashboard.
 
+An example result, built by an AI assistant from the time cockpit demo data with one aggregating TCQL query:
+
+![A project portfolio dashboard: four KPI tiles, a bar chart of budget consumption per project in traffic-light colors and a table with budget, booked, billable and remaining hours](https://docs.timecockpit.com/doc/ai-assistants/images/dashboard-project-portfolio.png "Project portfolio dashboard")
+
 ## Controlling dashboard as Excel with charts
 
 *Data used:* timesheets, customers, projects, invoices, TCQL → Excel
@@ -9704,6 +9866,8 @@ The Profile feature introduces an additional button labeled "Profile" to every l
 - Users have the option to set a profile as the default view for a list.
 - When a profile is set as the default, the list opens with the profile's settings.
 - If no default profile is selected, the list opens in the standard view provided by time cockpit, and users can manually select a profile.
+- A list that does not load its data when it opens lists its profiles right away as well. Selecting a profile there fills in the profile's filter values; the list loads its data when you click **Apply Filter**.
+- A link that opens the list with filter values, for example a hyperlink in another list or on a dashboard, keeps those filter values; the other settings of your default profile, such as columns and sorting, still apply. A link to a profile someone shared with you opens that profile in full.
 
 ![Set Profile to Default](https://docs.timecockpit.com/doc/ui/lists/images/wc-profile-default.png "Set Profile to Default")
 
@@ -10064,11 +10228,127 @@ Show Filter | Indicates whether to show the filter header on top of the report.
 Font Family | Determines the font that is used in the whole report. In the Print View only one font can be used.
 Font Size | Determines the font size that is used for the data rows and the header. The font size does not effect the font size of the title.
 Wrap Mode | Auto Fit: Resizes the width of the columns along the widest text found in the first 500 rows.<br/>Wrap: If the text in a column exceeds a certain width the text is wrapped.<br/>Truncate: If the text in a column exceeds a certain width the text is truncated.
-Color | Determines the color that is used for the header row and separators.
+Color | Determines the color of the line below the column headers. All other lines and the group rows are gray.
 Orientation | Automatic: Determines the orientation according to the width of the data contained in the report.<br/>Portrait: Indicates that the report should be rendered in portrait mode.<br/>Landscape: Indicates that the report should be rendered in landscape mode.
 Page Size | A set of predefined report formats.
 
 Each report can be exported to various output formats, PDF, Excel or Word. To do so, you can use the drop down menu in the **Print View** split button, or the corresponding buttons in the report viewer menu.
+
+## Report Layout
+
+The report shows the title and the active filters at the top of the first page, for example **Customer: Contoso · Project: Website**. From the second page on, the title is repeated at the top of every page (in a Word file on every page, including the first). The footer of every page shows when the report was created and the page number, for example **Page 2 of 5**.
+
+Group rows show the caption of the grouped column, the group value and the number of entries, for example **Project Website · 142 entries** on the first level and a short count such as **· 25** on lower levels. Each group level has its own gray background, darkest on the first level. The total row at the end is labeled with the number of entries, for example **Total · 1,280 entries**; averages, minimums and maximums are marked **Avg**, **Min** and **Max**. Yes/no columns show a check mark for yes and an X for no; an empty value shows a dash, like the partly checked checkbox in the list. Where the list shows an empty value as a cleared or checked checkbox, the report shows the X or the check mark instead (in group rows **No** or **Yes**). A yes/no filter in the filter line shows a check mark or an X too.
+
+A report downloaded as an Excel file has no page header and footer; the title and the filters are rows above the table.
+
+## Print View and Export in the Web App
+
+In the web app, open the print view of a list with **Views** > **Print view** in the toolbar of the list. The print view uses the current sorting, grouping and filter of the list. While time cockpit creates the report, the report area shows **Creating the report …**. The filters and the toolbar stay usable: click **Cancel** or choose **Views** > **List view** to stop and return to the list. If the report cannot be created, a notification says why and the list is shown again. If the request does not reach the report service at all, for example because your sign-in has expired, the report area shows the page that came back instead; **Views** > **List view** shows the list again.
+
+The **Export** menu in the toolbar offers two kinds of files:
+
+Entry | Result
+--- | ---
+**Print view** and saved reports, with the PDF, Excel and Word icons | Downloads the report as a document in the chosen format, with the layout of the print view. A hint at the bottom right of the list shows that the report is being created, for example **Creating the PDF report …**, or **Creating 2 reports …** while several downloads run, until the download starts; you can keep working and start further downloads. If a report took more than a few seconds, a short notification says that it is ready, for example **The PDF report is ready**. If the report cannot be created, a notification says why.
+**Excel (data)** | Downloads the rows of the list as an Excel workbook for further work: the first row holds the column headers, is frozen and has filter buttons, the columns are as wide as their content, and yes/no columns show **Yes** or **No**. Printed, every page repeats the header row and shows the list title, the print date and the page number.
+**CSV (data)** | Downloads the rows of the list as a CSV file without formatting.
+
+---
+
+# Employee Dashboard
+
+Source: https://docs.timecockpit.com/doc/reporting/employee-dashboard.md
+
+# Employee Dashboard
+
+The employee dashboard shows the working time figures of one employee for a period on one page: the overtime balance, the hours booked, missing days, remaining vacation, working time violations and telework.
+
+Open it in the web app under **Users** > **Working Time** > **Employee Dashboard**.
+
+## Filter
+
+| Field | Meaning |
+|---|---|
+| **User** | The employee. Preset to yourself; whom you can choose depends on your permissions. |
+| **From** / **To** | The period. Preset to last month. |
+
+Click **Apply Filter** to load the dashboard for a new selection.
+
+## Tiles
+
+| Tile | What it shows | Opens |
+|---|---|---|
+| Summary | A short text about the employee and the period, with the most important notes. | |
+| **Overtime Balance** | The overtime balance at the end of the period, with what was worked in the period and the corrections in it. | Time Report |
+| **Actual in Period** | The hours worked in the period compared with the target hours. | Time Sheets |
+| **Missing Days** | Past days with target hours, no bookings and no full-day absence. | Time Report |
+| **Remaining Vacation** | The vacation left at the end of the period, in weeks. | Vacations |
+| **Working Time Violations** | Violations of the working time limits in the period. Without working time limits the tile shows a hint in yellow instead of 0. | Working Time Violations |
+| **Telework** | Telework days in the period and in the year so far. | Telework Days |
+| **Daily Working Hours** | Target and actual hours per day. | |
+| **Upcoming Absences** | The next vacations and other absences. | |
+| **Overtime History** | How the overtime balance developed. | |
+| **Vacation History** | How the remaining vacation developed. | |
+| **Hours by Project** | The hours of the period per project. | |
+
+A tile with a link opens the list behind it with the filter already set to the employee and period of the dashboard.
+
+## Related Pages
+
+- [Time Report](https://docs.timecockpit.com/doc/reference/lists/time-report.md)
+- [Working Time Violations](https://docs.timecockpit.com/doc/reference/lists/working-time-violations.md)
+- [Vacation](https://docs.timecockpit.com/doc/reference/lists/vacation.md)
+- [Project Manager Dashboard](https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md)
+
+---
+
+# Project Manager Dashboard
+
+Source: https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md
+
+# Project Manager Dashboard
+
+The project manager dashboard shows the state of one project on one page: its status, how much of the budget is used, how many hours are billable, what is not billed yet, revenue and margin, the budget progress and the tasks that need attention.
+
+Open it in the web app under **Management** > **Billing** > **Project Manager Dashboard**. With the default permissions, the entry is available to the roles **BillingAdmin**, **ProjectManager** and **ProjectController** (see [Navigation and Access Permissions](https://docs.timecockpit.com/doc/navigation-access-permissions.md)).
+
+## Filter
+
+| Field | Meaning |
+|---|---|
+| **Project** | The project to show. |
+| **Only projects I manage** | Offers only the projects you are the project manager of. On by default. |
+| **Closed projects** | Offers closed projects as well. Off by default. |
+
+## Key Figures
+
+The figures come from the list [Budgetary Control of Projects](https://docs.timecockpit.com/doc/reference/lists/budgetary-control-of-projects.md), so they match that list. Most tiles open it, filtered to the project.
+
+| Tile | What it shows | Colour |
+|---|---|---|
+| **Status** | The overall rating and its findings, the most severe first: budget, end date, unbilled hours, billed share, and whether there were no bookings for 8 weeks. A closed project shows **closed** and the findings as its result. | The worst finding |
+| **Budget** | The budget hours left, and the share of the budget used. For a billable project only billable hours with a rate above 0 use up the budget. | Red when the budget is overrun |
+| **Billable rate** | Billable hours of all hours worked. The footer splits what is not billable into bookings that are not billable and billable bookings without a rate. | Green from 90 %, orange from 75 %, red below |
+| **Not billed yet** | The revenue that can still be invoiced, its hours, the date of the oldest such booking, and how much of it lies beyond the budget. | Orange from 2 months, red from 3 months or when part of it is over budget |
+| **Revenue** | The revenue of the project and how much of it is invoiced. | Green from 75 % invoiced, orange from 60 %, red below |
+| **Margin** | The margin of a billable project with revenue. | |
+
+Projects that are not billable show a dash on the tiles that only make sense for billable projects.
+
+## Charts
+
+| Chart | What it shows |
+|---|---|
+| **Budget progress** | The hours per week (per month for projects running longer than 30 weeks) against the budget, the hours that are not billable, and a forecast that carries the pace of the last 8 completed weeks forward. |
+| **Tasks needing attention** | Per task its budget, the hours against the budget, the hours that are not billable, and the hours over budget or without a task budget. |
+
+## Related Pages
+
+- [Budgetary Control of Projects](https://docs.timecockpit.com/doc/reference/lists/budgetary-control-of-projects.md)
+- [Budgetary Control of Tasks](https://docs.timecockpit.com/doc/reference/lists/budgetary-control-of-tasks.md)
+- [Budget Tracking & Profitability](https://docs.timecockpit.com/doc/project-time-tracking/budget-tracking.md)
+- [Employee Dashboard](https://docs.timecockpit.com/doc/reporting/employee-dashboard.md)
 
 ---
 
@@ -10277,80 +10557,6 @@ An alternative way of resetting the configuration is to manually delete the loca
 
 ---
 
-# System Architecture - Offline-Capable SaaS
-
-Source: https://docs.timecockpit.com/doc/getting-started/system-architecture.md
-
-# System Architecture
-
-time cockpit is an offline-capable SaaS (software as a server) solution. You can work with time cockpit no matter if you have internet access. As long as you are connected time cockpit synchronizes your data automatically with the server every 15 minutes by default. In this way you have your latest data available on all your devices. Besides you will not lose data if your computer gets broken or lost.
-
-## Overview
-
-The following illustration shows how data is stored in time cockpit:
-
-![System architecture](https://docs.timecockpit.com/doc/getting-started/images/system-architecture.png "System architecture")
-
-### Local Data Store
-
-Local Data Store | Path
---- | ---
-Time tracking database | `%LocalAppData%\software architects\time cockpit\data\time cockpit.tic`
-BLOB storage | `%LocalAppData%\software architects\time cockpit\data\time cockpit blob store`
-
-### Application Configuration
-
-Application Configuration | Path
---- | ---
-General settings | `%ProgramFiles%\software architects\time cockpit\time cockpit 2010\TimeCockpit.UI.exe.config`
-User-specific settings | `%LocalAppData%\software architects\time cockpit\Time Cockpit.config`
-
-## Time Tracking Database and Blob Storage
-
-Data in time cockpit can be divided into two categories:
-
-- Master and time tracking data (e.g. customers, projects, tasks, time sheet entries, invoices, etc.)
-- Blob data (e.g. signals, file attachments)
-
-Master and time tracking data is stored in a relational database on the client pc. Tracked signals (e.g. computer activity, active window title) are stored as blobs (binary large objects) in the file system. We treat signal data other than master data because the amount of data can become much larger and because we think your private data is worth protecting still more. For these reasons signals are encrypted and compressed with your special [signal data password](https://docs.timecockpit.com/doc/getting-started/configuration-wizard.md#step-5---choose-your-signal-data-password). This way we can minimize the amount of data and your data is protected strong because your signal data password never leaves your pc.
-
-You can [extend the data model](https://docs.timecockpit.com/doc/data-model-customization/entity.md) for time cockpit. There are various types of properties that you can add. Most of them are stored in the database. If you want to store data as a blob you can use the <xref:TimeCockpit.Data.DataModel.BinaryProperty> (see also [How To: Add a FileProperty](https://docs.timecockpit.com/doc/scripting/add-file-property.md)).
-
-## Local Data Storage
-
-When starting time cockpit the first time the configuration wizard creates a new, local SQL Server CE database by executing the following steps (the specified paths can be changed in the [configuration wizard](https://docs.timecockpit.com/doc/getting-started/configuration-wizard.md)):
-
-1. The local database file `time cockpit.tic` will be created in directory `%LocalAppData%\software architects\time cockpit\data`.
-1. In the same directory a subdirectory named `time cockpit blob store` will be created. It contains the blobs.
-1. The storage location of the database will be saved in the file `%LocalAppData%\software architects\Time Cockpit\Time Cockpit.config`*. This file also contains your encrypted username and password which are used to connect to the time cockpit server. Note: this configuration file cannot be transferred to another user. The encrypted username and password can only be encrypted by the Microsoft Windows user who created the file.
-
-*) The name of the configuration file can be changed in the global configuration file `%ProgramFiles%\software architects\time cockpit\time cockpit 2010\TimeCockpit.UI.exe.config`. If setting `configuration/appSettings/Configuration` is empty, we call it a default configuration. If it contains a value, we call it a named configuration. For named configurations the configuration file will contain the name: e.g. Time Cockpit.Test.config for a configuration name "Test". Please note that the configuration name is case sensitive. You can use this setting to run multiple time cockpit instances on one computer simultaneously. Find detailed information in the [installation instructions](https://docs.timecockpit.com/doc/getting-started/installation-instructions.md).
-
-## Central Data Storage
-
-In the cloud your time cockpit data will be stored in the [Microsoft Windows Azure Platform](http://www.microsoft.com/windowsazure/). Like on your local computer we use a relational database (SQL Azure) for your master and time tracking data and blobs (Microsoft Windows Azure Blob Storage) for your signals.
-
-We do not save the access data for the central data storage on your computer, but we determine it at runtime with your username and password. Please note that we do not support accessing the central data storage with other tools than time cockpit. If you want to access your server database read-only with e.g. reporting tools, please contact [support@timecockpit.com](mailto:support@timecockpit.com) for further information.
-
-On the server we only store encrypted and compressed signals. Your signal data password will never be transferred to the server, so there is no way to decrypt your signal data.
-
-To connect to the central data store SQL Azure you need to configure your environment to allow outbound TCP connections over port TCP/1433. Microsoft publishes [Security Guidelines for SQL Azure](http://social.technet.microsoft.com/wiki/contents/articles/security-guidelines-for-sql-azure.aspx). You can [download the IP ranges for all Windows Azure data centers](https://www.microsoft.com/en-us/download/details.aspx?id=56519). If possible you should restrict the firewall rule to these IP ranges. If you prefer we can also give you the DNS name of your time cockpit database.
-
-## Synchronization
-
-If you have internet access time cockpit periodically tries to sync the local and the central data storage. Your data is synchronized in the following steps:
-
-1. Synchronizing schema changes (e.g. new entities, properties, relations)
-1. Synchronizing new and changed records
-1. Synchronizing deleted records
-1. Synchronizing BLOBs
-
-If one step of the synchronization fails all changes will be undone, so your database will never be left in an inconsistent state.
-
-If two users change a record at the same time, the user that synchronizes last will override data from the users that has synchronized before (last client wins). We do versioning on row level and not on column level.
-
----
-
 # Send Log Files - Diagnostic Information
 
 Source: https://docs.timecockpit.com/doc/getting-started/troubleshooting/send-log-files.md
@@ -10487,31 +10693,6 @@ https://statictimecockpit.blob.core.windows.net/utils/ResetTimeCockpitConfigurat
 1. After removing the key, you have to reset your time cockpit configuration. Therefore you have to delete the configuration. To do this, please delete all files in the following directory: “C:\Users[YourUserName]\AppData\Local\software architects\Time Cockpit”.
 
 1. Start time cockpit. It will walk you through the initial configuration wizard. After that, you should be able to use time cockpit as usual.
-
----
-
-# Reset Password - Password Recovery
-
-Source: https://docs.timecockpit.com/doc/getting-started/howtos/reset-password.md
-
-# Reset Password
-
-To reset your password just navigate to the login-page of our time cockpit web client [web.timecockpit.com](https://web.timecockpit.com/) and click at the link 'Reset password'.
-
-![Login Page](https://docs.timecockpit.com/doc/getting-started/howtos/images/reset-password-1.png "Login Page")
-
-Enter your e-mail address you were registered at timecockpit and click the Button 'Reset Password'.
-
-![Reset Password](https://docs.timecockpit.com/doc/getting-started/howtos/images/reset-password-2.png "Reset Password")
-
-> [!NOTE]
-> In case of an unknown username please contact your time cockpit administrator to find out your registered e-mail address. If you are the time cockpit administrator please contact us at [support@timecockpit.com](mailto:support@timecockpit.com) to ask for your valid e-mail address.
-
-After a few minutes you will receive a mail at your entered e-mail address. To set a new password click on the button 'Change password!' inside the mail.
-
-Fill in the fields in the opening web site and click on the button 'Change Password'
-
-![Change Password](https://docs.timecockpit.com/doc/getting-started/howtos/images/reset-password-3.png "Change Password")
 
 ---
 
@@ -13121,7 +13302,7 @@ Your test system is free for the time being. We only need to discuss any potenti
 ### Accessing the Sandbox WITHOUT Microsoft Entra (AAD)
 Users can easily log in to the test system by visiting [web.timecockpit.com](https://web.timecockpit.com). Use the following format for the username: `test/originalemailaddress`. The password is the same as for your production time cockpit account.
 
-![Sandbox Login](https://docs.timecockpit.com/doc/data-model-customization/images/sandbox-login.jpg "Sandbox Login")
+<img src="https://docs.timecockpit.com/doc/data-model-customization/images/sandbox-login.png" alt="The sign-in page with the username test/ followed by the e-mail address" title="Sandbox login" width="512" />
 
 If you're using the [OnCockpit Admin](https://update-admin.on-cockpit.com/general/Setup.exe) for customizations and development, you can connect to the sandbox by adding a "New Configuration" in the start dialog of OnCockpit Admin. Ensure that you use the following format for the username: `test/originalemailaddress`. The password is the same as for your production time cockpit account.
 
@@ -13135,12 +13316,12 @@ If you are using Microsoft Entra (AAD) for federated authentication you cannot u
 2. Click on your user name in the right corner of time cockpit.
 3. Click on "Switch to sandbox". Time cockpit will reload and forward you to the sandbox.
 
-![Switch to Sandbox (AAD)](https://docs.timecockpit.com/doc/data-model-customization/images/ws-switch-to-sandbox.png "Switch to Sandbox (AAD)")
+![The user menu with Switch to sandbox under Settings](https://docs.timecockpit.com/doc/data-model-customization/images/sandbox-switch.png "Switch to sandbox")
 
 >[!NOTE]
 > You know that you are in the sandbox if time cockpit shows you the sandbox badge next to your user name.
 
-![Sandbox Badge](https://docs.timecockpit.com/doc/data-model-customization/images/sandbox-badge.png "Sandbox Badge")
+<img src="https://docs.timecockpit.com/doc/data-model-customization/images/sandbox-badge.png" alt="The badge SANDBOX next to the user name in the app bar" title="Sandbox badge" width="434" />
 
 ## Entities, Properties, Relations etc
 
@@ -13152,7 +13333,7 @@ Time cockpit is a commercial of the shelf product, but still, it is completely c
 
 Also you can customize the user interface the way you want. Using customizations you can adapt time cockpit to your organizational structure and processes. Also you can create customized printable reports or dashboards that give you unique insights into your data. See [Customizing Forms](https://docs.timecockpit.com/doc/data-model-customization/form.md)
 
-![Edit Entity](https://docs.timecockpit.com/doc/data-model-customization/images/wc-edit-form.png "Edit Entity")
+![The form editor with the XML definition of a form and its preview](https://docs.timecockpit.com/doc/data-model-customization/images/wc-edit-form.png "Edit Form")
 
 ## Permissions
 
@@ -13795,6 +13976,48 @@ The expressions may also contain references to the current <xref:TimeCockpit.Dat
 
 ![Form with expression](https://docs.timecockpit.com/doc/data-model-customization/images/form-with-expression-2.png "Form with expression")
 
+## Queries in Forms
+
+A cell expression can only use the current record. To show a figure that has to be computed from other records, such as the total of all timesheet entries of a task, declare a query in the form and bind cells to its result. Queries are supported in the edit forms of the web client.
+
+Declare the queries with `web:Form.Queries` on the root element, before the first tab. The `web:` prefix needs the namespace declarations on the root element of the form. Each `web:FormQuery` has a `Name` and a TCQL `Query`. A `web:Parameter` passes a value of the current record to the query: its `Name` is used as `@Name` in the query, and its `Value` is `=Current.` followed by a property, a relation or `ObjectUuid`. A cell shows a column of the query result with `=Query.<Name>.<Column>`:
+
+```xml
+<Form ModelEntityName="APP_Task"
+      xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  <web:Form.Queries>
+    <web:FormQuery Name="Hours" Query="From T In APP_Timesheet Where T.APP_Task.APP_TaskUuid = @Task Select New With { .Total = Sum(T.APP_DurationInHours), .LastEntry = Max(T.APP_BeginTime) }">
+      <web:Parameter Name="Task" Value="=Current.ObjectUuid" />
+    </web:FormQuery>
+  </web:Form.Queries>
+  <Tab Header="Task">
+    <Section>
+      <SectionColumn>
+        <BoundCell Content="=Current.APP_Code" />
+        <NumericCell Header="Hours booked" Content="=Query.Hours.Total" />
+        <DateTimeCell Header="Last entry" Content="=Query.Hours.LastEntry" />
+      </SectionColumn>
+    </Section>
+  </Tab>
+</Form>
+```
+
+The rules:
+
+- A cell shows the first row of the result. Write the query so that it returns the row you want first, typically an aggregation with `Sum`, `Count`, `Min` or `Max`.
+- Cells bound to a query are always read-only. Every cell type that shows a value can be used, and so can the properties of a `BulletGraphCell`, for example `Value="=Query.Hours.Total"`.
+- A column computed in the projection is reachable with and without the `USR_` prefix: `=Query.Hours.Total` and `=Query.Hours.USR_Total` show the same value.
+- The query runs with the permissions of the signed-in user, so an aggregation only covers the records that user may read.
+- The query runs when the form opens, when a value that a parameter reads changes, after saving and after an action. While a parameter is empty, for example for a new record or an empty relation, the query does not run and its cells stay empty.
+- A hyperlink can pass a query result as a parameter, for example `<Parameter Name="Hours" Value="=Query.Hours.Total" />`.
+- Only queries that at least one cell or hyperlink uses are run.
+- A parameter name starts with an upper-case letter and must not be a reserved word, such as `Parent`, `Date` or `Begin`.
+
+If a query is configured incorrectly or fails, for example because it uses a parameter that is not declared, its cells show a red box with the name of the query and the error message. The form can still be edited and saved.
+
 ## Cell & BoundCell
 
 All <xref:TimeCockpit.Data.DataModel.View.Cell>s that can be used in a form a derived from <xref:TimeCockpit.Data.DataModel.View.Cell>. <xref:TimeCockpit.Data.DataModel.View.Cell> and all derived class offer the following properties for configuration:
@@ -13840,6 +14063,40 @@ Additionally, <xref:TimeCockpit.Data.DataModel.View.RelationCell>s allow you to 
     </SectionColumn>
 </Section>
 ```
+
+### BulletGraphCell
+
+The `BulletGraphCell` shows a number as a horizontal bar. In lists and forms of the web client it shows the range from `Minimum` to `Maximum` as a light track behind the bars. In forms it is read-only and shows below the bars a legend with one entry per value that is set: the colour of its bar, a label and the formatted value.
+
+Name | Description
+--- | ---
+`Value` | The value drawn as the main bar.
+`ProjectedValue` | A second value drawn as a lighter bar behind the main bar, for example the total including other people's share.
+`ComparativeValue` | A target drawn as a thin line that reaches beyond the bars. Lists draw no line for the value 0.
+`Minimum`, `Maximum` | The range of the bar. `Minimum` defaults to 0.
+`BackgroundColor`, `ProjectedValueBackgroundColor` | The colours of the main and the projected bar. Without them the main bar has the theme colour (the accent colour of your tenant, or blue) and the projected bar a light tone of it. A very light accent colour is shown darker in light mode, so the bar stays visible against the track.
+`NumberFormatPattern` | The number format of the values in the legend. The default is `#,##0.00`.
+
+Every property accepts a constant or an expression such as `=Current.USR_Budget`. The legend labels are set with the `web:` attributes `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`, as text or as an expression. Without a label the legend shows the default text **Value**, **Projected**, **Comparative** or **Maximum**. The `web:` prefix needs the namespace declarations on the root element of the form. In this example the entity has the numeric properties `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` and `USR_Maximum` and the text property `USR_TestCase`:
+
+```xml
+<Form xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  ...
+  <BulletGraphCell Header="Legend labels"
+    Value="=Current.USR_BulletValue"
+    Minimum="=Current.USR_Minimum"
+    Maximum="=Current.USR_Maximum"
+    ProjectedValue="=Current.USR_ProjectedValue"
+    ComparativeValue="=Current.USR_ComparativeValue"
+    web:ValueLabel="Own usage"
+    web:ProjectedValueLabel="Total usage"
+    web:ComparativeValueLabel="=Current.USR_TestCase" />
+```
+
+For a record with value 75, projected value 90, comparative value 80, minimum 0, maximum 100 and the text "with all values", the legend shows **Own usage** 75.00, **Total usage** 90.00, **with all values** 80.00 and **Maximum** 100.00. The maximum has no label of its own, so it shows the default text.
 
 ### Other Cell Types
 
@@ -13916,9 +14173,11 @@ Time cockpit allows users to assign permissions to different elements of the dat
 
 A new role ```Projectadmin``` and a new set ```MyProjects``` is created as a prerequisite for the requirements. The ```Projectadmin``` role should be assigned to a user.
 
-![Create Project Admin Role](https://docs.timecockpit.com/doc/data-model-customization/images/create-project-admin-role-web.png "Create Project Admin Role")
+![The form of a new role with the code PA, the role name ProjectAdmin and a description](https://docs.timecockpit.com/doc/data-model-customization/images/project-admin-role.png "Create Project Admin Role")
 
-![Assign Project Admin](https://docs.timecockpit.com/doc/data-model-customization/images/assign-project-admin-web.png "Assign Project Admin")
+![The form of a new role assignment with a user and a role](https://docs.timecockpit.com/doc/data-model-customization/images/assign-role.png "Assign a Role")
+
+The picture shows the role assignment form with another role selected; in this scenario, select the new role **ProjectAdmin** (code PA).
 
 To implement the ```MyProjects``` set, a multiple assignment between a user (```APP_UserDetail```) and a project (```APP_Project```) must be created (see [M: N relationships for the implementation of multiple assignments](https://docs.timecockpit.com/doc/data-model-customization/entity.md)). The definition of the ```MyProjects``` set is as follows:
 
@@ -13949,7 +14208,9 @@ Like a validation rule, a permission has a ```Name```, an ```Error message```, a
 
 To ensure that only users assigned to the ```Projectadmin``` role are allowed to create projects, ```WriteProject``` is defined with the condition ```'PA' In Set ('CurrentUserRoles', 'Code')```. This permission ensures that only users in the ```Projectadmin``` role can create projects. **Users who do not have the ```Projectadmin``` role thus have only read access on project records.**
 
-![Read-only Project Form](https://docs.timecockpit.com/doc/data-model-customization/images/read-only-project-form-web.png "Read-only Project Form")
+The following picture shows a project form opened by a user without write permission on projects: the fields are read-only and the web client shows a general note above them.
+
+![A project form opened by a user without write permission: the note You are not allowed to change this record above the read-only fields](https://docs.timecockpit.com/doc/data-model-customization/images/read-only-project-form.png "Read-only Project Form")
 
 > [!NOTE]
 > If you wanted to remove the write permissions for an element for all users, an expression which is always false (for example, ```1 = 0```) must be entered as a condition. The current version of the TCQL expression language does not support that you enter ```False``` as condition.
@@ -13960,9 +14221,22 @@ To meet the requirement that users can only read the projects assigned to them, 
 
 ![Read Project Permission](https://docs.timecockpit.com/doc/data-model-customization/images/read-project-permission-web.png "Read Project Permission")
 
-The read permission ```Current.Code In Set ('MyProjects') Or 'PA' Set ('CurrentUserRoles')``` checks whether a project record is assigned to a user or whether a user is ```Projectadmin```. If so, the record is displayed in the project list of a user. As can be seen in the following figure, only those projects that are assigned to the logged-on user are displayed in the selection combo box of the projects when creating a time sheet entry. This means that when the read permission ```ReadProject``` is enabled, only projects are displayed in the user interface which are assigned to the logged-on user.
+The read permission ```Current.Code In Set ('MyProjects') Or 'PA' In Set ('CurrentUserRoles', 'Code')``` checks whether a project record is assigned to a user or whether a user is ```Projectadmin```. If so, the record is displayed in the project list of a user. As can be seen in the following figure, only those projects that are assigned to the logged-on user are displayed in the selection combo box of the projects when creating a time sheet entry. This means that when the read permission ```ReadProject``` is enabled, only projects are displayed in the user interface which are assigned to the logged-on user.
 
-![Read Only Assigned Projects](https://docs.timecockpit.com/doc/data-model-customization/images/read-only-assinged-projects-web.png "Read Only Assigned Projects")
+![A new time sheet entry of a user with the role User only: the project combo box lists the seven projects assigned to her](https://docs.timecockpit.com/doc/data-model-customization/images/assigned-projects-combo.png "Only assigned projects")
+
+The picture comes from a data model in which an entity `USR_ProjectMember` with the relations `USR_Project` and `USR_UserDetail` assigns users to projects. The named set `USR_MyProjects` returns the projects of the logged-on user:
+
+```
+From M In USR_ProjectMember
+Where M.USR_UserDetail = Environment.CurrentUser.UserDetailUuid
+Select New With
+{
+	M.USR_Project.APP_ProjectUuid
+}
+```
+
+The read permission on `APP_Project` then starts with `Current.APP_ProjectUuid In Set('USR_MyProjects')`, followed by `Or '<role>' In Set('CurrentUserRoles')` for every role that may still read all projects. The user in the picture has only the role `User` and is assigned to seven of the sixteen projects.
 
 <!-- ## Permissions on Properties and Relations
 
@@ -13972,7 +14246,7 @@ A write permission for a property and relation is added or edited in the customi
 
 <!-- ## Requirement 3
 
-For requirement 3, it is necessary to define an permission for the ```Budget``` property on the entity ```APP_Project```. The budget property should only be read by users who are assigned to the ```Projectadmin``` role. This requirement is implemented by the permission expression ```'PA' In Set ('CurrentUserRoles', 'Code')```. This condition states that the budget of a project is readable only if the logged-on user has the ```Projectadmin``` role. This applies to both custom lists and forms.
+For requirement 3, it is necessary to define a permission for the ```Budget``` property on the entity ```APP_Project```. The budget property should only be read by users who are assigned to the ```Projectadmin``` role. This requirement is implemented by the permission expression ```'PA' In Set ('CurrentUserRoles', 'Code')```. This condition states that the budget of a project is readable only if the logged-on user has the ```Projectadmin``` role. This applies to both custom lists and forms.
 
 The following figure shows two project lists. The left project list has been opened with ```Projectadmin``` permission, and the right project list with the permissions of a conventional user. Budget is displayed in the project list of the user in the ```Projectadmin``` role. Budget is not displayed in the right list without the ```Projectadmin``` role. In addition, the figure shows input form of a project that was opened without ```Projectadmin``` role. Budget is not visible in the form.
 
@@ -14096,11 +14370,12 @@ Source: https://docs.timecockpit.com/doc/data-model-customization/dashboard.md
 
 ![Example dashboard](https://docs.timecockpit.com/doc/data-model-customization/images/dashboard/wc-dashboard.png "Example dashboard")
 
-Dashboards allow you to arrange different type of data on a board. The following three types of widgets are allowed:
+Dashboards allow you to arrange different type of data on a board. The following four types of widgets are allowed:
 
 - Chart
 - Key Figure
 - List
+- Markdown
 
 Widgets can be arranged in 12 columns that are distributed evenly per line. Each line has a height of 140px.
 
@@ -14149,7 +14424,7 @@ All widgets share some common information like `title` or `type`:
 {
    "title": "Title of the widget",
    "infoTooltip": "Tooltip that is displayed in the title bar of the widget",
-   "type": "chart" | "list" | "keyFigure",
+   "type": "chart" | "list" | "keyFigure" | "markdown",
    "layoutXs": { ... },
    "layoutSm": { ... },
    "layoutMd": { ... },
@@ -14185,7 +14460,7 @@ If not all layout sizes are specified, a layout is used for the specified size a
 
 ## Chart
 
-For charts the name of a list has to specified as data source. Additionally, `series`, `seriesDefaults`, `categoryAxis`, `valueAxis` and `legend` can be specified according to the [Kendo UI for Angular documentaion](https://www.telerik.com/kendo-angular-ui/components/charts/api/).
+For charts the name of a list has to specified as data source. Additionally, `series`, `seriesDefaults`, `categoryAxis`, `valueAxis`, `legend` and `tooltip` can be specified according to the [Kendo UI for Angular documentaion](https://www.telerik.com/kendo-angular-ui/components/charts/api/).
 
 ```
 {
@@ -14217,6 +14492,22 @@ For charts the name of a list has to specified as data source. Additionally, `se
 
 In `series` there is one additional field `groupField` that does not exist in the Kendo UI API. It allows you to specify a field for grouping data within a category.
 
+`tooltip` with `"visible": true` and `"shared": true` shows one tooltip per category instead of one per point: the category, for example the month, is its heading, and below it every series with its value in the format of the series tooltip.
+
+`categoryMarkerField` names a result column with a short text, for example `End` in the row of the month in which a project ends. Every category whose row has a text in this column gets a light band over the whole category with the text at its top. Rows without a text are not marked.
+
+```
+{
+   ...,
+   "configuration": {
+      "listDataSource": "USR_Dashboard_BurnUp",
+      "categoryMarkerField": "USR_Marker",
+      "tooltip": { "visible": true, "shared": true },
+      ...
+   }
+}
+```
+
 Chart texts use the font of the web client unless the configuration sets a `font`. Set `font` only to change the size or weight, and name the web client's font family `'Mulish Variable'` in it, as in the example above. A font that the web client does not load, for example `Roboto`, is replaced by the browser's default sans-serif font.
 
 ## Key Figure
@@ -14245,9 +14536,43 @@ The following optional properties change how the key figure looks:
 | `icon` | Font Awesome icon shown left of the value, without the `fa-` prefix, for example `clock`. |
 | `color` | Color of the value and the icon: `accent` (default), `success`, `warning` or `error`. |
 | `colorField` | Result column that contains the color (`accent`, `success`, `warning` or `error`). Takes precedence over `color`. |
-| `footerField` | Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text stays on one line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
+| `footerField` | Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text takes up to two lines, and a line break in the text starts a new line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
 
-`colorField`, `numberFormatField` and `footerField` read the row that the aggregate function selects (`first` or `last`) or, for the other aggregate functions, the first row of the result.
+`colorField`, `numberFormatField`, `footerField` and `linkField` read the row that the aggregate function selects (`first` or `last`) or, for the other aggregate functions, the first row of the result.
+
+### Link to the Records Behind the Value
+
+A key figure can open the list its value comes from, so a user who sees an unexpected value can look at the records behind it. The whole tile is then the link: it opens the address in a new tab, an arrow next to the title marks it, and hovering highlights the tile.
+
+| Property | Description |
+| --- | --- |
+| `link` | Fixed address: a path in the web application that starts with `/app/`, for example `/app/lists/APP_DefaultTimesheetList`, or an `https:` URL. |
+| `linkField` | Result column that contains the address. Takes precedence over `link`. If the column is empty in the row, the tile has no link. |
+| `linkLabel` | Name of the link target, used in the tooltip and for screen readers, for example `Time Bookings` gives "Open Time Bookings (new tab)". Without it the tooltip reads "Open list (new tab)". |
+
+Any other address, such as an `http:` URL, is ignored, and the tile shows no link.
+
+A result column is the way to pass the filter of the dashboard on to the target list. The list script builds the address with the `parameters` query string that [hyperlinks to lists](https://docs.timecockpit.com/doc/data-model-customization/list.md#hyperlinks-in-lists) use: each value is URL-encoded, then the whole `Name=value&Name=value` string is URL-encoded once more. Dates are written as `yyyy-MM-dd`, relations as their UUID, and an empty value clears the default of that filter field:
+
+```python
+from System import Uri
+
+def listLink(listName, parameters):
+	parts = [ name + '=' + Uri.EscapeDataString(text) for name, text in parameters ]
+	return '/app/lists/' + listName + '?parameters=' + Uri.EscapeDataString('&'.join(parts))
+
+row.USR_TimesheetLink = listLink('APP_DefaultTimesheetList',
+	[ ('UserDetail', str(userUuid)), ('BeginTime', begin.ToString('yyyy-MM-dd')), ('EndTime', end.ToString('yyyy-MM-dd')) ])
+```
+
+```
+"configuration": {
+   "listDataSource": "USR_Dashboard_EmployeeKPIs",
+   "valueField": "USR_ActualHours",
+   "linkField": "USR_TimesheetLink",
+   "linkLabel": "Time Bookings"
+}
+```
 
 ## List
 
@@ -14261,6 +14586,62 @@ For lists the name of the list has to be specified:
    }
 }
 ```
+
+A list in a dashboard has no toolbar and nothing acts on selected rows, so it shows no selection checkboxes and its rows cannot be selected.
+
+## Markdown
+
+A Markdown widget shows text that a list computes, for example a summary card for the project or employee the dashboard is filtered by. The widget shows the field `contentField` of the first row of the list `listDataSource` and renders it as Markdown:
+
+```
+{
+   "type": "markdown",
+   ...,
+   "configuration": {
+      "listDataSource": "USR_Dashboard_EmployeeSummary",
+      "contentField": "USR_MarkdownContent"
+   }
+}
+```
+
+The content may contain HTML elements. Scripts and `style` attributes are removed, so use the classes below for layout instead of inline styles.
+
+A Markdown widget without `title` has no title bar, and its content starts at the top of the tile.
+
+### Card Layout
+
+Wrap the content in `<div class="tc-card">` to lay it out as a card: a head with name and subtitle, one fact per line with an icon in front, and the last paragraph (usually links) at the bottom edge of the tile. The card uses only the following classes; they adapt to dark mode and need no other classes:
+
+| Class | Use |
+|-------|-----|
+| `tc-card` | The card itself. Wraps the whole content of the widget. |
+| `tc-card-head` | First block of the card. Contains the title and the subtitle. |
+| `tc-card-title` | The name in the head, large and bold. |
+| `tc-card-subtitle` | Additional information below the name, small and muted. |
+| `tc-card-row` | One fact per line: an icon followed by the text. Wrapped text stays aligned with the text, not with the icon. |
+| `tc-card-icon` | The icon of a row, for example `<i class="tc-card-icon fa-regular fa-calendar"></i>`. Shown in a fixed-width column in a muted colour. |
+| `tc-card-warning` | Add to `tc-card-icon` on a row that asks for action, for example missing bookings. The icon is shown in the warning colour; the text keeps its colour. |
+
+Paragraphs group the rows. The last paragraph of the card is placed at the bottom edge of the tile.
+
+```html
+<div class="tc-card">
+  <div class="tc-card-head">
+    <div class="tc-card-title">Doe, Jane</div>
+    <div class="tc-card-subtitle">Employee no. 007 · Development</div>
+  </div>
+  <p>
+    <span class="tc-card-row"><i class="tc-card-icon fa-regular fa-calendar"></i><span>Since 01/01/2026</span></span>
+    <span class="tc-card-row"><i class="tc-card-icon fa-regular fa-clock"></i><span>Mon–Fri 7.7 h</span></span>
+  </p>
+  <p>
+    <span class="tc-card-row"><i class="tc-card-icon tc-card-warning fa-regular fa-calendar-xmark"></i><span><a href="/app/lists/...">21 days without bookings</a></span></span>
+  </p>
+  <p><a href="/app/lists/...">Time bookings</a> · <a href="/app/lists/...">Vacations</a></p>
+</div>
+```
+
+Without `tc-card`, the content is shown as plain Markdown text.
 
 ---
 
@@ -16459,16 +16840,44 @@ The base address of our web API is https://api.timecockpit.com. It is only acces
 
 ## Authentication
 
-Three forms of authentication are currently supported:
+Authenticate with a personal access token (PAT). [PAT authentication](https://en.wikipedia.org/wiki/Personal_access_token) is the recommended form of authentication and the one to use for every new integration.
 
-- [Token authentication](http://en.wikipedia.org/wiki/Access_token) offers a simple and efficient way to authenticate web requests. A header is used to transfer the access token and identify the bearer.
-- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password is used by tools that do not offer token authentication (e.g. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)) and to initially acquire authentication tokens.
-- [PAT authentication](https://en.wikipedia.org/wiki/Personal_access_token).
+Two older forms of authentication are deprecated. They still work, but will be disabled:
+
+- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password sends both with every request.
+- [Token authentication](http://en.wikipedia.org/wiki/Access_token) uses a token that is acquired from the `/token` endpoint with username and password.
 
 > [!WARNING]
-> We strongly discourage to use token or basic authentication. These methods of authentication will be disabled in the foreseeable future. We strongly recommend authenticating using PATs.
+> Do not use basic authentication with username and password or the `/token` endpoint any more. Do not build new integrations on them, and move existing integrations, scripts and tools that still send username and password to a PAT.
+
+From time cockpit 2027.01, tools that only offer basic authentication can send a PAT instead of a password, see [authentication](https://docs.timecockpit.com/doc/web-api/authentication.md#authenticate-with-a-pat-in-tools-that-only-offer-basic-authentication).
 
 To learn how to authenticate against our Web API refer to [authentication](https://docs.timecockpit.com/doc/web-api/authentication.md).
+
+## Error Responses
+
+A failed request answers with an HTTP status code of 400 or above and a JSON body that holds an `odata.error` object:
+
+```json
+{
+  "odata.error": {
+    "code": "TimeCockpit.Data.DataModel.ValidationException",
+    "message": { "lang": "en-US", "value": "Begin must be before end." },
+    "cofx.errorid": "4bf92f3577b34da6a3ce929d0e0e4736"
+  }
+}
+```
+
+| Member | Content |
+|---|---|
+| `code` | The kind of error. |
+| `message` | The error message; its text is in `value`. |
+| `cofx.errorid` | Optional. The id under which time cockpit logged the error. Include it when you contact our support: it leads us to the failed request. Errors that time cockpit does not log have no id, for example a conflict when creating a record or a rejected write to a system entity. |
+| `cofx.additionalinfo` | Optional. Further text about the error. If a script of your tenant failed, for example a trigger or an [action](https://docs.timecockpit.com/doc/scripting/actions.md), it holds the Python stack trace of that script. |
+| `cofx.validationerrors` | Optional. The failed validation rules of a rejected save, as a JSON array in a string. |
+
+> [!NOTE]
+> `cofx.errorid` and `cofx.additionalinfo` are sent from time cockpit 2027.01. Up to time cockpit 2026.12, an error held the member `cofx.netexception` with the serialized .NET exception instead. It is no longer sent. Read `code` and `message` instead.
 
 ---
 
@@ -16478,27 +16887,30 @@ Source: https://docs.timecockpit.com/doc/web-api/authentication.md
 
 # Authentication
 
-Three forms of authentication are currently supported:
+Authenticate with a personal access token (PAT). [PAT authentication](https://en.wikipedia.org/wiki/Personal_access_token) is the recommended form of authentication and the one to use for every new integration.
 
-- [Token authentication](http://en.wikipedia.org/wiki/Access_token) offers a simple and efficient way to authenticate web requests. A header is used to transfer the access token and identify the bearer.
-- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password is used by tools that do not offer token authentication (e.g. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)) and to initially acquire authentication tokens.
-- [PAT authentication](https://en.wikipedia.org/wiki/Personal_access_token).
+Two older forms of authentication are deprecated. They still work, but will be disabled:
+
+- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password sends both with every request.
+- [Token authentication](http://en.wikipedia.org/wiki/Access_token) uses a token that is acquired from the `/token` endpoint with username and password.
 
 > [!WARNING]
-> We strongly discourage to use token or basic authentication. These methods of authentication will be disabled in the foreseeable future. We strongly recommend authenticating using PATs.
+> Do not use basic authentication with username and password or the `/token` endpoint any more. Do not build new integrations on them, and move existing integrations, scripts and tools that still send username and password to a PAT.
+
+To move an existing integration, create a PAT as described below and send it in the `Authorization: Bearer` header instead of username and password or the token from `/token`.
 
 ### Acquire PAT
 
 To acquire a PAT follow these steps:
 
 1. Navigate to https://auth.timecockpit.com/pat
-2. Provide your time cockpit username or password
-3. Click "Create new PAT" to create a new PAT for your user
-4. Enter a description, the validity and select the scope of the PAT. We distinguish between two different scopes:
-   1. Management: Allows you to programmatically create and disable users via the Web API
-   2. Data: Allows you to manage all data in your account. If you have permissions in your tenant, you get the same permissions with the PAT as your user already has.
-![Create PAT](https://docs.timecockpit.com/doc/web-api/images/create-pat-1.jpg "Create PAT")
-5. Click "Create" and you are presented with the generated PAT. Copy the PAT to a save location e.g. a password safe.
+2. Sign in with your time cockpit username and password
+3. Click **Create New PAT** to create a new PAT for your user
+4. Enter a description, choose the validity in days (**Validity Days**) and select the scopes (**Scopes**) of the PAT. There are two scopes:
+   1. **Account Management**: Allows you to programmatically create and disable users via the Web API
+   2. **Data API**: Allows you to manage all data in your account. If you have permissions in your tenant, you get the same permissions with the PAT as your user already has.
+![The page Create New PAT with description, validity days and the scope Data API selected](https://docs.timecockpit.com/doc/web-api/images/create-pat.png "Create PAT")
+5. Click **Create** and you are presented with the generated PAT. Copy the PAT to a safe location, e.g. a password safe.
 
 ### Authenticate using a PAT
 
@@ -16544,6 +16956,20 @@ public class Startup : FunctionsStartup
 
 > [!NOTE]
 > We strongly discourage to store the PAT in source code, but to persist sensitive information in e.g. Microsoft Key Vault
+
+### Authenticate with a PAT in tools that only offer basic authentication
+
+Some tools cannot send a bearer header and only ask for a username and a password, for example the OData feed in Excel or Power BI. In these tools, enter `pat` as username and the PAT as password. Your time cockpit username and password are not needed. This needs time cockpit 2027.01 or later.
+
+The Web API treats such a request like a request with `Authorization: Bearer YOUR_PAT`: the scope and the validity of the PAT apply. From time cockpit 2027.01, the `/token` endpoint does not accept a PAT.
+
+```
+GET https://api.timecockpit.com/odata/$metadata HTTP/1.1
+Authorization: Basic cGF0OllPVVJfUEFU
+Host: api.timecockpit.com
+```
+
+The value after `Basic` is the Base64 encoding of `pat:YOUR_PAT`.
 
 ### Query Metadata
 
@@ -19189,6 +19615,20 @@ The public package **software-architects/timecockpit-agents** on GitHub ([github
 | `timecockpit-lists-and-actions` | Discover and execute named lists; model actions are not available over MCP and are run in the time cockpit UI |
 | Agents (`agents/*.agent.md`) | time cockpit Time Assistant, Reporting Analyst, Tenant Admin — **not** deployed by `apm install`; use the Claude Code plugin / ChatGPT plugin or copy manually |
 
+## Skills Delivered by the MCP Server
+
+The time cockpit MCP server, remote and local, also delivers the skills of this package itself, through the MCP skills extension. A client that supports the extension needs no installation: the skills arrive with the connection, always in the version that matches the server, and the assistant loads one only when a task needs it.
+
+| Client | What happens |
+|--------|--------------|
+| Claude Code v2.1.331 or later (terminal, Code tab of the desktop app) | The skills appear as `<server name>:<skill>`, for example `/timecockpit:timecockpit-tcql`, and Claude loads them on its own when a task matches. Depending on the permission mode, Claude asks before it loads a skill for the first time and again after the skill changed. On Team and Enterprise plans an administrator may have to enable skills from MCP servers first. |
+| Clients with MCP resources but without the skills extension | The same files are available as resources, `skill://<skill>/SKILL.md`; the server instructions name every skill. Ask the assistant to read the resource, or install the package as described below. |
+| All other clients | Install the package as described below. |
+
+The server delivers the skills only, as Markdown text without scripts. The agent definitions and the MCP server declaration still come from the package. Installing the package in addition does no harm; the assistant then sees a skill twice, once per source.
+
+## Installing the Package
+
 Skills are installed per project (repository) and end up in the client folders (`.claude/skills/`, `.agents/skills/`), so all clients see the same instructions. The recommended tool is **Microsoft APM** (Agent Package Manager), which fetches the skills from GitHub, deploys them to the right folders, versions them (`apm.lock.yaml`) and updates them. Alternatively copy `skills/` and `agents/` manually.
 
 ## Install APM
@@ -19495,7 +19935,8 @@ The server publishes the connected tenant's model as MCP resources. Clients with
 
 | URI | Content |
 |-----|---------|
-| `timecockpit://ServerInstructions.md` | How the assistant should work with time cockpit: tool precedence, TCQL reference. Read first. |
+| `timecockpit://ServerInstructions.md` | The server instructions the assistant also receives when it connects: the skills the server delivers, the rules for confirmation and row limits, and the local-only tools and resources. |
+| `skill://{skill}/SKILL.md` | The [companion skills](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server), delivered by the server itself. Their reference files are under `skill://{skill}/references/`. The remote server delivers the same skills. |
 | `timecockpit://datamodel` | Compact index of the live data model: entities with properties and relations, lists with columns, actions with permissions, trigger and validation summaries. Source code is left out to keep it small. |
 | `timecockpit://datamodel/lists/{listName}` | Full details of one list including its TCQL query or script source, columns and edit settings. |
 | `timecockpit://datamodel/actions/{actionName}` | Full details of one action including its IronPython source. Read-only model metadata: the action cannot be run through MCP. |
@@ -19620,6 +20061,28 @@ Source: https://docs.timecockpit.com/doc/release-notes/2027-02.md
 
 ---
 
+# Release Notes January 2027
+
+Source: https://docs.timecockpit.com/doc/release-notes/2027-01.md
+
+# January 2027
+
+## Improvements
+
+- **Error ID in Error Messages and in the Web API:** An error message that reports a failure on the server now shows an **Error ID**. Include it when you contact our support: it leads us directly to the failed request. An error report you send with **Send error report** contains it automatically. If a script of your tenant caused the error, for example a trigger, **Additional information** opens the Python stack trace of that script. In the Web API, an error holds the id in `cofx.errorid` and the script stack trace in `cofx.additionalinfo`; the member `cofx.netexception` with the serialized .NET exception is no longer sent. [Learn more](https://docs.timecockpit.com/doc/web-api/overview.md#error-responses)
+- **Bullet Graphs in Forms:** A `BulletGraphCell` in a form now shows its bars instead of a "not supported" message, with a track from minimum to maximum and a legend with the formatted values. The labels of the legend are set with `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`. [Learn more](https://docs.timecockpit.com/doc/data-model-customization/form.md#bulletgraphcell)
+- **Queries in Forms:** A form can now declare TCQL queries with `web:Form.Queries` and show their results in read-only cells with `=Query.<Name>.<Column>`, for example the hours booked on a task. Parameters pass values of the current record, and the results update when such a value changes, after saving and after an action. A failing query marks its cells with a warning and does not block saving. [Learn more](https://docs.timecockpit.com/doc/data-model-customization/form.md#queries-in-forms)
+- **New Look of Bullet Graphs in Lists:** Bullet graphs in lists now also show the track from minimum to maximum, so you can see at a glance how far a value is from its maximum. Without a colour of their own, the bars take the theme colour of your tenant instead of blue, and the projected bar is a light tone of it. The comparative value is a thin line that reaches beyond the bars, and the scale below the column is readable in dark mode too. [Learn more](https://docs.timecockpit.com/doc/data-model-customization/form.md#bulletgraphcell)
+- **Archived Sessions on the sidekick Agents Tab:** The tab **Agents** of time cockpit sidekick now also shows the Claude Code and Codex sessions you archived in the agent's app. They rest under **Done** in the group of their day, also when a question was left open, and the first column says **Archived** instead of their state. Only the agent's app brings an archived session back, so it has no check and no cross. sidekick also finds a second Claude desktop app with its own data folder, for example for another account, and shows the titles and the archive state of its sessions. [Learn more](https://docs.timecockpit.com/doc/sidekick/agents-tab.md#archived-sessions)
+- **Hyperlinks in Forms by Keyboard:** A read-only form cell with a hyperlink can now be reached with the Tab key and opened with Enter, like a click.
+
+## Bug Fixes
+
+- **Number Formats of Bullet Graphs:** The tooltip of a bullet graph in a list now uses the result of a `NumberFormatPattern` formula instead of the formula text, and a number format with quotation marks, such as `#,##0.00" h"`, no longer prevents a form from opening.
+- **Formula Results That Look Like Numbers:** A formula whose result is text that looks like a number, such as the number format `0.000` or a code with leading zeros like `00123`, now keeps its text in forms and lists. Previously it was turned into a number, so a `NumberFormatPattern` formula returning `0.000` fell back to the default format and `00123` showed as `123`.
+
+---
+
 # Release Notes December 2026
 
 Source: https://docs.timecockpit.com/doc/release-notes/2026-12.md
@@ -19644,17 +20107,31 @@ Source: https://docs.timecockpit.com/doc/release-notes/2026-12.md
 
 - **Time of the Last Update and Refresh on the sidekick Agents Tab:** The tab **Agents** of time cockpit sidekick shows at the top right when it last read the sessions, for example **Updated 14:32:05**; its tooltip lists the time for each remote machine. The button **Refresh now** next to it reads all sessions at once, those of the remote machines included. [Learn more](https://docs.timecockpit.com/doc/sidekick/agents-tab.md#when-the-tab-is-updated)
 
+- **New Report Layout, Print View Shows Its Progress, Excel Export With Formatting:** The print view and the PDF, Excel and Word reports of a list have a calmer layout: the color of the report is only used for the line below the column headers, group rows show the caption of the grouped column and the number of entries, the total row is labeled with the number of entries, yes/no columns show a check mark for yes, an X for no and a dash for an empty value (a yes/no filter shows a check mark or an X), and every page shows the creation date and **Page n of N**. While the print view of a list is being created, the report area shows **Creating the report …**; the rest of the list stays usable, and **Cancel** or **Views** > **List view** return to the list. A PDF, Excel or Word download from the **Export** menu no longer blocks the list: a hint at the bottom right shows which report is being created (or how many), several downloads can run at once, a report that took a while announces when it is ready, and if a report cannot be created, a notification says why. The notification that the report generation has started is gone. **Excel (data)** in the **Export** menu, formerly **Excel Export**, now creates a workbook with a marked, frozen header row with filter buttons, columns as wide as their content, **Yes** and **No** in yes/no columns, and a printout that repeats the header row on every page. **CSV Export** is now called **CSV (data)**. See [Print View and Export in the Web App](https://docs.timecockpit.com/doc/reporting/standard-print-view.md#print-view-and-export-in-the-web-app).
+
 - **Local MCP Server Survives OnCockpit Admin Updates:** OnCockpit Admin now sets the user environment variable `OnCockpitAdminBinary` to the current version of `OnCockpit.Admin.exe` when it is installed and every time it updates itself, and removes it on uninstall. Use the variable in the configuration of your MCP client instead of a fixed path, and restart the client after an update. The launcher in `%LOCALAPPDATA%\OnCockpitAdmin\` is not suitable for MCP clients because it ends right after starting the current version. See [OnCockpit Admin: Local MCP Server](https://docs.timecockpit.com/doc/mcp/oncockpit-admin-local.md).
+
+- **MCP Server Delivers Its Skills:** The time cockpit MCP server, remote and local, now delivers the companion skills itself through the MCP skills extension. In Claude Code v2.1.331 or later they appear as `<server name>:<skill>` without installing the timecockpit-agents package, and they always match the version of the server; other clients can read them as resources under `skill://`. The server also sends short instructions to every client when it connects and supports the MCP protocol revision 2026-07-28. [Learn more](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server)
 
 - **Scripts Know Their Own Path:** A script run from a file gets the full path of that file in the Python variable `__file__`: a saved script without unsaved changes in the script editor, a script that ExecuteScript or OnCockpit Admin runs, and the local MCP tool `execute_script_file`. A script can now read files next to itself without a fixed path. A selection, or a script with unsaved changes, still runs as text with the placeholder `<module>`. See [Scripting](https://docs.timecockpit.com/doc/scripting/overview.md#the-built-in-script-editor).
 
+- **Reworked Employee and Project Manager Dashboards:** The [Employee Dashboard](https://docs.timecockpit.com/doc/reporting/employee-dashboard.md) now shows overtime balance, hours in the period, missing days, remaining vacation, working time violations and telework as tiles with a short summary, the daily working hours and the history of overtime and vacation. The [Project Manager Dashboard](https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md) rates a project on one page: status, budget, billable rate, not billed yet, revenue and margin, the budget progress with a forecast, and the tasks needing attention. Its figures match the list **Budgetary Control of Projects**: only billable hours with a rate above 0 use up the budget of a billable project, and hours that are not billable are shown separately. Tiles with a link open the list behind them with the filter already set. The button for reloading the configuration is no longer shown on dashboards; reload the page instead.
+
 ## Bug Fixes
+
+- **List Profiles Before a List Has Loaded:** In the web client, the **View** menu of a list showed the saved profiles only once the list had loaded its data, so a list that does not load on open offered none until you clicked **Apply Filter**. The profiles are now there as soon as the list opens. Selecting one in a list that has not loaded yet fills in its filter values, and **Apply Filter** loads the list. A list with a default profile now loads its data once, with the filter values of the profile, instead of first with the standard filter values and then again. A link that opens a list with filter values, such as a hyperlink in another list or on a dashboard, now keeps those filter values instead of replacing them with the filter values of your default profile. [Learn more](https://docs.timecockpit.com/doc/ui/lists/entityview-profiles.md#setting-a-profile-as-default)
 
 - **Codex Sessions in sidekick After a Codex Update:** Newer versions of Codex compress the files of finished sessions. The tab **Agents** of time cockpit sidekick no longer loses these sessions, and the day view and the Time Sheet Calendar also get the Codex activity of sessions that were compressed before sidekick read them.
 
 - **Switching Between the Day, Work Week and Week View Sticks:** Switching the view of the time sheet calendar sometimes did not take: the toolbar did nothing, or the double-click on a day switched back on its own a moment later. A calendar that had once been too narrow for several days kept putting its own view back. The view you choose now stays. Where the calendar really is too narrow, one day at a time is all it shows: the week and work week views are greyed out and say why, and your chosen view comes back as soon as there is room for it. In the day heads of the week views, the deviation and the bar below it are no longer cut off in narrow columns. See [Time Sheet Calendar](https://docs.timecockpit.com/doc/timesheet-calendar/calendar.md).
 
 - **Lists That Load on Open Wait for Preset Filter Values:** A list that loads on open sometimes reported its filter as incomplete when a mandatory filter field selects its first entry by itself and that entry arrived late. The list now waits for such fields before it loads, and loads once a slow field has picked its value. A list that is not loaded now says why: it loads only on demand, its filter is incomplete or invalid, or checking the filter took too long. If checking the filter takes too long while the list already shows data, a notification says so; click **Apply Filter** to try again. Back-reference tabs on forms name the same reason in the tooltip of their row count.
+
+- **Numbers With Many Decimal Places Show Without Rounding Noise:** In the web client, a number field with many decimal places and no format pattern, for example a property with 20 decimal places, showed 0.6 as 0.59999999999999997780. Such fields now show two decimal places and as many more as the value has, for example 0.60 or 0.123456. The number formats `N`, `P` and `C` without a number of decimal places now show two decimal places in the web client too, as in the Windows client.
+
+- **Averages, Minimum and Maximum in List Footers:** In the web client, the footer of a list showed the sum where it should show the average, compared minimum and maximum as text, so 9 was the maximum of 9 and 10, and showed the minimum or maximum of a date as a number. The footer and the header rows of a grouped list now compute average, minimum and maximum correctly and leave empty values out. In a grouped list the footer counts the rows of collapsed groups as well, and it shows dates in the format of the column. In an editable list, the header rows of the groups and the footer update as soon as you change a value.
+
+- **Website Links to time cockpit Itself:** A hyperlink or navigation command with an `https` address and no `Target` shows the page embedded in the web client. If the address points to a page of time cockpit under `/app` on the same website, for example a list or a dashboard, the web client now opens that page directly instead of showing time cockpit inside itself. Addresses of the same website that cannot be shown embedded, such as the start page or the sign-in pages of time cockpit, show the message "This link cannot be shown here." instead. The embedded view also no longer accepts addresses that are not `https`, such as `javascript:` or `data:` in a link built by hand. Links to other websites are not affected.
 
 ---
 
@@ -19709,6 +20186,8 @@ Source: https://docs.timecockpit.com/doc/release-notes/2026-11.md
 - **Grouped Lists Keep Their Column Widths:** Grouping a list could widen all columns and push the rows further right with every grouping level. The columns keep their width.
 
 - **Overtime in a Period Adds Up With the Balances:** The overtime of a period, for example the deviation in [Target-Actual Hours Comparison](https://docs.timecockpit.com/doc/reference/lists/target-actual-hours-comparison.md) or the overtime within the period in the [Time Report](https://docs.timecockpit.com/doc/reference/lists/time-report.md), did not always match the change of the working time balance: an overtime correction effective within the period was left out, and a period starting within a month could differ because the lump sum overtime applies to the month as a whole. The overtime of a period is now the balance at its end minus the balance on the day before it starts, so the balance at the beginning plus the overtime of the period always equals the balance at the end when all three are calculated with the same settings. With the current calculation, periods of whole months without overtime corrections show the same values as before. Compared with the previous calculation, a period that starts with a negative balance can still differ, because the current calculation refills a negative balance before the lump sum overtime absorbs the excess (see [How the Balance Is Calculated](https://docs.timecockpit.com/doc/tcql/functions-for-working-time-and-holidays.md#how-the-balance-is-calculated)). Queries that pass `useLegacyOvertimeCalculation = True` keep the previous, self-contained calculation of a period. The lists also calculate their overtime values faster. See [Overtime](https://docs.timecockpit.com/doc/tcql/functions-for-working-time-and-holidays.md#overtime).
+
+- **Working Time Balance of a Single Employee Matches the Lists:** For an employee with lump sum overtime, the working time balance calculated for that employee alone, for example in the [Time Report](https://docs.timecockpit.com/doc/reference/lists/time-report.md), could differ slightly from the balance that lists over all employees show. This happened when an overtime correction was effective within a month that had a legal holiday before the correction: the calculation for a single employee did not count that holiday when it divided the lump sum overtime by the working days of the month. Both calculations now return the same value, the one that lists over all employees already showed.
 
 ## Notes for Customizers
 

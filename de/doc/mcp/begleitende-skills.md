@@ -21,6 +21,20 @@ Das öffentliche Paket **software-architects/timecockpit-agents** auf GitHub ([g
 | `timecockpit-lists-and-actions` | Benannte Listen finden und ausführen; Modellaktionen sind über MCP nicht verfügbar und werden in der Oberfläche von time cockpit ausgeführt |
 | Agents (`agents/*.agent.md`) | time cockpit Time Assistant, Reporting Analyst, Tenant Admin – werden von `apm install` **nicht** bereitgestellt; verwenden Sie das Claude-Code-Plugin / ChatGPT-Plugin oder kopieren Sie sie manuell |
 
+## Skills, die der MCP-Server ausliefert
+
+Der time cockpit MCP-Server, remote und lokal, liefert die Skills dieses Pakets auch selbst aus, über die Skills-Erweiterung von MCP. Ein Client, der die Erweiterung unterstützt, braucht keine Installation: Die Skills kommen mit der Verbindung, immer in der Version, die zum Server passt, und der Assistent lädt einen Skill erst, wenn eine Aufgabe ihn braucht.
+
+| Client | Was passiert |
+|--------|--------------|
+| Claude Code ab v2.1.331 (Terminal, Tab Code der Desktop-App) | Die Skills erscheinen als `<Servername>:<Skill>`, zum Beispiel `/timecockpit:timecockpit-tcql`, und Claude lädt sie von selbst, wenn eine Aufgabe passt. Je nach Berechtigungsmodus fragt Claude, bevor es einen Skill zum ersten Mal lädt, und erneut, nachdem der Skill geändert wurde. In den Plänen Team und Enterprise muss ein Administrator Skills von MCP-Servern gegebenenfalls erst freischalten. |
+| Clients mit MCP-Ressourcen, aber ohne die Skills-Erweiterung | Dieselben Dateien stehen als Ressourcen bereit, `skill://<Skill>/SKILL.md`; die Anweisungen des Servers nennen jeden Skill. Bitten Sie den Assistenten, die Ressource zu lesen, oder installieren Sie das Paket wie unten beschrieben. |
+| Alle anderen Clients | Installieren Sie das Paket wie unten beschrieben. |
+
+Der Server liefert nur die Skills aus, als Markdown-Text ohne Skripte. Die Agent-Definitionen und die Deklaration des MCP-Servers kommen weiterhin aus dem Paket. Das Paket zusätzlich zu installieren schadet nicht; der Assistent sieht einen Skill dann zweimal, einmal je Quelle.
+
+## Das Paket installieren
+
 Skills werden pro Projekt (Repository) installiert und landen in den Client-Ordnern (`.claude/skills/`, `.agents/skills/`), sodass alle Clients dieselben Anweisungen sehen. Das empfohlene Werkzeug ist **Microsoft APM** (Agent Package Manager), das die Skills von GitHub holt, sie in die richtigen Ordner verteilt, sie versioniert (`apm.lock.yaml`) und aktualisiert. Alternativ kopieren Sie `skills/` und `agents/` manuell.
 
 ## APM installieren

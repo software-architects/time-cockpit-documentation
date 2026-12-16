@@ -11,6 +11,8 @@ Every page of the time cockpit documentation on one page, in the order of the na
 - Getting Started
   - [Overview](getting-started/overview.md)
   - [Web Client](getting-started/web-client.md)
+  - [System Architecture](getting-started/system-architecture.md)
+  - [Reset Password](getting-started/howtos/reset-password.md)
   - [Mobile & Responsive Access](getting-started/mobile-guide.md)
 - [Features](features-overview.md)
   - Project Management
@@ -126,10 +128,11 @@ Every page of the time cockpit documentation on one page, in the order of the na
   - [Overview](reporting/overview.md)
   - [Standard Print View](reporting/standard-print-view.md)
   - [Built-In Reports](reporting/built-in-reports.md)
+  - [Employee Dashboard](reporting/employee-dashboard.md)
+  - [Project Manager Dashboard](reporting/project-manager-dashboard.md)
 - Full Client (Desktop)
   - [Installation Instructions](getting-started/installation-instructions.md)
   - [Configuration Wizard](getting-started/configuration-wizard.md)
-  - [System Architecture](getting-started/system-architecture.md)
   - Troubleshooting
     - [Send Log Files](getting-started/troubleshooting/send-log-files.md)
     - [Force Initial Sync](getting-started/troubleshooting/force-initial-sync.md)
@@ -137,8 +140,6 @@ Every page of the time cockpit documentation on one page, in the order of the na
     - [Signal Tracking Suspended](getting-started/troubleshooting/signal-tracking-suspended.md)
     - [Network related error](getting-started/troubleshooting/network-related-error.md)
     - [CryptographicException](getting-started/troubleshooting/next-button-missing-configuration-wizard.md)
-  - How To
-    - [Reset Password](getting-started/howtos/reset-password.md)
   - Activity Tracking (Classic Signal Tracker)
     - [Overview](signal-tracker/overview.md)
     - [Signals](timesheet-calendar/signals.md)
@@ -235,6 +236,7 @@ Every page of the time cockpit documentation on one page, in the order of the na
 - [Overview](release-notes/overview.md)
 - 2027
   - [February](release-notes/2027-02.md)
+  - [January](release-notes/2027-01.md)
 - 2026
   - [December](release-notes/2026-12.md)
   - [November](release-notes/2026-11.md)

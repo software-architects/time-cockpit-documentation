@@ -30,7 +30,7 @@ Your test system is free for the time being. We only need to discuss any potenti
 ### Accessing the Sandbox WITHOUT Microsoft Entra (AAD)
 Users can easily log in to the test system by visiting [web.timecockpit.com](https://web.timecockpit.com). Use the following format for the username: `test/originalemailaddress`. The password is the same as for your production time cockpit account.
 
-![Sandbox Login](images/sandbox-login.jpg "Sandbox Login")
+<img src="images/sandbox-login.png" alt="The sign-in page with the username test/ followed by the e-mail address" title="Sandbox login" width="512" />
 
 If you're using the [OnCockpit Admin](https://update-admin.on-cockpit.com/general/Setup.exe) for customizations and development, you can connect to the sandbox by adding a "New Configuration" in the start dialog of OnCockpit Admin. Ensure that you use the following format for the username: `test/originalemailaddress`. The password is the same as for your production time cockpit account.
 
@@ -44,12 +44,12 @@ If you are using Microsoft Entra (AAD) for federated authentication you cannot u
 2. Click on your user name in the right corner of time cockpit.
 3. Click on "Switch to sandbox". Time cockpit will reload and forward you to the sandbox.
 
-![Switch to Sandbox (AAD)](images/ws-switch-to-sandbox.png "Switch to Sandbox (AAD)")
+![The user menu with Switch to sandbox under Settings](images/sandbox-switch.png "Switch to sandbox")
 
 >[!NOTE]
 > You know that you are in the sandbox if time cockpit shows you the sandbox badge next to your user name.
 
-![Sandbox Badge](images/sandbox-badge.png "Sandbox Badge")
+<img src="images/sandbox-badge.png" alt="The badge SANDBOX next to the user name in the app bar" title="Sandbox badge" width="434" />
 
 ## Entities, Properties, Relations etc
 
@@ -61,7 +61,7 @@ Time cockpit is a commercial of the shelf product, but still, it is completely c
 
 Also you can customize the user interface the way you want. Using customizations you can adapt time cockpit to your organizational structure and processes. Also you can create customized printable reports or dashboards that give you unique insights into your data. See [Customizing Forms](form.md)
 
-![Edit Entity](images/wc-edit-form.png "Edit Entity")
+![The form editor with the XML definition of a form and its preview](images/wc-edit-form.png "Edit Form")
 
 ## Permissions
 

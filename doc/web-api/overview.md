@@ -19,13 +19,41 @@ The base address of our web API is https://api.timecockpit.com. It is only acces
 
 ## Authentication
 
-Three forms of authentication are currently supported:
+Authenticate with a personal access token (PAT). [PAT authentication](https://en.wikipedia.org/wiki/Personal_access_token) is the recommended form of authentication and the one to use for every new integration.
 
-- [Token authentication](http://en.wikipedia.org/wiki/Access_token) offers a simple and efficient way to authenticate web requests. A header is used to transfer the access token and identify the bearer.
-- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password is used by tools that do not offer token authentication (e.g. [OData in Excel](http://office.microsoft.com/en-001/excel-help/connect-to-an-odata-feed-HA104019824.aspx)) and to initially acquire authentication tokens.
-- [PAT authentication](https://en.wikipedia.org/wiki/Personal_access_token).
+Two older forms of authentication are deprecated. They still work, but will be disabled:
+
+- [Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with username and password sends both with every request.
+- [Token authentication](http://en.wikipedia.org/wiki/Access_token) uses a token that is acquired from the `/token` endpoint with username and password.
 
 > [!WARNING]
-> We strongly discourage to use token or basic authentication. These methods of authentication will be disabled in the foreseeable future. We strongly recommend authenticating using PATs.
+> Do not use basic authentication with username and password or the `/token` endpoint any more. Do not build new integrations on them, and move existing integrations, scripts and tools that still send username and password to a PAT.
+
+From time cockpit 2027.01, tools that only offer basic authentication can send a PAT instead of a password, see [authentication](authentication.md#authenticate-with-a-pat-in-tools-that-only-offer-basic-authentication).
 
 To learn how to authenticate against our Web API refer to [authentication](authentication.md).
+
+## Error Responses
+
+A failed request answers with an HTTP status code of 400 or above and a JSON body that holds an `odata.error` object:
+
+```json
+{
+  "odata.error": {
+    "code": "TimeCockpit.Data.DataModel.ValidationException",
+    "message": { "lang": "en-US", "value": "Begin must be before end." },
+    "cofx.errorid": "4bf92f3577b34da6a3ce929d0e0e4736"
+  }
+}
+```
+
+| Member | Content |
+|---|---|
+| `code` | The kind of error. |
+| `message` | The error message; its text is in `value`. |
+| `cofx.errorid` | Optional. The id under which time cockpit logged the error. Include it when you contact our support: it leads us to the failed request. Errors that time cockpit does not log have no id, for example a conflict when creating a record or a rejected write to a system entity. |
+| `cofx.additionalinfo` | Optional. Further text about the error. If a script of your tenant failed, for example a trigger or an [action](~/doc/scripting/actions.md), it holds the Python stack trace of that script. |
+| `cofx.validationerrors` | Optional. The failed validation rules of a rejected save, as a JSON array in a string. |
+
+> [!NOTE]
+> `cofx.errorid` and `cofx.additionalinfo` are sent from time cockpit 2027.01. Up to time cockpit 2026.12, an error held the member `cofx.netexception` with the serialized .NET exception instead. It is no longer sent. Read `code` and `message` instead.

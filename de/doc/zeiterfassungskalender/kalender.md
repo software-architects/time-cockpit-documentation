@@ -12,29 +12,31 @@ Der Zeiterfassungskalender ist das zentrale Werkzeug, um in time cockpit Zeitbuc
 
 ## Elemente des Zeiterfassungskalenders
 
-![Zeiterfassungskalender](images/wc-calendar-overview.png "Zeiterfassungskalender")
+![Der Zeiterfassungskalender mit nummerierten Beschriftungen: 1 Hauptmenü, 2 Datumsauswahl, 3 Symbolleiste, 4 Benutzerauswahl, 5 Arbeitszeit, 6 Formatprofil, 7 Musterbuchungen, 8 Zeiterfassungskalender](images/calendar-elements.png "Elemente des Zeiterfassungskalenders")
 
-Der Zeiterfassungskalender besteht aus folgenden Bereichen:
+Der Zeiterfassungskalender besteht aus folgenden Bereichen (die Nummern beziehen sich auf das Bild):
 
-- [Zeiterfassungskalender](#zeiterfassungskalender)
-  - [Elemente des Zeiterfassungskalenders](#elemente-des-zeiterfassungskalenders)
-  - [Hauptmenü](#hauptmenü)
-  - [Symbolleiste](#symbolleiste)
-  - [Benutzerauswahl](#benutzerauswahl)
-  - [Zeiterfassungskalender](#zeiterfassungskalender-1)
-    - [Tagesansicht, Arbeitswochenansicht und Wochenansicht](#tagesansicht-arbeitswochenansicht-und-wochenansicht)
-    - [Zoom](#zoom)
-    - [Navigation](#navigation)
+1. [Hauptmenü](#hauptmenü): Module wie Zeiterfassung, Verwaltung, Benutzer und Anpassungen.
+2. Datumsauswahl: wählt das Datum, das der Kalender anzeigt, siehe [Navigation](#navigation).
+3. [Symbolleiste](#symbolleiste): Befehle für den Kalender und die ausgewählten Zeitbuchungen.
+4. [Benutzerauswahl](#benutzerauswahl): der Benutzer, dessen Zeitbuchungen angezeigt werden.
+5. [Arbeitszeit](~/doc/zeiterfassungskalender/arbeitszeit.md): Soll- und Ist-Arbeitszeit für den aktuellen Tag, die aktuelle Woche und den aktuellen Monat, der Arbeitszeitsaldo und der Resturlaub.
+6. [Formatprofil](~/doc/zeiterfassungskalender/formatprofil.md): Regeln, die steuern, wie Zeitbuchungen im Kalender dargestellt werden.
+7. [Musterbuchungen](~/doc/zeiterfassungskalender/musterbuchungen.md): vorkonfigurierte Zeitbuchungen, die Sie in Ihre Zeiterfassung übernehmen.
+8. [Zeiterfassungskalender](#zeiterfassungskalender-1): Zeitbuchungen, Abwesenheiten, Outlook-Termine und Notizen.
+
+Siehe auch [Tagesansicht, Arbeitswochenansicht und Wochenansicht](#tagesansicht-arbeitswochenansicht-und-wochenansicht), [Tooltips](#tooltips), [Zoom](#zoom) und [Navigation](#navigation).
 
 ## Hauptmenü
 
-Das Hauptmenü besteht aus sogenannten Modulen (Zeiterfassung, Verwaltung, Benutzer).
+Das Hauptmenü besteht aus Modulen wie Zeiterfassung, Verwaltung, Benutzer und Anpassungen.
 
 ![Hauptmenü](images/wc-menu.png "Hauptmenü")
 
 * Das Modul **Zeiterfassung** öffnet den Zeiterfassungskalender.
 * Das Modul **Verwaltung** enthält Listen zur Verwaltung Ihrer Stammdaten (Kunden, Projekte, Tätigkeiten usw.).
 * Das Modul **Benutzer** enthält Listen zur Verwaltung aller Daten rund um Benutzer und Mitarbeiter.
+* Das Modul **Anpassungen** enthält das Datenmodell-Diagramm und die Editoren für Menü und Dashboards.
 
 ## Symbolleiste
 

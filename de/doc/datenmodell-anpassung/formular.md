@@ -193,6 +193,48 @@ Die Ausdrücke können mit `Current` auch auf das aktuelle [TimeCockpit.Data.Ent
 
 ![Formular mit Ausdruck](images/form-with-expression-2.png "Formular mit Ausdruck")
 
+## Abfragen in Formularen
+
+Ein Ausdruck in einer Zelle kann nur auf den aktuellen Datensatz zugreifen. Um eine Kennzahl zu zeigen, die aus anderen Datensätzen berechnet wird, etwa die Summe aller Zeitbuchungen einer Aufgabe, deklarieren Sie eine Abfrage im Formular und binden Zellen an ihr Ergebnis. Abfragen werden in den Bearbeitungsformularen des Web-Clients unterstützt.
+
+Die Abfragen werden mit `web:Form.Queries` am Wurzelelement deklariert, vor dem ersten Tab. Der Präfix `web:` benötigt die Namespace-Deklarationen am Wurzelelement des Formulars. Jede `web:FormQuery` hat einen `Name` und eine TCQL-Abfrage in `Query`. Ein `web:Parameter` übergibt einen Wert des aktuellen Datensatzes an die Abfrage: Sein `Name` wird in der Abfrage als `@Name` verwendet, sein `Value` ist `=Current.`, gefolgt von einer Eigenschaft, einer Relation oder `ObjectUuid`. Eine Zelle zeigt eine Spalte des Abfrageergebnisses mit `=Query.<Name>.<Spalte>`:
+
+```xml
+<Form ModelEntityName="APP_Task"
+      xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  <web:Form.Queries>
+    <web:FormQuery Name="Hours" Query="From T In APP_Timesheet Where T.APP_Task.APP_TaskUuid = @Task Select New With { .Total = Sum(T.APP_DurationInHours), .LastEntry = Max(T.APP_BeginTime) }">
+      <web:Parameter Name="Task" Value="=Current.ObjectUuid" />
+    </web:FormQuery>
+  </web:Form.Queries>
+  <Tab Header="Aufgabe">
+    <Section>
+      <SectionColumn>
+        <BoundCell Content="=Current.APP_Code" />
+        <NumericCell Header="Gebuchte Stunden" Content="=Query.Hours.Total" />
+        <DateTimeCell Header="Letzte Buchung" Content="=Query.Hours.LastEntry" />
+      </SectionColumn>
+    </Section>
+  </Tab>
+</Form>
+```
+
+Die Regeln:
+
+- Eine Zelle zeigt die erste Zeile des Ergebnisses. Schreiben Sie die Abfrage so, dass die gewünschte Zeile zuerst kommt, typischerweise eine Aggregation mit `Sum`, `Count`, `Min` oder `Max`.
+- Zellen, die an eine Abfrage gebunden sind, sind immer schreibgeschützt. Jeder Zelltyp, der einen Wert anzeigt, kann verwendet werden, ebenso die Eigenschaften einer `BulletGraphCell`, zum Beispiel `Value="=Query.Hours.Total"`.
+- Eine in der Projektion berechnete Spalte ist mit und ohne den Präfix `USR_` erreichbar: `=Query.Hours.Total` und `=Query.Hours.USR_Total` zeigen denselben Wert.
+- Die Abfrage läuft mit den Berechtigungen des angemeldeten Benutzers. Eine Aggregation umfasst also nur die Datensätze, die dieser Benutzer lesen darf.
+- Die Abfrage läuft beim Öffnen des Formulars, wenn sich ein Wert ändert, den ein Parameter liest, nach dem Speichern und nach einer Aktion. Solange ein Parameter leer ist, etwa bei einem neuen Datensatz oder einer leeren Relation, läuft die Abfrage nicht, und ihre Zellen bleiben leer.
+- Ein Hyperlink kann ein Abfrageergebnis als Parameter übergeben, zum Beispiel `<Parameter Name="Hours" Value="=Query.Hours.Total" />`.
+- Es laufen nur Abfragen, die mindestens eine Zelle oder ein Hyperlink verwendet.
+- Ein Parametername beginnt mit einem Großbuchstaben und darf kein reserviertes Wort sein, etwa `Parent`, `Date` oder `Begin`.
+
+Ist eine Abfrage falsch konfiguriert oder schlägt sie fehl, etwa weil sie einen Parameter verwendet, der nicht deklariert ist, zeigen ihre Zellen einen roten Hinweiskasten mit dem Namen der Abfrage und der Fehlermeldung. Das Formular kann trotzdem bearbeitet und gespeichert werden.
+
 ## Cell und BoundCell
 
 Alle [TimeCockpit.Data.DataModel.View.Cell](/api/TimeCockpit.Data.DataModel.View.Cell.html)s, die in einem Formular verwendet werden können, sind von [TimeCockpit.Data.DataModel.View.Cell](/api/TimeCockpit.Data.DataModel.View.Cell.html) abgeleitet. [TimeCockpit.Data.DataModel.View.Cell](/api/TimeCockpit.Data.DataModel.View.Cell.html) und alle abgeleiteten Klassen bieten folgende Eigenschaften zur Konfiguration:
@@ -238,6 +280,40 @@ Zusätzlich können Sie bei [TimeCockpit.Data.DataModel.View.RelationCell](/api/
     </SectionColumn>
 </Section>
 ```
+
+### BulletGraphCell
+
+Die `BulletGraphCell` zeigt eine Zahl als waagrechten Balken. In Listen und Formularen des Web-Clients zeigt sie den Bereich von `Minimum` bis `Maximum` als helle Spur hinter den Balken. In Formularen ist sie schreibgeschützt und zeigt unter den Balken eine Legende mit einem Eintrag je gesetztem Wert: die Farbe seines Balkens, eine Beschriftung und den formatierten Wert.
+
+Name | Beschreibung
+--- | ---
+`Value` | Der Wert, der als Hauptbalken gezeichnet wird.
+`ProjectedValue` | Ein zweiter Wert, der als hellerer Balken hinter dem Hauptbalken gezeichnet wird, zum Beispiel die Summe einschließlich des Anteils anderer Personen.
+`ComparativeValue` | Ein Zielwert, der als schmale Linie über die Balken hinaus gezeichnet wird. Listen zeichnen für den Wert 0 keine Linie.
+`Minimum`, `Maximum` | Der Bereich des Balkens. `Minimum` ist standardmäßig 0.
+`BackgroundColor`, `ProjectedValueBackgroundColor` | Die Farben des Haupt- und des Prognosebalkens. Ohne Angabe hat der Hauptbalken die Theme-Farbe (die Akzentfarbe Ihres Mandanten oder Blau) und der Prognosebalken einen hellen Ton davon. Eine sehr helle Akzentfarbe wird im hellen Modus dunkler dargestellt, damit sich der Balken von der Spur abhebt.
+`NumberFormatPattern` | Das Zahlenformat der Werte in der Legende. Standard ist `#,##0.00`.
+
+Jede Eigenschaft nimmt eine Konstante oder einen Ausdruck wie `=Current.USR_Budget`. Die Beschriftungen der Legende setzen Sie mit den `web:`-Attributen `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` und `web:MaximumLabel`, als Text oder als Ausdruck. Ohne Beschriftung zeigt die Legende den Standardtext **Wert**, **Prognose**, **Vergleichswert** oder **Maximum**. Das Präfix `web:` braucht die Namespace-Deklarationen am Wurzelelement des Formulars. Im Beispiel hat die Entität die numerischen Eigenschaften `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` und `USR_Maximum` und die Texteigenschaft `USR_TestCase`:
+
+```xml
+<Form xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  ...
+  <BulletGraphCell Header="Legend labels"
+    Value="=Current.USR_BulletValue"
+    Minimum="=Current.USR_Minimum"
+    Maximum="=Current.USR_Maximum"
+    ProjectedValue="=Current.USR_ProjectedValue"
+    ComparativeValue="=Current.USR_ComparativeValue"
+    web:ValueLabel="Eigener Verbrauch"
+    web:ProjectedValueLabel="Gesamtverbrauch"
+    web:ComparativeValueLabel="=Current.USR_TestCase" />
+```
+
+Für einen Datensatz mit Wert 75, Prognose 90, Vergleichswert 80, Minimum 0, Maximum 100 und dem Text „with all values“ zeigt die Legende **Eigener Verbrauch** 75,00, **Gesamtverbrauch** 90,00, **with all values** 80,00 und **Maximum** 100,00. Das Maximum hat keine eigene Beschriftung und zeigt deshalb den Standardtext.
 
 ### Weitere Zelltypen
 

@@ -113,6 +113,8 @@ In sidekick unter **Einstellungen**:
 - Standardmäßig werden Passwortmanager und private Browserfenster ohne ihre Titel aufgezeichnet, und das Fenster von sidekick selbst wird nicht aufgezeichnet. Der Kalender zeigt Fenster ohne Titel als **geschwärzt**.
 - **Dateiänderungen beobachten** im Bereich **Dateien** ist standardmäßig aus, und ohne Ordner wird nichts beobachtet. sidekick zeichnet auf, welche Dateien sich ändern, nie ihren Inhalt.
 
+![Die Einstellungen von sidekick, Bereich Fenster: Vordergrundfenster aufzeichnen, Fenstertitel mitschreiben und die Ausnahmen für Passwort-Manager, private Browserfenster und das Fenster von sidekick](images/settings-windows.png "Einstellungen, Bereich Fenster")
+
 Um die Aufzeichnung zu pausieren, verwenden Sie **Pause** im Menü des Symbols im Infobereich (**15 min**, **1 h** oder **bis Fortsetzen**). Während der Pause zeichnet sidekick weiterhin auf, ob der Rechner lief und ob er gesperrt war, sodass die Pause als Lücke in Ihrer Aktivität erscheint.
 
 ## Daten löschen
@@ -122,6 +124,8 @@ Um die Aufzeichnung zu pausieren, verwenden Sie **Pause** im Menü des Symbols i
 - **Heutigen Tag löschen…** löscht die Signale von heute.
 - **Zeitraum löschen…** löscht die Signale zwischen zwei Tagen.
 - **Alles löschen…** löscht alle Signale.
+
+![Die Karte Daten löschen im Reiter Daten: Heutigen Tag löschen, ein Zeitraum von und bis, Alles löschen und Notizen mitlöschen](images/data-delete.png "Die Karte Daten löschen")
 
 Ihre Notizen bleiben bei jedem Löschen erhalten, außer Sie wählen **Notizen mitlöschen** (standardmäßig aus). Dann werden auch die Notizen gelöscht, die im gewählten Bereich beginnen, und **Alles löschen…** löscht alle Notizen. Die Rückfrage vor dem Löschen sagt, wie viele Notizen gelöscht werden oder dass die Notizen erhalten bleiben.
 

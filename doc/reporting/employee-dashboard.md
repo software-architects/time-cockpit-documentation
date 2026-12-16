@@ -1,0 +1,44 @@
+---
+title: Employee Dashboard
+description: The employee dashboard of time cockpit shows overtime balance, missing days, remaining vacation and working time violations of one employee on one page.
+---
+# Employee Dashboard
+
+The employee dashboard shows the working time figures of one employee for a period on one page: the overtime balance, the hours booked, missing days, remaining vacation, working time violations and telework.
+
+Open it in the web app under **Users** > **Working Time** > **Employee Dashboard**.
+
+## Filter
+
+| Field | Meaning |
+|---|---|
+| **User** | The employee. Preset to yourself; whom you can choose depends on your permissions. |
+| **From** / **To** | The period. Preset to last month. |
+
+Click **Apply Filter** to load the dashboard for a new selection.
+
+## Tiles
+
+| Tile | What it shows | Opens |
+|---|---|---|
+| Summary | A short text about the employee and the period, with the most important notes. | |
+| **Overtime Balance** | The overtime balance at the end of the period, with what was worked in the period and the corrections in it. | Time Report |
+| **Actual in Period** | The hours worked in the period compared with the target hours. | Time Sheets |
+| **Missing Days** | Past days with target hours, no bookings and no full-day absence. | Time Report |
+| **Remaining Vacation** | The vacation left at the end of the period, in weeks. | Vacations |
+| **Working Time Violations** | Violations of the working time limits in the period. Without working time limits the tile shows a hint in yellow instead of 0. | Working Time Violations |
+| **Telework** | Telework days in the period and in the year so far. | Telework Days |
+| **Daily Working Hours** | Target and actual hours per day. | |
+| **Upcoming Absences** | The next vacations and other absences. | |
+| **Overtime History** | How the overtime balance developed. | |
+| **Vacation History** | How the remaining vacation developed. | |
+| **Hours by Project** | The hours of the period per project. | |
+
+A tile with a link opens the list behind it with the filter already set to the employee and period of the dashboard.
+
+## Related Pages
+
+- [Time Report](~/doc/reference/lists/time-report.md)
+- [Working Time Violations](~/doc/reference/lists/working-time-violations.md)
+- [Vacation](~/doc/reference/lists/vacation.md)
+- [Project Manager Dashboard](project-manager-dashboard.md)

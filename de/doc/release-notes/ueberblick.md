@@ -12,6 +12,7 @@ Eine neue Version von time cockpit erscheint ungefähr am 10. jedes Monats in Pr
 ## 2027
 
 - [Februar 2027](~/doc/release-notes/2027-02.md): Reduzierte Sollstunden an einzelnen Tagen, Arbeitszeitblöcke in der Wochenarbeitszeit.
+- [Januar 2027](~/doc/release-notes/2027-01.md): Fehler-ID in Fehlermeldungen und in der Web API, keine serialisierte .NET-Exception mehr in Fehlern der Web API, Bullet Graphs in Formularen, Abfragen in Formularen, neues Aussehen der Bullet Graphs in Listen.
 
 ## 2026
 
