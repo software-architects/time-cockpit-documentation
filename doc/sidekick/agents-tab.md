@@ -87,6 +87,10 @@ A session stays in the upper area until you say you are done with it. Opening it
 
 Below the days, the area **Done** holds every session that rests, in the groups **Today**, **This week**, **Older** and **Dismissed**. Click **Done** to open or fold it.
 
+### Archived Sessions
+
+A session you archived in the Claude desktop app or in Codex moves to **Done** as soon as its turn has ended, also if you have not looked at its answer or it left a question open, and rests in the group of its day. Instead of its state, its row says **Archived**, with a box as its icon. It has no check, no **Mark as not done** and no cross: only the agent's app brings an archived session back, which the hint of **Archived** and the details say as well, for example **Archived in Codex. Only Codex can bring the session back.** Only while an archived session is working does it stay in the upper area like any other. Once a group holds archived sessions, its head says how many of its sessions are archived and how many are done, for example **This week · 8 · 1 archived · 7 done**; the head of **Done** says the same for all of them.
+
 ### Your First Visit
 
 On your first visit, only sessions whose turn ended in the last 24 hours count as yours. Older endings rest under **Done** from the start, so the board does not open with every session you ever had.
@@ -114,12 +118,15 @@ For Claude Code, a small mark next to the title shows how many commands or subag
 
 - Claude Code and Codex sessions on this computer that changed in the last 30 days.
 - Claude Code and Codex sessions on the [remote machines](overview.md#what-sidekick-records) you added in sidekick that changed in the last 30 days, for each agent that is switched on for that machine. A Codex thread shows the name you gave it in Codex, otherwise its first message.
-- Not archived sessions, and not the subagent threads of Codex.
+- Archived sessions, under **Done** (see [Archived Sessions](#archived-sessions)). They are read after all others, so the first read of a large archive does not hold up the sessions you work with.
+- Not the subagent threads of Codex.
 - Not the sessions of an agent you switched off in sidekick under **Settings**.
 
 The first time you open the tab after starting sidekick, reading all sessions can take a moment. The newest appear first, and a line above the list says how many sessions are still being read.
 
 If the file of a session cannot be read for a moment, for example because a virus scanner locks it, the card is greyed and shows the last known state.
+
+If you run a second Claude desktop app with its own data folder, for example for another account (started with `--user-data-dir`), sidekick finds that folder while the app runs and remembers it. From then on its sessions show their titles and whether they are archived, also while that app is closed. sidekick looks for such an app when it starts, every few minutes and when you click **Refresh now**.
 
 The sessions of a remote machine are read again about every 15 seconds. While recording is paused or your computer sleeps, sidekick does not connect to the machine. When the machine cannot be reached, or its Claude Code or Codex folder cannot be found (for example because its home folder is not mounted yet after a restart), its cards are greyed and show their last known state. A line above the list names the machine and says why. Your marks stay in all these cases, also while a machine is switched off in sidekick. When you remove a machine from sidekick, the marks of its sessions are forgotten.
 
