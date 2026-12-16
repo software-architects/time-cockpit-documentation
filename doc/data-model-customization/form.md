@@ -192,6 +192,48 @@ The expressions may also contain references to the current <xref:TimeCockpit.Dat
 
 ![Form with expression](images/form-with-expression-2.png "Form with expression")
 
+## Queries in Forms
+
+A cell expression can only use the current record. To show a figure that has to be computed from other records, such as the total of all timesheet entries of a task, declare a query in the form and bind cells to its result. Queries are supported in the edit forms of the web client.
+
+Declare the queries with `web:Form.Queries` on the root element, before the first tab. The `web:` prefix needs the namespace declarations on the root element of the form. Each `web:FormQuery` has a `Name` and a TCQL `Query`. A `web:Parameter` passes a value of the current record to the query: its `Name` is used as `@Name` in the query, and its `Value` is `=Current.` followed by a property, a relation or `ObjectUuid`. A cell shows a column of the query result with `=Query.<Name>.<Column>`:
+
+```xml
+<Form ModelEntityName="APP_Task"
+      xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  <web:Form.Queries>
+    <web:FormQuery Name="Hours" Query="From T In APP_Timesheet Where T.APP_Task.APP_TaskUuid = @Task Select New With { .Total = Sum(T.APP_DurationInHours), .LastEntry = Max(T.APP_BeginTime) }">
+      <web:Parameter Name="Task" Value="=Current.ObjectUuid" />
+    </web:FormQuery>
+  </web:Form.Queries>
+  <Tab Header="Task">
+    <Section>
+      <SectionColumn>
+        <BoundCell Content="=Current.APP_Code" />
+        <NumericCell Header="Hours booked" Content="=Query.Hours.Total" />
+        <DateTimeCell Header="Last entry" Content="=Query.Hours.LastEntry" />
+      </SectionColumn>
+    </Section>
+  </Tab>
+</Form>
+```
+
+The rules:
+
+- A cell shows the first row of the result. Write the query so that it returns the row you want first, typically an aggregation with `Sum`, `Count`, `Min` or `Max`.
+- Cells bound to a query are always read-only. Every cell type that shows a value can be used, and so can the properties of a `BulletGraphCell`, for example `Value="=Query.Hours.Total"`.
+- A column computed in the projection is reachable with and without the `USR_` prefix: `=Query.Hours.Total` and `=Query.Hours.USR_Total` show the same value.
+- The query runs with the permissions of the signed-in user, so an aggregation only covers the records that user may read.
+- The query runs when the form opens, when a value that a parameter reads changes, after saving and after an action. While a parameter is empty, for example for a new record or an empty relation, the query does not run and its cells stay empty.
+- A hyperlink can pass a query result as a parameter, for example `<Parameter Name="Hours" Value="=Query.Hours.Total" />`.
+- Only queries that at least one cell or hyperlink uses are run.
+- A parameter name starts with an upper-case letter and must not be a reserved word, such as `Parent`, `Date` or `Begin`.
+
+If a query is configured incorrectly or fails, for example because it uses a parameter that is not declared, its cells show a red box with the name of the query and the error message. The form can still be edited and saved.
+
 ## Cell & BoundCell
 
 All <xref:TimeCockpit.Data.DataModel.View.Cell>s that can be used in a form a derived from <xref:TimeCockpit.Data.DataModel.View.Cell>. <xref:TimeCockpit.Data.DataModel.View.Cell> and all derived class offer the following properties for configuration:
