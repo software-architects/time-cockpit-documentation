@@ -1,10 +1,10 @@
 ---
 title: Project Manager Dashboard
-description: The project manager dashboard of time cockpit shows status, budget, billable rate, unbilled revenue, revenue and margin of one project on one page.
+description: The project manager dashboard of time cockpit shows status, budget, billable rate, unbilled revenue, revenue and revenue per hour of one project on one page.
 ---
 # Project Manager Dashboard
 
-The project manager dashboard shows the state of one project on one page: its status, how much of the budget is used, how many hours are billable, what is not billed yet, revenue and margin, the budget progress and the tasks that need attention.
+The project manager dashboard shows the state of one project on one page: its status, how much of the budget is used, how many hours are billable, what is not billed yet, the revenue, what it earns per hour, the budget progress and the tasks that need attention.
 
 Open it in the web app under **Management** > **Billing** > **Project Manager Dashboard**. With the default permissions, the entry is available to the roles **BillingAdmin**, **ProjectManager** and **ProjectController** (see [Navigation and Access Permissions](~/doc/navigation-access-permissions.md)).
 
@@ -15,6 +15,12 @@ Open it in the web app under **Management** > **Billing** > **Project Manager Da
 | **Project** | The project to show. |
 | **Only projects I manage** | Offers only the projects you are the project manager of. On by default. |
 | **Closed projects** | Offers closed projects as well. Off by default. |
+
+## Project Tile
+
+The tile on the left shows the customer, the project manager, the duration, the rate and type of the project, the date of the last invoice, and links to the lists **Budgetary Control of Projects** and **Budgetary Control of Tasks**.
+
+If at least one task of the project has a budget, a line compares the project budget with the sum of the task budgets, closed tasks included, for example "Budget 143 h · Tasks 77.5 h · 65.5 h not assigned". It shows whether part of the project budget is assigned to no task, or by how many hours the tasks exceed the project budget. This explains why a project can be within its budget while its tasks are over theirs. A project budget given as an amount is converted to hours at the project rate.
 
 ## Key Figures
 
@@ -27,9 +33,11 @@ The figures come from the list [Budgetary Control of Projects](~/doc/reference/l
 | **Billable rate** | Billable hours of all hours worked. The footer splits what is not billable into bookings that are not billable and billable bookings without a rate. | Green from 90 %, orange from 75 %, red below |
 | **Not billed yet** | The revenue that can still be invoiced, its hours, the date of the oldest such booking, and how much of it lies beyond the budget. | Orange from 2 months, red from 3 months or when part of it is over budget |
 | **Revenue** | The revenue of the project and how much of it is invoiced. | Green from 75 % invoiced, orange from 60 %, red below |
-| **Margin** | The margin of a billable project with revenue. | |
+| **Revenue per hour** | The revenue per hour worked: the revenue from the timesheets divided by all hours of the project, including the ones that are not billable, and its share of the project rate. The footer names why it is lower: hours without revenue, and a different average rate on the billable hours. For a fixed price project the revenue counts up to the fixed price at most, so the rate falls with every hour beyond it; the footer shows how much of the fixed price is used or by how many hours it is exceeded. | Green from 90 % of the project rate, orange from 75 %, red below |
 
-Projects that are not billable show a dash on the tiles that only make sense for billable projects.
+Projects that are not billable show a dash on the tiles that only make sense for billable projects. The dashboard shows no costs: they would need the cost rates of all employees, which a project manager may not see.
+
+**Revenue per hour** stays neutral for a project without an hourly rate; its footer then shows the average rate per billable hour. A fixed price project whose bookings carry no rate, because the fixed price is invoiced as an amount, has no revenue from the timesheets: the tile shows a dash and *fixed price without hourly rate*.
 
 ## Charts
 
