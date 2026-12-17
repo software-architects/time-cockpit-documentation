@@ -112,8 +112,12 @@ A read-only timesheet has no **Edit** link.
 
 In the day, work week, and week view you can change the scaling of the time axis by zooming in and out. You can change the zoom level by one of the following ways:
 
+- Use the zoom commands **Zoom out** and **Zoom in** in the top right corner of the timesheet calendar. The current zoom level is shown between them.
+- Press **CTRL+Plus** to zoom in and **CTRL+Minus** to zoom out.
 - Press the **CTRL** key, keep it pressed and use the mouse wheel to change the zoom level.
-- Use the zoom commands in the top right corner of the timesheet calendar **Zoom** in and **Zoom out**.
+- Spread or pinch two fingers on the touchpad or the touch screen.
+
+While you zoom, the time you are looking at stays in place: the middle of the visible hours for the zoom commands and the keyboard shortcuts, the point under the mouse pointer or your fingers for the mouse wheel and for zooming with two fingers over the calendar. The zoom level is saved for your user in this browser.
 
 ### Navigation
 
