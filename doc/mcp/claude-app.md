@@ -9,8 +9,8 @@ description: "Add the time cockpit MCP server as a custom connector in claude.ai
 
 The hosted Claude interfaces (claude.ai, Claude Desktop, Claude Mobile, Cowork) do **not** use the Claude Code configuration files. Remote MCP servers are added as a **custom connector**. Custom connectors are available on all plans (Free: one connector). On Team and Enterprise plans an owner creates the connector and members connect to it.
 
-> [!WARNING]
-> Review required: This client has not yet been verified end-to-end against the time cockpit MCP server. The steps follow Anthropic's connector documentation; dialog labels may differ between versions.
+> [!NOTE]
+> Verified with a customer tenant: redirect URI on platform **Web**, connector configured with client ID **and** client secret. Dialog labels may differ between versions of the Claude apps.
 
 ## Add a Custom Connector
 
@@ -19,14 +19,17 @@ The hosted Claude interfaces (claude.ai, Claude Desktop, Claude Mobile, Cowork) 
 1. Open **Customize → Connectors** and choose **Add custom connector**.
 2. Name: `Time Cockpit`. MCP server URL: `https://mcp.timecockpit.com` — with URL segments if needed, e.g. `https://mcp.timecockpit.com/tcTenantId/<tenant-id>` or `…/access/readonly/scope/owndata`. Claude probes the URL and pre-fills detected settings.
 3. Authentication: **Sign in now**.
-4. OAuth client: **Use your own OAuth client**, client ID `<client-id>` of your app registration, **leave the client secret empty** (public client). Older dialogs: **Advanced settings → OAuth Client ID**.
-5. **Add**, then **Connect**. Sign in with Entra ID; you are redirected to `https://claude.ai/api/mcp/auth_callback` — this URI must be registered as platform **Web** on your app registration (see [Entra ID Setup](entra-id-setup.md)).
+4. OAuth client: **Use your own OAuth client**, enter the client ID `<client-id>` **and the client secret** of your app registration. Older dialogs show these fields under **Advanced settings**. Do not leave the secret empty: Entra rejects the token exchange without it (see step 5).
+5. **Add**, then **Connect**. Sign in with Entra ID; you are redirected to `https://claude.ai/api/mcp/auth_callback`. This URI must be registered as platform **Web** on your app registration. For a Web redirect URI Entra treats the app registration as a confidential client, which is why Claude needs the client secret (see [Entra ID Setup](entra-id-setup.md), step 5).
 6. In a chat, enable the connector for the conversation via **+ → Connectors**.
 
-**Team / Enterprise:** Only an **Owner** or **Primary Owner** can add custom connectors — the **Admin** role cannot (it covers member management only) — and only in the organization settings, not under *Customize → Connectors*. Owner: profile menu → **Settings → Organization settings → Connectors → Add custom connector**, enter the MCP server URL and, under **Advanced settings**, the client ID. Members then find the connector under **Customize → Connectors → Your custom connectors** and choose **Connect**.
+**Team / Enterprise:** Only an **Owner** or **Primary Owner** can add custom connectors — the **Admin** role cannot (it covers member management only) — and only in the organization settings, not under *Customize → Connectors*. Owner: profile menu → **Settings → Organization settings → Connectors → Add custom connector**, enter the MCP server URL and, under **Advanced settings**, the client ID and the client secret. Members then find the connector under **Customize → Connectors → Your custom connectors** and choose **Connect**.
 
 > [!NOTE]
 > If *Customize → Connectors* shows existing custom connectors but no **Add custom connector** button, your account is a member (or admin) of a Team or Enterprise organization. Ask an organization owner to add the time cockpit connector, or to promote you to Owner.
+
+> [!NOTE]
+> If Claude reports *The sign-in service for … turned down Claude's request to connect* right after a successful Entra sign-in, Entra has rejected the token exchange, usually because the client secret is missing or wrong. Create a client secret on your app registration, then remove the connector and add it again with client ID and secret. See [Troubleshooting](entra-id-setup.md#troubleshooting).
 
 > [!NOTE]
 > Authentication settings (OAuth client, request headers) cannot be changed after a connector has been created. To change them, remove the connector and add it again; members have to reconnect.

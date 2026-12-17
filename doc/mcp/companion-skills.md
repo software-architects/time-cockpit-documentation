@@ -15,7 +15,7 @@ The public package **software-architects/timecockpit-agents** on GitHub ([github
 | `timecockpit-time-tracking` | Book and correct your own hours (booking patterns) |
 | `timecockpit-reporting` | Totals, budgets, utilization (report recipes) |
 | `timecockpit-tcql` | Ad-hoc queries in TCQL (reference and cookbook) |
-| `timecockpit-model-discovery` | Explore the customer-specific data model (`get_entities`, `describe_entity`) |
+| `timecockpit-model-discovery` | Explore the customer-specific data model and its forms (`get_entities`, `describe_entity`, `get_forms`, `describe_form`) |
 | `timecockpit-record-management` | Create, update, delete objects (`create_object`, `update_object`, `delete_object`) — with confirmation handshake |
 | `timecockpit-lists-and-actions` | Discover and execute named lists; model actions are not available over MCP and are run in the time cockpit UI |
 | Agents (`agents/*.agent.md`) | time cockpit Time Assistant, Reporting Analyst, Tenant Admin — **not** deployed by `apm install`; use the Claude Code plugin / ChatGPT plugin or copy manually |

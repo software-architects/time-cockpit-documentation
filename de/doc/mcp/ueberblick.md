@@ -22,7 +22,7 @@ Für Administratoren und Anpasser, die IronPython-Scripting gegen den Live-Daten
 | Server-URL | `https://mcp.timecockpit.com` (Produktion; zur Preview siehe [Umgebungen](#umgebungen)) |
 | Transport | Streamable HTTP (`http`) – nicht SSE, nicht stdio |
 | Authentifizierung | OAuth 2.1 Authorization Code + PKCE (S256) gegen Microsoft Entra ID, pro Benutzer |
-| OAuth-Client | Eine App-Registrierung **in Ihrem eigenen Entra-Mandanten** – Sie legen sie an und geben ihre Client-ID an Ihre Benutzer weiter. Keine Dynamic Client Registration; Public Client für native Werkzeuge, Confidential Client (mit Secret) für gehostete Clients wie ChatGPT und Copilot Studio. Siehe [Einrichtung in Entra ID](~/doc/mcp/entra-id-einrichtung.md). |
+| OAuth-Client | Eine App-Registrierung **in Ihrem eigenen Entra-Mandanten** – Sie legen sie an und geben ihre Client-ID an Ihre Benutzer weiter. Keine Dynamic Client Registration; Public Client für native Werkzeuge, Confidential Client (mit Secret) für gehostete Clients wie die Claude App (claude.ai, Claude Desktop, Cowork), ChatGPT und Copilot Studio. Siehe [Einrichtung in Entra ID](~/doc/mcp/entra-id-einrichtung.md). |
 | OAuth-Scope | `https://mcp.timecockpit.com/mcp.access` (pro Umgebung, siehe unten). Wird vom Server über seine Protected-Resource-Metadaten bekanntgegeben; muss in der Regel nicht konfiguriert werden. |
 | Metadaten | `/.well-known/oauth-protected-resource` und `/.well-known/oauth-authorization-server` auf dem Server. Clients ermitteln Entra ID aus diesen Dokumenten – nicht aber die Client-ID. |
 
@@ -70,7 +70,7 @@ Jeder Client hat seine eigene Konfiguration. Ein in Claude Code registrierter Se
 | Client | Konfiguration | Eigene Client-ID | Header | Status |
 |--------|---------------|---------------|---------|--------|
 | [Claude Code (CLI)](~/doc/mcp/claude-code.md) | `%USERPROFILE%\.claude.json` oder `.mcp.json` im Projekt | ja (`oauth.clientId`) | ja | getestet |
-| [Claude App / claude.ai / Cowork](~/doc/mcp/claude-app.md) | Custom Connector in den App-Einstellungen | ja (eigener OAuth-Client) | nur Standard-Header (Beta) – URL-Segmente verwenden | getestet |
+| [Claude App / claude.ai / Cowork](~/doc/mcp/claude-app.md) | Custom Connector in den App-Einstellungen | ja (eigener OAuth-Client, mit Client Secret) | nur Standard-Header (Beta) – URL-Segmente verwenden | getestet |
 | [OpenAI Codex (CLI, App, IDE)](~/doc/mcp/codex.md) | `codex mcp add … --oauth-client-id` (schreibt `%USERPROFILE%\.codex\config.toml`) | ja | nur über TOML – URL-Segmente verwenden | getestet |
 | [Visual Studio Code (Copilot-Agent-Modus)](~/doc/mcp/vscode.md) | `.vscode/mcp.json` oder Benutzer-`mcp.json` | ja seit VS Code 1.123 (`oauth.clientId`) | ja | getestet |
 | [GitHub Copilot CLI](~/doc/mcp/copilot-cli.md) | `%USERPROFILE%\.copilot\mcp-config.json` | unklar (Client-ID wird Berichten zufolge ignoriert) | ja | nicht verifiziert |

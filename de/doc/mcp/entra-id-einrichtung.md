@@ -16,7 +16,7 @@ Da die App-Registrierung Ihnen gehört, entscheiden Sie, wie viele Sie anlegen. 
 
 - time cockpit betreibt den MCP-Server als Entra-**Ressourcenanwendung** mit dem Scope `mcp.access` (Application ID URI `https://mcp.timecockpit.com`; Preview hat eine eigene, siehe [Umgebungen](~/doc/mcp/ueberblick.md#umgebungen)).
 - Ihr Entra-Mandant enthält eine oder mehrere **Client-Anwendungen**, die diesen Scope im Namen des angemeldeten Benutzers anfordern. Der MCP-Server akzeptiert Tokens jeder Client-Anwendung in Ihrem Mandanten, der die Berechtigung `mcp.access` erteilt wurde.
-- Clients verwenden OAuth 2.1 Authorization Code mit PKCE. Native Clients (Claude Code, Codex, VS Code, Copilot CLI) sind **Public Clients** und benötigen kein Secret. Copilot Studio und ChatGPT erfordern einen **Confidential Client** mit Client Secret – verwenden Sie dafür eine eigene App-Registrierung.
+- Clients verwenden OAuth 2.1 Authorization Code mit PKCE. Native Clients (Claude Code, Codex, VS Code, Copilot CLI) sind **Public Clients** und benötigen kein Secret. Gehostete Clients mit Web-Redirect-URI (claude.ai / Claude Desktop / Cowork, ChatGPT, Copilot Studio) erfordern einen **Confidential Client** mit Client Secret – verwenden Sie dafür eine eigene App-Registrierung.
 - Entra ID unterstützt keine Dynamic Client Registration, daher muss in jedem Client Ihre Client-ID ausdrücklich konfiguriert werden.
 
 > [!WARNING]
@@ -61,7 +61,7 @@ Ein Entra-Administrator (oder ein Benutzer mit der Rolle *Application Developer*
 2. **Plattform und Redirect-URIs** – je nachdem, für welche Clients diese Registrierung gedacht ist:
 
    - Für native Clients fügen Sie die Plattform **Mobile and desktop applications** und die Redirect-URIs aus der Tabelle unten hinzu. Setzen Sie unter **Authentication → Advanced settings** die Option **Allow public client flows** auf *Yes*.
-   - Für gehostete Clients (Claude App, ChatGPT, Copilot Studio, M365) fügen Sie die Plattform **Web** mit den jeweiligen Redirect-URIs hinzu.
+   - Für gehostete Clients (Claude App, ChatGPT, Copilot Studio, M365) fügen Sie die Plattform **Web** mit den jeweiligen Redirect-URIs hinzu. **Allow public client flows** gilt nicht für Web-Redirect-URIs; diese Clients benötigen ein Client Secret (Schritt 5).
    - Redirect-URIs mit `127.0.0.1` (Codex) lassen sich im Formular des Portals nicht eingeben; fügen Sie sie über **Manifest → `replyUrlsWithType`** mit `"type": "InstalledClient"` hinzu.
 
 3. **Token-Version**: Öffnen Sie **Manifest** und setzen Sie die angeforderte Access-Token-Version auf **2**. Im aktuellen Manifest-Format (Microsoft Graph App) lautet das `"api": { "requestedAccessTokenVersion": 2 }`; im älteren AAD-Graph-Manifest heißt die Eigenschaft `accessTokenAcceptedVersion`. Der MCP-Server akzeptiert nur Entra-v2.0-Tokens und lehnt v1.0-Tokens mit `401` ab. Neue App-Registrierungen haben standardmäßig `null`, was v1.0-Tokens ergibt; dieser Schritt ist daher erforderlich.
@@ -74,7 +74,7 @@ Ein Entra-Administrator (oder ein Benutzer mit der Rolle *Application Developer*
    > [!NOTE]
    > Clients fordern zusätzlich `offline_access` an, um einen Refresh-Token zu erhalten. Dürfen Benutzer in Ihrem Mandanten Apps nicht selbst zustimmen (Admin-Consent-Workflow), fügen Sie derselben App-Registrierung **Microsoft Graph → Delegated permissions → `offline_access`** hinzu und nehmen Sie die Berechtigung in die Administratorzustimmung auf. Andernfalls endet die Anmeldung weiterhin im Genehmigungsworkflow.
 
-5. Nur für **Copilot Studio** und **ChatGPT**: **Certificates & secrets → New client secret**. Notieren Sie den Wert des Secrets; er wird zusammen mit der Client-ID im MCP-Assistenten von Copilot Studio oder im Dialog **New App** von ChatGPT eingetragen.
+5. Für **claude.ai / Claude Desktop / Cowork**, **Copilot Studio** und **ChatGPT**: **Certificates & secrets → New client secret**. Notieren Sie den Wert des Secrets; er wird zusammen mit der Client-ID im Dialog für den Custom Connector von Claude, im MCP-Assistenten von Copilot Studio oder im Dialog **New App** von ChatGPT eingetragen. Notieren Sie auch das Ablaufdatum; läuft das Secret ab, schlägt die Anmeldung fehl, bis im Client ein neues Secret eingetragen ist.
 
 6. Kopieren Sie die **Application (client) ID** von der Übersichtsseite. Das ist die `<client-id>`, die auf allen Client-Seiten dieser Dokumentation verwendet wird.
 
@@ -221,9 +221,12 @@ Stellen Sie die Vorlage auf Mandantenebene bereit. Das bereitstellende Konto ben
 az deployment tenant create --location westeurope --template-file application.bicep --parameters redirectUris="['http://localhost:64485/callback','https://claude.ai/api/mcp/auth_callback']" grantAdminConsent=true
 ```
 
-Die Ausgabe `applicationClientId` ist die `<client-id>` für Ihre Benutzer. Redirect-URIs für gehostete Clients (Plattform **Web**), Client Secrets für Copilot Studio und die Microsoft-Graph-Berechtigung `offline_access` (bei Admin-Consent-Workflow nötig, siehe Schritt 4) deckt die Vorlage nicht ab; fügen Sie diese anschließend im Portal hinzu. Eine erneute Bereitstellung mit demselben `applicationUniqueName` aktualisiert die vorhandene Registrierung.
+Die Ausgabe `applicationClientId` ist die `<client-id>` für Ihre Benutzer. Redirect-URIs für gehostete Clients (Plattform **Web**), Client Secrets für die Claude App, ChatGPT und Copilot Studio und die Microsoft-Graph-Berechtigung `offline_access` (bei Admin-Consent-Workflow nötig, siehe Schritt 4) deckt die Vorlage nicht ab; fügen Sie diese anschließend im Portal hinzu. Eine erneute Bereitstellung mit demselben `applicationUniqueName` aktualisiert die vorhandene Registrierung.
 
 ## Redirect-URIs pro Client
+
+> [!NOTE]
+> **Welcher Plattformtyp?** Entscheidend ist die Redirect-URI, nicht ob der Client eine Desktop-App ist. Schließt der Client die Anmeldung auf dem Rechner des Benutzers ab (eine Loopback-Adresse wie `http://localhost:<port>/…` oder `http://127.0.0.1:<port>/…` oder ein eigenes URI-Schema), tragen Sie sie unter **Mobile and desktop applications** ein und setzen **Allow public client flows** auf *Yes*; ein Secret ist nicht nötig. Ist die Redirect-URI eine HTTPS-Adresse des Anbieters (zum Beispiel `https://claude.ai/…`), schließt der Server des Anbieters die Anmeldung ab: Tragen Sie sie unter **Web** ein und legen Sie ein Client Secret an. Claude Desktop und Cowork sind Desktop-Apps, verwenden aber den Callback von claude.ai und benötigen daher eine Web-Redirect-URI und ein Secret.
 
 | Client | Redirect-URI | Plattformtyp in Entra |
 |--------|--------------|------------------------|
@@ -231,7 +234,7 @@ Die Ausgabe `applicationClientId` ist die `<client-id>` für Ihre Benutzer. Redi
 | Codex | `http://127.0.0.1:<port>/callback/<callback-id>` – den genauen Wert gibt `codex mcp add … --oauth-client-id` als „OAuth callback URL" aus; mit einem festen `callback_port` ist der Port Teil der URI | Mobile and desktop (über das Manifest) |
 | VS Code | `http://localhost` (MSAL-Loopback, variabler Port) und `https://vscode.dev/redirect` | Mobile and desktop |
 | GitHub Copilot CLI | Loopback, Port konfigurierbar (`callbackPort`) – Verhalten nicht verifiziert | Mobile and desktop |
-| claude.ai / Claude Desktop / Cowork | `https://claude.ai/api/mcp/auth_callback` | Web (Public Client) |
+| claude.ai / Claude Desktop / Cowork | `https://claude.ai/api/mcp/auth_callback` | Web (Confidential Client mit Secret) |
 | ChatGPT (Custom App im Workspace) | `https://chatgpt.com/connector/oauth/<callback-id>` – wird im Dialog **New App** als **Callback URL** angezeigt, pro App eindeutig | Web (Confidential Client mit Secret, `client_secret_post`) |
 | Copilot Studio | `https://global.consent.azure-apim.net/redirect/<connector-id>` – wird nach **Create** angezeigt, pro Tool unterschiedlich | Web (Confidential Client mit Secret) |
 | M365 deklarativer Agent / föderierter Connector | `https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect` | Web |
@@ -243,7 +246,7 @@ Die Ausgabe `applicationClientId` ist die `<client-id>` für Ihre Benutzer. Redi
 | Wert | Herkunft | Benötigt von |
 |-------|--------------------|-----------|
 | Client-ID (`<client-id>`) | Application (client) ID Ihrer App-Registrierung | jedem Client |
-| Client Secret | Ihre App-Registrierung (Confidential Client) | nur ChatGPT und Copilot Studio |
+| Client Secret | Ihre App-Registrierung (Confidential Client) | claude.ai / Claude Desktop / Cowork, ChatGPT und Copilot Studio |
 | Mandanten-ID des time cockpit Mandanten | time cockpit Support | nur wenn Ihr Entra-Mandant mehreren time cockpit Mandanten zugeordnet ist – siehe [Verbindungseinstellungen](~/doc/mcp/ueberblick.md#verbindungseinstellungen-header-oder-url-segment) |
 
 ## Netzwerkvoraussetzungen
@@ -260,7 +263,8 @@ Wenn Ihre Organisation ausgehenden Datenverkehr filtert oder bedingten Zugriff m
 | *needs admin approval* bei der Anmeldung | Für die Berechtigung `mcp.access` wurde in Ihrer App-Registrierung keine Administratorzustimmung erteilt. Dürfen Benutzer in Ihrem Mandanten Apps nicht selbst zustimmen, braucht auch `offline_access` (Microsoft Graph, delegiert) eine Administratorzustimmung, siehe Schritt 4. |
 | `does not support dynamic client registration` | Im Client ist keine Client-ID konfiguriert. Tragen Sie Ihre Client-ID wie auf der Client-Seite beschrieben ein. |
 | `AADSTS50011: redirect URI … does not match` | Die vom Client verwendete Redirect-URI ist in Ihrer App-Registrierung nicht eingetragen. Vergleichen Sie mit der Tabelle oben; prüfen Sie den Plattformtyp (Mobile and desktop oder Web). |
-| `AADSTS7000218` / *client assertion or secret required* | Die App-Registrierung wird als Confidential Client behandelt. Setzen Sie **Allow public client flows** auf *Yes* oder tragen Sie die Redirect-URI unter *Mobile and desktop applications* statt unter *Web* ein. |
+| `AADSTS7000218` / *client assertion or secret required* | Die Redirect-URI ist unter *Web* eingetragen, daher behandelt Entra die App-Registrierung als Confidential Client. **Allow public client flows** ändert daran bei Web-Redirect-URIs nichts. Gehostete Clients (claude.ai, ChatGPT, Copilot Studio): Legen Sie ein Client Secret an (Schritt 5) und tragen Sie es im Client ein. Native Clients mit Loopback-Redirect-URI: Tragen Sie die URI unter *Mobile and desktop applications* statt unter *Web* ein. |
+| Claude: *The sign-in service for … turned down Claude's request to connect* nach erfolgreicher Anmeldung; die Token-Anfrage scheitert mit `invalid_client` | Gleiche Ursache wie bei `AADSTS7000218`: Die Redirect-URI von claude.ai ist unter *Web* eingetragen, der Connector hat aber kein Client Secret (oder ein falsches oder abgelaufenes). Legen Sie ein Client Secret an (Schritt 5), entfernen Sie den Connector und fügen Sie ihn mit Client-ID und Secret erneut hinzu. |
 | `AADSTS65001` / *user or administrator has not consented* | Erteilen Sie unter **API permissions** die Administratorzustimmung für `mcp.access`. |
 | Anmeldung gelingt, aber jeder Tool-Aufruf liefert `401`, obwohl das Token frisch ist | Die App-Registrierung stellt v1.0-Access-Tokens aus. Setzen Sie die angeforderte Access-Token-Version im Manifest auf 2 (Schritt 3) und melden Sie sich erneut an. |
 | `AADSTS9010010` / `invalid_target` | Der Client sendet einen `resource`-Parameter, der nicht zur Application ID URI der MCP-API passt. Siehe die Abschnitte zur Fehlerbehebung auf den jeweiligen Client-Seiten. |
