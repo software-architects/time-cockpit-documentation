@@ -229,6 +229,7 @@ Die Regeln:
 - Eine in der Projektion berechnete Spalte ist mit und ohne den Präfix `USR_` erreichbar: `=Query.Hours.Total` und `=Query.Hours.USR_Total` zeigen denselben Wert.
 - Die Abfrage läuft mit den Berechtigungen des angemeldeten Benutzers. Eine Aggregation umfasst also nur die Datensätze, die dieser Benutzer lesen darf.
 - Die Abfrage läuft beim Öffnen des Formulars, wenn sich ein Wert ändert, den ein Parameter liest, nach dem Speichern und nach einer Aktion. Solange ein Parameter leer ist, etwa bei einem neuen Datensatz oder einer leeren Relation, läuft die Abfrage nicht, und ihre Zellen bleiben leer.
+- Während eine Abfrage läuft, blenden die Zellen, die ihre Werte zeigen, den Wert ab und zeigen direkt dahinter einen kleinen drehenden Ring, bis das Ergebnis da ist. Läuft sie erneut, behalten die Zellen bis dahin die bisherigen Werte. Eine `BulletGraphCell` blendet stattdessen ihre Balken und die Werte der Legende ab und zeigt am Ende der Legende **Wird aktualisiert**. Eine Zelle, die die Abfrage nur für ein anderes Attribut liest, etwa ihre Farbe, zeigt nichts. Auch eine Abfrage, die schnell antwortet, zeigt nichts.
 - Ein Hyperlink kann ein Abfrageergebnis als Parameter übergeben, zum Beispiel `<Parameter Name="Hours" Value="=Query.Hours.Total" />`.
 - Es laufen nur Abfragen, die mindestens eine Zelle oder ein Hyperlink verwendet.
 - Ein Parametername beginnt mit einem Großbuchstaben und darf kein reserviertes Wort sein, etwa `Parent`, `Date` oder `Begin`.
@@ -314,6 +315,20 @@ Jede Eigenschaft nimmt eine Konstante oder einen Ausdruck wie `=Current.USR_Budg
 ```
 
 Für einen Datensatz mit Wert 75, Prognose 90, Vergleichswert 80, Minimum 0, Maximum 100 und dem Text „with all values“ zeigt die Legende **Eigener Verbrauch** 75,00, **Gesamtverbrauch** 90,00, **with all values** 80,00 und **Maximum** 100,00. Das Maximum hat keine eigene Beschriftung und zeigt deshalb den Standardtext.
+
+Um einen Eintrag aus der Legende wegzulassen, setzen Sie `web:ShowValueInLegend`, `web:ShowProjectedValueInLegend`, `web:ShowComparativeValueInLegend` oder `web:ShowMaximumInLegend` auf `False` oder auf einen Ausdruck, der `False` ergibt. Die Balken ändern sich dadurch nicht, und eine Legende ohne Einträge nimmt keinen Platz ein. In einem Formular zeigt der Tooltip der Balken jeden gesetzten Wert mit seiner Beschriftung, auch die Einträge, die die Legende weglässt:
+
+```xml
+<BulletGraphCell Header="Time budget"
+  Value="=Current.USR_BulletValue"
+  ProjectedValue="=Current.USR_ProjectedValue"
+  Maximum="=Current.USR_Maximum"
+  web:ValueLabel="Own usage"
+  web:ProjectedValueLabel="Total usage"
+  web:ShowMaximumInLegend="False" />
+```
+
+Hier zeigt die Legende **Own usage** und **Total usage**; der Tooltip der Balken zeigt zusätzlich **Maximum**.
 
 ### Weitere Zelltypen
 
