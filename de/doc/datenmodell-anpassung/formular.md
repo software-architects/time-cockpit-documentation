@@ -172,7 +172,7 @@ Die meisten Eigenschaften von [TimeCockpit.Data.DataModel.View.Cell](/api/TimeCo
 </Form>
 ```
 
-![Formular mit einfachem Ausdruck](/doc/data-model-customization/images/form-with-simple-expression.png "Formular mit einfachem Ausdruck")
+![Formular mit einfachem Ausdruck](images/form-with-simple-expression.png "Formular mit einfachem Ausdruck")
 
 Die Ausdrücke können mit `Current` auch auf das aktuelle [TimeCockpit.Data.EntityObject](/api/TimeCockpit.Data.EntityObject.html) verweisen:
 
