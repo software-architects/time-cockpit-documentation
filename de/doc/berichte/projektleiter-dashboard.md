@@ -1,11 +1,11 @@
 ---
 title: Projektleiter-Dashboard
-description: Das Projektleiter-Dashboard zeigt Status, Budget, Verrechnungsquote, nicht verrechneten Umsatz und Marge eines Projekts auf einer Seite.
+description: Das Projektleiter-Dashboard zeigt Status, Budget, Verrechnungsquote, nicht verrechneten Umsatz und Umsatz je Stunde eines Projekts auf einer Seite.
 en_page: doc/reporting/project-manager-dashboard.md
 ---
 # Projektleiter-Dashboard
 
-Das Projektleiter-Dashboard zeigt den Stand eines Projekts auf einer Seite: seinen Status, wie viel vom Budget verbraucht ist, wie viele Stunden verrechenbar sind, was noch nicht verrechnet ist, Umsatz und Marge, den Budgetverlauf und die Tätigkeiten mit Handlungsbedarf.
+Das Projektleiter-Dashboard zeigt den Stand eines Projekts auf einer Seite: seinen Status, wie viel vom Budget verbraucht ist, wie viele Stunden verrechenbar sind, was noch nicht verrechnet ist, den Umsatz, was er je Stunde bringt, den Budgetverlauf und die Tätigkeiten mit Handlungsbedarf.
 
 Sie öffnen es in der Web-App unter **Verwaltung** > **Verrechnung** > **Projektleiter-Dashboard**. Mit den Standardberechtigungen steht der Eintrag den Rollen **BillingAdmin**, **ProjectManager** und **ProjectController** (siehe [Navigation und Zugriffsrechte](~/doc/navigation-und-zugriffsrechte.md)) zur Verfügung.
 
@@ -16,6 +16,12 @@ Sie öffnen es in der Web-App unter **Verwaltung** > **Verrechnung** > **Projekt
 | **Projekt** | Das Projekt, das angezeigt wird. |
 | **Nur Projekte, die ich leite** | Bietet nur die Projekte an, deren Projektleiter Sie sind. Standardmäßig ein. |
 | **Abgeschlossene Projekte** | Bietet auch abgeschlossene Projekte an. Standardmäßig aus. |
+
+## Projektkachel
+
+Die Kachel links zeigt Kunde, Projektleitung, Laufzeit, Stundensatz und Art des Projekts, das Datum der letzten Rechnung sowie Links zu den Listen **Budgetkontrolle für Projekte** und **Budgetkontrolle für Tätigkeiten**.
+
+Hat mindestens eine Tätigkeit des Projekts ein Budget, vergleicht eine Zeile das Projektbudget mit der Summe der Tätigkeitsbudgets, abgeschlossene Tätigkeiten eingeschlossen, zum Beispiel „Budget 143 h · Tätigkeiten 77,5 h · 65,5 h nicht verteilt“. Sie zeigt, ob ein Teil des Projektbudgets keiner Tätigkeit zugeordnet ist oder um wie viele Stunden die Tätigkeiten das Projektbudget übersteigen. So wird verständlich, warum ein Projekt im Budget liegen kann, obwohl seine Tätigkeiten ihre Budgets überschritten haben. Ein Projektbudget als Betrag wird mit dem Stundensatz des Projekts in Stunden umgerechnet.
 
 ## Kennzahlen
 
@@ -28,9 +34,11 @@ Die Werte stammen aus der Liste [Budgetkontrolle für Projekte](~/doc/referenz/l
 | **Verrechnungsquote** | Der Anteil der verrechenbaren an allen geleisteten Stunden. Die Fußzeile teilt das Nicht-Verrechenbare in nicht verrechenbare Buchungen und verrechenbare Buchungen ohne Satz. | Grün ab 90 %, orange ab 75 %, darunter rot |
 | **Noch nicht verrechnet** | Der Umsatz, der noch verrechnet werden kann, seine Stunden, das Datum der ältesten solchen Buchung und wie viel davon über dem Budget liegt. | Orange ab 2 Monaten, rot ab 3 Monaten oder wenn ein Teil über dem Budget liegt |
 | **Umsatz** | Der Umsatz des Projekts und wie viel davon verrechnet ist. | Grün ab 75 % verrechnet, orange ab 60 %, darunter rot |
-| **Marge** | Die Marge eines verrechenbaren Projekts mit Umsatz. | |
+| **Umsatz je Stunde** | Der Umsatz je geleisteter Stunde: der Umsatz aus den Zeitbuchungen, geteilt durch alle Stunden des Projekts, auch die nicht verrechenbaren, und sein Anteil am Projektsatz. Die Fußzeile nennt, warum er niedriger ist: Stunden ohne Umsatz und ein anderer durchschnittlicher Satz auf den verrechenbaren Stunden. Bei einem Fixpreisprojekt zählt der Umsatz höchstens bis zum Fixpreis, der Satz sinkt also mit jeder Stunde darüber; die Fußzeile zeigt, wie viel vom Fixpreis ausgeschöpft ist oder um wie viele Stunden er überschritten ist. | Grün ab 90 % des Projektsatzes, orange ab 75 %, darunter rot |
 
-Projekte, die nicht verrechenbar sind, zeigen auf den Kacheln, die nur für verrechenbare Projekte Sinn ergeben, einen Strich.
+Projekte, die nicht verrechenbar sind, zeigen auf den Kacheln, die nur für verrechenbare Projekte Sinn ergeben, einen Strich. Kosten zeigt das Dashboard nicht: Dafür wären die Kostensätze aller Mitarbeiter nötig, die ein Projektleiter nicht unbedingt sehen darf.
+
+**Umsatz je Stunde** bleibt bei einem Projekt ohne Stundensatz neutral; die Fußzeile zeigt dann den durchschnittlichen Satz je verrechenbarer Stunde. Ein Fixpreisprojekt, dessen Buchungen keinen Satz tragen, weil der Fixpreis als Betrag verrechnet wird, hat keinen Umsatz aus den Zeitbuchungen: Die Kachel zeigt einen Strich und *Fixpreis ohne Stundensatz*.
 
 ## Diagramme
 
