@@ -228,6 +228,7 @@ The rules:
 - A column computed in the projection is reachable with and without the `USR_` prefix: `=Query.Hours.Total` and `=Query.Hours.USR_Total` show the same value.
 - The query runs with the permissions of the signed-in user, so an aggregation only covers the records that user may read.
 - The query runs when the form opens, when a value that a parameter reads changes, after saving and after an action. While a parameter is empty, for example for a new record or an empty relation, the query does not run and its cells stay empty.
+- While a query runs, the cells that show its values dim them and show a small spinning ring right after the value until the result arrives. When it runs again, they keep the previous values meanwhile. A `BulletGraphCell` instead dims its bars and the values of its legend and shows **Updating** at the end of the legend. A cell that reads the query only for another attribute, such as its color, shows nothing. A query that answers quickly shows nothing either.
 - A hyperlink can pass a query result as a parameter, for example `<Parameter Name="Hours" Value="=Query.Hours.Total" />`.
 - Only queries that at least one cell or hyperlink uses are run.
 - A parameter name starts with an upper-case letter and must not be a reserved word, such as `Parent`, `Date` or `Begin`.
@@ -313,6 +314,20 @@ Every property accepts a constant or an expression such as `=Current.USR_Budget`
 ```
 
 For a record with value 75, projected value 90, comparative value 80, minimum 0, maximum 100 and the text "with all values", the legend shows **Own usage** 75.00, **Total usage** 90.00, **with all values** 80.00 and **Maximum** 100.00. The maximum has no label of its own, so it shows the default text.
+
+To leave an entry out of the legend, set `web:ShowValueInLegend`, `web:ShowProjectedValueInLegend`, `web:ShowComparativeValueInLegend` or `web:ShowMaximumInLegend` to `False` or to an expression that returns `False`. The bars do not change, and a legend without any entry takes no room. In a form, the tooltip of the bars lists every value that is set with its label, including the entries the legend leaves out:
+
+```xml
+<BulletGraphCell Header="Time budget"
+  Value="=Current.USR_BulletValue"
+  ProjectedValue="=Current.USR_ProjectedValue"
+  Maximum="=Current.USR_Maximum"
+  web:ValueLabel="Own usage"
+  web:ProjectedValueLabel="Total usage"
+  web:ShowMaximumInLegend="False" />
+```
+
+Here the legend shows **Own usage** and **Total usage**; the tooltip of the bars also shows **Maximum**.
 
 ### Other Cell Types
 
