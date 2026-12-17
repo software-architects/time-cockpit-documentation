@@ -109,8 +109,12 @@ Eine schreibgeschützte Zeitbuchung hat keinen Link **Bearbeiten**.
 
 In der Tagesansicht, der Arbeitswochenansicht und der Wochenansicht können Sie die Skalierung der Zeitachse durch Hinein- und Herauszoomen ändern. Die Zoomstufe ändern Sie auf eine der folgenden Arten:
 
+- Verwenden Sie die Zoom-Befehle **Heraus zoomen** und **Hinein zoomen** rechts oben im Zeiterfassungskalender. Zwischen den beiden Befehlen steht die aktuelle Zoomstufe.
+- Drücken Sie **STRG+Plus** zum Hineinzoomen und **STRG+Minus** zum Herauszoomen.
 - Halten Sie die Taste **STRG** gedrückt und ändern Sie die Zoomstufe mit dem Mausrad.
-- Verwenden Sie die Zoom-Befehle **Hinein zoomen** und **Heraus zoomen** rechts oben im Zeiterfassungskalender.
+- Ziehen Sie auf dem Touchpad oder dem Touchscreen zwei Finger auseinander oder zusammen.
+
+Beim Zoomen bleibt die Uhrzeit, die Sie gerade ansehen, an ihrer Stelle: bei den Zoom-Befehlen und den Tastenkürzeln die Mitte des sichtbaren Bereichs, beim Mausrad und beim Zoomen mit zwei Fingern über dem Kalender die Stelle unter dem Mauszeiger oder den Fingern. Die Zoomstufe wird für Ihren Benutzer in diesem Browser gespeichert.
 
 ### Navigation
 
