@@ -1,6 +1,6 @@
 ---
 title: Project Manager Dashboard
-description: The project manager dashboard of time cockpit shows status, budget, billable rate, unbilled revenue, revenue and revenue per hour of one project on one page.
+description: The project manager dashboard of time cockpit shows status, budget, billable share, unbilled revenue, revenue and revenue per hour of one project on one page.
 ---
 # Project Manager Dashboard
 
@@ -14,7 +14,7 @@ Open it in the web app under **Management** > **Billing** > **Project Manager Da
 |---|---|
 | **Project** | The project to show. |
 | **Only projects I manage** | Offers only the projects you are the project manager of. On by default. |
-| **Closed projects** | Offers closed projects as well. Off by default. |
+| **Incl. closed projects** | Offers closed projects as well. Off by default. |
 
 ## Project Tile
 
@@ -29,8 +29,8 @@ The figures come from the list [Budgetary Control of Projects](~/doc/reference/l
 | Tile | What it shows | Colour |
 |---|---|---|
 | **Status** | The overall rating and its findings, the most severe first: budget, end date, unbilled hours, billed share, and whether there were no bookings for 8 weeks. A closed project shows **closed** and the findings as its result. | The worst finding |
-| **Budget** | The budget hours left, and the share of the budget used. For a billable project only billable hours with a rate above 0 use up the budget. | Red when the budget is overrun |
-| **Billable rate** | Billable hours of all hours worked. The footer splits what is not billable into bookings that are not billable and billable bookings without a rate. | Green from 90 %, orange from 75 %, red below |
+| **Budget** | The budget hours left, and below that the share of the budget used, for example "12.8 h" and "91 % of 143.0 h used". When the budget is overrun the hours are negative and the footer starts with "over budget". For a billable project only billable hours with a rate above 0 use up the budget. | Red when the budget is overrun |
+| **Billable share** | Billable hours of all hours worked. The footer splits what is not billable into bookings that are not billable and billable bookings without a rate. | Green from 90 %, orange from 75 %, red below |
 | **Not billed yet** | The revenue that can still be invoiced, its hours, the date of the oldest such booking, and how much of it lies beyond the budget. | Orange from 2 months, red from 3 months or when part of it is over budget |
 | **Revenue** | The revenue of the project and how much of it is invoiced. | Green from 75 % invoiced, orange from 60 %, red below |
 | **Revenue per hour** | The revenue per hour worked: the revenue from the timesheets divided by all hours of the project, including the ones that are not billable, and its share of the project rate. The footer names why it is lower: hours without revenue, and a different average rate on the billable hours. For a fixed price project the revenue counts up to the fixed price at most, so the rate falls with every hour beyond it; the footer shows how much of the fixed price is used or by how many hours it is exceeded. | Green from 90 % of the project rate, orange from 75 %, red below |
@@ -44,7 +44,7 @@ Projects that are not billable show a dash on the tiles that only make sense for
 | Chart | What it shows |
 |---|---|
 | **Budget progress** | The hours per week (per month for projects running longer than 30 weeks) against the budget, the hours that are not billable, and a forecast that carries the pace of the last 8 completed weeks forward. |
-| **Tasks needing attention** | Per task its budget, the hours against the budget, the hours that are not billable, and the hours over budget or without a task budget. |
+| **Tasks needing attention** | Per task its budget, the hours against the budget, the hours that are not billable, and the hours over budget or without a task budget. The hours against the budget are blue, orange from 80 % of the budget and red over budget; the legend names all three colours. |
 
 ## Related Pages
 
