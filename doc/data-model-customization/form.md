@@ -329,6 +329,8 @@ To leave an entry out of the legend, set `web:ShowValueInLegend`, `web:ShowProje
 
 Here the legend shows **Own usage** and **Total usage**; the tooltip of the bars also shows **Maximum**.
 
+In a form, a value or projected value above `Maximum` is not cut off at the end of the bar. The bar then reaches the larger of the two, the track ends at the maximum, a thin line marks it, and the part of the bars beyond it is red. The legend adds an entry **Over maximum** with the amount by which the larger bar exceeds the maximum; with `web:MaximumLabel` it reads **Over** followed by that label. This entry appears and is left out together with the maximum entry. A comparative value above the maximum alone does not extend the scale; while a bar goes beyond the maximum, the scale also reaches a comparative value above it. In lists the bars still end at the maximum, so that all rows keep one scale.
+
 ### Other Cell Types
 
 Time cockpit offers some more <xref:TimeCockpit.Data.DataModel.View.Cell>s. You can find all available cell types in the API Documentation(<xref:TimeCockpit.Data.DataModel.View.Cell>).
