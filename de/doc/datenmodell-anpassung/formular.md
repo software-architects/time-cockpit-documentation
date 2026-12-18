@@ -330,6 +330,8 @@ Um einen Eintrag aus der Legende wegzulassen, setzen Sie `web:ShowValueInLegend`
 
 Hier zeigt die Legende **Own usage** und **Total usage**; der Tooltip der Balken zeigt zusätzlich **Maximum**.
 
+In einem Formular wird ein Wert oder Prognosewert über `Maximum` am Ende des Balkens nicht abgeschnitten. Der Balken reicht dann bis zum größeren der beiden, die Spur endet beim Maximum, eine schmale Linie markiert es, und der Teil der Balken darüber ist rot. Die Legende bekommt einen Eintrag **Über Maximum** mit dem Betrag, um den der größere Balken das Maximum überschreitet; mit `web:MaximumLabel` lautet er **Über** und diese Beschriftung, zum Beispiel **Über Zeitbudget**. Dieser Eintrag erscheint und entfällt zusammen mit dem Eintrag des Maximums. Ein Vergleichswert über dem Maximum allein verlängert die Skala nicht; geht ein Balken über das Maximum hinaus, reicht die Skala auch bis zu einem Vergleichswert darüber. In Listen enden die Balken weiterhin beim Maximum, damit alle Zeilen dieselbe Skala behalten.
+
 ### Weitere Zelltypen
 
 time cockpit bietet noch weitere [TimeCockpit.Data.DataModel.View.Cell](/api/TimeCockpit.Data.DataModel.View.Cell.html)s. Alle verfügbaren Zelltypen finden Sie in der API-Dokumentation ([TimeCockpit.Data.DataModel.View.Cell](/api/TimeCockpit.Data.DataModel.View.Cell.html)).
