@@ -1,6 +1,6 @@
 ---
 title: Projektleiter-Dashboard
-description: Das Projektleiter-Dashboard zeigt Status, Budget, Verrechnungsquote, nicht verrechneten Umsatz und Umsatz je Stunde eines Projekts auf einer Seite.
+description: Das Projektleiter-Dashboard zeigt Status, Budget, verrechenbaren Anteil, nicht verrechneten Umsatz und Umsatz je Stunde eines Projekts auf einer Seite.
 en_page: doc/reporting/project-manager-dashboard.md
 ---
 # Projektleiter-Dashboard
@@ -15,7 +15,7 @@ Sie öffnen es in der Web-App unter **Verwaltung** > **Verrechnung** > **Projekt
 |---|---|
 | **Projekt** | Das Projekt, das angezeigt wird. |
 | **Nur Projekte, die ich leite** | Bietet nur die Projekte an, deren Projektleiter Sie sind. Standardmäßig ein. |
-| **Abgeschlossene Projekte** | Bietet auch abgeschlossene Projekte an. Standardmäßig aus. |
+| **Inkl. abgeschlossener Projekte** | Bietet auch abgeschlossene Projekte an. Standardmäßig aus. |
 
 ## Projektkachel
 
@@ -30,8 +30,8 @@ Die Werte stammen aus der Liste [Budgetkontrolle für Projekte](~/doc/referenz/l
 | Kachel | Was sie zeigt | Farbe |
 |---|---|---|
 | **Status** | Die Gesamtbewertung und ihre Befunde, der schwerste zuerst: Budget, Endtermin, nicht verrechnete Stunden, verrechneter Anteil und ob es 8 Wochen keine Buchung gab. Ein abgeschlossenes Projekt zeigt **abgeschlossen** und die Befunde als sein Ergebnis. | Der schwerste Befund |
-| **Budget** | Die verbleibenden Budgetstunden und der verbrauchte Anteil des Budgets. Bei einem verrechenbaren Projekt verbrauchen nur verrechenbare Stunden mit einem Satz über 0 das Budget. | Rot bei überschrittenem Budget |
-| **Verrechnungsquote** | Der Anteil der verrechenbaren an allen geleisteten Stunden. Die Fußzeile teilt das Nicht-Verrechenbare in nicht verrechenbare Buchungen und verrechenbare Buchungen ohne Satz. | Grün ab 90 %, orange ab 75 %, darunter rot |
+| **Budget** | Die verbleibenden Budgetstunden und darunter der verbrauchte Anteil des Budgets, zum Beispiel „12,8 h“ und „91 % von 143,0 h verbraucht“. Bei überschrittenem Budget sind die Stunden negativ, und die Fußzeile beginnt mit „über Budget“. Bei einem verrechenbaren Projekt verbrauchen nur verrechenbare Stunden mit einem Satz über 0 das Budget. | Rot bei überschrittenem Budget |
+| **Verrechenbarer Anteil** | Der Anteil der verrechenbaren an allen geleisteten Stunden. Die Fußzeile teilt das Nicht-Verrechenbare in nicht verrechenbare Buchungen und verrechenbare Buchungen ohne Satz. | Grün ab 90 %, orange ab 75 %, darunter rot |
 | **Noch nicht verrechnet** | Der Umsatz, der noch verrechnet werden kann, seine Stunden, das Datum der ältesten solchen Buchung und wie viel davon über dem Budget liegt. | Orange ab 2 Monaten, rot ab 3 Monaten oder wenn ein Teil über dem Budget liegt |
 | **Umsatz** | Der Umsatz des Projekts und wie viel davon verrechnet ist. | Grün ab 75 % verrechnet, orange ab 60 %, darunter rot |
 | **Umsatz je Stunde** | Der Umsatz je geleisteter Stunde: der Umsatz aus den Zeitbuchungen, geteilt durch alle Stunden des Projekts, auch die nicht verrechenbaren, und sein Anteil am Projektsatz. Die Fußzeile nennt, warum er niedriger ist: Stunden ohne Umsatz und ein anderer durchschnittlicher Satz auf den verrechenbaren Stunden. Bei einem Fixpreisprojekt zählt der Umsatz höchstens bis zum Fixpreis, der Satz sinkt also mit jeder Stunde darüber; die Fußzeile zeigt, wie viel vom Fixpreis ausgeschöpft ist oder um wie viele Stunden er überschritten ist. | Grün ab 90 % des Projektsatzes, orange ab 75 %, darunter rot |
@@ -45,7 +45,7 @@ Projekte, die nicht verrechenbar sind, zeigen auf den Kacheln, die nur für verr
 | Diagramm | Was es zeigt |
 |---|---|
 | **Budgetverlauf** | Die Stunden je Woche (je Monat bei Projekten, die länger als 30 Wochen laufen) gegen das Budget, die nicht verrechenbaren Stunden und eine Prognose, die das Tempo der letzten 8 abgeschlossenen Wochen fortschreibt. |
-| **Tätigkeiten mit Handlungsbedarf** | Je Tätigkeit ihr Budget, die Stunden auf das Budget, die nicht verrechenbaren Stunden und die Stunden über dem Budget oder ohne Tätigkeitsbudget. |
+| **Tätigkeiten mit Handlungsbedarf** | Je Tätigkeit ihr Budget, die Stunden auf das Budget, die nicht verrechenbaren Stunden und die Stunden über dem Budget oder ohne Tätigkeitsbudget. Die Stunden auf das Budget sind blau, ab 80 % des Budgets orange und über dem Budget rot; die Legende nennt alle drei Farben. |
 
 ## Verwandte Seiten
 
