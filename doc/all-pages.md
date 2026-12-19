@@ -123,6 +123,8 @@ Every page of the time cockpit documentation on one page, in the order of the na
   - [Overview](reporting/overview.md)
   - [Standard Print View](reporting/standard-print-view.md)
   - [Built-In Reports](reporting/built-in-reports.md)
+  - [Employee Dashboard](reporting/employee-dashboard.md)
+  - [Project Manager Dashboard](reporting/project-manager-dashboard.md)
 - Full Client (Desktop)
   - [Installation Instructions](getting-started/installation-instructions.md)
   - [Configuration Wizard](getting-started/configuration-wizard.md)

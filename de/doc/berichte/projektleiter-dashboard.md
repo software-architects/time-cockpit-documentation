@@ -51,4 +51,4 @@ Projekte, die nicht verrechenbar sind, zeigen auf den Kacheln, die nur für verr
 
 - [Budgetkontrolle für Projekte](~/doc/referenz/listen/budgetkontrolle-projekte.md)
 - [Budgetkontrolle für Tätigkeiten](~/doc/referenz/listen/budgetkontrolle-taetigkeiten.md)
-- [Mitarbeiter-Dashboard](mitarbeiter-dashboard.md)
+- [Mitarbeiter-Dashboard](~/doc/berichte/mitarbeiter-dashboard.md)

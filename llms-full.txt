@@ -2157,7 +2157,9 @@ An article consists of the following fields:
 - **Sort Order:** The order in which the article appears in the list.
 - **VAT [%]:** The applicable Value Added Tax (VAT) rate for the article. 
 - **Hidden:** Indicates whether the article is hidden or visible in the combobox.
-- **Total (incl. VAT):** The total price, including VAT, for the article.
+- **Price (incl. VAT):** The total price, including VAT, for the article.
+
+Name and description are multilingual: they hold a separate text for each language. In the web app you edit the text in your language, which a globe at the end of the field indicates; the texts in the other languages stay unchanged.
 
 ![Article](https://docs.timecockpit.com/doc/project-time-tracking/images/article.png "Article")
 
@@ -2169,7 +2171,7 @@ An article consists of the following fields:
 Invoice items and articles refer to a unit of measurement. A unit consists of the following fields:
 
 - **Code:** A unique code identifier for the unit.
-- **Name:** The name of the unit. It is printed in the unit column of the invoice document.
+- **Name:** The name of the unit. It is printed in the unit column of the invoice document. The name is multilingual like the name of an article (see above).
 - **Hidden:** Indicates whether the unit is hidden or visible in the combobox.
 - **E-Invoice Unit Code:** The unit code according to UN/ECE Recommendation 20 that is written to the ZUGFeRD data of the invoice PDF. Invoice items whose unit has no e-invoice unit code are written with `HUR`. Time cockpit accepts every unit code of the ZUGFeRD code list, written in capital letters, for example `LTR` (liter) or `KGM` (kilogram). Common codes for invoices:
 
@@ -4137,8 +4139,12 @@ A read-only timesheet has no **Edit** link.
 
 In the day, work week, and week view you can change the scaling of the time axis by zooming in and out. You can change the zoom level by one of the following ways:
 
+- Use the zoom commands **Zoom out** and **Zoom in** in the top right corner of the timesheet calendar. The current zoom level is shown between them.
+- Press **CTRL+Plus** to zoom in and **CTRL+Minus** to zoom out.
 - Press the **CTRL** key, keep it pressed and use the mouse wheel to change the zoom level.
-- Use the zoom commands in the top right corner of the timesheet calendar **Zoom** in and **Zoom out**.
+- Spread or pinch two fingers on the touchpad or the touch screen.
+
+While you zoom, the time you are looking at stays in place: the middle of the visible hours for the zoom commands and the keyboard shortcuts, the point under the mouse pointer or your fingers for the mouse wheel and for zooming with two fingers over the calendar. The zoom level is saved for your user in this browser.
 
 ### Navigation
 
@@ -8550,6 +8556,10 @@ A session stays in the upper area until you say you are done with it. Opening it
 
 Below the days, the area **Done** holds every session that rests, in the groups **Today**, **This week**, **Older** and **Dismissed**. Click **Done** to open or fold it.
 
+### Archived Sessions
+
+A session you archived in the Claude desktop app or in Codex moves to **Done** as soon as its turn has ended, also if you have not looked at its answer or it left a question open, and rests in the group of its day. Instead of its state, its row says **Archived**, with a box as its icon. It has no check, no **Mark as not done** and no cross: only the agent's app brings an archived session back, which the hint of **Archived** and the details say as well, for example **Archived in Codex. Only Codex can bring the session back.** Only while an archived session is working does it stay in the upper area like any other. Once a group holds archived sessions, its head says how many of its sessions are archived and how many are done, for example **This week · 8 · 1 archived · 7 done**; the head of **Done** says the same for all of them.
+
 ### Your First Visit
 
 On your first visit, only sessions whose turn ended in the last 24 hours count as yours. Older endings rest under **Done** from the start, so the board does not open with every session you ever had.
@@ -8577,12 +8587,15 @@ For Claude Code, a small mark next to the title shows how many commands or subag
 
 - Claude Code and Codex sessions on this computer that changed in the last 30 days.
 - Claude Code and Codex sessions on the [remote machines](https://docs.timecockpit.com/doc/sidekick/overview.md#what-sidekick-records) you added in sidekick that changed in the last 30 days, for each agent that is switched on for that machine. A Codex thread shows the name you gave it in Codex, otherwise its first message.
-- Not archived sessions, and not the subagent threads of Codex.
+- Archived sessions, under **Done** (see [Archived Sessions](#archived-sessions)). They are read after all others, so the first read of a large archive does not hold up the sessions you work with.
+- Not the subagent threads of Codex.
 - Not the sessions of an agent you switched off in sidekick under **Settings**.
 
 The first time you open the tab after starting sidekick, reading all sessions can take a moment. The newest appear first, and a line above the list says how many sessions are still being read.
 
 If the file of a session cannot be read for a moment, for example because a virus scanner locks it, the card is greyed and shows the last known state.
+
+If you run a second Claude desktop app with its own data folder, for example for another account (started with `--user-data-dir`), sidekick finds that folder while the app runs and remembers it. From then on its sessions show their titles and whether they are archived, also while that app is closed. sidekick looks for such an app when it starts, every few minutes and when you click **Refresh now**.
 
 The sessions of a remote machine are read again about every 15 seconds. While recording is paused or your computer sleeps, sidekick does not connect to the machine. When the machine cannot be reached, or its Claude Code or Codex folder cannot be found (for example because its home folder is not mounted yet after a restart), its cards are greyed and show their last known state. A line above the list names the machine and says why. Your marks stay in all these cases, also while a machine is switched off in sidekick. When you remove a machine from sidekick, the marks of its sessions are forgotten.
 
@@ -9834,6 +9847,110 @@ Entry | Result
 **Print view** and saved reports, with the PDF, Excel and Word icons | Downloads the report as a document in the chosen format, with the layout of the print view. A hint at the bottom right of the list shows that the report is being created, for example **Creating the PDF report …**, or **Creating 2 reports …** while several downloads run, until the download starts; you can keep working and start further downloads. If a report took more than a few seconds, a short notification says that it is ready, for example **The PDF report is ready**. If the report cannot be created, a notification says why.
 **Excel (data)** | Downloads the rows of the list as an Excel workbook for further work: the first row holds the column headers, is frozen and has filter buttons, the columns are as wide as their content, and yes/no columns show **Yes** or **No**. Printed, every page repeats the header row and shows the list title, the print date and the page number.
 **CSV (data)** | Downloads the rows of the list as a CSV file without formatting.
+
+---
+
+# Employee Dashboard
+
+Source: https://docs.timecockpit.com/doc/reporting/employee-dashboard.md
+
+# Employee Dashboard
+
+The employee dashboard shows the working time figures of one employee for a period on one page: the overtime balance, the hours booked, missing days, remaining vacation, working time violations and telework.
+
+Open it in the web app under **Users** > **Working Time** > **Employee Dashboard**.
+
+## Filter
+
+| Field | Meaning |
+|---|---|
+| **User** | The employee. Preset to yourself; whom you can choose depends on your permissions. |
+| **From** / **To** | The period. Preset to last month. |
+
+Click **Apply Filter** to load the dashboard for a new selection.
+
+## Tiles
+
+| Tile | What it shows | Opens |
+|---|---|---|
+| Summary | A short text about the employee and the period, with the most important notes. | |
+| **Overtime Balance** | The overtime balance at the end of the period, with what was worked in the period and the corrections in it. | Time Report |
+| **Actual in Period** | The hours worked in the period compared with the target hours. | Time Sheets |
+| **Missing Days** | Past days with target hours, no bookings and no full-day absence. | Time Report |
+| **Remaining Vacation** | The vacation left at the end of the period, in weeks. | Vacations |
+| **Working Time Violations** | Violations of the working time limits in the period. Without working time limits the tile shows a hint in yellow instead of 0. | Working Time Violations |
+| **Telework** | Telework days in the period and in the year so far. | Telework Days |
+| **Daily Working Hours** | Target and actual hours per day. | |
+| **Upcoming Absences** | The next vacations and other absences. | |
+| **Overtime History** | How the overtime balance developed. | |
+| **Vacation History** | How the remaining vacation developed. | |
+| **Hours by Project** | The hours of the period per project. | |
+
+A tile with a link opens the list behind it with the filter already set to the employee and period of the dashboard.
+
+## Related Pages
+
+- [Time Report](https://docs.timecockpit.com/doc/reference/lists/time-report.md)
+- [Working Time Violations](https://docs.timecockpit.com/doc/reference/lists/working-time-violations.md)
+- [Vacation](https://docs.timecockpit.com/doc/reference/lists/vacation.md)
+- [Project Manager Dashboard](https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md)
+
+---
+
+# Project Manager Dashboard
+
+Source: https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md
+
+# Project Manager Dashboard
+
+The project manager dashboard shows the state of one project on one page: its status, how much of the budget is used, how many hours are billable, what is not billed yet, the revenue, what it earns per hour, the budget progress and the tasks that need attention.
+
+Open it in the web app under **Management** > **Billing** > **Project Manager Dashboard**. With the default permissions, the entry is available to the roles **BillingAdmin**, **ProjectManager** and **ProjectController** (see [Navigation and Access Permissions](https://docs.timecockpit.com/doc/navigation-access-permissions.md)).
+
+## Filter
+
+| Field | Meaning |
+|---|---|
+| **Project** | The project to show. |
+| **Only projects I manage** | Offers only the projects you are the project manager of. On by default. |
+| **Incl. closed projects** | Offers closed projects as well. Off by default. |
+
+## Project Tile
+
+The tile on the left shows the customer, the project manager, the duration, the rate and type of the project, the date of the last invoice, and links to the lists **Budgetary Control of Projects** and **Budgetary Control of Tasks**.
+
+If at least one task of the project has a budget, a line compares the project budget with the sum of the task budgets, closed tasks included, for example "Budget 143 h · Tasks 77.5 h · 65.5 h not assigned". It shows whether part of the project budget is assigned to no task, or by how many hours the tasks exceed the project budget. This explains why a project can be within its budget while its tasks are over theirs. A project budget given as an amount is converted to hours at the project rate.
+
+## Key Figures
+
+The figures come from the list [Budgetary Control of Projects](https://docs.timecockpit.com/doc/reference/lists/budgetary-control-of-projects.md), so they match that list. Most tiles open it, filtered to the project.
+
+| Tile | What it shows | Colour |
+|---|---|---|
+| **Status** | The overall rating and its findings, the most severe first: budget, end date, unbilled hours, billed share, and whether there were no bookings for 8 weeks. A closed project shows **closed** and the findings as its result. | The worst finding |
+| **Budget** | The budget hours left, and below that the share of the budget used, for example "12.8 h" and "91 % of 143.0 h used". When the budget is overrun the hours are negative and the footer starts with "over budget". For a billable project only billable hours with a rate above 0 use up the budget. | Red when the budget is overrun |
+| **Billable share** | Billable hours of all hours worked. The footer splits what is not billable into bookings that are not billable and billable bookings without a rate. | Green from 90 %, orange from 75 %, red below |
+| **Not billed yet** | The revenue that can still be invoiced, its hours, the date of the oldest such booking, and how much of it lies beyond the budget. | Orange from 2 months, red from 3 months or when part of it is over budget |
+| **Revenue** | The revenue of the project and how much of it is invoiced. | Green from 75 % invoiced, orange from 60 %, red below |
+| **Revenue per hour** | The revenue per hour worked: the revenue from the timesheets divided by all hours of the project, including the ones that are not billable, and its share of the project rate. The footer names why it is lower: hours without revenue, and a different average rate on the billable hours. For a fixed price project the revenue counts up to the fixed price at most, so the rate falls with every hour beyond it; the footer shows how much of the fixed price is used or by how many hours it is exceeded. | Green from 90 % of the project rate, orange from 75 %, red below |
+
+Projects that are not billable show a dash on the tiles that only make sense for billable projects. The dashboard shows no costs: they would need the cost rates of all employees, which a project manager may not see.
+
+**Revenue per hour** stays neutral for a project without an hourly rate; its footer then shows the average rate per billable hour. A fixed price project whose bookings carry no rate, because the fixed price is invoiced as an amount, has no revenue from the timesheets: the tile shows a dash and *fixed price without hourly rate*.
+
+## Charts
+
+| Chart | What it shows |
+|---|---|
+| **Budget progress** | The hours per week (per month for projects running longer than 30 weeks) against the budget, the hours that are not billable, and a forecast that carries the pace of the last 8 completed weeks forward. |
+| **Tasks needing attention** | Per task its budget, the hours against the budget, the hours that are not billable, and the hours over budget or without a task budget. The hours against the budget are blue, orange from 80 % of the budget and red over budget; the legend names all three colours. |
+
+## Related Pages
+
+- [Budgetary Control of Projects](https://docs.timecockpit.com/doc/reference/lists/budgetary-control-of-projects.md)
+- [Budgetary Control of Tasks](https://docs.timecockpit.com/doc/reference/lists/budgetary-control-of-tasks.md)
+- [Budget Tracking & Profitability](https://docs.timecockpit.com/doc/project-time-tracking/budget-tracking.md)
+- [Employee Dashboard](https://docs.timecockpit.com/doc/reporting/employee-dashboard.md)
 
 ---
 
@@ -13461,6 +13578,49 @@ The expressions may also contain references to the current <xref:TimeCockpit.Dat
 
 ![Form with expression](https://docs.timecockpit.com/doc/data-model-customization/images/form-with-expression-2.png "Form with expression")
 
+## Queries in Forms
+
+A cell expression can only use the current record. To show a figure that has to be computed from other records, such as the total of all timesheet entries of a task, declare a query in the form and bind cells to its result. Queries are supported in the edit forms of the web client.
+
+Declare the queries with `web:Form.Queries` on the root element, before the first tab. The `web:` prefix needs the namespace declarations on the root element of the form. Each `web:FormQuery` has a `Name` and a TCQL `Query`. A `web:Parameter` passes a value of the current record to the query: its `Name` is used as `@Name` in the query, and its `Value` is `=Current.` followed by a property, a relation or `ObjectUuid`. A cell shows a column of the query result with `=Query.<Name>.<Column>`:
+
+```xml
+<Form ModelEntityName="APP_Task"
+      xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  <web:Form.Queries>
+    <web:FormQuery Name="Hours" Query="From T In APP_Timesheet Where T.APP_Task.APP_TaskUuid = @Task Select New With { .Total = Sum(T.APP_DurationInHours), .LastEntry = Max(T.APP_BeginTime) }">
+      <web:Parameter Name="Task" Value="=Current.ObjectUuid" />
+    </web:FormQuery>
+  </web:Form.Queries>
+  <Tab Header="Task">
+    <Section>
+      <SectionColumn>
+        <BoundCell Content="=Current.APP_Code" />
+        <NumericCell Header="Hours booked" Content="=Query.Hours.Total" />
+        <DateTimeCell Header="Last entry" Content="=Query.Hours.LastEntry" />
+      </SectionColumn>
+    </Section>
+  </Tab>
+</Form>
+```
+
+The rules:
+
+- A cell shows the first row of the result. Write the query so that it returns the row you want first, typically an aggregation with `Sum`, `Count`, `Min` or `Max`.
+- Cells bound to a query are always read-only. Every cell type that shows a value can be used, and so can the properties of a `BulletGraphCell`, for example `Value="=Query.Hours.Total"`.
+- A column computed in the projection is reachable with and without the `USR_` prefix: `=Query.Hours.Total` and `=Query.Hours.USR_Total` show the same value.
+- The query runs with the permissions of the signed-in user, so an aggregation only covers the records that user may read.
+- The query runs when the form opens, when a value that a parameter reads changes, after saving and after an action. While a parameter is empty, for example for a new record or an empty relation, the query does not run and its cells stay empty.
+- While a query runs, the cells that show its values dim them and show a small spinning ring right after the value until the result arrives. When it runs again, they keep the previous values meanwhile. A `BulletGraphCell` instead dims its bars and the values of its legend and shows **Updating** at the end of the legend. A cell that reads the query only for another attribute, such as its color, shows nothing. A query that answers quickly shows nothing either.
+- A hyperlink can pass a query result as a parameter, for example `<Parameter Name="Hours" Value="=Query.Hours.Total" />`.
+- Only queries that at least one cell or hyperlink uses are run.
+- A parameter name starts with an upper-case letter and must not be a reserved word, such as `Parent`, `Date` or `Begin`.
+
+If a query is configured incorrectly or fails, for example because it uses a parameter that is not declared, its cells show a red box with the name of the query and the error message. The form can still be edited and saved.
+
 ## Cell & BoundCell
 
 All <xref:TimeCockpit.Data.DataModel.View.Cell>s that can be used in a form a derived from <xref:TimeCockpit.Data.DataModel.View.Cell>. <xref:TimeCockpit.Data.DataModel.View.Cell> and all derived class offer the following properties for configuration:
@@ -13484,7 +13644,7 @@ The <xref:TimeCockpit.Data.DataModel.View.BooleanCell> allows to display the val
 
 ### NumericCell
 
-The <xref:TimeCockpit.Data.DataModel.View.NumericCell> allows to specify the `NumberFormatPattern` for the displayed numbers. All allowed patterns can be found in [MSDN Decimal.ToString()](http://msdn.microsoft.com/en-us/library/18sthszb.aspx).
+The <xref:TimeCockpit.Data.DataModel.View.NumericCell> allows to specify the `NumberFormatPattern` for the displayed numbers. All allowed patterns can be found in [MSDN Decimal.ToString()](http://msdn.microsoft.com/en-us/library/18sthszb.aspx). Without a `NumberFormatPattern`, a cell bound to a property uses the format pattern of the property or, if it has none, as many fraction digits as its scale, for example `#,##0.00` for a scale of 2. In the web app, a cell with a formula as content and no `NumberFormatPattern` uses `#,##0.00`, and an editable form field with `web:IsPercent` and no `NumberFormatPattern` shows whole percent.
 
 ### DateCell and DateTimeCell
 
@@ -13506,6 +13666,56 @@ Additionally, <xref:TimeCockpit.Data.DataModel.View.RelationCell>s allow you to 
     </SectionColumn>
 </Section>
 ```
+
+### BulletGraphCell
+
+The `BulletGraphCell` shows a number as a horizontal bar. In lists and forms of the web client it shows the range from `Minimum` to `Maximum` as a light track behind the bars. In forms it is read-only and shows below the bars a legend with one entry per value that is set: the colour of its bar, a label and the formatted value.
+
+Name | Description
+--- | ---
+`Value` | The value drawn as the main bar.
+`ProjectedValue` | A second value drawn as a lighter bar behind the main bar, for example the total including other people's share.
+`ComparativeValue` | A target drawn as a thin line that reaches beyond the bars. Lists draw no line for the value 0.
+`Minimum`, `Maximum` | The range of the bar. `Minimum` defaults to 0.
+`BackgroundColor`, `ProjectedValueBackgroundColor` | The colours of the main and the projected bar. Without them the main bar has the theme colour (the accent colour of your tenant, or blue) and the projected bar a light tone of it. A very light accent colour is shown darker in light mode, so the bar stays visible against the track.
+`NumberFormatPattern` | The number format of the values in the legend. The default is `#,##0.00`.
+
+Every property accepts a constant or an expression such as `=Current.USR_Budget`. The legend labels are set with the `web:` attributes `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`, as text or as an expression. Without a label the legend shows the default text **Value**, **Projected**, **Comparative** or **Maximum**. The `web:` prefix needs the namespace declarations on the root element of the form. In this example the entity has the numeric properties `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` and `USR_Maximum` and the text property `USR_TestCase`:
+
+```xml
+<Form xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  ...
+  <BulletGraphCell Header="Legend labels"
+    Value="=Current.USR_BulletValue"
+    Minimum="=Current.USR_Minimum"
+    Maximum="=Current.USR_Maximum"
+    ProjectedValue="=Current.USR_ProjectedValue"
+    ComparativeValue="=Current.USR_ComparativeValue"
+    web:ValueLabel="Own usage"
+    web:ProjectedValueLabel="Total usage"
+    web:ComparativeValueLabel="=Current.USR_TestCase" />
+```
+
+For a record with value 75, projected value 90, comparative value 80, minimum 0, maximum 100 and the text "with all values", the legend shows **Own usage** 75.00, **Total usage** 90.00, **with all values** 80.00 and **Maximum** 100.00. The maximum has no label of its own, so it shows the default text.
+
+To leave an entry out of the legend, set `web:ShowValueInLegend`, `web:ShowProjectedValueInLegend`, `web:ShowComparativeValueInLegend` or `web:ShowMaximumInLegend` to `False` or to an expression that returns `False`. The bars do not change, and a legend without any entry takes no room. In a form, the tooltip of the bars lists every value that is set with its label, including the entries the legend leaves out:
+
+```xml
+<BulletGraphCell Header="Time budget"
+  Value="=Current.USR_BulletValue"
+  ProjectedValue="=Current.USR_ProjectedValue"
+  Maximum="=Current.USR_Maximum"
+  web:ValueLabel="Own usage"
+  web:ProjectedValueLabel="Total usage"
+  web:ShowMaximumInLegend="False" />
+```
+
+Here the legend shows **Own usage** and **Total usage**; the tooltip of the bars also shows **Maximum**.
+
+In a form, a value or projected value above `Maximum` is not cut off at the end of the bar. The bar then reaches the larger of the two, the track ends at the maximum, a thin line marks it, and the part of the bars beyond it is red. The legend adds an entry **Over maximum** with the amount by which the larger bar exceeds the maximum; with `web:MaximumLabel` it reads **Over** followed by that label. This entry appears and is left out together with the maximum entry. A comparative value above the maximum alone does not extend the scale; while a bar goes beyond the maximum, the scale also reaches a comparative value above it. In lists the bars still end at the maximum, so that all rows keep one scale.
 
 ### Other Cell Types
 
@@ -13779,11 +13989,12 @@ Source: https://docs.timecockpit.com/doc/data-model-customization/dashboard.md
 
 ![Example dashboard](https://docs.timecockpit.com/doc/data-model-customization/images/dashboard/wc-dashboard.png "Example dashboard")
 
-Dashboards allow you to arrange different type of data on a board. The following three types of widgets are allowed:
+Dashboards allow you to arrange different type of data on a board. The following four types of widgets are allowed:
 
 - Chart
 - Key Figure
 - List
+- Markdown
 
 Widgets can be arranged in 12 columns that are distributed evenly per line. Each line has a height of 140px.
 
@@ -13832,7 +14043,7 @@ All widgets share some common information like `title` or `type`:
 {
    "title": "Title of the widget",
    "infoTooltip": "Tooltip that is displayed in the title bar of the widget",
-   "type": "chart" | "list" | "keyFigure",
+   "type": "chart" | "list" | "keyFigure" | "markdown",
    "layoutXs": { ... },
    "layoutSm": { ... },
    "layoutMd": { ... },
@@ -13868,7 +14079,7 @@ If not all layout sizes are specified, a layout is used for the specified size a
 
 ## Chart
 
-For charts the name of a list has to specified as data source. Additionally, `series`, `seriesDefaults`, `categoryAxis`, `valueAxis` and `legend` can be specified according to the [Kendo UI for Angular documentaion](https://www.telerik.com/kendo-angular-ui/components/charts/api/).
+For charts the name of a list has to specified as data source. Additionally, `series`, `seriesDefaults`, `categoryAxis`, `valueAxis`, `legend` and `tooltip` can be specified according to the [Kendo UI for Angular documentaion](https://www.telerik.com/kendo-angular-ui/components/charts/api/).
 
 ```
 {
@@ -13900,6 +14111,22 @@ For charts the name of a list has to specified as data source. Additionally, `se
 
 In `series` there is one additional field `groupField` that does not exist in the Kendo UI API. It allows you to specify a field for grouping data within a category.
 
+`tooltip` with `"visible": true` and `"shared": true` shows one tooltip per category instead of one per point: the category, for example the month, is its heading, and below it every series with its value in the format of the series tooltip.
+
+`categoryMarkerField` names a result column with a short text, for example `End` in the row of the month in which a project ends. Every category whose row has a text in this column gets a light band over the whole category with the text at its top. Rows without a text are not marked.
+
+```
+{
+   ...,
+   "configuration": {
+      "listDataSource": "USR_Dashboard_BurnUp",
+      "categoryMarkerField": "USR_Marker",
+      "tooltip": { "visible": true, "shared": true },
+      ...
+   }
+}
+```
+
 Chart texts use the font of the web client unless the configuration sets a `font`. Set `font` only to change the size or weight, and name the web client's font family `'Mulish Variable'` in it, as in the example above. A font that the web client does not load, for example `Roboto`, is replaced by the browser's default sans-serif font.
 
 ## Key Figure
@@ -13928,9 +14155,43 @@ The following optional properties change how the key figure looks:
 | `icon` | Font Awesome icon shown left of the value, without the `fa-` prefix, for example `clock`. |
 | `color` | Color of the value and the icon: `accent` (default), `success`, `warning` or `error`. |
 | `colorField` | Result column that contains the color (`accent`, `success`, `warning` or `error`). Takes precedence over `color`. |
-| `footerField` | Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text stays on one line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
+| `footerField` | Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text takes up to two lines, and a line break in the text starts a new line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
 
-`colorField`, `numberFormatField` and `footerField` read the row that the aggregate function selects (`first` or `last`) or, for the other aggregate functions, the first row of the result.
+`colorField`, `numberFormatField`, `footerField` and `linkField` read the row that the aggregate function selects (`first` or `last`) or, for the other aggregate functions, the first row of the result.
+
+### Link to the Records Behind the Value
+
+A key figure can open the list its value comes from, so a user who sees an unexpected value can look at the records behind it. The whole tile is then the link: it opens the address in a new tab, an arrow next to the title marks it, and hovering highlights the tile.
+
+| Property | Description |
+| --- | --- |
+| `link` | Fixed address: a path in the web application that starts with `/app/`, for example `/app/lists/APP_DefaultTimesheetList`, or an `https:` URL. |
+| `linkField` | Result column that contains the address. Takes precedence over `link`. If the column is empty in the row, the tile has no link. |
+| `linkLabel` | Name of the link target, used in the tooltip and for screen readers, for example `Time Bookings` gives "Open Time Bookings (new tab)". Without it the tooltip reads "Open list (new tab)". |
+
+Any other address, such as an `http:` URL, is ignored, and the tile shows no link.
+
+A result column is the way to pass the filter of the dashboard on to the target list. The list script builds the address with the `parameters` query string that [hyperlinks to lists](https://docs.timecockpit.com/doc/data-model-customization/list.md#hyperlinks-in-lists) use: each value is URL-encoded, then the whole `Name=value&Name=value` string is URL-encoded once more. Dates are written as `yyyy-MM-dd`, relations as their UUID, and an empty value clears the default of that filter field:
+
+```python
+from System import Uri
+
+def listLink(listName, parameters):
+	parts = [ name + '=' + Uri.EscapeDataString(text) for name, text in parameters ]
+	return '/app/lists/' + listName + '?parameters=' + Uri.EscapeDataString('&'.join(parts))
+
+row.USR_TimesheetLink = listLink('APP_DefaultTimesheetList',
+	[ ('UserDetail', str(userUuid)), ('BeginTime', begin.ToString('yyyy-MM-dd')), ('EndTime', end.ToString('yyyy-MM-dd')) ])
+```
+
+```
+"configuration": {
+   "listDataSource": "USR_Dashboard_EmployeeKPIs",
+   "valueField": "USR_ActualHours",
+   "linkField": "USR_TimesheetLink",
+   "linkLabel": "Time Bookings"
+}
+```
 
 ## List
 
@@ -13944,6 +14205,62 @@ For lists the name of the list has to be specified:
    }
 }
 ```
+
+A list in a dashboard has no toolbar and nothing acts on selected rows, so it shows no selection checkboxes and its rows cannot be selected.
+
+## Markdown
+
+A Markdown widget shows text that a list computes, for example a summary card for the project or employee the dashboard is filtered by. The widget shows the field `contentField` of the first row of the list `listDataSource` and renders it as Markdown:
+
+```
+{
+   "type": "markdown",
+   ...,
+   "configuration": {
+      "listDataSource": "USR_Dashboard_EmployeeSummary",
+      "contentField": "USR_MarkdownContent"
+   }
+}
+```
+
+The content may contain HTML elements. Scripts and `style` attributes are removed, so use the classes below for layout instead of inline styles.
+
+A Markdown widget without `title` has no title bar, and its content starts at the top of the tile.
+
+### Card Layout
+
+Wrap the content in `<div class="tc-card">` to lay it out as a card: a head with name and subtitle, one fact per line with an icon in front, and the last paragraph (usually links) at the bottom edge of the tile. The card uses only the following classes; they adapt to dark mode and need no other classes:
+
+| Class | Use |
+|-------|-----|
+| `tc-card` | The card itself. Wraps the whole content of the widget. |
+| `tc-card-head` | First block of the card. Contains the title and the subtitle. |
+| `tc-card-title` | The name in the head, large and bold. |
+| `tc-card-subtitle` | Additional information below the name, small and muted. |
+| `tc-card-row` | One fact per line: an icon followed by the text. Wrapped text stays aligned with the text, not with the icon. |
+| `tc-card-icon` | The icon of a row, for example `<i class="tc-card-icon fa-regular fa-calendar"></i>`. Shown in a fixed-width column in a muted colour. |
+| `tc-card-warning` | Add to `tc-card-icon` on a row that asks for action, for example missing bookings. The icon is shown in the warning colour; the text keeps its colour. |
+
+Paragraphs group the rows. The last paragraph of the card is placed at the bottom edge of the tile.
+
+```html
+<div class="tc-card">
+  <div class="tc-card-head">
+    <div class="tc-card-title">Doe, Jane</div>
+    <div class="tc-card-subtitle">Employee no. 007 · Development</div>
+  </div>
+  <p>
+    <span class="tc-card-row"><i class="tc-card-icon fa-regular fa-calendar"></i><span>Since 01/01/2026</span></span>
+    <span class="tc-card-row"><i class="tc-card-icon fa-regular fa-clock"></i><span>Mon–Fri 7.7 h</span></span>
+  </p>
+  <p>
+    <span class="tc-card-row"><i class="tc-card-icon tc-card-warning fa-regular fa-calendar-xmark"></i><span><a href="/app/lists/...">21 days without bookings</a></span></span>
+  </p>
+  <p><a href="/app/lists/...">Time bookings</a> · <a href="/app/lists/...">Vacations</a></p>
+</div>
+```
+
+Without `tc-card`, the content is shown as plain Markdown text.
 
 ---
 
@@ -17295,7 +17612,7 @@ A local stdio server (`OnCockpit.Admin.exe --mcp`, Windows only) exists for admi
 | Server URL | `https://mcp.timecockpit.com` (production; see [Environments](#environments) for preview) |
 | Transport | Streamable HTTP (`http`) — not SSE, not stdio |
 | Authentication | OAuth 2.1 Authorization Code + PKCE (S256) against Microsoft Entra ID, per user |
-| OAuth client | An app registration **in your own Entra tenant** — you create it and hand its client ID to your users. No Dynamic Client Registration; public client for native tools, confidential client (secret) for hosted clients such as ChatGPT and Copilot Studio. See [Entra ID Setup](https://docs.timecockpit.com/doc/mcp/entra-id-setup.md). |
+| OAuth client | An app registration **in your own Entra tenant** — you create it and hand its client ID to your users. No Dynamic Client Registration; public client for native tools, confidential client (secret) for hosted clients such as the Claude app (claude.ai, Claude Desktop, Cowork), ChatGPT and Copilot Studio. See [Entra ID Setup](https://docs.timecockpit.com/doc/mcp/entra-id-setup.md). |
 | OAuth scope | `https://mcp.timecockpit.com/mcp.access` (per environment, see below). Advertised by the server through its protected-resource metadata; usually does not need to be configured. |
 | Metadata | `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` on the server. Clients discover Entra ID from these documents — but not the client ID. |
 
@@ -17343,7 +17660,7 @@ Every client has its own configuration. A server registered in Claude Code is in
 | Client | Configuration | Own client ID | Headers | Status |
 |--------|---------------|---------------|---------|--------|
 | [Claude Code (CLI)](https://docs.timecockpit.com/doc/mcp/claude-code.md) | `%USERPROFILE%\.claude.json` or `.mcp.json` in the project | yes (`oauth.clientId`) | yes | tested |
-| [Claude app / claude.ai / Cowork](https://docs.timecockpit.com/doc/mcp/claude-app.md) | Custom connector in the app settings | yes (own OAuth client) | standard headers only (beta) — use URL segments | tested |
+| [Claude app / claude.ai / Cowork](https://docs.timecockpit.com/doc/mcp/claude-app.md) | Custom connector in the app settings | yes (own OAuth client, with client secret) | standard headers only (beta) — use URL segments | tested |
 | [OpenAI Codex (CLI, app, IDE)](https://docs.timecockpit.com/doc/mcp/codex.md) | `codex mcp add … --oauth-client-id` (writes `%USERPROFILE%\.codex\config.toml`) | yes | via TOML only — use URL segments | tested |
 | [Visual Studio Code (Copilot agent mode)](https://docs.timecockpit.com/doc/mcp/vscode.md) | `.vscode/mcp.json` or user `mcp.json` | yes since VS Code 1.123 (`oauth.clientId`) | yes | tested |
 | [GitHub Copilot CLI](https://docs.timecockpit.com/doc/mcp/copilot-cli.md) | `%USERPROFILE%\.copilot\mcp-config.json` | unclear (client ID reportedly ignored) | yes | not verified |
@@ -17406,7 +17723,7 @@ Because the app registration is yours, you decide how many you want. One registr
 
 - time cockpit operates the MCP server as an Entra **resource application** with the scope `mcp.access` (Application ID URI `https://mcp.timecockpit.com`; preview has its own, see [Environments](https://docs.timecockpit.com/doc/mcp/overview.md#environments)).
 - Your Entra tenant contains one or more **client applications** that request this scope on behalf of the signed-in user. The MCP server accepts tokens from any client application in your tenant that has been granted the `mcp.access` permission.
-- Clients use OAuth 2.1 Authorization Code with PKCE. Native clients (Claude Code, Codex, VS Code, Copilot CLI) are **public clients** and need no secret. Copilot Studio and ChatGPT require a **confidential client** with a client secret — use a separate app registration for them.
+- Clients use OAuth 2.1 Authorization Code with PKCE. Native clients (Claude Code, Codex, VS Code, Copilot CLI) are **public clients** and need no secret. Hosted clients with a Web redirect URI (claude.ai / Claude Desktop / Cowork, ChatGPT, Copilot Studio) require a **confidential client** with a client secret — use a separate app registration for them.
 - Entra ID does not support Dynamic Client Registration, which is why every client needs your client ID configured explicitly.
 
 > [!WARNING]
@@ -17451,7 +17768,7 @@ An Entra administrator (or a user with the *Application Developer* role) perform
 2. **Platform and redirect URIs** — depending on which clients this registration is for:
 
    - For native clients add the platform **Mobile and desktop applications** and the redirect URIs from the table below. Under **Authentication → Advanced settings** set **Allow public client flows** to *Yes*.
-   - For hosted clients (Claude app, ChatGPT, Copilot Studio, M365) add the platform **Web** with the respective redirect URIs.
+   - For hosted clients (Claude app, ChatGPT, Copilot Studio, M365) add the platform **Web** with the respective redirect URIs. **Allow public client flows** does not apply to Web redirect URIs; these clients need a client secret (step 5).
    - `127.0.0.1` redirect URIs (Codex) cannot be entered in the portal form; add them via **Manifest → `replyUrlsWithType`** with `"type": "InstalledClient"`.
 
 3. **Token version**: open **Manifest** and set the requested access token version to **2**. In the current manifest format (Microsoft Graph app) this is `"api": { "requestedAccessTokenVersion": 2 }`; in the legacy AAD Graph manifest the property is called `accessTokenAcceptedVersion`. The MCP server only accepts Entra v2.0 tokens and rejects v1.0 tokens with `401`. New app registrations default to `null`, which yields v1.0 tokens, so this step is required.
@@ -17464,7 +17781,7 @@ An Entra administrator (or a user with the *Application Developer* role) perform
    > [!NOTE]
    > Clients also request `offline_access` to receive a refresh token. If users in your tenant may not consent to apps themselves (admin consent workflow), add **Microsoft Graph → Delegated permissions → `offline_access`** to the same app registration and include it in the admin consent. Otherwise sign-in still ends in the approval workflow.
 
-5. For **Copilot Studio** and **ChatGPT** only: **Certificates & secrets → New client secret**. Note the secret value; it is entered in the Copilot Studio MCP wizard or in the ChatGPT **New App** dialog together with the client ID.
+5. For **claude.ai / Claude Desktop / Cowork**, **Copilot Studio** and **ChatGPT**: **Certificates & secrets → New client secret**. Note the secret value; it is entered together with the client ID in the Claude custom connector dialog, in the Copilot Studio MCP wizard or in the ChatGPT **New App** dialog. Note the expiry date; when the secret expires, sign-in fails until a new secret is entered in the client.
 
 6. Copy the **Application (client) ID** from the overview page. This is the `<client-id>` used on all client pages of this documentation.
 
@@ -17611,9 +17928,12 @@ Deploy it at tenant scope. The deploying account needs the *Application Administ
 az deployment tenant create --location westeurope --template-file application.bicep --parameters redirectUris="['http://localhost:64485/callback','https://claude.ai/api/mcp/auth_callback']" grantAdminConsent=true
 ```
 
-The output `applicationClientId` is the `<client-id>` for your users. Redirect URIs for hosted clients (platform **Web**), client secrets for Copilot Studio, and the Microsoft Graph permission `offline_access` (needed with admin consent workflow, see step 4) are not covered by the template; add them in the portal afterwards. Re-running the deployment with the same `applicationUniqueName` updates the existing registration.
+The output `applicationClientId` is the `<client-id>` for your users. Redirect URIs for hosted clients (platform **Web**), client secrets for the Claude app, ChatGPT and Copilot Studio, and the Microsoft Graph permission `offline_access` (needed with admin consent workflow, see step 4) are not covered by the template; add them in the portal afterwards. Re-running the deployment with the same `applicationUniqueName` updates the existing registration.
 
 ## Redirect URIs per Client
+
+> [!NOTE]
+> **Which platform type?** The redirect URI decides, not whether the client is a desktop app. If the client finishes the sign-in on the user's machine (a loopback address such as `http://localhost:<port>/…` or `http://127.0.0.1:<port>/…`, or a custom URI scheme), register it under **Mobile and desktop applications** with **Allow public client flows** set to *Yes*; no secret is needed. If the redirect URI is an HTTPS address of the vendor (for example `https://claude.ai/…`), the vendor's server finishes the sign-in: register it under **Web** and create a client secret. Claude Desktop and Cowork are desktop apps, but they use the claude.ai callback and therefore need a Web redirect URI and a secret.
 
 | Client | Redirect URI | Platform type in Entra |
 |--------|--------------|------------------------|
@@ -17621,7 +17941,7 @@ The output `applicationClientId` is the `<client-id>` for your users. Redirect U
 | Codex | `http://127.0.0.1:<port>/callback/<callback-id>` — the exact value is printed by `codex mcp add … --oauth-client-id` as "OAuth callback URL"; with a fixed `callback_port` the port is part of the URI | Mobile and desktop (via manifest) |
 | VS Code | `http://localhost` (MSAL loopback, variable port) and `https://vscode.dev/redirect` | Mobile and desktop |
 | GitHub Copilot CLI | loopback, port configurable (`callbackPort`) — behavior not verified | Mobile and desktop |
-| claude.ai / Claude Desktop / Cowork | `https://claude.ai/api/mcp/auth_callback` | Web (public client) |
+| claude.ai / Claude Desktop / Cowork | `https://claude.ai/api/mcp/auth_callback` | Web (confidential client with secret) |
 | ChatGPT (workspace custom app) | `https://chatgpt.com/connector/oauth/<callback-id>` — shown as **Callback URL** in the **New App** dialog, unique per app | Web (confidential client with secret, `client_secret_post`) |
 | Copilot Studio | `https://global.consent.azure-apim.net/redirect/<connector-id>` — shown after **Create**, different per tool | Web (confidential client with secret) |
 | M365 declarative agent / federated connector | `https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect` | Web |
@@ -17633,7 +17953,7 @@ The output `applicationClientId` is the `<client-id>` for your users. Redirect U
 | Value | Where it comes from | Needed by |
 |-------|--------------------|-----------|
 | Client ID (`<client-id>`) | Application (client) ID of your app registration | every client |
-| Client secret | your app registration (confidential client) | ChatGPT and Copilot Studio only |
+| Client secret | your app registration (confidential client) | claude.ai / Claude Desktop / Cowork, ChatGPT and Copilot Studio |
 | Tenant ID of the time cockpit tenant | time cockpit support | only if your Entra tenant is mapped to several time cockpit tenants — see [connection settings](https://docs.timecockpit.com/doc/mcp/overview.md#connection-settings-header-or-url-segment) |
 
 ## Network Prerequisites
@@ -17650,7 +17970,8 @@ If your organization filters outbound traffic or uses Conditional Access with na
 | *needs admin approval* during sign-in | Admin consent for the `mcp.access` permission has not been granted on your app registration. If users may not consent to apps in your tenant, `offline_access` (Microsoft Graph, delegated) needs admin consent as well, see step 4. |
 | `does not support dynamic client registration` | The client has no client ID configured. Set your client ID as described on the client page. |
 | `AADSTS50011: redirect URI … does not match` | The redirect URI used by the client is not registered on your app registration. Compare with the table above; check the platform type (Mobile and desktop vs. Web). |
-| `AADSTS7000218` / *client assertion or secret required* | The app registration is treated as a confidential client. Set **Allow public client flows** to *Yes*, or register the redirect URI under *Mobile and desktop applications* instead of *Web*. |
+| `AADSTS7000218` / *client assertion or secret required* | The redirect URI is registered under *Web*, so Entra treats the app registration as a confidential client. **Allow public client flows** does not change this for Web redirect URIs. Hosted clients (claude.ai, ChatGPT, Copilot Studio): create a client secret (step 5) and enter it in the client. Native clients with a loopback redirect URI: register the URI under *Mobile and desktop applications* instead of *Web*. |
+| Claude: *The sign-in service for … turned down Claude's request to connect* after a successful sign-in; the token request fails with `invalid_client` | Same cause as `AADSTS7000218`: the claude.ai redirect URI is registered under *Web*, but the connector has no client secret (or a wrong or expired one). Create a client secret (step 5), then remove the connector and add it again with client ID and secret. |
 | `AADSTS65001` / *user or administrator has not consented* | Grant admin consent for `mcp.access` under **API permissions**. |
 | Sign-in succeeds, but every tool call returns `401` although the token is fresh | The app registration issues v1.0 access tokens. Set the requested access token version to 2 in the manifest (step 3), then sign in again. |
 | `AADSTS9010010` / `invalid_target` | The client sends a `resource` parameter that does not match the Application ID URI of the MCP API. See the client-specific troubleshooting sections. |
@@ -17852,8 +18173,8 @@ Source: https://docs.timecockpit.com/doc/mcp/claude-app.md
 
 The hosted Claude interfaces (claude.ai, Claude Desktop, Claude Mobile, Cowork) do **not** use the Claude Code configuration files. Remote MCP servers are added as a **custom connector**. Custom connectors are available on all plans (Free: one connector). On Team and Enterprise plans an owner creates the connector and members connect to it.
 
-> [!WARNING]
-> Review required: This client has not yet been verified end-to-end against the time cockpit MCP server. The steps follow Anthropic's connector documentation; dialog labels may differ between versions.
+> [!NOTE]
+> Verified with a customer tenant: redirect URI on platform **Web**, connector configured with client ID **and** client secret. Dialog labels may differ between versions of the Claude apps.
 
 ## Add a Custom Connector
 
@@ -17862,14 +18183,17 @@ The hosted Claude interfaces (claude.ai, Claude Desktop, Claude Mobile, Cowork) 
 1. Open **Customize → Connectors** and choose **Add custom connector**.
 2. Name: `Time Cockpit`. MCP server URL: `https://mcp.timecockpit.com` — with URL segments if needed, e.g. `https://mcp.timecockpit.com/tcTenantId/<tenant-id>` or `…/access/readonly/scope/owndata`. Claude probes the URL and pre-fills detected settings.
 3. Authentication: **Sign in now**.
-4. OAuth client: **Use your own OAuth client**, client ID `<client-id>` of your app registration, **leave the client secret empty** (public client). Older dialogs: **Advanced settings → OAuth Client ID**.
-5. **Add**, then **Connect**. Sign in with Entra ID; you are redirected to `https://claude.ai/api/mcp/auth_callback` — this URI must be registered as platform **Web** on your app registration (see [Entra ID Setup](https://docs.timecockpit.com/doc/mcp/entra-id-setup.md)).
+4. OAuth client: **Use your own OAuth client**, enter the client ID `<client-id>` **and the client secret** of your app registration. Older dialogs show these fields under **Advanced settings**. Do not leave the secret empty: Entra rejects the token exchange without it (see step 5).
+5. **Add**, then **Connect**. Sign in with Entra ID; you are redirected to `https://claude.ai/api/mcp/auth_callback`. This URI must be registered as platform **Web** on your app registration. For a Web redirect URI Entra treats the app registration as a confidential client, which is why Claude needs the client secret (see [Entra ID Setup](https://docs.timecockpit.com/doc/mcp/entra-id-setup.md), step 5).
 6. In a chat, enable the connector for the conversation via **+ → Connectors**.
 
-**Team / Enterprise:** Only an **Owner** or **Primary Owner** can add custom connectors — the **Admin** role cannot (it covers member management only) — and only in the organization settings, not under *Customize → Connectors*. Owner: profile menu → **Settings → Organization settings → Connectors → Add custom connector**, enter the MCP server URL and, under **Advanced settings**, the client ID. Members then find the connector under **Customize → Connectors → Your custom connectors** and choose **Connect**.
+**Team / Enterprise:** Only an **Owner** or **Primary Owner** can add custom connectors — the **Admin** role cannot (it covers member management only) — and only in the organization settings, not under *Customize → Connectors*. Owner: profile menu → **Settings → Organization settings → Connectors → Add custom connector**, enter the MCP server URL and, under **Advanced settings**, the client ID and the client secret. Members then find the connector under **Customize → Connectors → Your custom connectors** and choose **Connect**.
 
 > [!NOTE]
 > If *Customize → Connectors* shows existing custom connectors but no **Add custom connector** button, your account is a member (or admin) of a Team or Enterprise organization. Ask an organization owner to add the time cockpit connector, or to promote you to Owner.
+
+> [!NOTE]
+> If Claude reports *The sign-in service for … turned down Claude's request to connect* right after a successful Entra sign-in, Entra has rejected the token exchange, usually because the client secret is missing or wrong. Create a client secret on your app registration, then remove the connector and add it again with client ID and secret. See [Troubleshooting](https://docs.timecockpit.com/doc/mcp/entra-id-setup.md#troubleshooting).
 
 > [!NOTE]
 > Authentication settings (OAuth client, request headers) cannot be changed after a connector has been created. To change them, remove the connector and add it again; members have to reconnect.
@@ -18369,7 +18693,7 @@ Cursor uses fixed callback URLs that do not depend on the server URL. Register t
 | Surface | Redirect URI | Platform type in Entra |
 |---------|--------------|------------------------|
 | Cursor desktop app (and CLI) | `http://localhost:8787/callback` | Mobile and desktop |
-| Cursor web / cloud agents | `https://www.cursor.com/agents/mcp/oauth/callback` | Web — not tested; would likely require a confidential client |
+| Cursor web / cloud agents | `https://www.cursor.com/agents/mcp/oauth/callback` | Web (confidential client with secret) — not tested |
 
 See [Redirect URIs per Client](https://docs.timecockpit.com/doc/mcp/entra-id-setup.md#redirect-uris-per-client). Port `8787` is fixed, so another process holding that port blocks the sign-in.
 
@@ -18408,7 +18732,7 @@ MCP logs: **Output panel** (Ctrl+Shift+U) → select **MCP Logs** in the drop-do
 |-------------------|------------------|
 | Sign-in fails with a client registration error | `auth.CLIENT_ID` is missing; Cursor falls back to Dynamic Client Registration, which the time cockpit MCP server does not support. |
 | `AADSTS50011: redirect URI … does not match` | `http://localhost:8787/callback` is not registered on your app registration, or is registered as *Web* instead of *Mobile and desktop*. |
-| `AADSTS7000218` / *client secret required* | The app registration is treated as a confidential client. Set **Allow public client flows** to *Yes*, see [Entra ID Setup](https://docs.timecockpit.com/doc/mcp/entra-id-setup.md). |
+| `AADSTS7000218` / *client secret required* | The redirect URI `http://localhost:8787/callback` is registered under *Web*, so Entra treats the app registration as a confidential client. Register it under *Mobile and desktop applications* instead and set **Allow public client flows** to *Yes*; the setting alone does not help while the URI is under *Web*. See [Entra ID Setup](https://docs.timecockpit.com/doc/mcp/entra-id-setup.md#redirect-uris-per-client). |
 | `AADSTS9010010` / `invalid_target` | Entra rejects the `resource` parameter or the requested scope. Set `auth.scopes` explicitly to `["https://mcp.timecockpit.com/mcp.access"]`. Contact support if it persists. |
 | Sign-in does not complete | Port `8787` is in use by another process. Close it and retry. |
 | Server not shown in chat | The server is disabled in **Customize**, or `mcp.json` contains a JSON error (see MCP Logs). |
@@ -18714,7 +19038,7 @@ Missing tools are usually a matter of configuration:
 
 - `access=readonly` hides all writing tools.
 - `scope=owndata` hides everything that cannot be restricted to the current user.
-- The named-list tools (`get_lists`, `describe_list`, `execute_list`) depend on optional server capabilities and may be absent in a deployment.
+- The named-list tools (`get_lists`, `describe_list`, `execute_list`) and the form tools (`get_forms`, `describe_form`) depend on optional server capabilities and may be absent in a deployment.
 - Model actions are not available through the MCP server; run them in the time cockpit UI.
 
 See [connection settings](https://docs.timecockpit.com/doc/mcp/overview.md#connection-settings-header-or-url-segment) for how these values are passed.
@@ -18846,6 +19170,7 @@ Some tools take no arguments worth narrowing, so failing on a size limit would l
 - `get_environment` drops parts of the answer in a fixed order — named-set rows first, then the tenant's global settings, then the least important parts of the acting user's record — and reports every drop through `truncated` and `warnings`. Nothing is dropped silently.
 - `get_current_user` shortens an oversized record the same way, always keeping the record's identity and display value.
 - `describe_entity` drops descriptions first and then properties. A truncated entity description is therefore **not** a complete property list — worth knowing before concluding that a property does not exist.
+- `describe_form` drops the additional settings (`attributes`) of the form, its tabs and its fields first, keeping every field with its binding, then fields from the end of the form, then the form's queries, and as a last step all tabs. A truncated form description is therefore **not** the complete form, and an empty `tabs` with a warning does not mean that the form has no tabs.
 
 ## Named sets have their own, much larger budget
 
@@ -18910,7 +19235,7 @@ The public package **software-architects/timecockpit-agents** on GitHub ([github
 | `timecockpit-time-tracking` | Book and correct your own hours (booking patterns) |
 | `timecockpit-reporting` | Totals, budgets, utilization (report recipes) |
 | `timecockpit-tcql` | Ad-hoc queries in TCQL (reference and cookbook) |
-| `timecockpit-model-discovery` | Explore the customer-specific data model (`get_entities`, `describe_entity`) |
+| `timecockpit-model-discovery` | Explore the customer-specific data model and its forms (`get_entities`, `describe_entity`, `get_forms`, `describe_form`) |
 | `timecockpit-record-management` | Create, update, delete objects (`create_object`, `update_object`, `delete_object`) — with confirmation handshake |
 | `timecockpit-lists-and-actions` | Discover and execute named lists; model actions are not available over MCP and are run in the time cockpit UI |
 | Agents (`agents/*.agent.md`) | time cockpit Time Assistant, Reporting Analyst, Tenant Admin — **not** deployed by `apm install`; use the Claude Code plugin / ChatGPT plugin or copy manually |
@@ -19216,6 +19541,8 @@ The local server offers the same shared tools as the remote server, with the sam
 | `get_lists` | no | | List the named lists available to the user. |
 | `describe_list` | no | | Parameters and result columns of a named list. |
 | `execute_list` | no | yes | Run a named list, optionally with an additional TCQL condition. Prefer an existing list over a hand-written query when one fits. |
+| `get_forms` | no | | List the forms available to the user. A form is the view that shows and edits one record. |
+| `describe_form` | no | | The definition of a form: its entity, its queries with their TCQL source, and its tabs, sections and fields with their expressions. Reads the definition only; no record is loaded. |
 | `execute_tcql_query` | no | yes | Run a bounded read-only TCQL query with optional named parameters (`@Name`). |
 | `create_object`, `update_object`, `delete_object` | **yes** | yes | Create, update or delete an object of a visible entity. Need `confirmed=true`. |
 | `get_resource` | no | | **Local only.** Read one of the resources below for clients that do not support MCP resources natively. |
@@ -19239,6 +19566,7 @@ The server publishes the connected tenant's model as MCP resources. Clients with
 | `skill://{skill}/SKILL.md` | The [companion skills](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server), delivered by the server itself. Their reference files are under `skill://{skill}/references/`. The remote server delivers the same skills. |
 | `timecockpit://datamodel` | Compact index of the live data model: entities with properties and relations, lists with columns, actions with permissions, trigger and validation summaries. Source code is left out to keep it small. |
 | `timecockpit://datamodel/lists/{listName}` | Full details of one list including its TCQL query or script source, columns and edit settings. |
+| `timecockpit://datamodel/forms/{formName}` | The definition of one form, the same content `describe_form` returns. The index does not list forms; find their names with `get_forms`. |
 | `timecockpit://datamodel/actions/{actionName}` | Full details of one action including its IronPython source. Read-only model metadata: the action cannot be run through MCP. |
 | `timecockpit://datamodel/entities/{entityName}/triggers/{triggerName}` | Full details of one trigger including its IronPython source and whether it is disabled. |
 | `timecockpit://currentUser` | The signed-in user (`APP_UserDetail`). |
@@ -19346,6 +19674,24 @@ Source: https://docs.timecockpit.com/doc/release-notes/2027-01.md
 ## Improvements
 
 - **Error ID in Error Messages and in the Web API:** An error message that reports a failure on the server now shows an **Error ID**. Include it when you contact our support: it leads us directly to the failed request. An error report you send with **Send error report** contains it automatically. If a script of your tenant caused the error, for example a trigger, **Additional information** opens the Python stack trace of that script. In the Web API, an error holds the id in `cofx.errorid` and the script stack trace in `cofx.additionalinfo`; the member `cofx.netexception` with the serialized .NET exception is no longer sent. [Learn more](https://docs.timecockpit.com/doc/web-api/overview.md#error-responses)
+- **Bullet Graphs in Forms:** A `BulletGraphCell` in a form now shows its bars instead of a "not supported" message, with a track from minimum to maximum and a legend with the formatted values. The labels of the legend are set with `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`, and each entry can be left out with `web:ShowValueInLegend` and its siblings. The tooltip of the bars lists every value with its label. A value above the maximum is not cut off: the part beyond it is red, and the legend says by how much the maximum is exceeded. [Learn more](https://docs.timecockpit.com/doc/data-model-customization/form.md#bulletgraphcell)
+- **Queries in Forms:** A form can now declare TCQL queries with `web:Form.Queries` and show their results in read-only cells with `=Query.<Name>.<Column>`, for example the hours booked on a task. Parameters pass values of the current record, and the results update when such a value changes, after saving and after an action; while a query runs, its cells dim their values and show a small ring after them, and a bullet graph dims its values. A failing query marks its cells with a warning and does not block saving. [Learn more](https://docs.timecockpit.com/doc/data-model-customization/form.md#queries-in-forms)
+- **New Look of Bullet Graphs in Lists:** Bullet graphs in lists now also show the track from minimum to maximum, so you can see at a glance how far a value is from its maximum. Without a colour of their own, the bars take the theme colour of your tenant instead of blue, and the projected bar is a light tone of it. The comparative value is a thin line that reaches beyond the bars, and the scale below the column is readable in dark mode too. [Learn more](https://docs.timecockpit.com/doc/data-model-customization/form.md#bulletgraphcell)
+- **Archived Sessions on the sidekick Agents Tab:** The tab **Agents** of time cockpit sidekick now also shows the Claude Code and Codex sessions you archived in the agent's app. They rest under **Done** in the group of their day, also when a question was left open, and the first column says **Archived** instead of their state. Only the agent's app brings an archived session back, so it has no check and no cross. sidekick also finds a second Claude desktop app with its own data folder, for example for another account, and shows the titles and the archive state of its sessions. [Learn more](https://docs.timecockpit.com/doc/sidekick/agents-tab.md#archived-sessions)
+- **Project Manager Dashboard: Task Budgets and Revenue per Hour:** The project tile of the [Project Manager Dashboard](https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md) now compares the project budget with the sum of the task budgets, closed tasks included, and shows how much of it is assigned to no task or by how many hours the tasks exceed it. This explains why a project can be within its budget while its tasks are over theirs. The tile **Margin** is replaced by **Revenue per hour**: the revenue per hour worked against the project rate, for a fixed price project counted up to the fixed price at most. The dashboard no longer shows costs, which would need the cost rates of all employees. Below a window width of 1280 px the project tile takes the whole row. The tile **Billable rate** is now called **Billable share**, the footer of the tile **Budget** no longer puts "left" before the share used, where it read like the share left, and the legend of the chart **Tasks needing attention** also explains the orange and red bars. The tooltip of the budget progress stays beside the week under the mouse pointer instead of covering its points. [Learn more](https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md#project-tile)
+- **Hyperlinks in Forms by Keyboard:** A read-only form cell with a hyperlink can now be reached with the Tab key and opened with Enter, like a click.
+- **Form Definitions for AI Assistants:** The MCP server has two new tools. `get_forms` lists the forms of your tenant, and `describe_form` returns the definition of a form: its entity, its queries with their TCQL source, and its tabs, sections and fields with their expressions. An assistant can now answer what a form shows, where a queried value comes from or when a field is read-only, without loading a record. The local server also offers the definition as the resource `timecockpit://datamodel/forms/{formName}`. [Learn more](https://docs.timecockpit.com/doc/mcp/oncockpit-admin-local.md#tools)
+
+## Bug Fixes
+
+- **Calendar Zoom Keeps the Time in View:** Zooming the timesheet calendar in or out no longer moves the hours you are looking at. The zoom commands and **Ctrl+Plus** / **Ctrl+Minus** keep the middle of the visible hours in place, **Ctrl** + mouse wheel over the calendar the time under the mouse pointer. Previously this only worked around noon; in the morning or the afternoon a single step moved the view by a quarter of an hour. Zooming with two fingers on a touchpad now follows your fingers smoothly instead of in steps. [Learn more](https://docs.timecockpit.com/doc/timesheet-calendar/calendar.md#zoom)
+- **Multilingual Text Fields in Forms:** A multilingual text field, such as the name of a unit or of an article, can now be edited in the web app instead of showing the message "Cells of type MultiLanguageTextCell are not supported yet." A globe at the end of the field says that you edit the text in your language; the texts in the other languages stay unchanged.
+- **Number Formats of Bullet Graphs:** The tooltip of a bullet graph in a list now uses the result of a `NumberFormatPattern` formula instead of the formula text, and a number format with quotation marks, such as `#,##0.00" h"`, no longer prevents a form from opening.
+- **Formula Results That Look Like Numbers:** A formula whose result is text that looks like a number, such as the number format `0.000` or a code with leading zeros like `00123`, now keeps its text in forms and lists. Previously it was turned into a number, so a `NumberFormatPattern` formula returning `0.000` fell back to the default format and `00123` showed as `123`.
+
+- **Excel and CSV Export Follows the Sort Order of the List:** In the web app, **Excel (data)** and **CSV (data)** in the **Export** menu now write the rows of collapsed groups in the order the list shows them, sorted within each group by the column you sorted. Previously the rows of collapsed groups, for example when all groups were collapsed, came in the order of the list's query. When you remove the sort of a column, the list now returns to the order of its query instead of an arbitrary order.
+
+- **Negative Numbers Without a Number Format:** In the web app, a number field in a list or form whose `NumericCell` has no `NumberFormatPattern` now shows negative values with their minus sign and the fraction digits of its property, for example -5.25 instead of 5 and 250.75 instead of 251. The stored values were always correct. In every number field of a form, a minus sign typed over the selected value now stays the first time; before, it only cleared the field and had to be typed again. [Learn more](https://docs.timecockpit.com/doc/data-model-customization/form.md#numericcell)
 
 ---
 
@@ -19380,6 +19726,8 @@ Source: https://docs.timecockpit.com/doc/release-notes/2026-12.md
 - **MCP Server Delivers Its Skills:** The time cockpit MCP server, remote and local, now delivers the companion skills itself through the MCP skills extension. In Claude Code v2.1.331 or later they appear as `<server name>:<skill>` without installing the timecockpit-agents package, and they always match the version of the server; other clients can read them as resources under `skill://`. The server also sends short instructions to every client when it connects and supports the MCP protocol revision 2026-07-28. [Learn more](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server)
 
 - **Scripts Know Their Own Path:** A script run from a file gets the full path of that file in the Python variable `__file__`: a saved script without unsaved changes in the script editor, a script that ExecuteScript or OnCockpit Admin runs, and the local MCP tool `execute_script_file`. A script can now read files next to itself without a fixed path. A selection, or a script with unsaved changes, still runs as text with the placeholder `<module>`. See [Scripting](https://docs.timecockpit.com/doc/scripting/overview.md#the-built-in-script-editor).
+
+- **Reworked Employee and Project Manager Dashboards:** The [Employee Dashboard](https://docs.timecockpit.com/doc/reporting/employee-dashboard.md) now shows overtime balance, hours in the period, missing days, remaining vacation, working time violations and telework as tiles with a short summary, the daily working hours and the history of overtime and vacation. The [Project Manager Dashboard](https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md) rates a project on one page: status, budget, billable rate, not billed yet, revenue and margin, the budget progress with a forecast, and the tasks needing attention. Its figures match the list **Budgetary Control of Projects**: only billable hours with a rate above 0 use up the budget of a billable project, and hours that are not billable are shown separately. Tiles with a link open the list behind them with the filter already set. The button for reloading the configuration is no longer shown on dashboards; reload the page instead.
 
 ## Bug Fixes
 

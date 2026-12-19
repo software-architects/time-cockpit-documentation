@@ -21,10 +21,10 @@ Eine Rechnungsposition besteht aus folgenden Daten:
 
 - **Pos.:** Eine numerische Kennung für die Position der Rechnungsposition auf der Rechnung.
 - **Tätigkeit:** Zugehörige Tätigkeit eines Projekts (falls zutreffend).
-- **Description:** Eine kurze Beschreibung des Produkts, der Dienstleistung oder der Gebühr.
+- **Beschreibung:** Eine kurze Beschreibung des Produkts, der Dienstleistung oder der Gebühr.
 - **Anzahl:** Die Menge oder Anzahl der Einheiten des enthaltenen Produkts oder der Dienstleistung.
-- **Unit:** Die Maßeinheit der Position.
-- **Price:** Der Einzelpreis oder Satz für das Produkt oder die Dienstleistung.
+- **Einheit:** Die Maßeinheit der Position.
+- **Preis:** Der Einzelpreis oder Satz für das Produkt oder die Dienstleistung.
 - **USt.:** Der für die Position geltende Umsatzsteuersatz (USt.).
 - **Total:** Die Gesamtkosten dieser Position (Preis x Menge).
 - **Total (incl. VAT):** Die Gesamtkosten einschließlich Umsatzsteuer.
@@ -42,17 +42,17 @@ Ein Artikel besteht aus folgenden Feldern:
 
 - **Code:** Ein eindeutiger Code zur Identifikation des Artikels.
 - **Name:** Der Name oder Titel des Artikels.
-- **Description:** Eine kurze Beschreibung des Inhalts des Artikels.
-- **Unit:** Die Maßeinheit der Position.
-- **Price:** Der Einzelpreis oder Satz für den Artikel.
-- **Sortierreihenfolge:** Die Reihenfolge, in der der Artikel in der Liste erscheint.
-- **USt. [%]:** Der für den Artikel geltende Umsatzsteuersatz (USt.). 
+- **Beschreibung:** Eine kurze Beschreibung des Inhalts des Artikels.
+- **Einheit:** Die Maßeinheit der Position.
+- **Preis:** Der Einzelpreis oder Satz für den Artikel.
+- **Reihenfolge:** Die Reihenfolge, in der der Artikel in der Liste erscheint.
+- **USt [%]:** Der für den Artikel geltende Umsatzsteuersatz (USt.). 
 - **Ausgeblendet:** Gibt an, ob der Artikel in der Combobox ausgeblendet oder sichtbar ist.
-- **Total (incl. VAT):** Der Gesamtpreis des Artikels einschließlich Umsatzsteuer.
+- **Preis (inkl. USt):** Der Gesamtpreis des Artikels einschließlich Umsatzsteuer.
 
 Name und Beschreibung sind mehrsprachig, das heißt, für jede Sprache gibt es einen eigenen Text. In der Web-App bearbeiten Sie den Text in Ihrer Sprache, was eine Weltkugel am Ende des Felds anzeigt; die Texte in den anderen Sprachen bleiben unverändert.
 
-![Artikel](/doc/project-time-tracking/images/article.png "Artikel")
+![Artikel](images/article.png "Artikel")
 
 > [!NOTE]
 > time cockpit liefert Artikel für Dienstleistungszeit und Reisezeit mit. Eine Liste Ihrer Artikel finden Sie in Ihrer [Artikelliste](https://web.timecockpit.com/app/lists/entity/APP_Article).
@@ -128,7 +128,7 @@ Das folgende Beispiel zeigt eine Rechnung mit fünf Rechnungspositionen.
 
 ## Eigene Rechnungspositionen und Artikel
 
-Wenn die automatische Generierung von Rechnungspositionen Ihre Anforderungen nicht erfüllt, können Sie flexibel eigene Rechnungspositionen und Artikel anlegen. Bietet Ihr Unternehmen zum Beispiel sowohl Beratung zur Zeiterfassung an als auch Zeiterfassungsterminals als Hardware, und sollen beide auf einer einzigen Rechnung stehen, können Sie einen eigenen Artikel wie "Time Tracking Terminal" definieren. Das könnte wie folgt aussehen.
+Wenn die automatische Generierung von Rechnungspositionen Ihre Anforderungen nicht erfüllt, können Sie flexibel eigene Rechnungspositionen und Artikel anlegen. Bietet Ihr Unternehmen zum Beispiel sowohl Beratung zur Zeiterfassung an als auch Zeiterfassungsterminals als Hardware, und sollen beide auf einer einzigen Rechnung stehen, können Sie einen eigenen Artikel wie "Zeiterfassungsterminal" definieren. Das könnte wie folgt aussehen.
 
 <div class="tc-video" data-youtube="SEJ2l0iUH1g" data-title="Eigene Rechnungsposition" data-poster="/images/video-posters/SEJ2l0iUH1g.jpg" style="--bs-aspect-ratio: 56.25%"></div>
 
@@ -140,7 +140,7 @@ Wenn die automatische Generierung von Rechnungspositionen Ihre Anforderungen nic
 5. Geben Sie alle notwendigen Informationen zum Artikel ein.
 8. Speichern Sie den Artikel.
 
-![Eigener Artikel](/doc/project-time-tracking/images/custom-article.png "Eigener Artikel")
+![Eigener Artikel](images/custom-article.png "Eigener Artikel")
 
 ### Den eigenen Artikel in einer Rechnung verwenden
 
@@ -148,7 +148,7 @@ Wenn die automatische Generierung von Rechnungspositionen Ihre Anforderungen nic
 2.  Suchen Sie das Projekt, zu dem Sie den eigenen Artikel hinzufügen möchten.
 3.  Suchen Sie Ihre Rechnung.
 4.  Fügen Sie in den Rechnungsdetails eine neue Position hinzu.
-5.  Wählen Sie Ihren neuen Artikel (z. B. "Time Tracking Terminal") aus der Liste der verfügbaren Artikel aus.
+5.  Wählen Sie Ihren neuen Artikel (z. B. "Zeiterfassungsterminal") aus der Liste der verfügbaren Artikel aus.
 6.  Klicken Sie auf "Aktion ausführen".
 7.  Die Informationen aus der Artikelvorlage werden in die eigentliche Rechnungsposition kopiert.
 8.  Sie können die Menge bearbeiten (z. B. auf 25 erhöhen).

@@ -42,4 +42,4 @@ Eine Kachel mit Link öffnet die Liste dahinter, mit dem Filter schon auf Mitarb
 - [Stundenzettel](~/doc/referenz/listen/stundenzettel.md)
 - [Arbeitszeitverletzungen](~/doc/referenz/listen/arbeitszeitverletzungen.md)
 - [Urlaub](~/doc/referenz/listen/urlaub.md)
-- [Projektleiter-Dashboard](projektleiter-dashboard.md)
+- [Projektleiter-Dashboard](~/doc/berichte/projektleiter-dashboard.md)

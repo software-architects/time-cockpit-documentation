@@ -10,7 +10,7 @@ A new version of time cockpit reaches Prod around the 10th of each month; Previe
 
 ## 2027
 
-- [January 2027](2027-01.md): Error ID in error messages and in the Web API, no serialized .NET exception in Web API errors, bullet graphs in forms, new look of bullet graphs in lists.
+- [January 2027](2027-01.md): Error ID in error messages and in the Web API, no serialized .NET exception in Web API errors, bullet graphs in forms, queries in forms, new look of bullet graphs in lists, archived sessions on the sidekick Agents tab, task budgets and revenue per hour on the project manager dashboard.
 
 ## 2026
 

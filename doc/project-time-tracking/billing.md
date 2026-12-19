@@ -47,7 +47,7 @@ An article consists of the following fields:
 - **Sort Order:** The order in which the article appears in the list.
 - **VAT [%]:** The applicable Value Added Tax (VAT) rate for the article. 
 - **Hidden:** Indicates whether the article is hidden or visible in the combobox.
-- **Total (incl. VAT):** The total price, including VAT, for the article.
+- **Price (incl. VAT):** The total price, including VAT, for the article.
 
 Name and description are multilingual: they hold a separate text for each language. In the web app you edit the text in your language, which a globe at the end of the field indicates; the texts in the other languages stay unchanged.
 

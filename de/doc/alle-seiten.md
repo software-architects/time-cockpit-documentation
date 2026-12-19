@@ -124,6 +124,8 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
   - [Überblick](~/doc/berichte/ueberblick.md)
   - [Standard-Druckansicht](~/doc/berichte/standard-druckansicht.md)
   - [Integrierte Berichte](~/doc/berichte/integrierte-berichte.md)
+  - [Mitarbeiter-Dashboard](~/doc/berichte/mitarbeiter-dashboard.md)
+  - [Projektleiter-Dashboard](~/doc/berichte/projektleiter-dashboard.md)
 - Fullclient (Desktop)
   - [Installationsanleitung](~/doc/erste-schritte/installationsanleitung.md)
   - [Konfigurationsassistent](~/doc/erste-schritte/konfigurationsassistent.md)
