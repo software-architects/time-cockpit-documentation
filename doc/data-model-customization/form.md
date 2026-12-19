@@ -258,7 +258,7 @@ The <xref:TimeCockpit.Data.DataModel.View.BooleanCell> allows to display the val
 
 ### NumericCell
 
-The <xref:TimeCockpit.Data.DataModel.View.NumericCell> allows to specify the `NumberFormatPattern` for the displayed numbers. All allowed patterns can be found in [MSDN Decimal.ToString()](http://msdn.microsoft.com/en-us/library/18sthszb.aspx).
+The <xref:TimeCockpit.Data.DataModel.View.NumericCell> allows to specify the `NumberFormatPattern` for the displayed numbers. All allowed patterns can be found in [MSDN Decimal.ToString()](http://msdn.microsoft.com/en-us/library/18sthszb.aspx). Without a `NumberFormatPattern`, a cell bound to a property uses the format pattern of the property or, if it has none, as many fraction digits as its scale, for example `#,##0.00` for a scale of 2. In the web app, a cell with a formula as content and no `NumberFormatPattern` uses `#,##0.00`, and an editable form field with `web:IsPercent` and no `NumberFormatPattern` shows whole percent.
 
 ### DateCell and DateTimeCell
 
