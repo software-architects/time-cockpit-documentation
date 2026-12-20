@@ -11,7 +11,8 @@ Eine neue Version von time cockpit erscheint ungefähr am 10. jedes Monats in Pr
 
 ## 2027
 
-- [Januar 2027](~/doc/release-notes/2027-01.md): Fehler-ID in Fehlermeldungen und in der Web API, keine serialisierte .NET-Exception mehr in Fehlern der Web API, Bullet Graphs in Formularen, Abfragen in Formularen, neues Aussehen der Bullet Graphs in Listen, Tätigkeitsbudgets und Umsatz je Stunde im Projektleiter-Dashboard.
+- [Februar 2027](~/doc/release-notes/2027-02.md): Eigener Hinweis für ein geändertes Datenmodell, in Dev kein Hinweis Neue Version mehr ohne neue Version.
+- [Januar 2027](~/doc/release-notes/2027-01.md): Fehler-ID in Fehlermeldungen und in der Web API, keine serialisierte .NET-Exception mehr in Fehlern der Web API, Bullet Graphs in Formularen, Abfragen in Formularen, neues Aussehen der Bullet Graphs in Listen, Copilot und Cursor im Zeiterfassungskalender, Tätigkeitsbudgets und Umsatz je Stunde im Projektleiter-Dashboard.
 
 ## 2026
 
