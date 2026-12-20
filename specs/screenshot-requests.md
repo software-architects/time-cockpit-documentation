@@ -222,9 +222,10 @@ Readiness on 2026-12-08 (sections 3 and 4, open entries only):
     read-only. Taken on 2026-12-09 (form-project-readonly, section 1). The page explains the read-only state with its own `PA` permission, but the picture shows the
     general note of the default permissions, not the permission's error message (the footer, where the message would be,
     shows `[object Object]` and is clipped); `permission.md` says so in the text.
-  - permission-readonly, only assigned projects in the combo box: not possible without changing the demo model. The
-    demo data scripts define no set `MyProjects` and no user-project assignment, and the default permissions have no
-    read permission on `APP_Project` (not checked live in the demo model).
+  - permission-readonly, only assigned projects in the combo box: not possible on 2026-12-08 without changing the demo
+    model (no set `MyProjects`, no user-project assignment, no read permission on `APP_Project`). Solved on 2026-12-10:
+    CreateDemoModel.py adds them (see "Decided on 2026-12-10" above), the picture is taken
+    (form-timesheet-assigned-projects, section 1).
 - **Blocked**: customization-menu (the web client has a menu
   **Anpassungen** / **Customization** with a model editor for menu, dashboards and the model diagram, but entities, forms
   and permissions are still edited in OnCockpit Admin, so the three pictures cannot come from the web client yet).
