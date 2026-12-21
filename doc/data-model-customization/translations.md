@@ -40,7 +40,7 @@ Long texts show up to three lines; the selected text shows in full. With many la
 
 An empty input removes your own text: a built-in text then appears again, otherwise the text is missing. A customized text shows the built-in text below it, and **Reset** restores it.
 
-Under **Text keys**, **New text key …** adds a key. A key such as `List.Project.Title` (area and name separated by a dot) is recommended, as the texts are grouped by the part before the first dot (the dialog shows the group), but any key that does not exist yet is accepted. A new key is saved with its first text: after **Add**, its text in the counted language opens for editing. Your own keys can be removed; the row stays crossed out until you save, and **Undo** brings it back. A built-in key can only be reset text by text.
+Under **Text keys**, **New text key …** adds a key. A key such as `List.Project.Title` (area and name separated by a dot) is recommended, as the texts are grouped by the part before the first dot (the dialog shows the group), but any key that does not exist yet is accepted. A new key is saved with its first text: after **Add**, its text in the counted language opens for editing. Your own keys can be removed; the row stays crossed out until you save, and **Undo** brings it back. Saving removes the key with its texts in all languages, also in languages that were removed from the data model before. A built-in key can only be reset text by text.
 
 ## Save
 
