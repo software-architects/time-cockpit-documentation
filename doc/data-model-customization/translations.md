@@ -37,7 +37,7 @@ A missing text has a yellow background and shows in grey what users see instead,
 
 An empty input removes your own text: a built-in text then appears again, otherwise the text is missing. A customized text shows the built-in text below it, and **Reset** restores it.
 
-Under **Text keys**, **New text key …** adds a key. A key such as `List.Project.Title` (area and name separated by a dot) is recommended, as the texts are grouped by the part before the first dot, but any key that does not exist yet is accepted. Your own keys can be removed; a built-in key can only be reset text by text.
+Under **Text keys**, **New text key …** adds a key. A key such as `List.Project.Title` (area and name separated by a dot) is recommended, as the texts are grouped by the part before the first dot, but any key that does not exist yet is accepted. A new key is saved with its first text. Your own keys can be removed; a built-in key can only be reset text by text.
 
 ## Save
 
