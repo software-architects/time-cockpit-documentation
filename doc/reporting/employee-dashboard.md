@@ -34,7 +34,7 @@ Click **Apply Filter** to load the dashboard for a new selection.
 | **Vacation History** | How the remaining vacation developed. | |
 | **Hours by Project** | The hours of the period per project. | |
 
-A tile with a link opens the list behind it with the filter already set to the employee and period of the dashboard.
+A tile with a link opens the list behind it with the filter already set to the employee and period of the dashboard. The links of the summary tile open in a new tab as well, and their tooltip says what they open, for example "Open employee (new tab)".
 
 ## Related Pages
 
