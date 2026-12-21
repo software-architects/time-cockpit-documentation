@@ -18,7 +18,7 @@ Open it in the web app under **Management** > **Billing** > **Project Manager Da
 
 ## Project Tile
 
-The tile on the left shows the customer, the project manager, the duration, the rate and type of the project, the date of the last invoice, and links to the lists **Budgetary Control of Projects** and **Budgetary Control of Tasks**.
+The tile on the left shows the customer, the project manager, the duration, the rate and type of the project, the date of the last invoice, and links to the lists **Budgetary Control of Projects** and **Budgetary Control of Tasks**. The project name and the customer are links as well. Every link opens in a new tab, and its tooltip says what it opens, for example "Open project (new tab)".
 
 If at least one task of the project has a budget, a line compares the project budget with the sum of the task budgets, closed tasks included, for example "Budget 143 h · Tasks 77.5 h · 65.5 h not assigned". It shows whether part of the project budget is assigned to no task, or by how many hours the tasks exceed the project budget. This explains why a project can be within its budget while its tasks are over theirs. A project budget given as an amount is converted to hours at the project rate.
 

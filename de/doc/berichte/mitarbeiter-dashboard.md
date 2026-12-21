@@ -35,7 +35,7 @@ Mit **Filter anwenden** laden Sie das Dashboard für eine neue Auswahl.
 | **Urlaubsverlauf** | Wie sich der Resturlaub entwickelt hat. | |
 | **Stunden je Projekt** | Die Stunden des Zeitraums je Projekt. | |
 
-Eine Kachel mit Link öffnet die Liste dahinter, mit dem Filter schon auf Mitarbeiter und Zeitraum des Dashboards gesetzt.
+Eine Kachel mit Link öffnet die Liste dahinter, mit dem Filter schon auf Mitarbeiter und Zeitraum des Dashboards gesetzt. Auch die Links der Zusammenfassung öffnen sich in einem neuen Tab, und ihr Tooltip sagt, was sie öffnen, zum Beispiel "Mitarbeiter öffnen (neuer Tab)".
 
 ## Verwandte Seiten
 
