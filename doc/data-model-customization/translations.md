@@ -16,13 +16,15 @@ If a text is **missing** in a language, the text of the next language in its **f
 
 ## Find Missing Texts
 
-The bar on top shows one button per language with its share of present texts and the number of missing texts. Permissions are not counted there. The language you select there counts in the tree, in the column marked **· counted** and in the filters **Missing in …** and **Customized in …**.
+The bar on top, under **Language for missing texts**, shows one button per language with the number of missing texts and the share of present texts, or **complete**. Hover over a button to see the full language name and its fallback chain. Permissions and the names of validation rules, lists, forms and dashboards are not counted there. The language you select there (marked with a check) counts in the tree, in the column marked **· counted** and in the filters **Missing in …** and **Customized in …**. With many languages or a narrow window, the buttons show only the code and the number of missing texts.
 
 - The tree on the left lists entities, lists, forms, dashboards, other views, actions, sets and the text keys. With **Only elements with missing … texts**, it shows only elements that still miss a text in the counted language. **Filter elements …** filters the tree by name or technical name.
-- **Search texts and technical names …** searches all elements and all languages; the hits replace the texts of the selected element.
+- **Search texts and technical names …** searches all elements and all languages; the hits replace the texts of the selected element, grouped by element and in the same order as there.
 - **Show permissions** adds the names and messages of permissions. They then count in the tree and in the filters above the texts.
 
-A missing text has a yellow background and shows in grey what users see instead, with its source: a language code, **model name** or **model message**.
+A missing text has a yellow background and shows in grey what users see instead, with its source: a language code, **model name**, **model message** or **technical name**. A validation rule, list, form or dashboard without a name of its own shows what appears instead in italics and without a yellow background. Only the administration tools show these names, so they never count as missing. The legend above the texts shows both cases.
+
+Long texts show up to three lines; the selected text shows in full. With many languages, the table scrolls sideways while the element column stays in place.
 
 ## Edit Texts
 
@@ -33,26 +35,31 @@ A missing text has a yellow background and shows in grey what users see instead,
 | Shift+Enter | Line break |
 | Esc | Discard the input in the cell |
 | Arrow keys | Move between texts |
+| Tab (outside a text) | Leave the table; Tab returns to the text selected last |
 | Ctrl+S | Save |
 
 An empty input removes your own text: a built-in text then appears again, otherwise the text is missing. A customized text shows the built-in text below it, and **Reset** restores it.
 
-Under **Text keys**, **New text key …** adds a key. A key such as `List.Project.Title` (area and name separated by a dot) is recommended, as the texts are grouped by the part before the first dot, but any key that does not exist yet is accepted. A new key is saved with its first text. Your own keys can be removed; a built-in key can only be reset text by text.
+Under **Text keys**, **New text key …** adds a key. A key such as `List.Project.Title` (area and name separated by a dot) is recommended, as the texts are grouped by the part before the first dot (the dialog shows the group), but any key that does not exist yet is accepted. A new key is saved with its first text: after **Add**, its text in the counted language opens for editing. Your own keys can be removed; the row stays crossed out until you save, and **Undo** brings it back. A built-in key can only be reset text by text.
 
 ## Save
 
-**Save** writes only the texts you changed, so several administrators can work on different texts at the same time. If someone else changed one of your texts in the meantime, nothing is saved and the text is marked: **Save yours** saves your input over it, **Keep saved text** drops your input. **Discard** drops all unsaved changes.
+The bar at the bottom shows the number of unsaved changes. **Save** writes only the texts you changed, so several administrators can work on different texts at the same time. If saving fails, your changes stay, and **Save again** tries once more.
+
+If someone else changed one of your texts in the meantime, nothing is saved and the bar shows the conflicts one at a time (**Conflict 1 of 3**), with the saved text and yours. **Use yours** keeps your input, **Use saved text** drops it. On the last conflict, the buttons read **… and save** and save all your changes.
+
+**Discard** asks first, then drops all unsaved changes, also while conflicts are shown, and loads the saved texts again.
 
 You see the new texts right away. Other users see them after about a minute, when they open a list or a form again; lists and forms that are already open keep their labels until then.
 
 ## Manage Languages
 
-**Manage languages …** opens a dialog for the languages of the data model. Every change there changes the data model and is saved at once. Save or discard your text changes first.
+**Manage languages …** opens a dialog for the languages of the data model. Every change there changes the data model and is saved at once; the line above **Close** shows what is being saved and whether it worked. Save or discard your text changes first. Each language shows its fallback chain as a path, for example `FR → EN → DE → model name`, and the number of its missing texts.
 
-- **Add language:** Search the language and select **Add language**. The new language gets its own column for every multilingual field, for example the article description.
-- **Fallback:** The language whose text appears when a text is missing. **Default language** follows the default language, even when it changes later. A fallback chain can have at most 4 languages and must not lead back to the language itself.
+- **Add language:** Type the name or code of the language, select it and select **Add language**. The new language gets its own column for every multilingual field, for example the article description.
+- **Fallback:** The language whose text appears when a text is missing. **Default language** follows the default language, even when it changes later. A fallback chain can have at most 4 languages and must not lead back to the language itself; languages that would break this rule cannot be selected, and the list says why.
 - **Default language:** The last language before the model name. It has no fallback.
-- **Remove:** Multilingual fields lose their values in that language; this cannot be undone. The texts of the data model in that language stay stored: users with that language still see them, and when you add the language again, you can edit them again. The default language cannot be removed.
+- **Remove:** Multilingual fields lose their values in that language; this cannot be undone. The texts of the data model in that language stay stored: users with that language still see them, and when you add the language again, you can edit them again. Languages that fall back to the removed language fall back directly to the default language afterwards. The confirmation lists what is lost, what is kept and what changes. The default language cannot be removed.
 
 ## Related Pages
 
