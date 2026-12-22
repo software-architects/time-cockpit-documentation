@@ -16,13 +16,12 @@ If a text is **missing** in a language, the text of the next language in its **f
 
 ## Find Missing Texts
 
-The bar on top, under **Language for missing texts**, shows one button per language with the number of missing texts and the share of present texts, or **complete**. Hover over a button to see the full language name and its fallback chain. Permissions and the names of validation rules, lists, forms and dashboards are not counted there. The language you select there (marked with a check) counts in the tree, in the column marked **· counted** and in the filters **Missing in …** and **Customized in …**. With many languages or a narrow window, the buttons show only the code and the number of missing texts.
+The bar on top, under **Language for missing texts**, shows one button per language with the number of missing texts and the share of present texts, or **complete**. Hover over a button to see the full language name and its fallback chain. The names of validation rules, permissions, lists, forms and dashboards are not counted there. The language you select there (marked with a check) counts in the tree, in the column marked **· counted** and in the filters **Missing in …** and **Customized in …**. With many languages or a narrow window, the buttons show only the code and the number of missing texts.
 
-- The tree on the left lists entities, lists, forms, dashboards, other views, actions, sets and the text keys. With **Only elements with missing … texts**, it shows only elements that still miss a text in the counted language. **Filter elements …** filters the tree by name or technical name.
+- The tree on the left lists entities, lists, forms, dashboards, other views, actions, sets and the text keys. With **Only elements with missing … texts**, it shows only elements that still miss a text in the counted language; it is selected when the page opens only if texts are missing there. **Filter elements …** filters the tree by name or technical name.
 - **Search texts and technical names …** searches all elements and all languages; the hits replace the texts of the selected element, grouped by element and in the same order as there.
-- **Show permissions** adds the names and messages of permissions. They then count in the tree and in the filters above the texts.
 
-A missing text has a yellow background and shows in grey what users see instead, with its source: a language code, **model name**, **model message** or **technical name**. A validation rule, list, form or dashboard without a name of its own shows what appears instead in italics and without a yellow background. Only the administration tools show these names, so they never count as missing. The legend above the texts shows both cases.
+A missing text has a yellow background and shows in grey what users see instead, with its source: a language code, **model name**, **model message** or **technical name**. A validation rule, permission, list, form or dashboard without a name of its own shows what appears instead in italics and without a yellow background. Only the administration tools show these names, so they never count as missing. The message of a permission, which users see when the permission stops them, counts like any other text. The legend above the texts shows both cases.
 
 Long texts show up to three lines; the selected text shows in full. With many languages, the table scrolls sideways while the element column stays in place.
 
@@ -54,12 +53,14 @@ You see the new texts right away. Other users see them after about a minute, whe
 
 ## Manage Languages
 
-**Manage languages …** opens a dialog for the languages of the data model. Every change there changes the data model and is saved at once; the line above **Close** shows what is being saved and whether it worked. Save or discard your text changes first. Each language shows its fallback chain as a path, for example `FR → EN → DE → model name`, and the number of its missing texts.
+**Manage languages …** opens a dialog for the languages of the data model. Changes there take effect only when you select **Save**, which saves all of them together and changes the data model; **Cancel** drops them. Changed languages are marked **changed**, added ones **new**, and the line above the buttons shows how many changes are not saved yet. Save or discard your text changes first. Each language shows its fallback chain as a path, for example `fr → en → de`, and the number of its missing texts.
 
-- **Add language:** Type the name or code of the language, select it and select **Add language**. The new language gets its own column for every multilingual field, for example the article description.
+- **Add language:** Type the name or code of the language, select it and select **Add language**. After saving, the new language gets its own column for every multilingual field, for example the article description; its missing texts are counted after saving.
 - **Fallback:** The language whose text appears when a text is missing. **Default language** follows the default language, even when it changes later. A fallback chain can have at most 4 languages and must not lead back to the language itself; languages that would break this rule cannot be selected, and the list says why.
-- **Default language:** The last language before the model name. It has no fallback.
-- **Remove:** Multilingual fields lose their values in that language; this cannot be undone. The texts of the data model in that language stay stored: users with that language still see them, and when you add the language again, you can edit them again. Languages that fall back to the removed language fall back directly to the default language afterwards. The confirmation lists what is lost, what is kept and what changes. The default language cannot be removed.
+- **Default language:** The last language of every fallback chain. It has no fallback; a language that becomes the default language loses its fallback.
+- **Remove:** Multilingual fields lose their values in that language; this cannot be undone. The texts of the data model in that language stay stored: users with that language still see them, and when you add the language again, you can edit them again. A removed language stays in the list, crossed out, until you save; **Undo** keeps it. Languages that fall back to it fall back directly to the default language. The default language cannot be removed.
+
+When a save removes a language or changes the default language, time cockpit asks first and lists what is lost and what is kept. If you cancel, your changes stay in the dialog.
 
 ## Related Pages
 
