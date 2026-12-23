@@ -18,7 +18,7 @@ If a text is **missing** in a language, the text of the next language in its **f
 
 The bar on top, under **Language for missing texts**, shows one button per language with the number of missing texts and the share of present texts, or **complete**. Hover over a button to see the full language name and its fallback chain. The names of validation rules, permissions, lists, forms and dashboards are not counted there. The language you select there (marked with a check) counts in the tree, in the column marked **· counted** and in the filters **Missing in …** and **Customized in …**. With many languages or a narrow window, the buttons show only the code and the number of missing texts.
 
-- The tree on the left lists entities, lists, forms, dashboards, other views, actions, sets and the text keys. With **Only elements with missing … texts**, it shows only elements that still miss a text in the counted language; it is selected when the page opens only if texts are missing there. **Filter elements …** filters the tree by name or technical name.
+- The tree on the left lists entities, lists, forms, dashboards, other views, actions, sets and the text keys. With **Only elements with missing … texts**, it shows only elements that still miss a text in the counted language; it is selected when the page opens only if texts are missing there. **Filter elements …** filters the tree by name or technical name. The small arrow on the line beside the tree collapses it, which leaves more room for the languages, and expands it again.
 - **Search texts and technical names …** searches all elements and all languages; the hits replace the texts of the selected element, grouped by element and in the same order as there.
 
 A missing text has a yellow background and shows in grey what users see instead, with its source: a language code, **model name**, **model message** or **technical name**. A validation rule, permission, list, form or dashboard without a name of its own shows what appears instead in italics and without a yellow background. Only the administration tools show these names, so they never count as missing. The message of a permission, which users see when the permission stops them, counts like any other text. The legend above the texts shows both cases.
@@ -30,11 +30,12 @@ Long texts show up to three lines; the selected text shows in full. With many la
 | Key | Effect |
 |---|---|
 | Enter or F2 | Edit the selected text; typing a character replaces it |
-| Enter or Tab | Apply; Tab moves to the next language |
+| Enter (in a text) | Apply and move to the text below, in the same language |
+| Tab (in a text) | Apply and move to the next language |
 | Shift+Enter | Line break |
 | Esc | Discard the input in the cell |
 | Arrow keys | Move between texts |
-| Tab (outside a text) | Leave the table; Tab returns to the text selected last |
+| Tab (outside a text) | Move to **Reset** if the selected text is customized, then leave the table; Tab returns to the text selected last |
 | Ctrl+S | Save |
 
 An empty input removes your own text: a built-in text then appears again. Without one, the text is missing and users see the text described above instead; a name that never counts as missing shows its replacement in italics. While you edit, the label below the field names the keys and the text that appears if you leave the field empty. A customized text shows the built-in text below it, and **Reset** restores it.
