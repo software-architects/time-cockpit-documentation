@@ -245,8 +245,8 @@ Name | Description
 `ColSpan` | Number of section columns for a cell.
 `Header` | The caption for the cell.
 `IsVisible` | Indicates, if the cell is visible.
-`IsEnabled` | Indicates, if the input control is enabled.
-`IsReadOnly` | Indicates, if an input control or a read only value like in lists is displayed.
+`IsEnabled` | Indicates, if the input control is enabled. In the web client, a disabled control is a grey area with a padlock behind its label; its value can still be selected and copied.
+`IsReadOnly` | Indicates, if an input control or a read only value like in lists is displayed. In the web client, a read only value is plain text without a grey area and padlock, a Boolean value only its mark.
 
 ### TextCell
 
