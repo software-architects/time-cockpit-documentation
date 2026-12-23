@@ -246,8 +246,8 @@ Name | Beschreibung
 `ColSpan` | Anzahl der Abschnittsspalten einer Zelle.
 `Header` | Die Beschriftung der Zelle.
 `IsVisible` | Gibt an, ob die Zelle sichtbar ist.
-`IsEnabled` | Gibt an, ob das Eingabesteuerelement aktiviert ist.
-`IsReadOnly` | Gibt an, ob ein Eingabesteuerelement oder ein schreibgeschützter Wert wie in Listen angezeigt wird.
+`IsEnabled` | Gibt an, ob das Eingabesteuerelement aktiviert ist. Im Web-Client ist ein deaktiviertes Steuerelement eine graue Fläche mit einem Schloss hinter der Beschriftung; sein Wert lässt sich weiterhin markieren und kopieren.
+`IsReadOnly` | Gibt an, ob ein Eingabesteuerelement oder ein schreibgeschützter Wert wie in Listen angezeigt wird. Im Web-Client ist ein schreibgeschützter Wert reiner Text ohne graue Fläche und Schloss, ein boolescher Wert nur sein Zeichen.
 
 ### TextCell
 
