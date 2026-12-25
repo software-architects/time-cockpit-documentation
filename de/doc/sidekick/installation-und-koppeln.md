@@ -6,7 +6,7 @@ en_page: doc/sidekick/installation-and-pairing.md
 # sidekick installieren und koppeln
 
 > [!WARNING]
-> Preview: time cockpit sidekick befindet sich in einer Vorschauphase. Funktionen, Bezeichnungen und Einrichtungsschritte können sich ohne Vorankündigung ändern. sidekick läuft unter Windows 10/11 und macOS. Während der Preview funktioniert sidekick nur in den Umgebungen Preview und Release Candidate (RC). Sie öffnen beide unter `https://web.timecockpit.com`; welche Sie verwenden, zeigt das Badge rechts oben im Web-Client (**PREVIEW** oder **RC**, siehe [Release-Plan](~/doc/erste-schritte/web-client.md#release-plan)). Feedback: [support@timecockpit.com](mailto:support@timecockpit.com)
+> Preview: time cockpit sidekick befindet sich in einer Vorschauphase. Funktionen, Bezeichnungen und Einrichtungsschritte können sich ohne Vorankündigung ändern. sidekick läuft unter Windows 10/11 und macOS. Während der Preview funktioniert sidekick nur in den Umgebungen Preview und Release Candidate (RC). Sie öffnen beide unter `https://web.timecockpit.com`; welche Sie verwenden, zeigt das Badge rechts oben im Web-Client (**PREVIEW** oder **RC**, siehe [Release-Plan](~/doc/release-notes/ueberblick.md#release-plan)). Feedback: [support@timecockpit.com](mailto:support@timecockpit.com)
 
 Die Einrichtung von time cockpit sidekick besteht aus drei Schritten: sidekick installieren, im rechten Bereich des Zeiterfassungskalenders auf **Mit sidekick koppeln** klicken und die Anfrage in sidekick mit **Erlauben** bestätigen. Der rechte Bereich des Kalenders führt Sie durch diese Schritte.
 
@@ -69,7 +69,7 @@ Einschränkungen der macOS-Version:
 ## sidekick mit dem Kalender koppeln
 
 > [!WARNING]
-> Während der Preview kann sidekick nur mit den Umgebungen Preview und Release Candidate (RC) von time cockpit gekoppelt werden. Beide öffnen Sie unter `https://web.timecockpit.com`, und diese Adresse koppeln Sie. Welche Umgebung Sie verwenden, zeigt das Badge rechts oben im Web-Client: **PREVIEW** oder **RC**. Die Umgebungen sind im [Release-Plan](~/doc/erste-schritte/web-client.md#release-plan) beschrieben.
+> Während der Preview kann sidekick nur mit den Umgebungen Preview und Release Candidate (RC) von time cockpit gekoppelt werden. Beide öffnen Sie unter `https://web.timecockpit.com`, und diese Adresse koppeln Sie. Welche Umgebung Sie verwenden, zeigt das Badge rechts oben im Web-Client: **PREVIEW** oder **RC**. Die Umgebungen sind im [Release-Plan](~/doc/release-notes/ueberblick.md#release-plan) beschrieben.
 
 Der Kalender darf die Signale nur mit einem Token lesen, das sidekick für die Adresse Ihres time cockpit erstellt hat, also für `https://web.timecockpit.com`. Sie müssen das Token weder selbst erstellen noch kopieren: Der Kalender fragt sidekick danach, und Sie bestätigen die Anfrage in sidekick mit einem Klick.
 

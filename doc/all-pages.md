@@ -168,6 +168,7 @@ Every page of the time cockpit documentation on one page, in the order of the na
   - [Permissions](data-model-customization/permission.md)
   - [Navigation](data-model-customization/navigation.md)
   - [Dashboards](data-model-customization/dashboard.md)
+  - [Translations](data-model-customization/translations.md)
   - [Feature Flags](data-model-customization/feature-flags.md)
   - [Migration Guide Default Permissions](migration-guides/default-permissions.md)
 - Time Cockpit Query Language (TCQL)

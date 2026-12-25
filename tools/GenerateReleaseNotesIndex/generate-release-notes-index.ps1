@@ -1,7 +1,8 @@
-﻿# Generates the release notes overview: doc/release-notes/overview.md (English) and
-# de/doc/release-notes/ueberblick.md (German). One section per year, newest month first,
-# each month linked with the main changes from its front-matter description
-# ("time cockpit release notes for November 2026: <changes>.").
+﻿# Updates the generated parts of the release notes overview: doc/release-notes/overview.md (English) and
+# de/doc/release-notes/ueberblick.md (German). Everything else on the two pages is written by hand. Generated are
+#   - the blocks between "<!-- name: ... -->" and "<!-- /name -->": next-release and planned-dates
+#     (release-calendar.ps1) and months, the links to all release notes in a grid of years and months
+#   - the current version of every environment in <span class="tc-env-version" data-stage="...">
 #
 # The months are the ones in doc/toc.yml, so the overview lists exactly what the navigation
 # lists. A month file that is not in the navigation stays out: silently when the page carries
@@ -9,46 +10,39 @@
 # warning, because then the toc entry was most likely forgotten. Hub pages link this overview instead of a fixed month, so a
 # new month needs no link changes: add doc/release-notes/YYYY-MM.md (and the German page) and
 # its doc/toc.yml entry, and the next build lists it here. Runs before "docfx build"
-# (build.ps1 does this). The output is committed; never edit the two generated pages by hand.
+# (build.ps1 does this). The output is committed.
+#
+# It also shows in which environment (Dev, Preview, RC, Prod) a version of the web client is, from
+# doc/release-notes/environments.yml, in both languages:
+#   - month pages not in Prod yet: a badge and a sentence below the heading, between the comments
+#     "<!-- stage: ... -->" and "<!-- /stage -->"; removed again when the month is in Prod
+#   - overview: these months and the one in Prod in the colour of their environment, split diagonally when
+#     several environments have the same version, with all four badges as the key below the grid
+#   - navigation tree: the badges behind the same months, one per environment, as CSS rules between "/* toc-stages: ... */" and
+#     "/* /toc-stages */" in tctemplate/public/main.css (one rule serves both languages, the file names are the same)
 
 [CmdletBinding()]
 param()
 
 $ErrorActionPreference = "Stop"
+# Windows PowerShell reads a script without a byte order mark as ANSI and would write broken umlauts into the German pages.
+if ('ü'.Length -ne 1) { throw "Save generate-release-notes-index.ps1 as UTF-8 with BOM." }
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $utf8 = New-Object System.Text.UTF8Encoding $false
 
 . (Join-Path $PSScriptRoot "..\Shared\toc.ps1")   # Remove-Quotes, Read-Toc, Get-TocHrefs
+. (Join-Path $PSScriptRoot "..\Shared\environments.ps1")   # Read-Environments
 
 function Read-FrontMatter([string]$path) {
     $text = [System.IO.File]::ReadAllText($path, $utf8)
-    $result = @{ Description = ""; Heading = ""; NoIndex = $false }
+    $result = @{ Heading = ""; NoIndex = $false }
     if ($text -match '(?s)^---\r?\n(.*?)\r?\n---') {
         foreach ($line in ($Matches[1] -split '\r?\n')) {
-            if ($line -match '^description:\s*(.*)$') { $result.Description = (Remove-Quotes $Matches[1]) }
-            elseif ($line -match '^_noindex:\s*true\s*$') { $result.NoIndex = $true }
+            if ($line -match '^_noindex:\s*true\s*$') { $result.NoIndex = $true }
         }
     }
     if ($text -match '(?m)^#\s+(.+?)\s*$') { $result.Heading = $Matches[1] }
     return $result
-}
-
-# "time cockpit release notes for November 2026: new colours, ..." -> "New colours, ...".
-# Drops the "<product> release notes <month> <year>:" prefix in its English and German forms,
-# starts with a capital letter and ends with a period, so every line of the overview reads alike.
-function Get-Changes([string]$description) {
-    $changes = $description.Trim()
-    if ($changes -match '^(?:time cockpit\s+)?release notes(?:\s+von time cockpit)?(?:\s+for|\s+für)?\s+\S+\s+\d{4}\s*[:.]\s*(.+)$') {
-        $changes = $Matches[1].Trim()
-    }
-    if (-not $changes) { return "" }
-    # Capital letter only for an ordinary lowercase word: "time cockpit" and "sidekick" stay lowercase
-    # (brand names), and so does a word with a capital inside it such as "iOS" or "macOS".
-    if ($changes -cmatch '^[a-zäöü]' -and $changes -cnotmatch '^(?:time cockpit|sidekick)\b' -and $changes -cnotmatch '^[a-z]+[A-Z]') {
-        $changes = $changes.Substring(0, 1).ToUpperInvariant() + $changes.Substring(1)
-    }
-    if ($changes -notmatch '[.!?]$') { $changes += "." }
-    return $changes
 }
 
 # Month file names (YYYY-MM.md) in the navigation. The German toc is generated from the English
@@ -57,54 +51,206 @@ $tocMonths = @(Get-TocHrefs (Read-Toc (Join-Path $repoRoot "doc\toc.yml")) |
     Where-Object { $_ -match '^release-notes/\d{4}-\d{2}\.md$' } |
     ForEach-Object { $_.Substring('release-notes/'.Length) })
 
-function Write-Overview([string]$folder, [string]$outFile, [hashtable]$text) {
+# Whether the overview may link the page of a month: it exists and is in the navigation. A page outside the navigation
+# is kept out on purpose or not finished yet.
+function Test-MonthPage([string]$folder, [string]$name) {
+    return $tocMonths -contains $name -and (Test-Path -LiteralPath (Join-Path $folder $name))
+}
+
+# --- Environments ----------------------------------------------------------------------
+
+# The environment closest to Prod that has the month; $null when it is in Prod. A month newer than all
+# environments counts as Dev: Dev gets it with the next deployment.
+function Get-Stage([string]$month) {
+    if ($month -le $environments.prod) { return $null }
+    if ($month -le $environments.rc) { return 'rc' }
+    if ($month -le $environments.preview) { return 'preview' }
+    return 'dev'
+}
+
+# All environments that have exactly this month, Prod first; otherwise the next one to get it. Empty for older months.
+function Get-Stages([string]$month) {
+    $stages = @('prod', 'rc', 'preview', 'dev' | Where-Object { $environments[$_] -eq $month })
+    if ($stages) { return $stages }
+    return Get-Stage $month
+}
+
+function Get-StageBadge([string]$stage) {
+    return "<span class=`"tc-stage`" data-stage=`"$stage`">$($stageNames[$stage])</span>"
+}
+
+# Writes the file only when the text changed, so an unchanged page keeps its timestamp.
+function Save-IfChanged([string]$path, [string]$old, [string]$new) {
+    if ($new -ceq $old) { return }
+    [System.IO.File]::WriteAllText($path, $new, $utf8)
+    Write-Host "generate-release-notes-index: updated $path"
+}
+
+# The sentence that says when a version in Preview or the RC goes to Prod: by the rule, or with the date when a holiday or
+# release-dates.yml moved it.
+function Get-ProdSentence([string]$month, [string]$stage, [hashtable]$text) {
+    $release = $releases | Where-Object { $_.Month.ToString('yyyy-MM', $invariant) -eq $month }
+    if (-not $release -or $release.Prod.Date -eq (Get-SecondMonday $release.Month)) { return $text.ProdByRule[$stage] }
+    return $text.ProdOnDay[$stage] -f (Format-Day $release.Prod.Date $text.Calendar)
+}
+
+# Sets, updates or removes the stage below the heading of every month page.
+function Update-MonthPages([string]$folder, [hashtable]$text) {
+    foreach ($name in $tocMonths) {
+        $path = Join-Path $folder $name
+        if (-not (Test-Path -LiteralPath $path)) { continue }
+        $old = [System.IO.File]::ReadAllText($path, $utf8)
+        $nl = if ($old.Contains("`r`n")) { "`r`n" } else { "`n" }
+        $new = [regex]::Replace($old, '(?s)\r?\n<!-- stage: .*?<!-- /stage -->\r?\n', '')
+        $month = [System.IO.Path]::GetFileNameWithoutExtension($name)
+        $stage = Get-Stage $month
+        if ($stage) {
+            $sentence = $text[$stage]
+            if ($stage -ne 'dev') { $sentence += " $(Get-ProdSentence $month $stage $text)" }
+            $heading = [regex]::Match($new, '(?m)^# .+\n')
+            if (-not $heading.Success) { throw "${path}: no heading found for the stage." }
+            $block = @(
+                ''
+                "<!-- stage: $($text.Generated) -->"
+                '<div class="tc-stage-line">'
+                (Get-StageBadge $stage)
+                ''
+                "$sentence [$($text.LinkText)]($($text.Environments))"
+                ''
+                '</div>'
+                '<!-- /stage -->'
+                ''
+            ) -join $nl
+            $new = $new.Insert($heading.Index + $heading.Length, $block)
+        }
+        Save-IfChanged $path $old $new
+    }
+}
+
+# Writes the badges in the navigation tree: one rule per month and environment. main.css says where the four places are.
+function Update-TocStages([string]$path) {
+    $old = [System.IO.File]::ReadAllText($path, $utf8)
+    $nl = if ($old.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $rules = foreach ($name in $tocMonths | Sort-Object -Descending) {
+        $month = [System.IO.Path]::GetFileNameWithoutExtension($name)
+        $link = "a[href$=`"/release-notes/$month.html`"]"
+        $places = ".toc $link::before", ".toc $link::after", ".toc li:has(> $link)::before", ".toc li:has(> $link)::after"
+        $place = 0
+        foreach ($stage in Get-Stages $month | Where-Object { $_ }) {
+            "$($places[$place++]) {"
+            "  background-color: var(--tc-stage-$stage);"
+            "  content: `"$($stageNames[$stage])`";"
+            '}'
+            ''
+        }
+    }
+    $match = [regex]::Matches($old, '(?s)(?<=/\* toc-stages: [^\r\n]*\*/\r?\n).*?(?=/\* /toc-stages \*/)')
+    if ($match.Count -ne 1) { throw "${path}: expected one block 'toc-stages'." }
+    $block = (@($rules) + '') -join $nl
+    if (-not $rules) { $block = '' }
+    Save-IfChanged $path $old $old.Remove($match[0].Index, $match[0].Length).Insert($match[0].Index, $block)
+}
+
+$environments = Read-Environments (Join-Path $repoRoot "doc\release-notes\environments.yml")
+. (Join-Path $PSScriptRoot "release-calendar.ps1")   # Get-Calendar, $calendarText
+$stageNames = @{ dev = 'Dev'; preview = 'Preview'; rc = 'RC'; prod = 'Prod' }
+
+# --- Overview --------------------------------------------------------------------------
+
+# All release notes as a table: one row per year, newest first, one column per month. Months without a page stay empty.
+function Get-Months([string]$folder, [string]$linkPrefix, [hashtable]$text) {
     $all = @(Get-ChildItem -LiteralPath $folder -Filter "*.md" | Where-Object { $_.Name -match '^\d{4}-\d{2}\.md$' })
     foreach ($f in $all | Where-Object { $tocMonths -notcontains $_.Name -and -not (Read-FrontMatter $_.FullName).NoIndex }) {
         Write-Warning "generate-release-notes-index: $($f.FullName) is not in doc/toc.yml and is left out of the overview."
     }
     foreach ($m in $tocMonths | Where-Object { -not (Test-Path -LiteralPath (Join-Path $folder $_)) }) {
-        Write-Warning "generate-release-notes-index: doc/toc.yml lists $m, but $folder has no such page; the month is missing from $outFile."
+        Write-Warning "generate-release-notes-index: doc/toc.yml lists $m, but $folder has no such page; the month is missing from the overview."
     }
-    $files = @($all | Where-Object { $tocMonths -contains $_.Name } | Sort-Object Name -Descending)
-    $sb = [System.Text.StringBuilder]::new()
-    [void]$sb.Append("---`n")
-    [void]$sb.Append("title: $($text.Title)`n")
-    [void]$sb.Append("description: `"$($text.Description)`"`n")
-    if ($text.EnPage) { [void]$sb.Append("en_page: $($text.EnPage)`n") }
-    [void]$sb.Append("---`n")
-    [void]$sb.Append("# $($text.Title)`n`n")
-    [void]$sb.Append("$($text.Intro)`n")
-    [void]$sb.Append("`n<!-- $($text.Generated) -->`n")
-    $year = ""
-    foreach ($f in $files) {
-        $fm = Read-FrontMatter $f.FullName
-        $y = $f.Name.Substring(0, 4)
-        if ($y -ne $year) { [void]$sb.Append("`n## $y`n`n"); $year = $y }
-        $changes = Get-Changes $fm.Description
-        $label = if ($fm.Heading) { $fm.Heading } else { $f.BaseName }
-        # German links are written in the form relink-de.ps1 would produce (~/doc/...), so the build
-        # does not rewrite the generated page a second time.
-        $href = "$($text.LinkPrefix)$($f.Name)"
-        if ($changes) { [void]$sb.Append("- [$label]($href): $changes`n") }
-        else { [void]$sb.Append("- [$label]($href)`n") }
+    $years = $all | Where-Object { $tocMonths -contains $_.Name } | Sort-Object Name -Descending |
+        Group-Object { $_.Name.Substring(0, 4) } | Sort-Object Name -Descending   # PowerShell 7 sorts the groups ascending
+    $short = $text.Months | ForEach-Object { $_.Substring(0, 3) }
+    $lines = foreach ($year in $years) {
+        $cells = foreach ($number in 1..12) {
+            $month = '{0}-{1:00}' -f $year.Name, $number
+            if ($year.Group.Name -notcontains "$month.md") { ' '; continue }
+            # German links are written in the form relink-de.ps1 would produce (~/doc/...), so the build
+            # does not rewrite the page a second time.
+            $stages = @(Get-Stages $month | Where-Object { $_ })   # the cell is split between them
+            $title = "$($text.Months[$number - 1]) $($year.Name)"
+            if ($stages) { $title += " ($(($stages | ForEach-Object { $stageNames[$_] }) -join ', '))" }
+            $link = "[$($short[$number - 1])]($linkPrefix$month.md `"$title`")"
+            if ($stages) { "<span data-stage=`"$stages`">$link</span>" } else { $link }
+        }
+        "| **$($year.Name)** | $($cells -join ' | ') |"
     }
-    [System.IO.File]::WriteAllText($outFile, $sb.ToString(), $utf8)
-    Write-Host "generate-release-notes-index: $($files.Count) months -> $outFile"
+    $result = @('<div class="tc-release-months">', '', "| $($text.Year) | $($short -join ' | ') |", ('|---' * 13 + '|')) + $lines
+    $key = 'prod', 'rc', 'preview', 'dev' | ForEach-Object { Get-StageBadge $_ }
+    return ($result + @('', ($key -join ' '), '', '</div>')) -join "`n"
 }
 
-Write-Overview (Join-Path $repoRoot "doc\release-notes") (Join-Path $repoRoot "doc\release-notes\overview.md") @{
-    Title       = "Release Notes"
-    Description = "All time cockpit release notes by year, newest first, with the main changes of each month."
-    Intro       = "A new version of time cockpit reaches Prod around the 10th of each month; Preview and the release candidate (RC) get it earlier. The [Release Plan](~/doc/getting-started/web-client.md#release-plan) describes these environments."
-    LinkPrefix  = ""
-    Generated   = "Generated by tools/GenerateReleaseNotesIndex/generate-release-notes-index.ps1 from the release notes. Do not edit by hand."
+function Update-Overview([string]$path, [string]$linkPrefix, [string]$versionLabel, [hashtable]$text) {
+    $folder = Split-Path $path -Parent
+    $old = [System.IO.File]::ReadAllText($path, $utf8)
+    $nl = if ($old.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $new = $old.Replace("`r`n", "`n")
+    $blocks = @{
+        'next-release'  = Get-NextRelease $text
+        'months'        = Get-Months $folder $linkPrefix $text
+        'planned-dates' = Get-PlannedDates $folder $text
+    }
+    foreach ($name in $blocks.Keys) {
+        $match = [regex]::Matches($new, "(?s)(?<=<!-- ${name}: [^\n]*-->\n).*?(?=<!-- /$name -->)")
+        if ($match.Count -ne 1) { throw "${path}: expected one block '$name'." }
+        $new = $new.Remove($match[0].Index, $match[0].Length).Insert($match[0].Index, "`n$($blocks[$name])`n`n")
+    }
+    foreach ($stage in 'dev', 'preview', 'rc', 'prod') {
+        $month = $environments[$stage]
+        $version = $month.Replace('-', '.')
+        if (Test-MonthPage $folder "$month.md") { $version = "[$((Read-FrontMatter (Join-Path $folder "$month.md")).Heading)]($linkPrefix$month.md)" }
+        $pattern = "(<span class=`"tc-env-version`" data-stage=`"$stage`">).*?(</span>)"
+        if ([regex]::Matches($new, $pattern).Count -ne 1) { throw "${path}: expected one tc-env-version for $stage." }
+        $new = [regex]::Replace($new, $pattern, "`${1}<small>$versionLabel</small><br>$version`${2}")
+    }
+    Save-IfChanged $path $old $new.Replace("`n", $nl)
 }
 
-Write-Overview (Join-Path $repoRoot "de\doc\release-notes") (Join-Path $repoRoot "de\doc\release-notes\ueberblick.md") @{
-    Title       = "Release Notes"
-    Description = "Alle Release Notes von time cockpit nach Jahr, die neuesten zuerst, mit den wichtigsten Änderungen jedes Monats."
-    Intro       = "Eine neue Version von time cockpit erscheint ungefähr am 10. jedes Monats in Prod; Preview und der Release Candidate (RC) bekommen sie früher. Diese Umgebungen beschreibt der [Release-Plan](~/doc/erste-schritte/web-client.md#release-plan)."
-    LinkPrefix  = "~/doc/release-notes/"
-    Generated   = "Erzeugt von tools/GenerateReleaseNotesIndex/generate-release-notes-index.ps1 aus den Release Notes. Nicht von Hand bearbeiten."
-    EnPage      = "doc/release-notes/overview.md"
+Update-Overview (Join-Path $repoRoot "doc\release-notes\overview.md") "" "Current version:" $calendarText.en
+Update-Overview (Join-Path $repoRoot "de\doc\release-notes\ueberblick.md") "~/doc/release-notes/" "Aktuelle Version:" $calendarText.de
+
+Update-MonthPages (Join-Path $repoRoot "doc\release-notes") @{
+    dev         = "**Not in Prod yet.** The web client has this version only in Dev for now. We are still working on it, and these release notes can change."
+    preview     = "**Not in Prod yet.** The web client has this version in Preview for now."
+    rc          = "**Not in Prod yet.** The web client has this version as the release candidate (RC) for now."
+    ProdByRule  = @{
+        preview = "Prod gets a new version on the second Monday of each month."
+        rc      = "It goes to Prod next, on the second Monday of the month."
+    }
+    ProdOnDay   = @{
+        preview = "It goes to Prod on {0} in the evening."
+        rc      = "It goes to Prod next, on {0} in the evening."
+    }
+    Calendar    = $calendarText.en
+    LinkText    = "Which environment do I have?"
+    Environments = "~/doc/release-notes/overview.md#environments"
+    Generated   = "generated from environments.yml, do not edit by hand"
 }
+
+Update-MonthPages (Join-Path $repoRoot "de\doc\release-notes") @{
+    dev         = "**Noch nicht in Prod.** Der Web-Client hat diese Version derzeit nur in Dev. Wir arbeiten noch daran, und diese Release Notes können sich ändern."
+    preview     = "**Noch nicht in Prod.** Der Web-Client hat diese Version derzeit in Preview."
+    rc          = "**Noch nicht in Prod.** Der Web-Client hat diese Version derzeit als Release Candidate (RC)."
+    ProdByRule  = @{
+        preview = "Prod bekommt eine neue Version am zweiten Montag jedes Monats."
+        rc      = "Sie kommt als Nächstes in Prod, am zweiten Montag des Monats."
+    }
+    ProdOnDay   = @{
+        preview = "In Prod kommt sie am {0} abends."
+        rc      = "Sie kommt als Nächstes in Prod, am {0} abends."
+    }
+    Calendar    = $calendarText.de
+    LinkText    = "Welche Umgebung habe ich?"
+    Environments = "~/doc/release-notes/ueberblick.md#umgebungen"
+    Generated   = "erzeugt aus environments.yml, nicht von Hand bearbeiten"
+}
+
+Update-TocStages (Join-Path $repoRoot "tctemplate\public\main.css")
