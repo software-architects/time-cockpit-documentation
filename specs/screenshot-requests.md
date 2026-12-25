@@ -123,7 +123,7 @@ the image link must be the relative `images/<file>`, not `/doc/<folder>/images/<
 | form-example-expression-billable | `data-model-customization/images/form-with-expression-1.png` | none |
 | form-example-expression-unbillable | `data-model-customization/images/form-with-expression-2.png` | none |
 | list-import-definitions | `data-exchange/images/wc-import-definitions-list.png` | crop below the grid (top 629 px) |
-| environment-badge (perHost) | `getting-started/images/environment-badge-{dev,preview,rc,prod}.<lang>.png` from `out/environment-badge.web-<host>.<lang>.png` | none (one run per host with `SHOT_BASE_URL`) |
+| environment-badge (perHost) | `release-notes/images/environment-badge-{dev,preview,rc,prod}.<lang>.png` from `out/environment-badge.web-<host>.<lang>.png` | crop to the menu bar (upper 80 px); shown at half its width (one run per host with `SHOT_BASE_URL`) |
 | account-information | `account-management/images/account-overview.png` | none (whole page, Prod, demo billing data entered by Karin on 2026-11-30) |
 | account-information-users | `account-management/images/manage-users.png` | none (page shows it at `width="221"`, DE `width="209"`) |
 | account-information-billing | `account-management/images/billing-info.png` | none |
@@ -175,7 +175,7 @@ Done in the run of 2026-11-24: W1 and W2. T1 is decided, W3 is done (2026-11-30)
 - **W2 form clips**: the form pictures (form-customer, form-project, form-weekly-hours, form-invoice-detail, form-article)
   are the full viewport height with a large empty area and the Save bar. A clip to the form content (the sections,
   without the empty area and the footer) would save the manual trim.
-- **W3 environment-badge on web-prod** (done 2026-11-30): `getting-started/images/environment-badge-prod.{en,de}.png`
+- **W3 environment-badge on web-prod** (done 2026-11-30): `release-notes/images/environment-badge-prod.{en,de}.png`
   showed the old blue app bar (Prod still ran the old version on 2026-11-19). Retaken with
   `SHOT_ONLY=environment-badge SHOT_BASE_URL=https://web-prod.timecockpit.com/`; the output is
   `out/environment-badge.web-prod.<lang>.png` (the entry is perHost). The Prod picture has no notification count at the

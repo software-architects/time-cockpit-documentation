@@ -169,6 +169,7 @@ Alle Seiten der time cockpit Dokumentation auf einer Seite, in der Reihenfolge d
   - [Berechtigungen](~/doc/datenmodell-anpassung/berechtigung.md)
   - [Navigation](~/doc/datenmodell-anpassung/navigation.md)
   - [Dashboards](~/doc/datenmodell-anpassung/dashboard.md)
+  - [Übersetzungen (EN)](https://docs.timecockpit.com/doc/data-model-customization/translations.html)
   - [Feature Flags](~/doc/datenmodell-anpassung/feature-flags.md)
   - [Migrationsleitfaden Standardberechtigungen](~/doc/migrationsleitfaeden/standardberechtigungen.md)
 - time cockpit Query Language (TCQL)

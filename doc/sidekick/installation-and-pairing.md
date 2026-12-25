@@ -5,7 +5,7 @@ description: Download and install time cockpit sidekick on Windows or macOS, pai
 # Installing and Pairing sidekick
 
 > [!WARNING]
-> Preview: time cockpit sidekick is in a preview. Features, labels and setup steps can change without notice. sidekick runs on Windows 10/11 and macOS. During the preview, sidekick works only in the environments Preview and release candidate (RC). You open both at `https://web.timecockpit.com`; the badge at the top right of the web client shows which one you use (**PREVIEW** or **RC**, see [Release Plan](~/doc/getting-started/web-client.md#release-plan)). Feedback: [support@timecockpit.com](mailto:support@timecockpit.com)
+> Preview: time cockpit sidekick is in a preview. Features, labels and setup steps can change without notice. sidekick runs on Windows 10/11 and macOS. During the preview, sidekick works only in the environments Preview and release candidate (RC). You open both at `https://web.timecockpit.com`; the badge at the top right of the web client shows which one you use (**PREVIEW** or **RC**, see [Release Plan](~/doc/release-notes/overview.md#release-plan)). Feedback: [support@timecockpit.com](mailto:support@timecockpit.com)
 
 Setting up time cockpit sidekick takes three steps: install sidekick, click **Pair with sidekick** in the right pane of the Time Sheet Calendar, and confirm the question in sidekick with **Allow**. The right pane of the calendar guides you through these steps.
 
@@ -68,7 +68,7 @@ Limitations of the macOS version:
 ## Pair sidekick With the Calendar
 
 > [!WARNING]
-> During the preview, sidekick can be paired only with the environments Preview and release candidate (RC) of time cockpit. You open both at `https://web.timecockpit.com`, and this is the address you pair. The badge at the top right of the web client shows which environment you use: **PREVIEW** or **RC**. The environments are described in the [Release Plan](~/doc/getting-started/web-client.md#release-plan).
+> During the preview, sidekick can be paired only with the environments Preview and release candidate (RC) of time cockpit. You open both at `https://web.timecockpit.com`, and this is the address you pair. The badge at the top right of the web client shows which environment you use: **PREVIEW** or **RC**. The environments are described in the [Release Plan](~/doc/release-notes/overview.md#release-plan).
 
 The calendar may read the signals only with a token that sidekick created for the address of your time cockpit, that is for `https://web.timecockpit.com`. You do not have to create or copy the token yourself: the calendar asks sidekick for it, and you confirm the question in sidekick with one click.
 

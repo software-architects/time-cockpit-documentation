@@ -122,7 +122,10 @@ foreach ($topSection in $toc.Items) {
         [void]$llms.AppendLine()
         [void]$llms.AppendLine("## Release Notes")
         [void]$llms.AppendLine()
-        foreach ($note in $recent) {
+        # The overview first: it holds the release plan with the planned dates and the environments.
+        $overview = @(Get-Leaves $topSection @()) | Where-Object { $_.Href -eq 'release-notes/overview.md' } |
+            ForEach-Object { [pscustomobject]@{ Name = 'Release Notes Overview and Release Plan'; Href = $_.Href; GroupPath = @() } }
+        foreach ($note in @($overview) + $recent) {
             $link = Format-Link $note $frontmatterCache
             if ($link) {
                 [void]$llms.AppendLine($link)
@@ -197,6 +200,9 @@ function Convert-PageBody([string]$href, [string[]]$lines) {
         }
     }
     $body = ($lines | Select-Object -Skip $start) -join "`n"
+
+    # The calendar in the release notes overview only repeats the dates of the table below it.
+    $body = [regex]::Replace($body, '(?s)<ul class="tc-calendar-key">.*?</ul>\n\n<div class="tc-calendar".*?\n</div>\n\n', '')
 
     # DocFX cross-links (~/doc/x.md, ~/doc/x.html, ~/doc/x), optionally with #anchor
     # and "title" -> absolute URLs. Pages under doc/ link to their published Markdown

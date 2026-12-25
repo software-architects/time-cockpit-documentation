@@ -33,7 +33,7 @@ try {
     & dotnet tool restore
     if ($LASTEXITCODE -ne 0) { throw "dotnet tool restore failed with exit code $LASTEXITCODE" }
 
-    Write-Host "==> generate-release-notes-index.ps1 (release notes overview from the monthly pages)"
+    Write-Host "==> generate-release-notes-index.ps1 (release notes overview: months, planned dates, environments)"
     & (Join-Path $repoRoot "tools\GenerateReleaseNotesIndex\generate-release-notes-index.ps1")
 
     Write-Host "==> generate-site-index.ps1 (doc/all-pages.md from toc.yml)"
@@ -44,18 +44,23 @@ try {
     & (Join-Path $repoRoot "tools\Translate\build-de-toc.ps1")
     & (Join-Path $repoRoot "tools\GenerateSiteIndex\generate-site-index.ps1") -Language de
 
+    # A version in the link of main.css (_master.tmpl): the file holds the environment badges of the navigation tree, and
+    # without it browsers keep their old copy for a while after a deploy. The "c" keeps docfx from reading it as a number.
+    $cssHash = (Get-FileHash -LiteralPath (Join-Path $repoRoot "tctemplate\public\main.css") -Algorithm SHA256).Hash
+    $cssVersion = "_cssVersion=c$($cssHash.Substring(0, 8).ToLowerInvariant())"
+
     if ($SkipMetadata) {
         Write-Host "==> dotnet docfx build docfx.json"
-        & dotnet docfx build docfx.json
+        & dotnet docfx build docfx.json --metadata $cssVersion
     }
     else {
         Write-Host "==> dotnet docfx docfx.json (metadata + build)"
-        & dotnet docfx docfx.json
+        & dotnet docfx docfx.json --metadata $cssVersion
     }
     if ($LASTEXITCODE -ne 0) { throw "docfx failed with exit code $LASTEXITCODE" }
 
     Write-Host "==> dotnet docfx build de/docfx.json (German site -> _site/de)"
-    & dotnet docfx build de/docfx.json
+    & dotnet docfx build de/docfx.json --metadata $cssVersion
     if ($LASTEXITCODE -ne 0) { throw "docfx (de) failed with exit code $LASTEXITCODE" }
 
     & (Join-Path $repoRoot "tools\post-build.ps1")

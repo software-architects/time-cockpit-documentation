@@ -1,120 +1,120 @@
 ---
 title: Release Notes
-description: "Alle Release Notes von time cockpit nach Jahr, die neuesten zuerst, mit den wichtigsten Änderungen jedes Monats."
+description: "Was in jeder Version von time cockpit neu ist, wann die nächsten Versionen kommen und welche Umgebungen (Prod, RC, Preview, Dev) es gibt."
 en_page: doc/release-notes/overview.md
 ---
 # Release Notes
 
-Eine neue Version von time cockpit erscheint ungefähr am 10. jedes Monats in Prod; Preview und der Release Candidate (RC) bekommen sie früher. Diese Umgebungen beschreibt der [Release-Plan](~/doc/erste-schritte/web-client.md#release-plan).
+Die Release Notes beschreiben, was in jeder Version von time cockpit neu ist. Wann die nächsten Versionen kommen und welche Umgebungen es gibt, steht weiter unten im [Release-Plan](#release-plan).
 
-<!-- Erzeugt von tools/GenerateReleaseNotesIndex/generate-release-notes-index.ps1 aus den Release Notes. Nicht von Hand bearbeiten. -->
+<!-- next-release: erzeugt von tools/GenerateReleaseNotesIndex, nicht von Hand bearbeiten -->
 
-## 2027
+## Nächstes Release: Januar 2027
 
-- [Februar 2027](~/doc/release-notes/2027-02.md): Eigener Hinweis für ein geändertes Datenmodell, Tooltips für die Links der Dashboard-Kacheln.
-- [Januar 2027](~/doc/release-notes/2027-01.md): Fehler-ID in Fehlermeldungen und in der Web API, keine serialisierte .NET-Exception mehr in Fehlern der Web API, Bullet Graphs in Formularen, Abfragen in Formularen, neues Aussehen der Bullet Graphs in Listen, Copilot und Cursor im Zeiterfassungskalender, Tätigkeitsbudgets und Umsatz je Stunde im Projektleiter-Dashboard.
+<ol class="tc-route" role="list">
+<li data-stop="preview" data-reached><span>Preview</span> <strong>Di 15.12. – Mo 21.12.</strong> <small>erreicht</small></li>
+<li data-stop="rc"><span>RC</span> <strong>Mo 28.12.</strong> <small>abends</small></li>
+<li data-stop="prod"><span>Prod</span> <strong>Mo 11.01.</strong> <small>abends</small></li>
+</ol>
 
-## 2026
+<!-- /next-release -->
 
-- [Dezember 2026](~/doc/release-notes/2026-12.md): Schnellauswahl und dynamische Datumswerte in Datumsfeldern, alle Zeilen einer Gruppe auswählen, sidekick koppeln.
-- [November 2026](~/doc/release-notes/2026-11.md): Neue Farben und echter Dunkelmodus, neue Schrift Mulish, Spalte Einheit in Rechnungs-PDFs wiederhergestellt.
-- [Oktober 2026](~/doc/release-notes/2026-10.md): Erweiterte Listenfilter, neuer Filterbereich, zuletzt verwendete Werte, Filterparameter für Dashboards.
-- [September 2026](~/doc/release-notes/2026-09.md): Teilbare Listenansichten, Badges in Listen, bessere Benachrichtigungen und Dialoge, Entra-Onboarding.
-- [Juni 2026](~/doc/release-notes/2026-06.md): Dunkler Modus, Menüsuche, modernisierte Oberfläche, Markdown-Widget, anteiliger Urlaub, ZUGFeRD-2.3-Rechnungs-PDFs.
-- [April 2026](~/doc/release-notes/2026-04.md): Konfigurierbare Dateinamen für Berichte, Andocken von Zeitbuchungen, Signale, Formatprofile.
-- [Februar 2026](~/doc/release-notes/2026-02.md): Verbesserte Abwesenheitsworkflows, Teilen von Zeitbuchungen als Vorschläge und erweiterte Standardrollen.
+## Alle Release Notes
 
-## 2025
+<!-- months: erzeugt von tools/GenerateReleaseNotesIndex, nicht von Hand bearbeiten -->
 
-- [November 2025](~/doc/release-notes/2025-11.md): Neuer Abwesenheitskalender, Teamleiter, Genehmigungsworkflow für Abwesenheiten und Projektrollen.
-- [Oktober 2025](~/doc/release-notes/2025-10.md): Gruppierungsbereich in allen Listenansichten, Kontextmenü auf Gruppenlogos, neue URL für den Abwesenheitskalender.
-- [Juni 2025](~/doc/release-notes/2025-06.md): Korrekturen bei der Datumsauswahl im Zeiterfassungskalender und der fehlenden Beziehung im BackReferenceTab.
-- [Mai 2025](~/doc/release-notes/2025-05.md): Passiver Buchungsabschluss, Standardberechtigungen mit vordefinierten Rollen, Höchstarbeitszeit pro Benutzer.
-- [April 2025](~/doc/release-notes/2025-04.md): Suche im Kalender, Hervorhebung von Formatprofil-Einträgen, verbesserte automatische Anpassung der Spaltenbreite.
-- [März 2025](~/doc/release-notes/2025-03.md): Änderbarer Zeitraum für Kennzahlen in Formatprofilen, Berichte von AngularJS auf Angular umgestellt.
-- [Februar 2025](~/doc/release-notes/2025-02.md): Kendo AngularJS Grid auf Angular umgestellt.
+<div class="tc-release-months">
 
-## 2024
+| Jahr | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **2027** | <span data-stage="preview">[Jan](~/doc/release-notes/2027-01.md "Januar 2027 (Preview)")</span> | <span data-stage="dev">[Feb](~/doc/release-notes/2027-02.md "Februar 2027 (Dev)")</span> |   |   |   |   |   |   |   |   |   |   |
+| **2026** |   | [Feb](~/doc/release-notes/2026-02.md "Februar 2026") |   | [Apr](~/doc/release-notes/2026-04.md "April 2026") |   | [Jun](~/doc/release-notes/2026-06.md "Juni 2026") |   |   | [Sep](~/doc/release-notes/2026-09.md "September 2026") | [Okt](~/doc/release-notes/2026-10.md "Oktober 2026") | [Nov](~/doc/release-notes/2026-11.md "November 2026") | <span data-stage="prod rc">[Dez](~/doc/release-notes/2026-12.md "Dezember 2026 (Prod, RC)")</span> |
+| **2025** |   | [Feb](~/doc/release-notes/2025-02.md "Februar 2025") | [Mär](~/doc/release-notes/2025-03.md "März 2025") | [Apr](~/doc/release-notes/2025-04.md "April 2025") | [Mai](~/doc/release-notes/2025-05.md "Mai 2025") | [Jun](~/doc/release-notes/2025-06.md "Juni 2025") |   |   |   | [Okt](~/doc/release-notes/2025-10.md "Oktober 2025") | [Nov](~/doc/release-notes/2025-11.md "November 2025") |   |
+| **2024** | [Jan](~/doc/release-notes/2024-01.md "Januar 2024") | [Feb](~/doc/release-notes/2024-02.md "Februar 2024") | [Mär](~/doc/release-notes/2024-03.md "März 2024") |   | [Mai](~/doc/release-notes/2024-05.md "Mai 2024") |   |   |   | [Sep](~/doc/release-notes/2024-09.md "September 2024") |   | [Nov](~/doc/release-notes/2024-11.md "November 2024") | [Dez](~/doc/release-notes/2024-12.md "Dezember 2024") |
+| **2023** | [Jan](~/doc/release-notes/2023-01.md "Januar 2023") | [Feb](~/doc/release-notes/2023-02.md "Februar 2023") | [Mär](~/doc/release-notes/2023-03.md "März 2023") |   | [Mai](~/doc/release-notes/2023-05.md "Mai 2023") | [Jun](~/doc/release-notes/2023-06.md "Juni 2023") | [Jul](~/doc/release-notes/2023-07.md "Juli 2023") |   | [Sep](~/doc/release-notes/2023-09.md "September 2023") | [Okt](~/doc/release-notes/2023-10.md "Oktober 2023") | [Nov](~/doc/release-notes/2023-11.md "November 2023") | [Dez](~/doc/release-notes/2023-12.md "Dezember 2023") |
+| **2022** | [Jan](~/doc/release-notes/2022-01.md "Januar 2022") |   |   |   |   |   | [Jul](~/doc/release-notes/2022-07.md "Juli 2022") |   |   | [Okt](~/doc/release-notes/2022-10.md "Oktober 2022") | [Nov](~/doc/release-notes/2022-11.md "November 2022") |   |
+| **2021** |   |   |   | [Apr](~/doc/release-notes/2021-04.md "April 2021") |   | [Jun](~/doc/release-notes/2021-06.md "Juni 2021") | [Jul](~/doc/release-notes/2021-07.md "Juli 2021") |   | [Sep](~/doc/release-notes/2021-09.md "September 2021") |   |   |   |
+| **2020** | [Jan](~/doc/release-notes/2020-01.md "Januar 2020") | [Feb](~/doc/release-notes/2020-02.md "Februar 2020") | [Mär](~/doc/release-notes/2020-03.md "März 2020") |   | [Mai](~/doc/release-notes/2020-05.md "Mai 2020") | [Jun](~/doc/release-notes/2020-06.md "Juni 2020") | [Jul](~/doc/release-notes/2020-07.md "Juli 2020") |   | [Sep](~/doc/release-notes/2020-09.md "September 2020") |   |   |   |
+| **2019** | [Jan](~/doc/release-notes/2019-01.md "Januar 2019") | [Feb](~/doc/release-notes/2019-02.md "Februar 2019") | [Mär](~/doc/release-notes/2019-03.md "März 2019") | [Apr](~/doc/release-notes/2019-04.md "April 2019") | [Mai](~/doc/release-notes/2019-05.md "Mai 2019") | [Jun](~/doc/release-notes/2019-06.md "Juni 2019") | [Jul](~/doc/release-notes/2019-07.md "Juli 2019") | [Aug](~/doc/release-notes/2019-08.md "August 2019") |   | [Okt](~/doc/release-notes/2019-10.md "Oktober 2019") |   | [Dez](~/doc/release-notes/2019-12.md "Dezember 2019") |
+| **2018** | [Jan](~/doc/release-notes/2018-01.md "Januar 2018") | [Feb](~/doc/release-notes/2018-02.md "Februar 2018") |   |   |   | [Jun](~/doc/release-notes/2018-06.md "Juni 2018") | [Jul](~/doc/release-notes/2018-07.md "Juli 2018") | [Aug](~/doc/release-notes/2018-08.md "August 2018") |   |   | [Nov](~/doc/release-notes/2018-11.md "November 2018") | [Dez](~/doc/release-notes/2018-12.md "Dezember 2018") |
+| **2017** | [Jan](~/doc/release-notes/2017-01.md "Januar 2017") | [Feb](~/doc/release-notes/2017-02.md "Februar 2017") | [Mär](~/doc/release-notes/2017-03.md "März 2017") | [Apr](~/doc/release-notes/2017-04.md "April 2017") | [Mai](~/doc/release-notes/2017-05.md "Mai 2017") | [Jun](~/doc/release-notes/2017-06.md "Juni 2017") | [Jul](~/doc/release-notes/2017-07.md "Juli 2017") | [Aug](~/doc/release-notes/2017-08.md "August 2017") | [Sep](~/doc/release-notes/2017-09.md "September 2017") | [Okt](~/doc/release-notes/2017-10.md "Oktober 2017") | [Nov](~/doc/release-notes/2017-11.md "November 2017") | [Dez](~/doc/release-notes/2017-12.md "Dezember 2017") |
 
-- [Dezember 2024](~/doc/release-notes/2024-12.md): Filtern des Inhalts von Eingabefeldern mit Mehrfachauswahl.
-- [November 2024](~/doc/release-notes/2024-11.md): PWA-Tabs, Einträge auf Signalbalken verschieben oder kopieren, Link „Mich auswählen“, Import mehrerer Dateien.
-- [September 2024](~/doc/release-notes/2024-09.md): Zeiten in Minuten im Zeiterfassungskalender, DateCell mit der Rücktaste leeren, Korrektur bei Gruppensummen.
-- [Mai 2024](~/doc/release-notes/2024-05.md): Aktionen im Kontextmenü des Zeiterfassungskalenders, Korrekturen bei der Monatsauswahl und bei DateTimeFormatPattern.
-- [März 2024](~/doc/release-notes/2024-03.md): Kalenderwochen in der Datumsauswahl, Speichern von Listenprofilen gruppierter Listen mit Sonderzeichen behoben.
-- [Februar 2024](~/doc/release-notes/2024-02.md): Aktionen im Kontextmenü von Zeitbuchungen, Deep Links zum Zeiterfassungskalender mit Benutzer und Tag.
-- [Januar 2024](~/doc/release-notes/2024-01.md): RadioButtonCell auf null setzbar, Korrektur bei numerischen Werten nach schnellem Drücken der Eingabetaste.
+<span class="tc-stage" data-stage="prod">Prod</span> <span class="tc-stage" data-stage="rc">RC</span> <span class="tc-stage" data-stage="preview">Preview</span> <span class="tc-stage" data-stage="dev">Dev</span>
 
-## 2023
+</div>
 
-- [Dezember 2023](~/doc/release-notes/2023-12.md): DefaultDisplayProperty für Vacation, TimeOff und CompensatoryTime, Korrektur der Kalenderwoche bei GroupByWeek.
-- [November 2023](~/doc/release-notes/2023-11.md): Musterbuchungen für andere Benutzer verwenden, fehlende Meldung „Sitzung abgelaufen“ behoben.
-- [Oktober 2023](~/doc/release-notes/2023-10.md): Rechnungen mit Rechnungspositionen, Listenprofile, Formatprofile im Web-Client, Stundenzettel drucken.
-- [September 2023](~/doc/release-notes/2023-09.md): Anpassbare Anzeigeeinstellungen von Listen, Korrekturen bei Fenstertiteln und HTML-Zeichen in Signalbalken.
-- [Juli 2023](~/doc/release-notes/2023-07.md): Musterbuchungen per Drag & Drop neu anordnen, Browservorschläge für Kombinationsfelder deaktiviert.
-- [Juni 2023](~/doc/release-notes/2023-06.md): Vordergrundfarbe in Formularen, Gruppierung nach Kalenderwoche, Formatprofile im Web-Client bearbeiten.
-- [Mai 2023](~/doc/release-notes/2023-05.md): Neue Farbauswahl ColorCell, Überstunden und Resturlaub nur auf Anforderung berechnet, Korrekturen bei der Sommerzeit.
-- [März 2023](~/doc/release-notes/2023-03.md): Kontodaten und Rechnungsdaten in time cockpit verwalten.
-- [Februar 2023](~/doc/release-notes/2023-02.md): Bessere Tooltips im Kalender, Gruppierung mit Groß- und Kleinschreibung, Scrollen auf Touch-Geräten behoben.
-- [Januar 2023](~/doc/release-notes/2023-01.md): Zeitbuchungen aus Office 365-Kalendereinträgen und E-Mails, verbesserte Fehlermeldungen in Formularen.
+<!-- /months -->
 
-## 2022
+## Release-Plan
 
-- [November 2022](~/doc/release-notes/2022-11.md): Korrektur bei Planstunden am falschen Tag bei Identitätsänderung, Upgrade auf Angular 14.
-- [Oktober 2022](~/doc/release-notes/2022-10.md): Schaltflächen in Listen nach statischen Berechtigungen deaktiviert, mehrzeilige Tabs in Formularen.
-- [Juli 2022](~/doc/release-notes/2022-07.md): ManyToManyRelationCell für mehrere Werte im Kombinationsfeld, TreeViewRelationCell für hierarchische Daten.
-- [Januar 2022](~/doc/release-notes/2022-01.md): Verbessertes Verhalten bei „Server nicht verfügbar“.
+Jeden Monat kommt eine neue Version. Zuerst bekommt sie Preview, drei bis vier Wochen vor Prod, dann zwei Wochen vor Prod der Release Candidate (RC). In Prod erscheint sie am Abend des zweiten Montags im Monat, und am Tag danach folgt unser Newsletter mit den Release Notes.
 
-## 2021
+### Geplante Termine
 
-- [September 2021](~/doc/release-notes/2021-09.md): Korrekturen bei fehlenden ValidationException-Texten in Aktionen und bei Zeitbuchungen, die um 00:00 enden.
-- [Juli 2021](~/doc/release-notes/2021-07.md): Korrektur bei Standardwerten mit Evaluate-Ausdrücken, die beim Speichern nicht aktualisiert wurden.
-- [Juni 2021](~/doc/release-notes/2021-06.md): Kopiersymbol in deaktivierten Textfeldern, ShowNullAs für BooleanCell, Korrektur beim Zahlenformat im Excel-Export.
-- [April 2021](~/doc/release-notes/2021-04.md): Einstellungen statt Plugins im Kalender, Verschieben und Größenänderung in der mobilen Ansicht, neue SaveButtonCell.
+<!-- planned-dates: erzeugt von tools/GenerateReleaseNotesIndex, nicht von Hand bearbeiten -->
 
-## 2020
+<ul class="tc-calendar-key">
+<li><span class="tc-stage" data-stage="prod">Prod</span> Version dieses Monats, abends</li>
+<li><span class="tc-stage" data-stage="rc">RC</span> Version des nächsten Monats, abends</li>
+<li><span class="tc-stage" data-stage="preview">Preview</span> Version des nächsten Monats, an einem dieser Tage</li>
+</ul>
 
-- [September 2020](~/doc/release-notes/2020-09.md): Sessionprüfung beim Aktivieren des Fensters, Korrekturen bei Gruppierung boolescher Werte und im Formatprofil.
-- [Juli 2020](~/doc/release-notes/2020-07.md): Mehrere Zeitbuchungen eines Tages auswählen mit Anzahl und Summe der Dauer, Signaldetails zum gewählten Zeitraum.
-- [Juni 2020](~/doc/release-notes/2020-06.md): Korrektur bei LabelPosition None in BackReferenceCells.
-- [Mai 2020](~/doc/release-notes/2020-05.md): Importdefinitionen im HTML5-Client änderbar, Spalten mit Hyperlinks bleiben beim Gruppieren von Listen erhalten.
-- [März 2020](~/doc/release-notes/2020-03.md): Ende des Fullclient-Supports für Windows 7 und 8, Korrekturen bei deaktivierten TextCells und FileCell-Dateiendungen.
-- [Februar 2020](~/doc/release-notes/2020-02.md): Web:NumberOfItemsInitiallyLoaded für Listen, web:ConvertToLocalTime für DateTimeCells.
-- [Januar 2020](~/doc/release-notes/2020-01.md): Kopieren und Einfügen im Zeiterfassungskalender, kopierte Einträge in den ausgewählten Signalbereich einfügen.
+<div class="tc-calendar" aria-hidden="true">
+<strong>2026 <span>Q4</span></strong>
+<div style="grid-column: -2"><b>Dezember</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 2">1</i><i>2</i><i>3</i><i>4</i><i class="w">5</i><i class="w">6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i class="w">12</i><i class="w">13</i><i>14</i><i data-stage="preview" data-edge="start" title="Preview: Januar 2027">15</i><i data-stage="preview" title="Preview: Januar 2027">16</i><i data-stage="preview" title="Preview: Januar 2027">17</i><i data-stage="preview" title="Preview: Januar 2027">18</i><i class="w" data-stage="preview" title="Preview: Januar 2027">19</i><i class="w" data-stage="preview" title="Preview: Januar 2027">20</i><i data-stage="preview" data-edge="end" title="Preview: Januar 2027">21</i><i>22</i><i>23</i><i>24</i><i>25</i><i class="w">26</i><i class="w">27</i><i data-stage="rc" title="RC: Januar 2027">28</i><i>29</i><i>30</i><i>31</i></div>
+<strong>2027 <span>Q1</span></strong>
+<div style="grid-column: -4"><b>Januar</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 5">1</i><i class="w">2</i><i class="w">3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i class="w">9</i><i class="w">10</i><i data-stage="prod" title="Prod: Januar 2027">11</i><i data-stage="preview" data-edge="start" title="Preview: Februar 2027">12</i><i data-stage="preview" title="Preview: Februar 2027">13</i><i data-stage="preview" title="Preview: Februar 2027">14</i><i data-stage="preview" title="Preview: Februar 2027">15</i><i class="w" data-stage="preview" title="Preview: Februar 2027">16</i><i class="w" data-stage="preview" title="Preview: Februar 2027">17</i><i data-stage="preview" data-edge="end" title="Preview: Februar 2027">18</i><i>19</i><i>20</i><i>21</i><i>22</i><i class="w">23</i><i class="w">24</i><i data-stage="rc" title="RC: Februar 2027">25</i><i>26</i><i>27</i><i>28</i><i>29</i><i class="w">30</i><i class="w">31</i></div>
+<div style="grid-column: -3"><b>Februar</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 1">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="w">6</i><i class="w">7</i><i data-stage="prod" title="Prod: Februar 2027">8</i><i data-stage="preview" data-edge="start" title="Preview: März 2027">9</i><i data-stage="preview" title="Preview: März 2027">10</i><i data-stage="preview" title="Preview: März 2027">11</i><i data-stage="preview" title="Preview: März 2027">12</i><i class="w" data-stage="preview" title="Preview: März 2027">13</i><i class="w" data-stage="preview" title="Preview: März 2027">14</i><i data-stage="preview" data-edge="end" title="Preview: März 2027">15</i><i>16</i><i>17</i><i>18</i><i>19</i><i class="w">20</i><i class="w">21</i><i data-stage="rc" title="RC: März 2027">22</i><i>23</i><i>24</i><i>25</i><i>26</i><i class="w">27</i><i class="w">28</i></div>
+<div style="grid-column: -2"><b>März</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 1">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="w">6</i><i class="w">7</i><i data-stage="prod" title="Prod: März 2027">8</i><i>9</i><i>10</i><i>11</i><i>12</i><i class="w">13</i><i class="w">14</i><i data-stage="preview" data-edge="start" title="Preview: April 2027">15</i><i data-stage="preview" title="Preview: April 2027">16</i><i data-stage="preview" title="Preview: April 2027">17</i><i data-stage="preview" title="Preview: April 2027">18</i><i data-stage="preview" title="Preview: April 2027">19</i><i class="w" data-stage="preview" title="Preview: April 2027">20</i><i class="w" data-stage="preview" title="Preview: April 2027">21</i><i data-stage="preview" data-edge="end" title="Preview: April 2027">22</i><i>23</i><i>24</i><i>25</i><i>26</i><i class="w">27</i><i class="w">28</i><i>29</i><i data-stage="rc" title="RC: April 2027">30</i><i>31</i></div>
+<strong>2027 <span>Q2</span></strong>
+<div style="grid-column: -4"><b>April</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 4">1</i><i>2</i><i class="w">3</i><i class="w">4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class="w">10</i><i class="w">11</i><i data-stage="prod" title="Prod: April 2027">12</i><i data-stage="preview" data-edge="start" title="Preview: Mai 2027">13</i><i data-stage="preview" title="Preview: Mai 2027">14</i><i data-stage="preview" title="Preview: Mai 2027">15</i><i data-stage="preview" title="Preview: Mai 2027">16</i><i class="w" data-stage="preview" title="Preview: Mai 2027">17</i><i class="w" data-stage="preview" title="Preview: Mai 2027">18</i><i data-stage="preview" data-edge="end" title="Preview: Mai 2027">19</i><i>20</i><i>21</i><i>22</i><i>23</i><i class="w">24</i><i class="w">25</i><i data-stage="rc" title="RC: Mai 2027">26</i><i>27</i><i>28</i><i>29</i><i>30</i></div>
+<div style="grid-column: -3"><b>Mai</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i class="w" style="grid-column: 6">1</i><i class="w">2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i class="w">8</i><i class="w">9</i><i data-stage="prod" title="Prod: Mai 2027">10</i><i>11</i><i>12</i><i>13</i><i>14</i><i class="w">15</i><i class="w">16</i><i data-stage="preview" data-edge="start" title="Preview: Juni 2027">17</i><i data-stage="preview" title="Preview: Juni 2027">18</i><i data-stage="preview" title="Preview: Juni 2027">19</i><i data-stage="preview" title="Preview: Juni 2027">20</i><i data-stage="preview" title="Preview: Juni 2027">21</i><i class="w" data-stage="preview" title="Preview: Juni 2027">22</i><i class="w" data-stage="preview" title="Preview: Juni 2027">23</i><i data-stage="preview" data-edge="end" title="Preview: Juni 2027">24</i><i>25</i><i>26</i><i>27</i><i>28</i><i class="w">29</i><i class="w">30</i><i data-stage="rc" title="RC: Juni 2027">31</i></div>
+<div style="grid-column: -2"><b>Juni</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 2">1</i><i>2</i><i>3</i><i>4</i><i class="w">5</i><i class="w">6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i class="w">12</i><i class="w">13</i><i data-stage="prod" title="Prod: Juni 2027">14</i><i data-stage="preview" data-edge="start" title="Preview: Juli 2027">15</i><i data-stage="preview" title="Preview: Juli 2027">16</i><i data-stage="preview" title="Preview: Juli 2027">17</i><i data-stage="preview" title="Preview: Juli 2027">18</i><i class="w" data-stage="preview" title="Preview: Juli 2027">19</i><i class="w" data-stage="preview" title="Preview: Juli 2027">20</i><i data-stage="preview" data-edge="end" title="Preview: Juli 2027">21</i><i>22</i><i>23</i><i>24</i><i>25</i><i class="w">26</i><i class="w">27</i><i data-stage="rc" title="RC: Juli 2027">28</i><i>29</i><i>30</i></div>
+<strong>2027 <span>Q3</span></strong>
+<div style="grid-column: -4"><b>Juli</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 4">1</i><i>2</i><i class="w">3</i><i class="w">4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class="w">10</i><i class="w">11</i><i data-stage="prod" title="Prod: Juli 2027">12</i><i data-stage="preview" data-edge="start" title="Preview: August 2027">13</i><i data-stage="preview" title="Preview: August 2027">14</i><i data-stage="preview" title="Preview: August 2027">15</i><i data-stage="preview" title="Preview: August 2027">16</i><i class="w" data-stage="preview" title="Preview: August 2027">17</i><i class="w" data-stage="preview" title="Preview: August 2027">18</i><i data-stage="preview" data-edge="end" title="Preview: August 2027">19</i><i>20</i><i>21</i><i>22</i><i>23</i><i class="w">24</i><i class="w">25</i><i data-stage="rc" title="RC: August 2027">26</i><i>27</i><i>28</i><i>29</i><i>30</i><i class="w">31</i></div>
+<div style="grid-column: -3"><b>August</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i class="w" style="grid-column: 7">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i class="w">7</i><i class="w">8</i><i data-stage="prod" title="Prod: August 2027">9</i><i>10</i><i>11</i><i>12</i><i>13</i><i class="w">14</i><i class="w">15</i><i data-stage="preview" data-edge="start" title="Preview: September 2027">16</i><i data-stage="preview" title="Preview: September 2027">17</i><i data-stage="preview" title="Preview: September 2027">18</i><i data-stage="preview" title="Preview: September 2027">19</i><i data-stage="preview" title="Preview: September 2027">20</i><i class="w" data-stage="preview" title="Preview: September 2027">21</i><i class="w" data-stage="preview" title="Preview: September 2027">22</i><i data-stage="preview" data-edge="end" title="Preview: September 2027">23</i><i>24</i><i>25</i><i>26</i><i>27</i><i class="w">28</i><i class="w">29</i><i data-stage="rc" title="RC: September 2027">30</i><i>31</i></div>
+<div style="grid-column: -2"><b>September</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 3">1</i><i>2</i><i>3</i><i class="w">4</i><i class="w">5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i class="w">11</i><i class="w">12</i><i data-stage="prod" title="Prod: September 2027">13</i><i data-stage="preview" data-edge="start" title="Preview: Oktober 2027">14</i><i data-stage="preview" title="Preview: Oktober 2027">15</i><i data-stage="preview" title="Preview: Oktober 2027">16</i><i data-stage="preview" title="Preview: Oktober 2027">17</i><i class="w" data-stage="preview" title="Preview: Oktober 2027">18</i><i class="w" data-stage="preview" title="Preview: Oktober 2027">19</i><i data-stage="preview" data-edge="end" title="Preview: Oktober 2027">20</i><i>21</i><i>22</i><i>23</i><i>24</i><i class="w">25</i><i class="w">26</i><i data-stage="rc" title="RC: Oktober 2027">27</i><i>28</i><i>29</i><i>30</i></div>
+<strong>2027 <span>Q4</span></strong>
+<div style="grid-column: -4"><b>Oktober</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 5">1</i><i class="w">2</i><i class="w">3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i class="w">9</i><i class="w">10</i><i data-stage="prod" title="Prod: Oktober 2027">11</i><i data-stage="preview" data-edge="start" title="Preview: November 2027">12</i><i data-stage="preview" title="Preview: November 2027">13</i><i data-stage="preview" title="Preview: November 2027">14</i><i data-stage="preview" title="Preview: November 2027">15</i><i class="w" data-stage="preview" title="Preview: November 2027">16</i><i class="w" data-stage="preview" title="Preview: November 2027">17</i><i data-stage="preview" data-edge="end" title="Preview: November 2027">18</i><i>19</i><i>20</i><i>21</i><i>22</i><i class="w">23</i><i class="w">24</i><i data-stage="rc" title="RC: November 2027">25</i><i>26</i><i>27</i><i>28</i><i>29</i><i class="w">30</i><i class="w">31</i></div>
+<div style="grid-column: -3"><b>November</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 1">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="w">6</i><i class="w">7</i><i data-stage="prod" title="Prod: November 2027">8</i><i>9</i><i>10</i><i>11</i><i>12</i><i class="w">13</i><i class="w">14</i><i data-stage="preview" data-edge="start" title="Preview: Dezember 2027">15</i><i data-stage="preview" title="Preview: Dezember 2027">16</i><i data-stage="preview" title="Preview: Dezember 2027">17</i><i data-stage="preview" title="Preview: Dezember 2027">18</i><i data-stage="preview" title="Preview: Dezember 2027">19</i><i class="w" data-stage="preview" title="Preview: Dezember 2027">20</i><i class="w" data-stage="preview" title="Preview: Dezember 2027">21</i><i data-stage="preview" data-edge="end" title="Preview: Dezember 2027">22</i><i>23</i><i>24</i><i>25</i><i>26</i><i class="w">27</i><i class="w">28</i><i data-stage="rc" title="RC: Dezember 2027">29</i><i>30</i></div>
+<div style="grid-column: -2"><b>Dezember</b><small>Mo</small><small>Di</small><small>Mi</small><small>Do</small><small>Fr</small><small>Sa</small><small>So</small><i style="grid-column: 3">1</i><i>2</i><i>3</i><i class="w">4</i><i class="w">5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i class="w">11</i><i class="w">12</i><i data-stage="prod" title="Prod: Dezember 2027">13</i><i data-stage="preview" data-edge="start" title="Preview: Januar 2028">14</i><i data-stage="preview" title="Preview: Januar 2028">15</i><i data-stage="preview" title="Preview: Januar 2028">16</i><i data-stage="preview" title="Preview: Januar 2028">17</i><i class="w" data-stage="preview" title="Preview: Januar 2028">18</i><i class="w" data-stage="preview" title="Preview: Januar 2028">19</i><i data-stage="preview" data-edge="end" title="Preview: Januar 2028">20</i><i>21</i><i>22</i><i>23</i><i>24</i><i class="w">25</i><i class="w">26</i><i data-stage="rc" title="RC: Januar 2028">27</i><i>28</i><i>29</i><i>30</i><i>31</i></div>
+</div>
 
-## 2019
+<details class="tc-release-dates">
+<summary>Alle Termine als Tabelle</summary>
 
-- [Dezember 2019](~/doc/release-notes/2019-12.md): Formulare mit CSS Grid, Signal-Tracker-Plugin standardmäßig aus, Korrektur bei Tastaturereignissen in Comboboxen.
-- [Oktober 2019](~/doc/release-notes/2019-10.md): Symbole und Tooltips in Action Cells, schnellere Berechnung des Resturlaubs im Zeiterfassungskalender.
-- [August 2019](~/doc/release-notes/2019-08.md): Überstunden und Resturlaub im Kalender anzeigen.
-- [Juli 2019](~/doc/release-notes/2019-07.md): Im Kalender wird nach dem Speichern nur die bearbeitete Zeitbuchung neu geladen, HTML-Eingaben werden bereinigt.
-- [Juni 2019](~/doc/release-notes/2019-06.md): Rückgängig für Verschieben und Größenänderung, auch mit STRG + Z, Zeilenumbrüche in Zeitbuchungen und Tooltips.
-- [Mai 2019](~/doc/release-notes/2019-05.md): Neue Datums- und Zeitauswahl mit Tastenkombinationen, STRG + I legt Zeitbuchungen nach der letzten Buchung an.
-- [April 2019](~/doc/release-notes/2019-04.md): Dashboards mit Diagrammen, Kennzahlen und Listen, schnellere Eingabefelder für numerische und boolesche Werte.
-- [März 2019](~/doc/release-notes/2019-03.md): Tages- und Arbeitswochenansicht im Zeiterfassungskalender, wählbare Anzahl der Elemente in bearbeitbaren Listen.
-- [Februar 2019](~/doc/release-notes/2019-02.md): Fehler in Abfragen für Musterbuchungen blockieren keine Zeitbuchungen, Doppelklick beginnt nach letzter Buchung.
-- [Januar 2019](~/doc/release-notes/2019-01.md): Korrekturen bei der Abmeldung beim Klick auf ActionCells mit Formeln und der Bildlaufleiste im Kalender.
+| Version | <span class="tc-stage" data-stage="prod">Prod</span> <small>abends</small> | <span class="tc-stage" data-stage="rc">RC</span> <small>abends</small> | <span class="tc-stage" data-stage="preview">Preview</span> <small>im Zeitraum</small> |
+|---|---|---|---|
+| [Januar 2027](~/doc/release-notes/2027-01.md) | Mo 11.01. | Mo 28.12. | 15.12. – 21.12. |
+| [Februar 2027](~/doc/release-notes/2027-02.md) | Mo 08.02. | Mo 25.01. | 12.01. – 18.01. |
+| März 2027 | Mo 08.03. | Mo 22.02. | 09.02. – 15.02. |
+| April 2027 | Mo 12.04. | Di 30.03. <small>statt Ostermontag</small> | 15.03. – 22.03. |
+| Mai 2027 | Mo 10.05. | Mo 26.04. | 13.04. – 19.04. |
+| Juni 2027 | Mo 14.06. | Mo 31.05. | 17.05. – 24.05. |
+| Juli 2027 | Mo 12.07. | Mo 28.06. | 15.06. – 21.06. |
+| August 2027 | Mo 09.08. | Mo 26.07. | 13.07. – 19.07. |
+| September 2027 | Mo 13.09. | Mo 30.08. | 16.08. – 23.08. |
+| Oktober 2027 | Mo 11.10. | Mo 27.09. | 14.09. – 20.09. |
+| November 2027 | Mo 08.11. | Mo 25.10. | 12.10. – 18.10. |
+| Dezember 2027 | Mo 13.12. | Mo 29.11. | 15.11. – 22.11. |
 
-## 2018
+</details>
 
-- [Dezember 2018](~/doc/release-notes/2018-12.md): Azure Active Directory-Integration im Test, Korrekturen bei Impersonation und ActionCells bearbeitbarer Listen.
-- [November 2018](~/doc/release-notes/2018-11.md): SSRS-Berichte aus Aktionen im Web-Client, mehrere Datasets pro Bericht, neue Höchstarbeitszeit für Österreich.
-- [August 2018](~/doc/release-notes/2018-08.md): Suche nach mehreren Teilen in Kombinationsfeldern, Office 365-Integration in den Umgebungen DEV und PREVIEW.
-- [Juli 2018](~/doc/release-notes/2018-07.md): Korrekturen bei ENTF beim Bearbeiten einer Musterbuchung und beim fehlenden Office 365-Menüeintrag.
-- [Juni 2018](~/doc/release-notes/2018-06.md): Musterbuchungen im Web-Client bearbeiten, automatische Aktualisierung des Fullclients, Synchronisierungsstatistik.
-- [Februar 2018](~/doc/release-notes/2018-02.md): Aktualisierte Reporting Services-Komponenten für PDF, Excel und Word, abgekürzter Monat in der Datumsauswahl.
-- [Januar 2018](~/doc/release-notes/2018-01.md): Symbolleiste mit Symbolen und Beschriftungen über Listen und dem Kalender, neue Kendo UI-Steuerelemente.
+<!-- /planned-dates -->
 
-## 2017
+Die Termine können sich ändern. Fällt der Termin für den RC oder Prod auf einen Feiertag in Österreich, verschiebt er sich auf den nächsten Tag. Eine kritische Fehlerbehebung kann jederzeit in Prod kommen.
 
-- [Dezember 2017](~/doc/release-notes/2017-12.md): Schnellere bearbeitbare Listen, Korrekturen bei der Größenänderung am Tagesende und in der Dauerauswahl.
-- [November 2017](~/doc/release-notes/2017-11.md): Fixpreisprojekte mit Abweichender Nettoumsatz, Rechnungen ohne Zeitbuchung, eigene Support-E-Mail-Adresse.
-- [Oktober 2017](~/doc/release-notes/2017-10.md): Importe zeigen ihren Fortschritt und können abgebrochen werden, Typen der Quellspalten für Formeln.
-- [September 2017](~/doc/release-notes/2017-09.md): Korrekturen bei Zeitbuchungen bis Mitternacht aus Musterbuchungen und bei der Formularvalidierung.
-- [August 2017](~/doc/release-notes/2017-08.md): Ausgeblendete Benutzer in den meisten Listen verborgen, Beschreibung von Urlaubsansprüchen in der Liste Urlaub.
-- [Juli 2017](~/doc/release-notes/2017-07.md): Werte von Kombinationsfeldern im Browser zwischengespeichert, besseres Caching statischer Dateien.
-- [Juni 2017](~/doc/release-notes/2017-06.md): FileCell für Dateien und Bilder, erste bearbeitbare Listen im Web-Client, schnellerer Zeiterfassungskalender.
-- [Mai 2017](~/doc/release-notes/2017-05.md): Bereich für Signaldetails ausblendbar, neue ScriptingException für Aktionen.
-- [April 2017](~/doc/release-notes/2017-04.md): Schreibgeschützte Zeitbuchungen halbtransparent im Kalender, Mehrfachauswahl mit UMSCHALT und STRG.
-- [März 2017](~/doc/release-notes/2017-03.md): Mehrfachauswahl mit Kontrollkästchen in Grids, Select New With-Abfragen und Python-Skripte für Relation Cells.
-- [Februar 2017](~/doc/release-notes/2017-02.md): Signale im Web-Client, Filter Inkl. abgeschlossener Projekte, Umsatz nur aus verrechenbaren Stunden.
-- [Januar 2017](~/doc/release-notes/2017-01.md): Aktionen für Zeitbuchungen im Kalender, schnellere Listen, TreeViewRelationCells im HTML5-Client.
+### Umgebungen
+
+Sie öffnen time cockpit immer unter <https://web.timecockpit.com>. Standardmäßig arbeiten Sie dort in Prod. Mit manchen Kunden vereinbaren wir gemeinsam, dass einzelne Benutzer oder der ganze Tenant in einer anderen Umgebung arbeiten; die Adresse im Browser bleibt dieselbe.
+
+Die Umgebung zeigt ein Badge rechts oben in der Menüleiste des Web-Clients. Auf einem schmalen Bildschirm zeigt es nur die ersten drei Buchstaben, zum Beispiel **PRE**.
+
+Die Adressen unter **Gezielt testen** brauchen Sie nur, wenn Sie eine bestimmte Umgebung ausprobieren möchten: Sie öffnen genau diese Umgebung, unabhängig davon, in welcher Umgebung Sie sonst arbeiten.
+
+| Umgebung | Beschreibung |
+|---|---|
+| **Prod** <span class="tc-env-version" data-stage="prod"><small>Aktuelle Version:</small><br>[Dezember 2026](~/doc/release-notes/2026-12.md)</span> | <img src="/doc/release-notes/images/environment-badge-prod.de.png" alt="Kein Badge in Prod" title="Kein Badge in Prod" width="364" /><br>Kein Badge. Die stabile Produktivumgebung. Bekommt eine neue Version am Abend des zweiten Montags im Monat. Dazwischen aktualisieren wir Prod nur für kritische Fehlerbehebungen.<br><br>Gezielt testen: <https://web-prod.timecockpit.com> |
+| **Release Candidate (RC)** <span class="tc-env-version" data-stage="rc"><small>Aktuelle Version:</small><br>[Dezember 2026](~/doc/release-notes/2026-12.md)</span> | <img src="/doc/release-notes/images/environment-badge-rc.de.png" alt="Badge RC" title="Badge RC" width="401" /><br>Bekommt eine neue Version zwei Wochen vor Prod, am Abend. Nach dem Prod-Release läuft hier dieselbe Version wie in Prod, bis der RC die nächste bekommt. Im RC arbeiten deutlich mehr Benutzer als in Preview.<br><br>Gezielt testen: <https://web-rc.timecockpit.com> |
+| **Preview** <span class="tc-env-version" data-stage="preview"><small>Aktuelle Version:</small><br>[Januar 2027](~/doc/release-notes/2027-01.md)</span> | <img src="/doc/release-notes/images/environment-badge-preview.de.png" alt="Badge PREVIEW" title="Badge PREVIEW" width="437" /><br>Bekommt eine neue Version drei bis vier Wochen vor Prod. Deutlich stabiler als Dev, kann sich aber noch ändern. Nutzen Sie Preview, um Ihr Team auf eine neue Version vorzubereiten und uns Feedback zu geben.<br><br>Gezielt testen: <https://web-preview.timecockpit.com> |
+| **Dev** <span class="tc-env-version" data-stage="dev"><small>Aktuelle Version:</small><br>[Februar 2027](~/doc/release-notes/2027-02.md)</span> | <img src="/doc/release-notes/images/environment-badge-dev.de.png" alt="Badge DEV" title="Badge DEV" width="408" /><br>Experimentelle Version, die wir laufend aktualisieren. Verwenden Sie Dev nicht für Ihre produktive Arbeit: Manches funktioniert dort wahrscheinlich nicht, und mit Ihrem produktiven Tenant kann Dev sogar Daten beschädigen. Wenn Sie Dev ausprobieren möchten, fragen Sie nach einer time cockpit-Sandbox.<br><br>Gezielt testen: <https://web-dev.timecockpit.com> |
