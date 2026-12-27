@@ -35,7 +35,9 @@ Im Editor können Sie die Eigenschaften der Entität, Beziehungen zu anderen Ent
 
 * **Anzeigeeigenschaft**: Die Anzeigeeigenschaft legt fest, welche Eigenschaft standardmäßig angezeigt wird (z. B. in einem Kombinationsfeld), wenn eine Instanz einer Entität in der Benutzeroberfläche dargestellt wird. Bei Kunden ist die Anzeigeeigenschaft beispielsweise ```CompanyName```.
 
-![Anzeigeeigenschaft](/doc/data-model-customization/images/default-display-property.png "Anzeigeeigenschaft")
+Das Feld Kunde im Projektformular listet die Kunden beispielsweise mit ihrem Firmennamen auf:
+
+![Das Projektformular mit geöffnetem Kombinationsfeld Kunde, das die Kunden mit ihrem Firmennamen auflistet](images/default-display-property.png "Anzeigeeigenschaft")
 
 * **Standard Liste:** Benutzer können eigene Listen für Entitäten anlegen (siehe [Eigene Listen](~/doc/datenmodell-anpassung/liste.md)). Diese eigenen Listen können als Standardliste einer Entität festgelegt werden. Wird für ein Projekt beispielsweise eine Liste "MyProjectList" definiert und als Standardliste festgelegt, verwendet die Benutzeroberfläche MyProjectList immer dann, wenn eine Liste von Projekten angezeigt werden muss. Ist keine Standardliste ausgewählt, erzeugt time cockpit automatisch zur Laufzeit eine Liste mit allen Eigenschaften und Beziehungen einer Entität.
 
@@ -86,11 +88,21 @@ Beim Anlegen einer neuen Beziehung können folgende Eigenschaften festgelegt wer
 
 M:N-Beziehungen lassen sich in time cockpit mit Entitäten umsetzen. Ein Anwendungsfall für eine Mehrfachzuordnung wäre beispielsweise die Zuordnung eines Projekts zu mehreren Kunden. Dieses Szenario lässt sich mit einer Zuordnungsentität umsetzen. Eine Zuordnungsentität besteht mindestens aus zwei Beziehungen zu den Entitäten, die in einer Mehrfachzuordnung zugeordnet werden sollen. Bei einer Mehrfachzuordnung von Projekt zu Kunde hätte die Zuordnungsentität ```CustomerProjectMapping``` also eine Beziehung zu ```Project``` und zu ```Customer```.
 
-![Zuordnung von Kunden zu Projekten](/doc/data-model-customization/images/customer-project-mapping.png "Zuordnung von Kunden zu Projekten")
+```mermaid
+erDiagram
+    APP_Project ||--o{ USR_CustomerProjectMapping : "USR_Project"
+    APP_Customer ||--o{ USR_CustomerProjectMapping : "USR_Customer"
+
+    USR_CustomerProjectMapping {
+        guid USR_CustomerProjectMappingUuid PK
+        guid USR_Project FK
+        guid USR_Customer FK
+    }
+```
+
+In diesem Beispiel verwenden beide Beziehungen den Namen ```CustomerProjectMappings``` für die Rückreferenz.
 
 Die Pflege von Mehrfachzuordnungen von ```Project``` zu ```Customer``` lässt sich in Listen und Eingabeformularen mithilfe von :N-Hyperlinks (Rückreferenzen) umsetzen. Wie oben beschrieben, gibt es eine implizite Rückreferenz von der Entität ```Project``` auf ```CustomerProjectMapping```. Diese Rückreferenz lässt sich mit einer sogenannten `NamedListConfiguration` in benutzerdefinierten Listen oder mit Rückreferenz-Tabs in Formularen umsetzen (siehe [Rückreferenz-Tabs](~/doc/datenmodell-anpassung/liste.md)).
-
-![Liste der Zuordnungen von Kunden zu Projekten](/doc/data-model-customization/images/customer-project-mapping-list.png "Liste der Zuordnungen von Kunden zu Projekten")
 
 * Hyperlink für zugeordnete Kunden in der Projektliste
 
@@ -117,11 +129,13 @@ Die Pflege von Mehrfachzuordnungen von ```Project``` zu ```Customer``` lässt si
 <BackReferenceTab BackReference="CustomerProjectMappings" />
 ``` 
 
+Der Tab listet die zugeordneten Kunden des Projekts auf. Dort fügen Benutzer Zuordnungen hinzu und entfernen sie:
+
+![Das Projektformular mit dem Tab Kundenzuordnungen, der drei zugeordnete Kunden auflistet](images/customer-project-mapping-list.png "Liste der Zuordnungen von Kunden zu Projekten")
+
 ## Validierungsregeln
 
 Auf Entitäten können Validierungsregeln definiert werden, um sicherzustellen, dass eine Instanz einer Entität, z. B. ein Datensatz in der Projekttabelle, bestimmte Kriterien erfüllt. Diese Kriterien ergeben sich aus den Geschäftsregeln eines Unternehmens. Ist eine Validierungsregel nicht erfüllt, kann der Datensatz nicht gespeichert werden. Das gilt für das Speichern eines Datensatzes in der Benutzeroberfläche ebenso wie per [Scripting](~/doc/scripting/ueberblick.md) und über die [Web API](~/doc/web-api/ueberblick.md).
-
-![Validierungsregeln](/doc/data-model-customization/images/validation-rules.png "Validierungsregeln")
 
 Eine Validierungsregel besteht aus folgenden Eigenschaften:
 
@@ -134,6 +148,10 @@ Eine Validierungsregel besteht aus folgenden Eigenschaften:
 Im obigen Beispiel steht ```Current``` für eine Instanz von ```APP_Project```. ```Current``` ist immer eine Referenz auf die Instanz einer Entität, die gerade verarbeitet wird. Mit der Punktnotation greifen Sie in TCQL auf Beziehungen oder Eigenschaften eines Datensatzes zu. So können in einer Validierungsregel verschiedene Eigenschaften oder Beziehungen auf bestimmte Werte geprüft werden. Mit TCQL können Sie jedoch nicht nur auf Eigenschaften des aktuellen Datensatzes zugreifen, sondern auch auf Eigenschaften verknüpfter Datensätze anderer Entitäten, z. B.: ```Current.Customer.Code = 'My Client'```.
 
 * **Fehlermeldung:** Die Fehlermeldung wird in der Benutzeroberfläche als Hinweis angezeigt, wenn eine Validierungsregel nicht erfüllt ist. Diese Fehlermeldung wird auch als Ausnahmetext verwendet, wenn ein Skript die Validierungsregel verletzt.
+
+Liegt das Enddatum eines Projekts vor dem Startdatum, ist die Regel aus dem Beispiel verletzt. Das Projektformular markiert das Enddatum rot und zeigt die Fehlermeldung unten an:
+
+![Das Projektformular mit einem Enddatum vor dem Startdatum, das Enddatum ist rot umrandet, unten steht die Fehlermeldung](images/validation-rules.png "Validierungsregeln")
 
 Validierungsregeln können aktiviert oder deaktiviert werden. Ist eine Validierungsregel deaktiviert, prüft time cockpit nicht, ob ihre Kriterien erfüllt sind.
 

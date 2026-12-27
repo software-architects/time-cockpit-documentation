@@ -34,7 +34,9 @@ In the editor you can add and modify the properties of the entity, relationships
 
 * **Default display property**: The default display property indicates which property is displayed by default (e.g., in a combo box) when an instance of an entity is displayed in the user interface. For example, in the case of customers, the default display property is ```CompanyName```.
 
-![Default Display Property](images/default-display-property.png "Default Display Property")
+The customer field of the project form, for example, lists the customers by their company name:
+
+![The project form with the customer combo box open, listing the customers by company name](images/default-display-property.png "Default Display Property")
 
 * **Default list:** Users can create custom lists for entities (see [Custom Lists](list.md)) These custom lists can be set as a default list for an entity. If, for example, a list "MyProjectList" is defined for a project and set as a default list, MyProjectList is used in the user interface whenever a list of projects needs to be displayed. If no default list is selected, time cockpit automatically generates a list of all properties and relations of an entity on the fly.
 
@@ -85,11 +87,21 @@ When creating a new relationship, the following properties can be set:
 
 M:N relationships can be implemented with entities in time cockpit. A use case for a multiple assignment would be, for example, the assignment of a project to several customers. This scenario can be implemented with an assignment entity. An assignment entity consists at least of two relationships to the entities that are to be assigned in a multiple assignment. In the case of a multiple assignment from project to customer, the assignment entity ```CustomerProjectMapping``` would therefore have a relationship to ```Project``` and ```Customer```.
 
-![Customer Project Mapping](images/customer-project-mapping.png "Customer Project Mapping")
+```mermaid
+erDiagram
+    APP_Project ||--o{ USR_CustomerProjectMapping : "USR_Project"
+    APP_Customer ||--o{ USR_CustomerProjectMapping : "USR_Customer"
+
+    USR_CustomerProjectMapping {
+        guid USR_CustomerProjectMappingUuid PK
+        guid USR_Project FK
+        guid USR_Customer FK
+    }
+```
+
+In this example, both relationships use the back-reference name ```CustomerProjectMappings```.
 
 The maintenance of multiple assignments from ```Project``` to ```Customer``` can be implemented in lists and input forms with the help of :N hyperlinks (back-references). As described above, there is an implicit back-reference from the ```Project``` entity to ```CustomerProjectMapping```. This back-reference can be implemented with a so-called `NamedListConfiguration` in user-defined lists or back-reference tabs in forms (see [back-reference tabs](list.md)).
-
-![Customer Project Mapping List](images/customer-project-mapping-list.png "Customer Project Mapping List")
 
 * Hyperlink for assigned customers in project list
 
@@ -116,11 +128,13 @@ The maintenance of multiple assignments from ```Project``` to ```Customer``` can
 <BackReferenceTab BackReference="CustomerProjectMappings" />
 ``` 
 
+The tab lists the assigned customers of the project. Users add and remove assignments there:
+
+![The project form with the tab Customer Project Mappings, which lists three assigned customers](images/customer-project-mapping-list.png "Customer Project Mapping List")
+
 ## Validation Rules
 
 Validation rules can be defined on entities to ensure that an instance of an entity, e.g. a record in the project table, meets certain criteria. These criteria results from business rules in a company. If a validation rule is not met, this prevents a record from being saved. This applies to saving a data record in the user interface as well as by means of a [Scripting](~/doc/scripting/overview.md) and via the [Web API](~/doc/web-api/overview.md).
-
-![Validation Rules](images/validation-rules.png "Validation Rules")
 
 A validation rule consists of the following properties:
 
@@ -133,6 +147,10 @@ A validation rule consists of the following properties:
 In the above example, ```Current``` represents an instace of ```APP_Project```. ```Current``` always represents a reference to the instance of an entity that is currently being processed. The point notation allows access to relationships or properties of a record in TCQL. Thus, in a validation rule, different properties or relationships can be checked for specific values. By means of TCQL, however, not only can properties of the current record be accessed, but also properties of related records of other entities e.g: ```Current.Customer.Code = 'My Client'```.
 
 * **Error message:** The error message is displayed as a hint in the user interface if a validation rule is not fulfilled. This error message is also used as exception text if a script violates the violation rule.
+
+If the end date of a project is before its start date, the rule from the example is violated. The project form marks the end date in red and shows the error message at the bottom:
+
+![The project form with an end date before the start date, a red frame around the end date and the error message at the bottom](images/validation-rules.png "Validation Rules")
 
 Validation rules can be enabled or disabled. If a validation rule is disabled, time cockpit does not check if the criteria of the disabled validation rule is fulfilled.
 

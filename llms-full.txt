@@ -12980,7 +12980,9 @@ In the editor you can add and modify the properties of the entity, relationships
 
 * **Default display property**: The default display property indicates which property is displayed by default (e.g., in a combo box) when an instance of an entity is displayed in the user interface. For example, in the case of customers, the default display property is ```CompanyName```.
 
-![Default Display Property](https://docs.timecockpit.com/doc/data-model-customization/images/default-display-property.png "Default Display Property")
+The customer field of the project form, for example, lists the customers by their company name:
+
+![The project form with the customer combo box open, listing the customers by company name](https://docs.timecockpit.com/doc/data-model-customization/images/default-display-property.png "Default Display Property")
 
 * **Default list:** Users can create custom lists for entities (see [Custom Lists](https://docs.timecockpit.com/doc/data-model-customization/list.md)) These custom lists can be set as a default list for an entity. If, for example, a list "MyProjectList" is defined for a project and set as a default list, MyProjectList is used in the user interface whenever a list of projects needs to be displayed. If no default list is selected, time cockpit automatically generates a list of all properties and relations of an entity on the fly.
 
@@ -13031,11 +13033,21 @@ When creating a new relationship, the following properties can be set:
 
 M:N relationships can be implemented with entities in time cockpit. A use case for a multiple assignment would be, for example, the assignment of a project to several customers. This scenario can be implemented with an assignment entity. An assignment entity consists at least of two relationships to the entities that are to be assigned in a multiple assignment. In the case of a multiple assignment from project to customer, the assignment entity ```CustomerProjectMapping``` would therefore have a relationship to ```Project``` and ```Customer```.
 
-![Customer Project Mapping](https://docs.timecockpit.com/doc/data-model-customization/images/customer-project-mapping.png "Customer Project Mapping")
+```mermaid
+erDiagram
+    APP_Project ||--o{ USR_CustomerProjectMapping : "USR_Project"
+    APP_Customer ||--o{ USR_CustomerProjectMapping : "USR_Customer"
+
+    USR_CustomerProjectMapping {
+        guid USR_CustomerProjectMappingUuid PK
+        guid USR_Project FK
+        guid USR_Customer FK
+    }
+```
+
+In this example, both relationships use the back-reference name ```CustomerProjectMappings```.
 
 The maintenance of multiple assignments from ```Project``` to ```Customer``` can be implemented in lists and input forms with the help of :N hyperlinks (back-references). As described above, there is an implicit back-reference from the ```Project``` entity to ```CustomerProjectMapping```. This back-reference can be implemented with a so-called `NamedListConfiguration` in user-defined lists or back-reference tabs in forms (see [back-reference tabs](https://docs.timecockpit.com/doc/data-model-customization/list.md)).
-
-![Customer Project Mapping List](https://docs.timecockpit.com/doc/data-model-customization/images/customer-project-mapping-list.png "Customer Project Mapping List")
 
 * Hyperlink for assigned customers in project list
 
@@ -13062,11 +13074,13 @@ The maintenance of multiple assignments from ```Project``` to ```Customer``` can
 <BackReferenceTab BackReference="CustomerProjectMappings" />
 ``` 
 
+The tab lists the assigned customers of the project. Users add and remove assignments there:
+
+![The project form with the tab Customer Project Mappings, which lists three assigned customers](https://docs.timecockpit.com/doc/data-model-customization/images/customer-project-mapping-list.png "Customer Project Mapping List")
+
 ## Validation Rules
 
 Validation rules can be defined on entities to ensure that an instance of an entity, e.g. a record in the project table, meets certain criteria. These criteria results from business rules in a company. If a validation rule is not met, this prevents a record from being saved. This applies to saving a data record in the user interface as well as by means of a [Scripting](https://docs.timecockpit.com/doc/scripting/overview.md) and via the [Web API](https://docs.timecockpit.com/doc/web-api/overview.md).
-
-![Validation Rules](https://docs.timecockpit.com/doc/data-model-customization/images/validation-rules.png "Validation Rules")
 
 A validation rule consists of the following properties:
 
@@ -13079,6 +13093,10 @@ A validation rule consists of the following properties:
 In the above example, ```Current``` represents an instace of ```APP_Project```. ```Current``` always represents a reference to the instance of an entity that is currently being processed. The point notation allows access to relationships or properties of a record in TCQL. Thus, in a validation rule, different properties or relationships can be checked for specific values. By means of TCQL, however, not only can properties of the current record be accessed, but also properties of related records of other entities e.g: ```Current.Customer.Code = 'My Client'```.
 
 * **Error message:** The error message is displayed as a hint in the user interface if a validation rule is not fulfilled. This error message is also used as exception text if a script violates the violation rule.
+
+If the end date of a project is before its start date, the rule from the example is violated. The project form marks the end date in red and shows the error message at the bottom:
+
+![The project form with an end date before the start date, a red frame around the end date and the error message at the bottom](https://docs.timecockpit.com/doc/data-model-customization/images/validation-rules.png "Validation Rules")
 
 Validation rules can be enabled or disabled. If a validation rule is disabled, time cockpit does not check if the criteria of the disabled validation rule is fulfilled.
 
@@ -13135,9 +13153,9 @@ In lists, relations are rendered in a special way, namely as hyperlinks. There a
 
 ### : 1 Hyperlinks
 
-Coming from a list, this kind of hyperlink opens a form to view/edit exactly on record. The customer hyperlink in the time sheet entry list is an example for a :1 hyperlink.
+Coming from a list, this kind of hyperlink opens a form to view/edit exactly on record. The customer hyperlink in the project list is an example for a :1 hyperlink. A click on it opens the form of the customer on top of the list.
 
-![: 1 Hyperlink](https://docs.timecockpit.com/doc/data-model-customization/images/list-hyperlink.png ": 1 Hyperlink")
+![The project list with the form of a customer, opened by the customer hyperlink of a row](https://docs.timecockpit.com/doc/data-model-customization/images/list-hyperlink.png ": 1 Hyperlink")
 
 The following code shows how to configure : 1 Hyperlinks:
 
@@ -13161,10 +13179,10 @@ To change a <xref:TimeCockpit.Data.DataModel.View.BoundCell> to a hyperlink, we 
 
 Field | Description
 --- | ---
-Content | In the above example we only use `Current.Customer` as content for the hyperlink. In that case, time cockpit renders the value of the default display property of an entity. For the entity customer that would be `CompanyName`. Of course users can change the default display property for an entity. If a user would change the default display property to e.g. `Code`, the column would render the code of a customer as hyperlink.<br/><br/>![Hyperlink content](https://docs.timecockpit.com/doc/data-model-customization/images/hyperlink-content.png "Hyperlink content")
+Content | In the above example we only use `Current.Customer` as content for the hyperlink. In that case, time cockpit renders the value of the default display property of an entity. For the entity customer that would be `CompanyName`. Of course users can change the default display property for an entity. If a user would change the default display property to e.g. `Code`, the column would render the code of a customer as hyperlink.<br/><br/><img src="https://docs.timecockpit.com/doc/data-model-customization/images/hyperlink-content.png" alt="The project list with the company names of the customers as hyperlinks" title="Hyperlink content" width="583" />
 Title | Determines the title of the window that opens. The content of the title attribute is usually a TCQL expression (see also TCQL Expression Language), e.g. =Current.Customer.CompanyName. However, you can also use more complex expressions like ='Code: ' + Current.APP_Customer.APP_CustomerCode. This configuration would result in the window title Code: [Code des ausgewählten Kunden].
-DockPosition | This property defines where the visualization of a record (in our case a customer) should be opened. If no dock position is defined, a modal window will open representing a single record, e.g. a customer (see following left figure). If you want to open the window in another tab (not model) you need to set a dock position. You can choose from Left, Right or Center (see following right figure).<br/><br/>![Modal form](https://docs.timecockpit.com/doc/data-model-customization/images/modal-form.png "Modal form")<br/><br/>![Docked form](https://docs.timecockpit.com/doc/data-model-customization/images/docked-form.png "Docked form")
-Target | **The target property only works in combination with a dock position.** If there is no dock position defined, the target property does not have any effect. If you have defined a dock position, the target property tells time cockpit to open the hyperlink in either a new tab, or reuse an existing tab. If no target property is set, the hyperlink will always be opened in a new tab. If target is set to a value, the hyperlink will check if a tab with the same target is already opened and, if yes, reuse it.
+DockPosition | Only the classic [full client](https://docs.timecockpit.com/doc/getting-started/system-architecture.md#full-client-classic) evaluates this property. It defines where the record (in our case a customer) opens: in a modal window if no dock position is defined, or in another tab (not modal) if you choose Left, Right or Center. The web client always opens the form on top of the list, as shown in the figure above.
+Target | Determines in which tab the hyperlink opens.<br/><br/>**Web client:** The property only affects : N hyperlinks. Without a target, or with a name of your choice such as `Time Sheets`, every click opens a new browser tab; an open tab is not reused. With `_self`, the list opens in the current tab and replaces the page shown there.<br/><br/>**Classic full client:** The target property only works in combination with a dock position. If there is no dock position defined, the target property does not have any effect. If you have defined a dock position, the target property tells time cockpit to open the hyperlink in either a new tab, or reuse an existing tab. If no target property is set, the hyperlink will always be opened in a new tab. If target is set to a value, the hyperlink will check if a tab with the same target is already opened and, if yes, reuse it.
 ModelEntityName | Tells time cockpit of which type (=entity) the record that is going to be opened is.
 EntityObjectUuid | Represents the technical id of the record that is going to be fetched from the database and displayed.
 
@@ -13190,9 +13208,11 @@ These hyperlinks represent the inverse direction of the relation. An example wou
 
 The definition of a : N hyperlink is quite similar to the definition of a : 1 hyperlink. Not that we do not use a `NamedFormConfiguration` for a : N hyperlink, but a `NamedListConfiguration`. That is, when a : N hyperlink is clicked, a list of records will be opened in a tab. In the above example, time cockpit tries to determine the **Default list** that is configured for the time sheet entity and uses the list to display time sheet entry records. To filter for the time sheet entry that are booked on a given project, the above NamedListConfiguration passes a parameter (see the following section), the id of the project record, to the time sheet entry list. The result is time sheet entry list for a selected project.
 
-The properties Target and Title do exactly the same as with : 1 hyperlinks.
+The properties Target and Title are described in the table above.
 
-![Named list configuration](https://docs.timecockpit.com/doc/data-model-customization/images/named-list-config.png "Named list configuration")
+The following figure shows both lists. A click on **Time Sheet Entries** in the project list opens the time sheet entries of this project. The project is passed as a parameter, so it is set in the filter of the opened list.
+
+![The project list with the hyperlink Time Sheet Entries of a project and below it the opened time sheet list, an arrow labeled Parameter leads from the project code to the project in the filter](https://docs.timecockpit.com/doc/data-model-customization/images/named-list-config.png "Named list configuration")
 
 For more complex scenarios, : N hyperlinks provide two additional properties, `ListName` and `Condition`. If you configure a dedicated list name like in the following sample, you can choose a specific list that is used to show a given set of records in a new tab. If you want to apply an additional filter on result set returned by the configured list, you can define a condition. The condition is a [TCQL expression](https://docs.timecockpit.com/doc/tcql/expression-language.md) which will be used to filter the records. In the above hyperlink example, the `APP_DefaultTimesheetList` is used which returns results based on the following query:
 
@@ -13228,7 +13248,7 @@ From T In Timesheet Where T.APP_Project.APP_ProjectUuid = {@ProjectId} Select T
 
 User-defined lists can be configured to have user-defined filter sections (see following filter). Basically, the filter section in a list is just a form used throughout time cockpit. For how to define custom forms see [User-defined Forms](https://docs.timecockpit.com/doc/data-model-customization/form.md).
 
-![List with filter](https://docs.timecockpit.com/doc/data-model-customization/images/list-with-filter.png "List with filter")
+![The filter section of the time sheet list with two columns of filter fields](https://docs.timecockpit.com/doc/data-model-customization/images/list-with-filter.png "List with filter")
 
 The following filter is taken from the `APP_DefaultTimesheetList` in time cockpit's default data model. As you can see the filter is just a form with sections and cells. So it can be configured just like any other form.
 
@@ -13309,7 +13329,7 @@ Further, users can define a **default aggregate function** for various propertie
 
 If an aggregate function is configured and a list of time sheet entries is grouped by, e.g. customer, the list would render the sum of revenue for the time sheet entries per customer (see following figure).
 
-![Aggregation in list](https://docs.timecockpit.com/doc/data-model-customization/images/aggregation-in-list.png "Aggregation in list")
+![Time sheet entries grouped by customer with the sums of duration and revenue per customer](https://docs.timecockpit.com/doc/data-model-customization/images/aggregation-in-list.png "Aggregation in list")
 
 > [!NOTE]
 > You can use Sum, Average, Minimum and Maximum as aggregate functions.
@@ -13321,7 +13341,7 @@ To edit an item in a common list, you usually need to double click on the record
 > [!NOTE]
 > Relations do not provide inline editing capabilities right now.
 
-![Editable list](https://docs.timecockpit.com/doc/data-model-customization/images/editable-list.png "Editable list")
+![A list of unpaid invoices with a date picker in the column Payment Received on and the button Save invoice payments](https://docs.timecockpit.com/doc/data-model-customization/images/editable-list.png "Editable list")
 
 To implement editable lists, you need to configure two things:
 

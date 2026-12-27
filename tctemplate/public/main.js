@@ -449,8 +449,6 @@ export default {
       'data-exchange/images/quick-export.png', 'data-exchange/images/customer-excel.png',
       'data-model-customization/images/edit-entity.png', 'data-model-customization/images/edit-project.png',
       'data-model-customization/images/default-permissions-app-timesheet.png',
-      'data-model-customization/images/list-hyperlink.png', 'data-model-customization/images/modal-form.png',
-      'data-model-customization/images/docked-form.png', 'data-model-customization/images/list-with-filter.png',
       'data-model-customization/images/admin-view.png', 'data-model-customization/images/back-office-view.png',
       'data-model-customization/images/wc-edit-permission.png',
       'data-model-customization/images/read-permission-on-budget.png',

@@ -46,9 +46,9 @@ In lists, relations are rendered in a special way, namely as hyperlinks. There a
 
 ### : 1 Hyperlinks
 
-Coming from a list, this kind of hyperlink opens a form to view/edit exactly on record. The customer hyperlink in the time sheet entry list is an example for a :1 hyperlink.
+Coming from a list, this kind of hyperlink opens a form to view/edit exactly on record. The customer hyperlink in the project list is an example for a :1 hyperlink. A click on it opens the form of the customer on top of the list.
 
-![: 1 Hyperlink](images/list-hyperlink.png ": 1 Hyperlink")
+![The project list with the form of a customer, opened by the customer hyperlink of a row](images/list-hyperlink.png ": 1 Hyperlink")
 
 The following code shows how to configure : 1 Hyperlinks:
 
@@ -72,10 +72,10 @@ To change a <xref:TimeCockpit.Data.DataModel.View.BoundCell> to a hyperlink, we 
 
 Field | Description
 --- | ---
-Content | In the above example we only use `Current.Customer` as content for the hyperlink. In that case, time cockpit renders the value of the default display property of an entity. For the entity customer that would be `CompanyName`. Of course users can change the default display property for an entity. If a user would change the default display property to e.g. `Code`, the column would render the code of a customer as hyperlink.<br/><br/>![Hyperlink content](images/hyperlink-content.png "Hyperlink content")
+Content | In the above example we only use `Current.Customer` as content for the hyperlink. In that case, time cockpit renders the value of the default display property of an entity. For the entity customer that would be `CompanyName`. Of course users can change the default display property for an entity. If a user would change the default display property to e.g. `Code`, the column would render the code of a customer as hyperlink.<br/><br/><img src="images/hyperlink-content.png" alt="The project list with the company names of the customers as hyperlinks" title="Hyperlink content" width="583" />
 Title | Determines the title of the window that opens. The content of the title attribute is usually a TCQL expression (see also TCQL Expression Language), e.g. =Current.Customer.CompanyName. However, you can also use more complex expressions like ='Code: ' + Current.APP_Customer.APP_CustomerCode. This configuration would result in the window title Code: [Code des ausgewählten Kunden].
-DockPosition | This property defines where the visualization of a record (in our case a customer) should be opened. If no dock position is defined, a modal window will open representing a single record, e.g. a customer (see following left figure). If you want to open the window in another tab (not model) you need to set a dock position. You can choose from Left, Right or Center (see following right figure).<br/><br/>![Modal form](images/modal-form.png "Modal form")<br/><br/>![Docked form](images/docked-form.png "Docked form")
-Target | **The target property only works in combination with a dock position.** If there is no dock position defined, the target property does not have any effect. If you have defined a dock position, the target property tells time cockpit to open the hyperlink in either a new tab, or reuse an existing tab. If no target property is set, the hyperlink will always be opened in a new tab. If target is set to a value, the hyperlink will check if a tab with the same target is already opened and, if yes, reuse it.
+DockPosition | Only the classic [full client](~/doc/getting-started/system-architecture.md#full-client-classic) evaluates this property. It defines where the record (in our case a customer) opens: in a modal window if no dock position is defined, or in another tab (not modal) if you choose Left, Right or Center. The web client always opens the form on top of the list, as shown in the figure above.
+Target | Determines in which tab the hyperlink opens.<br/><br/>**Web client:** The property only affects : N hyperlinks. Without a target, or with a name of your choice such as `Time Sheets`, every click opens a new browser tab; an open tab is not reused. With `_self`, the list opens in the current tab and replaces the page shown there.<br/><br/>**Classic full client:** The target property only works in combination with a dock position. If there is no dock position defined, the target property does not have any effect. If you have defined a dock position, the target property tells time cockpit to open the hyperlink in either a new tab, or reuse an existing tab. If no target property is set, the hyperlink will always be opened in a new tab. If target is set to a value, the hyperlink will check if a tab with the same target is already opened and, if yes, reuse it.
 ModelEntityName | Tells time cockpit of which type (=entity) the record that is going to be opened is.
 EntityObjectUuid | Represents the technical id of the record that is going to be fetched from the database and displayed.
 
@@ -101,9 +101,11 @@ These hyperlinks represent the inverse direction of the relation. An example wou
 
 The definition of a : N hyperlink is quite similar to the definition of a : 1 hyperlink. Not that we do not use a `NamedFormConfiguration` for a : N hyperlink, but a `NamedListConfiguration`. That is, when a : N hyperlink is clicked, a list of records will be opened in a tab. In the above example, time cockpit tries to determine the **Default list** that is configured for the time sheet entity and uses the list to display time sheet entry records. To filter for the time sheet entry that are booked on a given project, the above NamedListConfiguration passes a parameter (see the following section), the id of the project record, to the time sheet entry list. The result is time sheet entry list for a selected project.
 
-The properties Target and Title do exactly the same as with : 1 hyperlinks.
+The properties Target and Title are described in the table above.
 
-![Named list configuration](images/named-list-config.png "Named list configuration")
+The following figure shows both lists. A click on **Time Sheet Entries** in the project list opens the time sheet entries of this project. The project is passed as a parameter, so it is set in the filter of the opened list.
+
+![The project list with the hyperlink Time Sheet Entries of a project and below it the opened time sheet list, an arrow labeled Parameter leads from the project code to the project in the filter](images/named-list-config.png "Named list configuration")
 
 For more complex scenarios, : N hyperlinks provide two additional properties, `ListName` and `Condition`. If you configure a dedicated list name like in the following sample, you can choose a specific list that is used to show a given set of records in a new tab. If you want to apply an additional filter on result set returned by the configured list, you can define a condition. The condition is a [TCQL expression](~/doc/tcql/expression-language.md) which will be used to filter the records. In the above hyperlink example, the `APP_DefaultTimesheetList` is used which returns results based on the following query:
 
@@ -139,7 +141,7 @@ From T In Timesheet Where T.APP_Project.APP_ProjectUuid = {@ProjectId} Select T
 
 User-defined lists can be configured to have user-defined filter sections (see following filter). Basically, the filter section in a list is just a form used throughout time cockpit. For how to define custom forms see [User-defined Forms](form.md).
 
-![List with filter](images/list-with-filter.png "List with filter")
+![The filter section of the time sheet list with two columns of filter fields](images/list-with-filter.png "List with filter")
 
 The following filter is taken from the `APP_DefaultTimesheetList` in time cockpit's default data model. As you can see the filter is just a form with sections and cells. So it can be configured just like any other form.
 
@@ -220,7 +222,7 @@ Further, users can define a **default aggregate function** for various propertie
 
 If an aggregate function is configured and a list of time sheet entries is grouped by, e.g. customer, the list would render the sum of revenue for the time sheet entries per customer (see following figure).
 
-![Aggregation in list](images/aggregation-in-list.png "Aggregation in list")
+![Time sheet entries grouped by customer with the sums of duration and revenue per customer](images/aggregation-in-list.png "Aggregation in list")
 
 > [!NOTE]
 > You can use Sum, Average, Minimum and Maximum as aggregate functions.
@@ -232,7 +234,7 @@ To edit an item in a common list, you usually need to double click on the record
 > [!NOTE]
 > Relations do not provide inline editing capabilities right now.
 
-![Editable list](images/editable-list.png "Editable list")
+![A list of unpaid invoices with a date picker in the column Payment Received on and the button Save invoice payments](images/editable-list.png "Editable list")
 
 To implement editable lists, you need to configure two things:
 

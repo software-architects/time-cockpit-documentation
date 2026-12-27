@@ -47,9 +47,9 @@ In Listen werden Beziehungen auf besondere Weise dargestellt, nämlich als Hyper
 
 ### : 1-Hyperlinks
 
-Ausgehend von einer Liste öffnet diese Art von Hyperlink ein Formular, um genau einen Datensatz anzuzeigen oder zu bearbeiten. Der Kunden-Hyperlink in der Liste der Zeitbuchungen ist ein Beispiel für einen :1-Hyperlink.
+Ausgehend von einer Liste öffnet diese Art von Hyperlink ein Formular, um genau einen Datensatz anzuzeigen oder zu bearbeiten. Der Kunden-Hyperlink in der Projektliste ist ein Beispiel für einen :1-Hyperlink. Ein Klick darauf öffnet das Formular des Kunden über der Liste.
 
-![: 1-Hyperlink](/doc/data-model-customization/images/list-hyperlink.png ": 1-Hyperlink")
+![Die Projektliste mit dem Formular eines Kunden, geöffnet über den Kunden-Hyperlink einer Zeile](images/list-hyperlink.png ": 1-Hyperlink")
 
 Der folgende Code zeigt, wie Sie : 1-Hyperlinks konfigurieren:
 
@@ -73,10 +73,10 @@ Um eine [TimeCockpit.Data.DataModel.View.BoundCell](/api/TimeCockpit.Data.DataMo
 
 Feld | Beschreibung
 --- | ---
-Content | Im obigen Beispiel verwenden wir nur `Current.Customer` als Inhalt des Hyperlinks. In diesem Fall zeigt time cockpit den Wert der Anzeigeeigenschaft einer Entität an. Bei der Entität Kunde wäre das `CompanyName`. Benutzer können die Anzeigeeigenschaft einer Entität natürlich ändern. Würde ein Benutzer die Anzeigeeigenschaft beispielsweise auf `Code` ändern, würde die Spalte den Code eines Kunden als Hyperlink anzeigen.<br/><br/>![Inhalt des Hyperlinks](/doc/data-model-customization/images/hyperlink-content.png "Inhalt des Hyperlinks")
+Content | Im obigen Beispiel verwenden wir nur `Current.Customer` als Inhalt des Hyperlinks. In diesem Fall zeigt time cockpit den Wert der Anzeigeeigenschaft einer Entität an. Bei der Entität Kunde wäre das `CompanyName`. Benutzer können die Anzeigeeigenschaft einer Entität natürlich ändern. Würde ein Benutzer die Anzeigeeigenschaft beispielsweise auf `Code` ändern, würde die Spalte den Code eines Kunden als Hyperlink anzeigen.<br/><br/><img src="images/hyperlink-content.png" alt="Die Projektliste mit den Firmennamen der Kunden als Hyperlinks" title="Inhalt des Hyperlinks" width="620" />
 Title | Legt den Titel des Fensters fest, das geöffnet wird. Der Inhalt des Attributs Title ist üblicherweise ein TCQL-Ausdruck (siehe auch TCQL-Ausdruckssprache), z. B. =Current.Customer.CompanyName. Sie können aber auch komplexere Ausdrücke wie ='Code: ' + Current.APP_Customer.APP_CustomerCode verwenden. Diese Konfiguration ergibt den Fenstertitel Code: [Code des ausgewählten Kunden].
-DockPosition | Diese Eigenschaft legt fest, wo die Darstellung eines Datensatzes (in unserem Fall eines Kunden) geöffnet werden soll. Ist keine Dock-Position festgelegt, öffnet sich ein modales Fenster, das einen einzelnen Datensatz darstellt, z. B. einen Kunden (siehe linke Abbildung unten). Wenn Sie das Fenster in einem anderen Tab (nicht modal) öffnen möchten, müssen Sie eine Dock-Position festlegen. Sie können zwischen Left, Right und Center wählen (siehe rechte Abbildung unten).<br/><br/>![Modales Formular](/doc/data-model-customization/images/modal-form.png "Modales Formular")<br/><br/>![Angedocktes Formular](/doc/data-model-customization/images/docked-form.png "Angedocktes Formular")
-Target | **Die Eigenschaft Target funktioniert nur in Kombination mit einer Dock-Position.** Ist keine Dock-Position festgelegt, hat die Eigenschaft Target keine Wirkung. Haben Sie eine Dock-Position festgelegt, teilt die Eigenschaft Target time cockpit mit, ob der Hyperlink in einem neuen Tab geöffnet oder ein bestehender Tab wiederverwendet werden soll. Ist keine Eigenschaft Target gesetzt, wird der Hyperlink immer in einem neuen Tab geöffnet. Ist Target auf einen Wert gesetzt, prüft der Hyperlink, ob bereits ein Tab mit demselben Target geöffnet ist, und verwendet ihn gegebenenfalls wieder.
+DockPosition | Nur der klassische [Fullclient](~/doc/erste-schritte/systemarchitektur.md#fullclient-klassisch) wertet diese Eigenschaft aus. Sie legt fest, wo der Datensatz (in unserem Fall ein Kunde) geöffnet wird: in einem modalen Fenster, wenn keine Dock-Position festgelegt ist, oder in einem anderen Tab (nicht modal), wenn Sie Left, Right oder Center wählen. Der Web-Client öffnet das Formular immer über der Liste, wie in der Abbildung oben.
+Target | Legt fest, in welchem Tab der Hyperlink geöffnet wird.<br/><br/>**Web-Client:** Die Eigenschaft wirkt nur bei : N-Hyperlinks. Ohne Target oder mit einem frei gewählten Namen wie `Time Sheets` öffnet jeder Klick einen neuen Browser-Tab, ein bereits geöffneter Tab wird nicht wiederverwendet. Mit `_self` öffnet sich die Liste im aktuellen Tab und ersetzt die dort angezeigte Seite.<br/><br/>**Klassischer Fullclient:** Die Eigenschaft Target funktioniert nur in Kombination mit einer Dock-Position. Ist keine Dock-Position festgelegt, hat die Eigenschaft Target keine Wirkung. Haben Sie eine Dock-Position festgelegt, teilt die Eigenschaft Target time cockpit mit, ob der Hyperlink in einem neuen Tab geöffnet oder ein bestehender Tab wiederverwendet werden soll. Ist keine Eigenschaft Target gesetzt, wird der Hyperlink immer in einem neuen Tab geöffnet. Ist Target auf einen Wert gesetzt, prüft der Hyperlink, ob bereits ein Tab mit demselben Target geöffnet ist, und verwendet ihn gegebenenfalls wieder.
 ModelEntityName | Teilt time cockpit mit, von welchem Typ (= welcher Entität) der Datensatz ist, der geöffnet wird.
 EntityObjectUuid | Die technische ID des Datensatzes, der aus der Datenbank geladen und angezeigt wird.
 
@@ -102,9 +102,11 @@ Diese Hyperlinks stellen die umgekehrte Richtung der Beziehung dar. Ein Beispiel
 
 Die Definition eines : N-Hyperlinks ist der Definition eines : 1-Hyperlinks recht ähnlich. Beachten Sie, dass wir für einen : N-Hyperlink keine `NamedFormConfiguration`, sondern eine `NamedListConfiguration` verwenden. Das heißt, wenn ein : N-Hyperlink angeklickt wird, öffnet sich eine Liste von Datensätzen in einem Tab. Im obigen Beispiel versucht time cockpit, die **Standard Liste** zu ermitteln, die für die Entität Zeitbuchung konfiguriert ist, und verwendet diese Liste zur Anzeige der Zeitbuchungen. Um nach den Zeitbuchungen zu filtern, die auf ein bestimmtes Projekt gebucht sind, übergibt die obige NamedListConfiguration einen Parameter (siehe folgenden Abschnitt), nämlich die ID des Projektdatensatzes, an die Liste der Zeitbuchungen. Das Ergebnis ist eine Liste der Zeitbuchungen für ein ausgewähltes Projekt.
 
-Die Eigenschaften Target und Title verhalten sich genau wie bei : 1-Hyperlinks.
+Die Eigenschaften Target und Title sind in der Tabelle oben beschrieben.
 
-![Named List Configuration](/doc/data-model-customization/images/named-list-config.png "Named List Configuration")
+Die folgende Abbildung zeigt beide Listen. Ein Klick auf **Zeitbuchungen** in der Projektliste öffnet die Zeitbuchungen dieses Projekts. Das Projekt wird als Parameter übergeben und ist daher im Filter der geöffneten Liste gesetzt.
+
+![Die Projektliste mit dem Hyperlink Zeitbuchungen eines Projekts und darunter die geöffnete Liste der Zeitbuchungen, ein Pfeil mit der Beschriftung Parameter führt vom Projektcode zum Projekt im Filter](images/named-list-config.png "Named List Configuration")
 
 Für komplexere Szenarien bieten : N-Hyperlinks zwei zusätzliche Eigenschaften, `ListName` und `Condition`. Wenn Sie wie im folgenden Beispiel einen bestimmten Listennamen konfigurieren, können Sie eine bestimmte Liste auswählen, mit der eine Menge von Datensätzen in einem neuen Tab angezeigt wird. Wenn Sie auf die von der konfigurierten Liste zurückgegebene Ergebnismenge einen zusätzlichen Filter anwenden möchten, können Sie eine Bedingung definieren. Die Bedingung ist ein [TCQL-Ausdruck](~/doc/tcql/ausdruckssprache.md), mit dem die Datensätze gefiltert werden. Im obigen Hyperlink-Beispiel wird die `APP_DefaultTimesheetList` verwendet, die Ergebnisse auf Basis der folgenden Abfrage liefert:
 
@@ -140,7 +142,7 @@ From T In Timesheet Where T.APP_Project.APP_ProjectUuid = {@ProjectId} Select T
 
 Benutzerdefinierte Listen können mit eigenen Filterbereichen konfiguriert werden (siehe folgenden Filter). Im Grunde ist der Filterbereich einer Liste einfach ein Formular, wie es überall in time cockpit verwendet wird. Wie Sie eigene Formulare definieren, lesen Sie unter [Benutzerdefinierte Formulare](~/doc/datenmodell-anpassung/formular.md).
 
-![Liste mit Filter](/doc/data-model-customization/images/list-with-filter.png "Liste mit Filter")
+![Der Filterbereich der Liste der Zeitbuchungen mit zwei Spalten von Filterfeldern](images/list-with-filter.png "Liste mit Filter")
 
 Der folgende Filter stammt aus der `APP_DefaultTimesheetList` im Standarddatenmodell von time cockpit. Wie Sie sehen, ist der Filter einfach ein Formular mit Abschnitten und Zellen. Er kann also wie jedes andere Formular konfiguriert werden.
 
@@ -221,7 +223,7 @@ Außerdem können Benutzer für verschiedene Eigenschaften einer Entität eine *
 
 Ist eine Aggregatfunktion konfiguriert und wird eine Liste von Zeitbuchungen z. B. nach Kunde gruppiert, zeigt die Liste die Summe des Umsatzes der Zeitbuchungen pro Kunde an (siehe folgende Abbildung).
 
-![Aggregation in einer Liste](/doc/data-model-customization/images/aggregation-in-list.png "Aggregation in einer Liste")
+![Zeitbuchungen, nach Kunde gruppiert, mit den Summen von Dauer und Umsatz pro Kunde](images/aggregation-in-list.png "Aggregation in einer Liste")
 
 > [!NOTE]
 > Als Aggregatfunktionen können Sie Sum, Average, Minimum und Maximum verwenden.
@@ -233,7 +235,7 @@ Um einen Eintrag in einer normalen Liste zu bearbeiten, müssen Sie den Datensat
 > [!NOTE]
 > Beziehungen können derzeit nicht direkt in der Liste bearbeitet werden.
 
-![Bearbeitbare Liste](/doc/data-model-customization/images/editable-list.png "Bearbeitbare Liste")
+![Eine Liste unbezahlter Rechnungen mit einer Datumsauswahl in der Spalte Bezahlt am und der Schaltfläche Zahlungen speichern](images/editable-list.png "Bearbeitbare Liste")
 
 Um bearbeitbare Listen umzusetzen, müssen Sie zwei Dinge konfigurieren:
 
