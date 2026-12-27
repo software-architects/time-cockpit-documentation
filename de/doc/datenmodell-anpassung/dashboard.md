@@ -97,7 +97,7 @@ Sind nicht alle Layoutgrößen angegeben, wird ein Layout für die angegebene Gr
 
 ## Diagramm
 
-Für Diagramme muss der Name einer Liste als Datenquelle angegeben werden. Zusätzlich können `series`, `seriesDefaults`, `categoryAxis`, `valueAxis`, `legend` und `tooltip` gemäß der [Dokumentation von Kendo UI for Angular](https://www.telerik.com/kendo-angular-ui/components/charts/api/) angegeben werden.
+Für Diagramme muss der Name einer Liste als Datenquelle angegeben werden. Zusätzlich können `series`, `seriesDefaults`, `categoryAxis`, `valueAxis`, `legend` und `tooltip` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> gemäß der [Dokumentation von Kendo UI for Angular](https://www.telerik.com/kendo-angular-ui/components/charts/api/) angegeben werden.
 
 ```
 {
@@ -129,9 +129,9 @@ Für Diagramme muss der Name einer Liste als Datenquelle angegeben werden. Zusä
 
 In `series` gibt es ein zusätzliches Feld `groupField`, das in der API von Kendo UI nicht existiert. Damit können Sie ein Feld angeben, nach dem die Daten innerhalb einer Kategorie gruppiert werden.
 
-`tooltip` mit `"visible": true` und `"shared": true` zeigt einen Tooltip pro Kategorie statt einen pro Punkt: die Kategorie, zum Beispiel der Monat, ist seine Überschrift, darunter steht jede Serie mit ihrem Wert im Format des Serien-Tooltips.
+`tooltip` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> mit `"visible": true` und `"shared": true` zeigt einen Tooltip pro Kategorie statt einen pro Punkt: die Kategorie, zum Beispiel der Monat, ist seine Überschrift, darunter steht jede Serie mit ihrem Wert im Format des Serien-Tooltips.
 
-`categoryMarkerField` nennt eine Ergebnisspalte mit einem kurzen Text, zum Beispiel `Ende` in der Zeile des Monats, in dem ein Projekt endet. Jede Kategorie, deren Zeile in dieser Spalte einen Text hat, erhält ein helles Band über die ganze Kategorie mit dem Text oben. Zeilen ohne Text werden nicht markiert.
+`categoryMarkerField` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> nennt eine Ergebnisspalte mit einem kurzen Text, zum Beispiel `Ende` in der Zeile des Monats, in dem ein Projekt endet. Jede Kategorie, deren Zeile in dieser Spalte einen Text hat, erhält ein helles Band über die ganze Kategorie mit dem Text oben. Zeilen ohne Text werden nicht markiert.
 
 ```
 {
@@ -173,11 +173,20 @@ Die folgenden optionalen Eigenschaften verändern das Aussehen der Kennzahl:
 | `icon` | Font-Awesome-Symbol links neben dem Wert, ohne das Präfix `fa-`, zum Beispiel `clock`. |
 | `color` | Farbe von Wert und Symbol: `accent` (Standard), `success`, `warning` oder `error`. |
 | `colorField` | Ergebnisspalte mit der Farbe (`accent`, `success`, `warning` oder `error`). Hat Vorrang vor `color`. |
-| `footerField` | Ergebnisspalte mit einem kurzen Text unter dem Wert, zum Beispiel `von 160 h Soll`. Damit bekommt der Wert seinen Zusammenhang. Der Text nimmt bis zu zwei Zeilen ein, ein Zeilenumbruch im Text beginnt eine neue Zeile; längere Texte werden abgeschnitten und vollständig als Tooltip angezeigt. Steht in der Zeile kein Text, erscheint keine Fußzeile. |
+| `footerField` | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> Ergebnisspalte mit einem kurzen Text unter dem Wert, zum Beispiel `von 160 h Soll`. Damit bekommt der Wert seinen Zusammenhang. Der Text nimmt bis zu zwei Zeilen ein, ein Zeilenumbruch im Text beginnt eine neue Zeile; längere Texte werden abgeschnitten und vollständig als Tooltip angezeigt. Steht in der Zeile kein Text, erscheint keine Fußzeile. |
 
 `colorField`, `numberFormatField`, `footerField` und `linkField` lesen die Zeile, die die Aggregatfunktion auswählt (`first` oder `last`), bei den übrigen Aggregatfunktionen die erste Zeile des Ergebnisses.
 
 ### Link zu den Datensätzen hinter dem Wert
+
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Januar 2027](~/doc/release-notes/2027-01.md), die es derzeit in Preview gibt. Prod bekommt eine neue Version am zweiten Montag jedes Monats. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
+
+</div>
+<!-- /since -->
 
 Eine Kennzahl kann die Liste öffnen, aus der ihr Wert stammt. So kann ein Benutzer, der einen unerwarteten Wert sieht, die Datensätze dahinter ansehen. Die ganze Kachel ist dann der Link: Sie öffnet die Adresse in einem neuen Tab, ein Pfeil neben dem Titel kennzeichnet sie, und beim Darüberfahren wird die Kachel hervorgehoben.
 
@@ -244,6 +253,15 @@ Der Inhalt darf HTML-Elemente enthalten. Skripte und `style`-Attribute werden en
 Ein Markdown-Widget ohne `title` hat keine Titelleiste, sein Inhalt beginnt am oberen Rand der Kachel.
 
 ### Kartenlayout
+
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Januar 2027](~/doc/release-notes/2027-01.md), die es derzeit in Preview gibt. Prod bekommt eine neue Version am zweiten Montag jedes Monats. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
+
+</div>
+<!-- /since -->
 
 Umschließen Sie den Inhalt mit `<div class="tc-card">`, um ihn als Karte darzustellen: ein Kopf mit Name und Untertitel, eine Angabe pro Zeile mit einem Icon davor und der letzte Absatz (meist Links) am unteren Rand der Kachel. Die Karte verwendet nur die folgenden Klassen; sie passen sich dem Dark Mode an und brauchen keine weiteren Klassen:
 

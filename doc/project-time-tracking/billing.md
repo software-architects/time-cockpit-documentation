@@ -49,7 +49,7 @@ An article consists of the following fields:
 - **Hidden:** Indicates whether the article is hidden or visible in the combobox.
 - **Price (incl. VAT):** The total price, including VAT, for the article.
 
-Name and description are multilingual: they hold a separate text for each language. In the web app you edit the text in your language, which a globe at the end of the field indicates; the texts in the other languages stay unchanged.
+Name and description are multilingual: they hold a separate text for each language. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> In the web app you edit the text in your language, which a globe at the end of the field indicates; the texts in the other languages stay unchanged.
 
 ![Article](images/article.png "Article")
 

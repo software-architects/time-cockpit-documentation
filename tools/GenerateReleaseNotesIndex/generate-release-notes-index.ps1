@@ -20,6 +20,10 @@
 #     several environments have the same version, with all four badges as the key below the grid
 #   - navigation tree: the badges behind the same months, one per environment, as CSS rules between "/* toc-stages: ... */" and
 #     "/* /toc-stages */" in tctemplate/public/main.css (one rule serves both languages, the file names are the same)
+#   - documentation of features that are not in Prod yet, marked by hand with the version that brings them:
+#     "<!-- since: 2027.02 --><!-- /since -->". On a line of its own it gets the badge and a sentence, within a line only
+#     the badge; directly below the heading of a page it stands for the whole page, which then has the badge in the
+#     navigation tree too. When the version is in Prod, the marker is removed with everything in it.
 
 [CmdletBinding()]
 param()
@@ -127,8 +131,68 @@ function Update-MonthPages([string]$folder, [hashtable]$text) {
     }
 }
 
+# Fills the markers "<!-- since: 2027.02 --><!-- /since -->" in all pages of a language and removes those whose version is
+# in Prod. Returns the pages that have one directly below their heading, for the navigation tree.
+function Update-FeatureStages([string]$folder, [hashtable]$text) {
+    $marker = '(?s)<!-- since: (?<version>[^\r\n]*?) -->.*?<!-- /since -->'
+    foreach ($file in Get-ChildItem -LiteralPath $folder -Recurse -Filter '*.md') {
+        $path = $file.FullName
+        $old = [System.IO.File]::ReadAllText($path, $utf8)
+        if (-not $old.Contains('<!-- since:')) { continue }
+        $nl = if ($old.Contains("`r`n")) { "`r`n" } else { "`n" }
+        $new = $old.Replace("`r`n", "`n")
+        $found = [regex]::Matches($new, $marker)
+        if ($found.Count -ne [regex]::Matches($new, '<!-- since:').Count) { throw "${path}: a 'since' marker has no '<!-- /since -->'." }
+        # From the last to the first, so that the positions stay right.
+        foreach ($m in @($found) | Sort-Object Index -Descending) {
+            $version = $m.Groups['version'].Value
+            if ($version -notmatch '^\d{4}\.(0[1-9]|1[0-2])$') { throw "${path}: '$version' is not a version like 2027.01." }
+            $month = $version.Replace('.', '-')
+            $stage = Get-Stage $month
+            $end = $m.Index + $m.Length
+            $startsLine = $m.Index -eq 0 -or $new[$m.Index - 1] -eq "`n"
+            $ownLine = $startsLine -and ($end -eq $new.Length -or $new[$end] -eq "`n")
+            # Markdown reads a line that starts with a comment as HTML and would show its links and bold text as typed.
+            if ($startsLine -and -not $ownLine) { throw "${path}: put the 'since' marker of version $version on a line of its own or behind some text." }
+            if (-not $stage) {
+                $start = $m.Index
+                if ($ownLine) {
+                    # with the line and the blank line below it
+                    while ($end -lt $new.Length -and $new[$end] -eq "`n") { $end++ }
+                }
+                elseif ($new[$start - 1] -eq ' ') { $start-- }
+                $new = $new.Remove($start, $end - $start)
+                continue
+            }
+            if ($ownLine) {
+                $name = Format-Month ([datetime]::ParseExact($month, 'yyyy-MM', $invariant)) $text.Calendar
+                if (Test-MonthPage (Join-Path $folder 'release-notes') "$month.md") { $name = "[$name](~/doc/release-notes/$month.md)" }
+                $sentence = $text.Feature[$stage] -f $name
+                if ($stage -ne 'dev') { $sentence += " $(Get-ProdSentence $month $stage $text)" }
+                $content = @(
+                    ''
+                    '<div class="tc-stage-line">'
+                    (Get-StageBadge $stage)
+                    ''
+                    "$sentence [$($text.LinkText)]($($text.Environments))"
+                    ''
+                    '</div>'
+                    ''
+                ) -join "`n"
+                if ($new.Substring(0, $m.Index) -match '(?m)^# .+\n\n\z') {
+                    @{ Href = $path.Substring($folder.Length + 1).Replace('\', '/') -replace '\.md$', '.html'; Stage = $stage }
+                }
+            }
+            else { $content = "[$(Get-StageBadge $stage)]($($text.Environments) `"$($text.BadgeTitle[$stage])`")" }
+            $new = $new.Remove($m.Index, $m.Length).Insert($m.Index, "<!-- since: $version -->$content<!-- /since -->")
+        }
+        Save-IfChanged $path $old $new.Replace("`n", $nl)
+    }
+}
+
 # Writes the badges in the navigation tree: one rule per month and environment. main.css says where the four places are.
-function Update-TocStages([string]$path) {
+# $newPages: whole pages about a feature that is not in Prod yet (Update-FeatureStages).
+function Update-TocStages([string]$path, [object[]]$newPages) {
     $old = [System.IO.File]::ReadAllText($path, $utf8)
     $nl = if ($old.Contains("`r`n")) { "`r`n" } else { "`n" }
     $rules = foreach ($name in $tocMonths | Sort-Object -Descending) {
@@ -144,6 +208,13 @@ function Update-TocStages([string]$path) {
             ''
         }
     }
+    $rules = @($rules) + @(foreach ($page in $newPages) {
+        ".toc a[href$=`"/$($page.Href)`"]::after {"
+        "  background-color: var(--tc-stage-$($page.Stage));"
+        "  content: `"$($stageNames[$page.Stage])`";"
+        '}'
+        ''
+    })
     $match = [regex]::Matches($old, '(?s)(?<=/\* toc-stages: [^\r\n]*\*/\r?\n).*?(?=/\* /toc-stages \*/)')
     if ($match.Count -ne 1) { throw "${path}: expected one block 'toc-stages'." }
     $block = (@($rules) + '') -join $nl
@@ -217,40 +288,61 @@ function Update-Overview([string]$path, [string]$linkPrefix, [string]$versionLab
 Update-Overview (Join-Path $repoRoot "doc\release-notes\overview.md") "" "Current version:" $calendarText.en
 Update-Overview (Join-Path $repoRoot "de\doc\release-notes\ueberblick.md") "~/doc/release-notes/" "Aktuelle Version:" $calendarText.de
 
-Update-MonthPages (Join-Path $repoRoot "doc\release-notes") @{
-    dev         = "**Not in Prod yet.** The web client has this version only in Dev for now. We are still working on it, and these release notes can change."
-    preview     = "**Not in Prod yet.** The web client has this version in Preview for now."
-    rc          = "**Not in Prod yet.** The web client has this version as the release candidate (RC) for now."
-    ProdByRule  = @{
-        preview = "Prod gets a new version on the second Monday of each month."
-        rc      = "It goes to Prod next, on the second Monday of the month."
+$stageText = @{
+    en = @{
+        dev         = "**Not in Prod yet.** The web client has this version only in Dev for now. We are still working on it, and these release notes can change."
+        preview     = "**Not in Prod yet.** The web client has this version in Preview for now."
+        rc          = "**Not in Prod yet.** The web client has this version as the release candidate (RC) for now."
+        ProdByRule  = @{
+            preview = "Prod gets a new version on the second Monday of each month."
+            rc      = "It goes to Prod next, on the second Monday of the month."
+        }
+        ProdOnDay   = @{
+            preview = "It goes to Prod on {0} in the evening."
+            rc      = "It goes to Prod next, on {0} in the evening."
+        }
+        Calendar    = $calendarText.en
+        # {0} is the month with a link to its release notes
+        Feature     = @{
+            dev     = "**Not in Prod yet.** What is described here comes with version {0}, which is only in Dev for now. We are still working on it, and it can change."
+            preview = "**Not in Prod yet.** What is described here comes with version {0}, which is in Preview for now."
+            rc      = "**Not in Prod yet.** What is described here comes with version {0}, which is the release candidate (RC) for now."
+        }
+        BadgeTitle  = @{ dev = "Not in Prod yet, only in Dev for now"; preview = "Not in Prod yet, in Preview for now"; rc = "Not in Prod yet, in the release candidate for now" }
+        LinkText    = "Which environment do I have?"
+        Environments = "~/doc/release-notes/overview.md#environments"
+        Generated   = "generated from environments.yml, do not edit by hand"
     }
-    ProdOnDay   = @{
-        preview = "It goes to Prod on {0} in the evening."
-        rc      = "It goes to Prod next, on {0} in the evening."
+    de = @{
+        dev         = "**Noch nicht in Prod.** Der Web-Client hat diese Version derzeit nur in Dev. Wir arbeiten noch daran, und diese Release Notes können sich ändern."
+        preview     = "**Noch nicht in Prod.** Der Web-Client hat diese Version derzeit in Preview."
+        rc          = "**Noch nicht in Prod.** Der Web-Client hat diese Version derzeit als Release Candidate (RC)."
+        ProdByRule  = @{
+            preview = "Prod bekommt eine neue Version am zweiten Montag jedes Monats."
+            rc      = "Sie kommt als Nächstes in Prod, am zweiten Montag des Monats."
+        }
+        ProdOnDay   = @{
+            preview = "In Prod kommt sie am {0} abends."
+            rc      = "Sie kommt als Nächstes in Prod, am {0} abends."
+        }
+        Calendar    = $calendarText.de
+        # {0} as above
+        Feature     = @{
+            dev     = "**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version {0}, die es derzeit nur in Dev gibt. Wir arbeiten noch daran, und es kann sich ändern."
+            preview = "**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version {0}, die es derzeit in Preview gibt."
+            rc      = "**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version {0}, die es derzeit als Release Candidate (RC) gibt."
+        }
+        BadgeTitle  = @{ dev = "Noch nicht in Prod, derzeit nur in Dev"; preview = "Noch nicht in Prod, derzeit in Preview"; rc = "Noch nicht in Prod, derzeit im Release Candidate" }
+        LinkText    = "Welche Umgebung habe ich?"
+        Environments = "~/doc/release-notes/ueberblick.md#umgebungen"
+        Generated   = "erzeugt aus environments.yml, nicht von Hand bearbeiten"
     }
-    Calendar    = $calendarText.en
-    LinkText    = "Which environment do I have?"
-    Environments = "~/doc/release-notes/overview.md#environments"
-    Generated   = "generated from environments.yml, do not edit by hand"
 }
 
-Update-MonthPages (Join-Path $repoRoot "de\doc\release-notes") @{
-    dev         = "**Noch nicht in Prod.** Der Web-Client hat diese Version derzeit nur in Dev. Wir arbeiten noch daran, und diese Release Notes können sich ändern."
-    preview     = "**Noch nicht in Prod.** Der Web-Client hat diese Version derzeit in Preview."
-    rc          = "**Noch nicht in Prod.** Der Web-Client hat diese Version derzeit als Release Candidate (RC)."
-    ProdByRule  = @{
-        preview = "Prod bekommt eine neue Version am zweiten Montag jedes Monats."
-        rc      = "Sie kommt als Nächstes in Prod, am zweiten Montag des Monats."
-    }
-    ProdOnDay   = @{
-        preview = "In Prod kommt sie am {0} abends."
-        rc      = "Sie kommt als Nächstes in Prod, am {0} abends."
-    }
-    Calendar    = $calendarText.de
-    LinkText    = "Welche Umgebung habe ich?"
-    Environments = "~/doc/release-notes/ueberblick.md#umgebungen"
-    Generated   = "erzeugt aus environments.yml, nicht von Hand bearbeiten"
+$newPages = foreach ($language in 'en', 'de') {
+    $folder = Join-Path $repoRoot $(if ($language -eq 'en') { 'doc' } else { 'de\doc' })
+    Update-MonthPages (Join-Path $folder 'release-notes') $stageText[$language]
+    Update-FeatureStages $folder $stageText[$language]
 }
 
-Update-TocStages (Join-Path $repoRoot "tctemplate\public\main.css")
+Update-TocStages (Join-Path $repoRoot "tctemplate\public\main.css") $newPages

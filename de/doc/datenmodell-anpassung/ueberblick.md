@@ -70,6 +70,23 @@ Mit einem leistungsfähigen Berechtigungssystem können Sie ein eigenes Berechti
 
 ![Berechtigungen](/doc/data-model-customization/images/wc-edit-permission.png "Berechtigungen")
 
+## Übersetzungen
+
+Die Namen und Meldungen des Datenmodells können je Sprache einen Text haben. Administratoren übersetzen sie im OnCockpit Admin oder im Web-Client <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit nur in Dev")<!-- /since -->. Siehe [Übersetzungen](~/doc/datenmodell-anpassung/uebersetzungen.md)
+
+## Wann Benutzer ein geändertes Datenmodell erhalten
+
+<!-- since: 2027.02 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="dev">Dev</span>
+
+**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Februar 2027](~/doc/release-notes/2027-02.md), die es derzeit nur in Dev gibt. Wir arbeiten noch daran, und es kann sich ändern. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
+
+</div>
+<!-- /since -->
+
+Ändert sich das Datenmodell Ihres Mandanten, zum Beispiel weil ein Administrator eine Liste oder ein Formular gespeichert hat, sehen Benutzer, die time cockpit geöffnet haben, den Hinweis **Datenmodell geändert**. **Neu laden** lädt die Seite mit dem geänderten Datenmodell neu. Kommt gleichzeitig eine neue Version von time cockpit, erscheint nur der Hinweis **Neue Version**; mit der neuen Version wird auch das geänderte Datenmodell geladen.
+
 ## Web API
 
 Zusätzlich bietet time cockpit eine leistungsfähige Web API, mit der Sie alle Ihre Daten abfragen und verwalten können. Die Web API kann für Datenanalyse usw. und Datenintegration verwendet werden. Siehe [Web API](~/doc/web-api/ueberblick.md)

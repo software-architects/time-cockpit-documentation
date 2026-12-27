@@ -69,6 +69,23 @@ With a powerful permission framework you can configure your own permission model
 
 ![Permissions](images/wc-edit-permission.png "Permissions")
 
+## Translations
+
+The names and messages of the data model can have a text per language. Administrators translate them in OnCockpit Admin or in the web client <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since -->. See [Translations](~/doc/data-model-customization/translations.md)
+
+## When Users Get a Changed Data Model
+
+<!-- since: 2027.02 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="dev">Dev</span>
+
+**Not in Prod yet.** What is described here comes with version [February 2027](~/doc/release-notes/2027-02.md), which is only in Dev for now. We are still working on it, and it can change. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
+When the data model of your tenant changes, for example because an administrator saved a list or a form, users who have time cockpit open see the notification **Data Model Changed**. **Reload** loads the page again with the changed data model. If a new version of time cockpit arrives at the same time, only the notification **New Version** appears; loading the new version also loads the changed data model.
+
 ## Web API
 
 Additionally, time cockpit features a powerful web api which lets you query and manage all your data. The web api can be used for data analysis etc. data integration. See [Web API](~/doc/web-api/overview.md)

@@ -76,6 +76,15 @@ public class Startup : FunctionsStartup
 
 ### Authenticate with a PAT in tools that only offer basic authentication
 
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
 Some tools cannot send a bearer header and only ask for a username and a password, for example the OData feed in Excel or Power BI. In these tools, enter `pat` as username and the PAT as password. Your time cockpit username and password are not needed. This needs time cockpit 2027.01 or later.
 
 The Web API treats such a request like a request with `Authorization: Bearer YOUR_PAT`: the scope and the validity of the PAT apply. From time cockpit 2027.01, the `/token` endpoint does not accept a PAT.

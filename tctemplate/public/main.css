@@ -274,8 +274,9 @@ article h4 {
 
 /* --- Environment of a version in the release notes ---------------------------------- */
 /* Same badge as in the menu bar of the web client. The generator for the release notes writes the markup
-   (tools/GenerateReleaseNotesIndex). */
+   (tools/GenerateReleaseNotesIndex), also in pages about a feature that is not in Prod yet. */
 .tc-stage,
+.toc a::after,
 .toc a[href*="/release-notes/"]::before,
 .toc a[href*="/release-notes/"]::after,
 .toc li:has(> a[href*="/release-notes/"])::before,
@@ -344,6 +345,12 @@ article .tc-calendar [data-stage] {
   order: 2;
 }
 
+/* the badge of any other page, behind its name */
+.toc a:not([href*="/release-notes/"])::after {
+  font-size: 0.6875rem;
+  margin-inline-start: 0.35rem;
+}
+
 /* toc-stages: generated from environments.yml by tools/GenerateReleaseNotesIndex, do not edit by hand */
 .toc a[href$="/release-notes/2027-02.html"]::before {
   background-color: var(--tc-stage-dev);
@@ -363,6 +370,26 @@ article .tc-calendar [data-stage] {
 .toc a[href$="/release-notes/2026-12.html"]::after {
   background-color: var(--tc-stage-rc);
   content: "RC";
+}
+
+.toc a[href$="/reporting/employee-dashboard.html"]::after {
+  background-color: var(--tc-stage-preview);
+  content: "Preview";
+}
+
+.toc a[href$="/reporting/project-manager-dashboard.html"]::after {
+  background-color: var(--tc-stage-preview);
+  content: "Preview";
+}
+
+.toc a[href$="/berichte/mitarbeiter-dashboard.html"]::after {
+  background-color: var(--tc-stage-preview);
+  content: "Preview";
+}
+
+.toc a[href$="/berichte/projektleiter-dashboard.html"]::after {
+  background-color: var(--tc-stage-preview);
+  content: "Preview";
 }
 
 /* /toc-stages */
@@ -533,7 +560,12 @@ article .tc-release-months p {
   }
 }
 
-/* month page: badge and sentence below the heading */
+/* badge that links to the environments, within a line of a page about something else */
+article a:has(> .tc-stage) {
+  text-decoration: none;
+}
+
+/* month page and page of a new feature: badge and sentence below the heading */
 article .tc-stage-line {
   align-items: baseline;
   display: grid;

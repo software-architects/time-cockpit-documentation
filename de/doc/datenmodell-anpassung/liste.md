@@ -41,6 +41,17 @@ In vielen Fällen reichen BoundCells völlig aus. Wenn Benutzer jedoch mehr Kont
 </List>
 ```
 
+### Formeln für Spaltentitel und Sichtbarkeit
+
+Der `Header` einer Zelle legt den Titel ihrer Spalte fest, `IsColumnVisible`, ob die Spalte angezeigt wird. Beide können ein TCQL-Ausdruck sein, der mit einem Gleichheitszeichen beginnt, zum Beispiel `=:Translate('List.APP_DefaultTimesheetList.From')`. Sie gelten für die ganze Spalte und nicht für eine einzelne Zeile, deshalb hat ein Ausdruck mit `Current` dort keinen Wert. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit nur in Dev")<!-- /since --> Die Liste verhält sich dann so:
+
+Eigenschaft | Ergebnis eines Ausdrucks mit `Current`
+--- | ---
+`Header` | Der Titel ist der Name der Eigenschaft, die die Spalte zeigt. Eine Spalte mit berechnetem Inhalt bleibt ohne Titel.
+`IsColumnVisible` | Die Spalte bleibt sichtbar.
+
+Dasselbe gilt für die Druckansicht und die Exporte der Liste, auch wenn der Ausdruck einen Fehler enthält.
+
 ## Hyperlinks in Listen
 
 In Listen werden Beziehungen auf besondere Weise dargestellt, nämlich als Hyperlinks. Es gibt zwei Arten von Hyperlinks:

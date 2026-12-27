@@ -77,6 +77,15 @@ public class Startup : FunctionsStartup
 
 ### Mit einem PAT in Werkzeugen authentifizieren, die nur Basic-Authentifizierung anbieten
 
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Januar 2027](~/doc/release-notes/2027-01.md), die es derzeit in Preview gibt. Prod bekommt eine neue Version am zweiten Montag jedes Monats. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
+
+</div>
+<!-- /since -->
+
 Manche Werkzeuge können keinen Bearer-Header senden und fragen nur nach Benutzername und Passwort, zum Beispiel der OData-Feed in Excel oder Power BI. Geben Sie in diesen Werkzeugen `pat` als Benutzernamen und das PAT als Passwort ein. Ihr time cockpit Benutzername und Ihr Passwort werden nicht benötigt. Dafür ist time cockpit 2027.01 oder neuer nötig.
 
 Die Web API behandelt eine solche Anfrage wie eine Anfrage mit `Authorization: Bearer YOUR_PAT`: Es gelten der Geltungsbereich und die Gültigkeitsdauer des PAT. Ab time cockpit 2027.01 nimmt der Endpunkt `/token` kein PAT an.

@@ -114,7 +114,7 @@ In der Tagesansicht, der Arbeitswochenansicht und der Wochenansicht können Sie 
 - Halten Sie die Taste **STRG** gedrückt und ändern Sie die Zoomstufe mit dem Mausrad.
 - Ziehen Sie auf dem Touchpad oder dem Touchscreen zwei Finger auseinander oder zusammen.
 
-Beim Zoomen bleibt die Uhrzeit, die Sie gerade ansehen, an ihrer Stelle: bei den Zoom-Befehlen und den Tastenkürzeln die Mitte des sichtbaren Bereichs, beim Mausrad und beim Zoomen mit zwei Fingern über dem Kalender die Stelle unter dem Mauszeiger oder den Fingern. Die Zoomstufe wird für Ihren Benutzer in diesem Browser gespeichert.
+Beim Zoomen <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> bleibt die Uhrzeit, die Sie gerade ansehen, an ihrer Stelle: bei den Zoom-Befehlen und den Tastenkürzeln die Mitte des sichtbaren Bereichs, beim Mausrad und beim Zoomen mit zwei Fingern über dem Kalender die Stelle unter dem Mauszeiger oder den Fingern. Die Zoomstufe wird für Ihren Benutzer in diesem Browser gespeichert.
 
 ### Navigation
 

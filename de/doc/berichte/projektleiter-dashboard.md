@@ -5,6 +5,15 @@ en_page: doc/reporting/project-manager-dashboard.md
 ---
 # Projektleiter-Dashboard
 
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Januar 2027](~/doc/release-notes/2027-01.md), die es derzeit in Preview gibt. Prod bekommt eine neue Version am zweiten Montag jedes Monats. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
+
+</div>
+<!-- /since -->
+
 Das Projektleiter-Dashboard zeigt den Stand eines Projekts auf einer Seite: seinen Status, wie viel vom Budget verbraucht ist, wie viele Stunden verrechenbar sind, was noch nicht verrechnet ist, den Umsatz, was er je Stunde bringt, den Budgetverlauf und die Tätigkeiten mit Handlungsbedarf.
 
 Sie öffnen es in der Web-App unter **Verwaltung** > **Verrechnung** > **Projektleiter-Dashboard**. Mit den Standardberechtigungen steht der Eintrag den Rollen **BillingAdmin**, **ProjectManager** und **ProjectController** (siehe [Navigation und Zugriffsrechte](~/doc/navigation-und-zugriffsrechte.md)) zur Verfügung.
@@ -19,7 +28,7 @@ Sie öffnen es in der Web-App unter **Verwaltung** > **Verrechnung** > **Projekt
 
 ## Projektkachel
 
-Die Kachel links zeigt Kunde, Projektleitung, Laufzeit, Stundensatz und Art des Projekts, das Datum der letzten Rechnung sowie Links zu den Listen **Budgetkontrolle für Projekte** und **Budgetkontrolle für Tätigkeiten**. Auch Projektname und Kunde sind Links. Jeder Link öffnet sich in einem neuen Tab, und sein Tooltip sagt, was er öffnet, zum Beispiel "Projekt öffnen (neuer Tab)".
+Die Kachel links zeigt Kunde, Projektleitung, Laufzeit, Stundensatz und Art des Projekts, das Datum der letzten Rechnung sowie Links zu den Listen **Budgetkontrolle für Projekte** und **Budgetkontrolle für Tätigkeiten**. Auch Projektname und Kunde sind Links. Jeder Link öffnet sich in einem neuen Tab, <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit nur in Dev")<!-- /since --> und sein Tooltip sagt, was er öffnet, zum Beispiel "Projekt öffnen (neuer Tab)".
 
 Hat mindestens eine Tätigkeit des Projekts ein Budget, vergleicht eine Zeile das Projektbudget mit der Summe der Tätigkeitsbudgets, abgeschlossene Tätigkeiten eingeschlossen, zum Beispiel „Budget 143 h · Tätigkeiten 77,5 h · 65,5 h nicht verteilt“. Sie zeigt, ob ein Teil des Projektbudgets keiner Tätigkeit zugeordnet ist oder um wie viele Stunden die Tätigkeiten das Projektbudget übersteigen. So wird verständlich, warum ein Projekt im Budget liegen kann, obwohl seine Tätigkeiten ihre Budgets überschritten haben. Ein Projektbudget als Betrag wird mit dem Stundensatz des Projekts in Stunden umgerechnet.
 

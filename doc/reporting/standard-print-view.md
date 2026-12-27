@@ -21,13 +21,22 @@ Show Filter | Indicates whether to show the filter header on top of the report.
 Font Family | Determines the font that is used in the whole report. In the Print View only one font can be used.
 Font Size | Determines the font size that is used for the data rows and the header. The font size does not effect the font size of the title.
 Wrap Mode | Auto Fit: Resizes the width of the columns along the widest text found in the first 500 rows.<br/>Wrap: If the text in a column exceeds a certain width the text is wrapped.<br/>Truncate: If the text in a column exceeds a certain width the text is truncated.
-Color | Determines the color of the line below the column headers. All other lines and the group rows are gray.
+Color | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> Determines the color of the line below the column headers. All other lines and the group rows are gray.
 Orientation | Automatic: Determines the orientation according to the width of the data contained in the report.<br/>Portrait: Indicates that the report should be rendered in portrait mode.<br/>Landscape: Indicates that the report should be rendered in landscape mode.
 Page Size | A set of predefined report formats.
 
 Each report can be exported to various output formats, PDF, Excel or Word. To do so, you can use the drop down menu in the **Print View** split button, or the corresponding buttons in the report viewer menu.
 
 ## Report Layout
+
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
 
 The report shows the title and the active filters at the top of the first page, for example **Customer: Contoso · Project: Website**. From the second page on, the title is repeated at the top of every page (in a Word file on every page, including the first). The footer of every page shows when the report was created and the page number, for example **Page 2 of 5**.
 
@@ -37,9 +46,9 @@ A report downloaded as an Excel file has no page header and footer; the title an
 
 ## Print View and Export in the Web App
 
-In the web app, open the print view of a list with **Views** > **Print view** in the toolbar of the list. The print view uses the current sorting, grouping and filter of the list. While time cockpit creates the report, the report area shows **Creating the report …**. The filters and the toolbar stay usable: click **Cancel** or choose **Views** > **List view** to stop and return to the list. If the report cannot be created, a notification says why and the list is shown again. If the request does not reach the report service at all, for example because your sign-in has expired, the report area shows the page that came back instead; **Views** > **List view** shows the list again.
+In the web app, open the print view of a list with **Views** > **Print view** in the toolbar of the list. The print view uses the current sorting, grouping and filter of the list. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> While time cockpit creates the report, the report area shows **Creating the report …**. The filters and the toolbar stay usable: click **Cancel** or choose **Views** > **List view** to stop and return to the list. If the report cannot be created, a notification says why and the list is shown again. If the request does not reach the report service at all, for example because your sign-in has expired, the report area shows the page that came back instead; **Views** > **List view** shows the list again.
 
-The **Export** menu in the toolbar offers two kinds of files:
+The **Export** menu in the toolbar offers two kinds of files: <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since -->
 
 Entry | Result
 --- | ---

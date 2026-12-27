@@ -4,6 +4,15 @@ description: The employee dashboard of time cockpit shows overtime balance, miss
 ---
 # Employee Dashboard
 
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
 The employee dashboard shows the working time figures of one employee for a period on one page: the overtime balance, the hours booked, missing days, remaining vacation, working time violations and telework.
 
 Open it in the web app under **Users** > **Working Time** > **Employee Dashboard**.
@@ -34,7 +43,7 @@ Click **Apply Filter** to load the dashboard for a new selection.
 | **Vacation History** | How the remaining vacation developed. | |
 | **Hours by Project** | The hours of the period per project. | |
 
-A tile with a link opens the list behind it with the filter already set to the employee and period of the dashboard. The links of the summary tile open in a new tab as well, and their tooltip says what they open, for example "Open employee (new tab)".
+A tile with a link opens the list behind it with the filter already set to the employee and period of the dashboard. The links of the summary tile open in a new tab as well, <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> and their tooltip says what they open, for example "Open employee (new tab)".
 
 ## Related Pages
 

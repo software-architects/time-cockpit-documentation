@@ -5,6 +5,15 @@ en_page: doc/reporting/employee-dashboard.md
 ---
 # Mitarbeiter-Dashboard
 
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Januar 2027](~/doc/release-notes/2027-01.md), die es derzeit in Preview gibt. Prod bekommt eine neue Version am zweiten Montag jedes Monats. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
+
+</div>
+<!-- /since -->
+
 Das Mitarbeiter-Dashboard zeigt die Arbeitszeitkennzahlen eines Mitarbeiters für einen Zeitraum auf einer Seite: Überstundensaldo, gebuchte Stunden, fehlende Tage, Resturlaub, Arbeitszeitverstöße und Telework.
 
 Sie öffnen es in der Web-App unter **Benutzer** > **Arbeitszeit** > **Mitarbeiter-Dashboard**.
@@ -35,7 +44,7 @@ Mit **Filter anwenden** laden Sie das Dashboard für eine neue Auswahl.
 | **Urlaubsverlauf** | Wie sich der Resturlaub entwickelt hat. | |
 | **Stunden je Projekt** | Die Stunden des Zeitraums je Projekt. | |
 
-Eine Kachel mit Link öffnet die Liste dahinter, mit dem Filter schon auf Mitarbeiter und Zeitraum des Dashboards gesetzt. Auch die Links der Zusammenfassung öffnen sich in einem neuen Tab, und ihr Tooltip sagt, was sie öffnen, zum Beispiel "Mitarbeiter öffnen (neuer Tab)".
+Eine Kachel mit Link öffnet die Liste dahinter, mit dem Filter schon auf Mitarbeiter und Zeitraum des Dashboards gesetzt. Auch die Links der Zusammenfassung öffnen sich in einem neuen Tab, <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit nur in Dev")<!-- /since --> und ihr Tooltip sagt, was sie öffnen, zum Beispiel "Mitarbeiter öffnen (neuer Tab)".
 
 ## Verwandte Seiten
 

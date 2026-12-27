@@ -40,6 +40,17 @@ For a lot of cases, using BoundCells will be just fine. However, if users want t
 </List>
 ```
 
+### Formulas for Column Titles and Visibility
+
+The `Header` of a cell sets the title of its column, and `IsColumnVisible` sets whether the column is shown. Both can be a TCQL expression that starts with an equal sign, for example `=:Translate('List.APP_DefaultTimesheetList.From')`. They apply to the whole column and not to a single row, so an expression with `Current` has no value there. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> The list then behaves as follows:
+
+Property | Result of an expression with `Current`
+--- | ---
+`Header` | The title is the name of the property the column shows. A column with a calculated content stays without a title.
+`IsColumnVisible` | The column stays visible.
+
+The same applies to the print view and the exports of the list, also when the expression contains an error.
+
 ## Hyperlinks in Lists
 
 In lists, relations are rendered in a special way, namely as hyperlinks. There are two different kinds of hyperlinks:

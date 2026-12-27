@@ -195,6 +195,15 @@ Die Ausdrücke können mit `Current` auch auf das aktuelle [TimeCockpit.Data.Ent
 
 ## Abfragen in Formularen
 
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Januar 2027](~/doc/release-notes/2027-01.md), die es derzeit in Preview gibt. Prod bekommt eine neue Version am zweiten Montag jedes Monats. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
+
+</div>
+<!-- /since -->
+
 Ein Ausdruck in einer Zelle kann nur auf den aktuellen Datensatz zugreifen. Um eine Kennzahl zu zeigen, die aus anderen Datensätzen berechnet wird, etwa die Summe aller Zeitbuchungen einer Aufgabe, deklarieren Sie eine Abfrage im Formular und binden Zellen an ihr Ergebnis. Abfragen werden in den Bearbeitungsformularen des Web-Clients unterstützt.
 
 Die Abfragen werden mit `web:Form.Queries` am Wurzelelement deklariert, vor dem ersten Tab. Der Präfix `web:` benötigt die Namespace-Deklarationen am Wurzelelement des Formulars. Jede `web:FormQuery` hat einen `Name` und eine TCQL-Abfrage in `Query`. Ein `web:Parameter` übergibt einen Wert des aktuellen Datensatzes an die Abfrage: Sein `Name` wird in der Abfrage als `@Name` verwendet, sein `Value` ist `=Current.`, gefolgt von einer Eigenschaft, einer Relation oder `ObjectUuid`. Eine Zelle zeigt eine Spalte des Abfrageergebnisses mit `=Query.<Name>.<Spalte>`:
@@ -246,8 +255,8 @@ Name | Beschreibung
 `ColSpan` | Anzahl der Abschnittsspalten einer Zelle.
 `Header` | Die Beschriftung der Zelle.
 `IsVisible` | Gibt an, ob die Zelle sichtbar ist.
-`IsEnabled` | Gibt an, ob das Eingabesteuerelement aktiviert ist. Im Web-Client ist ein deaktiviertes Steuerelement eine graue Fläche mit einem Schloss hinter der Beschriftung; sein Wert lässt sich weiterhin markieren und kopieren.
-`IsReadOnly` | Gibt an, ob ein Eingabesteuerelement oder ein schreibgeschützter Wert wie in Listen angezeigt wird. Im Web-Client ist ein schreibgeschützter Wert reiner Text ohne graue Fläche und Schloss, ein boolescher Wert nur sein Zeichen.
+`IsEnabled` | Gibt an, ob das Eingabesteuerelement aktiviert ist. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit nur in Dev")<!-- /since --> Im Web-Client ist ein deaktiviertes Steuerelement eine graue Fläche mit einem Schloss hinter der Beschriftung; sein Wert lässt sich weiterhin markieren und kopieren.
+`IsReadOnly` | Gibt an, ob ein Eingabesteuerelement oder ein schreibgeschützter Wert wie in Listen angezeigt wird. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit nur in Dev")<!-- /since --> Im Web-Client ist ein schreibgeschützter Wert reiner Text ohne graue Fläche und Schloss, ein boolescher Wert nur sein Zeichen.
 
 ### TextCell
 
@@ -284,18 +293,18 @@ Zusätzlich können Sie bei [TimeCockpit.Data.DataModel.View.RelationCell](/api/
 
 ### BulletGraphCell
 
-Die `BulletGraphCell` zeigt eine Zahl als waagrechten Balken. In Listen und Formularen des Web-Clients zeigt sie den Bereich von `Minimum` bis `Maximum` als helle Spur hinter den Balken. In Formularen ist sie schreibgeschützt und zeigt unter den Balken eine Legende mit einem Eintrag je gesetztem Wert: die Farbe seines Balkens, eine Beschriftung und den formatierten Wert.
+Die `BulletGraphCell` zeigt eine Zahl als waagrechten Balken. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> In Listen und Formularen des Web-Clients zeigt sie den Bereich von `Minimum` bis `Maximum` als helle Spur hinter den Balken. In Formularen ist sie schreibgeschützt und zeigt unter den Balken eine Legende mit einem Eintrag je gesetztem Wert: die Farbe seines Balkens, eine Beschriftung und den formatierten Wert.
 
 Name | Beschreibung
 --- | ---
 `Value` | Der Wert, der als Hauptbalken gezeichnet wird.
 `ProjectedValue` | Ein zweiter Wert, der als hellerer Balken hinter dem Hauptbalken gezeichnet wird, zum Beispiel die Summe einschließlich des Anteils anderer Personen.
-`ComparativeValue` | Ein Zielwert, der als schmale Linie über die Balken hinaus gezeichnet wird. Listen zeichnen für den Wert 0 keine Linie.
+`ComparativeValue` | Ein Zielwert. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> Er wird als schmale Linie über die Balken hinaus gezeichnet. Listen zeichnen für den Wert 0 keine Linie.
 `Minimum`, `Maximum` | Der Bereich des Balkens. `Minimum` ist standardmäßig 0.
-`BackgroundColor`, `ProjectedValueBackgroundColor` | Die Farben des Haupt- und des Prognosebalkens. Ohne Angabe hat der Hauptbalken die Theme-Farbe (die Akzentfarbe Ihres Mandanten oder Blau) und der Prognosebalken einen hellen Ton davon. Eine sehr helle Akzentfarbe wird im hellen Modus dunkler dargestellt, damit sich der Balken von der Spur abhebt.
+`BackgroundColor`, `ProjectedValueBackgroundColor` | Die Farben des Haupt- und des Prognosebalkens. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> Ohne Angabe hat der Hauptbalken die Theme-Farbe (die Akzentfarbe Ihres Mandanten oder Blau) und der Prognosebalken einen hellen Ton davon. Eine sehr helle Akzentfarbe wird im hellen Modus dunkler dargestellt, damit sich der Balken von der Spur abhebt.
 `NumberFormatPattern` | Das Zahlenformat der Werte in der Legende. Standard ist `#,##0.00`.
 
-Jede Eigenschaft nimmt eine Konstante oder einen Ausdruck wie `=Current.USR_Budget`. Die Beschriftungen der Legende setzen Sie mit den `web:`-Attributen `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` und `web:MaximumLabel`, als Text oder als Ausdruck. Ohne Beschriftung zeigt die Legende den Standardtext **Wert**, **Prognose**, **Vergleichswert** oder **Maximum**. Das Präfix `web:` braucht die Namespace-Deklarationen am Wurzelelement des Formulars. Im Beispiel hat die Entität die numerischen Eigenschaften `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` und `USR_Maximum` und die Texteigenschaft `USR_TestCase`:
+Jede Eigenschaft nimmt eine Konstante oder einen Ausdruck wie `=Current.USR_Budget`. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> Die Beschriftungen der Legende setzen Sie mit den `web:`-Attributen `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` und `web:MaximumLabel`, als Text oder als Ausdruck. Ohne Beschriftung zeigt die Legende den Standardtext **Wert**, **Prognose**, **Vergleichswert** oder **Maximum**. Das Präfix `web:` braucht die Namespace-Deklarationen am Wurzelelement des Formulars. Im Beispiel hat die Entität die numerischen Eigenschaften `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` und `USR_Maximum` und die Texteigenschaft `USR_TestCase`:
 
 ```xml
 <Form xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
@@ -316,7 +325,7 @@ Jede Eigenschaft nimmt eine Konstante oder einen Ausdruck wie `=Current.USR_Budg
 
 Für einen Datensatz mit Wert 75, Prognose 90, Vergleichswert 80, Minimum 0, Maximum 100 und dem Text „with all values“ zeigt die Legende **Eigener Verbrauch** 75,00, **Gesamtverbrauch** 90,00, **with all values** 80,00 und **Maximum** 100,00. Das Maximum hat keine eigene Beschriftung und zeigt deshalb den Standardtext.
 
-Um einen Eintrag aus der Legende wegzulassen, setzen Sie `web:ShowValueInLegend`, `web:ShowProjectedValueInLegend`, `web:ShowComparativeValueInLegend` oder `web:ShowMaximumInLegend` auf `False` oder auf einen Ausdruck, der `False` ergibt. Die Balken ändern sich dadurch nicht, und eine Legende ohne Einträge nimmt keinen Platz ein. In einem Formular zeigt der Tooltip der Balken jeden gesetzten Wert mit seiner Beschriftung, auch die Einträge, die die Legende weglässt:
+Um einen Eintrag aus der Legende wegzulassen, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> setzen Sie `web:ShowValueInLegend`, `web:ShowProjectedValueInLegend`, `web:ShowComparativeValueInLegend` oder `web:ShowMaximumInLegend` auf `False` oder auf einen Ausdruck, der `False` ergibt. Die Balken ändern sich dadurch nicht, und eine Legende ohne Einträge nimmt keinen Platz ein. In einem Formular zeigt der Tooltip der Balken jeden gesetzten Wert mit seiner Beschriftung, auch die Einträge, die die Legende weglässt:
 
 ```xml
 <BulletGraphCell Header="Time budget"
@@ -330,7 +339,7 @@ Um einen Eintrag aus der Legende wegzulassen, setzen Sie `web:ShowValueInLegend`
 
 Hier zeigt die Legende **Own usage** und **Total usage**; der Tooltip der Balken zeigt zusätzlich **Maximum**.
 
-In einem Formular wird ein Wert oder Prognosewert über `Maximum` am Ende des Balkens nicht abgeschnitten. Der Balken reicht dann bis zum größeren der beiden, die Spur endet beim Maximum, eine schmale Linie markiert es, und der Teil der Balken darüber ist rot. Die Legende bekommt einen Eintrag **Über Maximum** mit dem Betrag, um den der größere Balken das Maximum überschreitet; mit `web:MaximumLabel` lautet er **Über** und diese Beschriftung, zum Beispiel **Über Zeitbudget**. Dieser Eintrag erscheint und entfällt zusammen mit dem Eintrag des Maximums. Ein Vergleichswert über dem Maximum allein verlängert die Skala nicht; geht ein Balken über das Maximum hinaus, reicht die Skala auch bis zu einem Vergleichswert darüber. In Listen enden die Balken weiterhin beim Maximum, damit alle Zeilen dieselbe Skala behalten.
+In einem Formular wird ein Wert oder Prognosewert über `Maximum` am Ende des Balkens nicht abgeschnitten. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> Der Balken reicht dann bis zum größeren der beiden, die Spur endet beim Maximum, eine schmale Linie markiert es, und der Teil der Balken darüber ist rot. Die Legende bekommt einen Eintrag **Über Maximum** mit dem Betrag, um den der größere Balken das Maximum überschreitet; mit `web:MaximumLabel` lautet er **Über** und diese Beschriftung, zum Beispiel **Über Zeitbudget**. Dieser Eintrag erscheint und entfällt zusammen mit dem Eintrag des Maximums. Ein Vergleichswert über dem Maximum allein verlängert die Skala nicht; geht ein Balken über das Maximum hinaus, reicht die Skala auch bis zu einem Vergleichswert darüber. In Listen enden die Balken weiterhin beim Maximum, damit alle Zeilen dieselbe Skala behalten.
 
 ### Weitere Zelltypen
 

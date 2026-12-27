@@ -4,6 +4,15 @@ description: The project manager dashboard of time cockpit shows status, budget,
 ---
 # Project Manager Dashboard
 
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
 The project manager dashboard shows the state of one project on one page: its status, how much of the budget is used, how many hours are billable, what is not billed yet, the revenue, what it earns per hour, the budget progress and the tasks that need attention.
 
 Open it in the web app under **Management** > **Billing** > **Project Manager Dashboard**. With the default permissions, the entry is available to the roles **BillingAdmin**, **ProjectManager** and **ProjectController** (see [Navigation and Access Permissions](~/doc/navigation-access-permissions.md)).
@@ -18,7 +27,7 @@ Open it in the web app under **Management** > **Billing** > **Project Manager Da
 
 ## Project Tile
 
-The tile on the left shows the customer, the project manager, the duration, the rate and type of the project, the date of the last invoice, and links to the lists **Budgetary Control of Projects** and **Budgetary Control of Tasks**. The project name and the customer are links as well. Every link opens in a new tab, and its tooltip says what it opens, for example "Open project (new tab)".
+The tile on the left shows the customer, the project manager, the duration, the rate and type of the project, the date of the last invoice, and links to the lists **Budgetary Control of Projects** and **Budgetary Control of Tasks**. The project name and the customer are links as well. Every link opens in a new tab, <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> and its tooltip says what it opens, for example "Open project (new tab)".
 
 If at least one task of the project has a budget, a line compares the project budget with the sum of the task budgets, closed tasks included, for example "Budget 143 h · Tasks 77.5 h · 65.5 h not assigned". It shows whether part of the project budget is assigned to no task, or by how many hours the tasks exceed the project budget. This explains why a project can be within its budget while its tasks are over theirs. A project budget given as an amount is converted to hours at the project rate.
 

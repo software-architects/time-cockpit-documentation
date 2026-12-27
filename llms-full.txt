@@ -150,7 +150,7 @@ A new version of time cockpit arrives every month. The [Release Plan](https://do
 ## Limitations
 
 - The web client itself does not record signals of your computer. [time cockpit sidekick](https://docs.timecockpit.com/doc/sidekick/overview.md) does: a small application of its own that records your activities and shows them in the Time Sheet Calendar of the web client; sidekick is currently in preview. Signals that the [classic Signal Tracker](https://docs.timecockpit.com/doc/signal-tracker/overview.md) of the full client records are shown in the web client, too.
-- The data model cannot be changed in the web client. Changes you make with the full client are available in the web client, though (see [Data Model Customization](https://docs.timecockpit.com/doc/data-model-customization/overview.md)).
+- The data model cannot be changed in the web client. Changes you make with the full client are available in the web client, though (see [Data Model Customization](https://docs.timecockpit.com/doc/data-model-customization/overview.md)). Administrators can translate the names and messages of the data model in the web client <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> (see [Translations](https://docs.timecockpit.com/doc/data-model-customization/translations.md)).
 
 If you have questions about sidekick, the Signal Tracker or customizing time cockpit, write to us at [support@timecockpit.com](mailto:support@timecockpit.com).
 
@@ -2146,7 +2146,7 @@ An article consists of the following fields:
 - **Hidden:** Indicates whether the article is hidden or visible in the combobox.
 - **Price (incl. VAT):** The total price, including VAT, for the article.
 
-Name and description are multilingual: they hold a separate text for each language. In the web app you edit the text in your language, which a globe at the end of the field indicates; the texts in the other languages stay unchanged.
+Name and description are multilingual: they hold a separate text for each language. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> In the web app you edit the text in your language, which a globe at the end of the field indicates; the texts in the other languages stay unchanged.
 
 ![Article](https://docs.timecockpit.com/doc/project-time-tracking/images/article.png "Article")
 
@@ -4131,7 +4131,7 @@ In the day, work week, and week view you can change the scaling of the time axis
 - Press the **CTRL** key, keep it pressed and use the mouse wheel to change the zoom level.
 - Spread or pinch two fingers on the touchpad or the touch screen.
 
-While you zoom, the time you are looking at stays in place: the middle of the visible hours for the zoom commands and the keyboard shortcuts, the point under the mouse pointer or your fingers for the mouse wheel and for zooming with two fingers over the calendar. The zoom level is saved for your user in this browser.
+While you zoom, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> the time you are looking at stays in place: the middle of the visible hours for the zoom commands and the keyboard shortcuts, the point under the mouse pointer or your fingers for the mouse wheel and for zooming with two fingers over the calendar. The zoom level is saved for your user in this browser.
 
 ### Navigation
 
@@ -8236,8 +8236,8 @@ In the day view, the calendar draws detail lanes next to your bookings, and righ
 | **Microphone** | When an application used the microphone. The tooltip names the application; sidekick never records sound. |
 | **Claude** | Claude Code sessions, one column per session, grouped by project, with the times of your prompts and the token usage. |
 | **Codex** | Codex sessions, in the same way as Claude. Shown only on days with a session. |
-| **Copilot** | GitHub Copilot sessions, in the same way as Claude. Their cost is shown in AI Credits, as Copilot bills them, and is not added to any amount of money. Shown only on days with a session. |
-| **Cursor** | Cursor chats, in the same way as Claude. Cursor keeps no token figures, so their tokens and cost are **unknown**. Shown only on days with a chat. |
+| **Copilot** | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> GitHub Copilot sessions, in the same way as Claude. Their cost is shown in AI Credits, as Copilot bills them, and is not added to any amount of money. Shown only on days with a session. |
+| **Cursor** | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> Cursor chats, in the same way as Claude. Cursor keeps no token figures, so their tokens and cost are **unknown**. Shown only on days with a chat. |
 | **Git** | Commits and branch switches. |
 | **Files** | File changes per folder. A click on a folder block shows its folder tree in the right pane. |
 | **Wi-Fi** | The connected Wi-Fi network. |
@@ -8294,7 +8294,7 @@ The right pane shows the signals of one day: the day you selected in the week vi
 
 The tab **Signals** lists the signals by kind, each in its own section:
 
-- **AI**: your time with Claude Code, Codex, GitHub Copilot and Cursor, and the time the agents worked alone, per project and session.
+- **AI**: your time with Claude Code and Codex, and the time the agents worked alone, per project and session. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> GitHub Copilot and Cursor are listed here as well.
 - **Window titles**: what was in the foreground. **By title** lists the window titles of the day, **By application** the applications with their durations. Your choice is kept.
 - **Files**: the folders and files that changed.
 - **Keywords**: the words that came up in window titles, file paths, commit subjects, session titles and meeting names, as a word cloud.
@@ -8304,7 +8304,7 @@ Each section shows at first what a booking needs. The sliders icon in the band o
 
 | Section | Details |
 |---|---|
-| **AI** | The tokens and an estimated cost based on API list prices, split by token type. For Copilot the AI Credits instead of a cost, for Cursor **unknown**. A subscription is billed differently. |
+| **AI** | The tokens and an estimated cost based on API list prices, split by token type. A subscription is billed differently. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> For Copilot the AI Credits instead of a cost, for Cursor **unknown**. |
 | **Window titles** | The application under each title, or the titles under each application. |
 | **Files** | The changes by kind (new, changed, deleted) and the individual runs of the bulk changes. |
 | **Keywords** | The time after the most frequent words. |
@@ -8547,6 +8547,15 @@ Below the days, the area **Done** holds every session that rests, in the groups 
 
 ### Archived Sessions
 
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](https://docs.timecockpit.com/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
 A session you archived in the Claude desktop app or in Codex moves to **Done** as soon as its turn has ended, also if you have not looked at its answer or it left a question open, and rests in the group of its day. Instead of its state, its row says **Archived**, with a box as its icon. It has no check, no **Mark as not done** and no cross: only the agent's app brings an archived session back, which the hint of **Archived** and the details say as well, for example **Archived in Codex. Only Codex can bring the session back.** Only while an archived session is working does it stay in the upper area like any other. Once a group holds archived sessions, its head says how many of its sessions are archived and how many are done, for example **This week · 8 · 1 archived · 7 done**; the head of **Done** says the same for all of them.
 
 ### Your First Visit
@@ -8576,7 +8585,7 @@ For Claude Code, a small mark next to the title shows how many commands or subag
 
 - Claude Code and Codex sessions on this computer that changed in the last 30 days.
 - Claude Code and Codex sessions on the [remote machines](https://docs.timecockpit.com/doc/sidekick/overview.md#what-sidekick-records) you added in sidekick that changed in the last 30 days, for each agent that is switched on for that machine. A Codex thread shows the name you gave it in Codex, otherwise its first message.
-- Archived sessions, under **Done** (see [Archived Sessions](#archived-sessions)). They are read after all others, so the first read of a large archive does not hold up the sessions you work with.
+- Archived sessions, under **Done** <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> (see [Archived Sessions](#archived-sessions)). They are read after all others, so the first read of a large archive does not hold up the sessions you work with.
 - Not the subagent threads of Codex.
 - Not the sessions of an agent you switched off in sidekick under **Settings**.
 
@@ -8584,7 +8593,7 @@ The first time you open the tab after starting sidekick, reading all sessions ca
 
 If the file of a session cannot be read for a moment, for example because a virus scanner locks it, the card is greyed and shows the last known state.
 
-If you run a second Claude desktop app with its own data folder, for example for another account (started with `--user-data-dir`), sidekick finds that folder while the app runs and remembers it. From then on its sessions show their titles and whether they are archived, also while that app is closed. sidekick looks for such an app when it starts, every few minutes and when you click **Refresh now**.
+If you run a second Claude desktop app with its own data folder, for example for another account (started with `--user-data-dir`), <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> sidekick finds that folder while the app runs and remembers it. From then on its sessions show their titles and whether they are archived, also while that app is closed. sidekick looks for such an app when it starts, every few minutes and when you click **Refresh now**.
 
 The sessions of a remote machine are read again about every 15 seconds. While recording is paused or your computer sleeps, sidekick does not connect to the machine. When the machine cannot be reached, or its Claude Code or Codex folder cannot be found (for example because its home folder is not mounted yet after a restart), its cards are greyed and show their last known state. A line above the list names the machine and says why. Your marks stay in all these cases, also while a machine is switched off in sidekick. When you remove a machine from sidekick, the marks of its sessions are forgotten.
 
@@ -9449,8 +9458,8 @@ The Profile feature introduces an additional button labeled "Profile" to every l
 - Users have the option to set a profile as the default view for a list.
 - When a profile is set as the default, the list opens with the profile's settings.
 - If no default profile is selected, the list opens in the standard view provided by time cockpit, and users can manually select a profile.
-- A list that does not load its data when it opens lists its profiles right away as well. Selecting a profile there fills in the profile's filter values; the list loads its data when you click **Apply Filter**.
-- A link that opens the list with filter values, for example a hyperlink in another list or on a dashboard, keeps those filter values; the other settings of your default profile, such as columns and sorting, still apply. A link to a profile someone shared with you opens that profile in full.
+- A list that does not load its data when it opens <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> lists its profiles right away as well. Selecting a profile there fills in the profile's filter values; the list loads its data when you click **Apply Filter**.
+- A link that opens the list with filter values, for example a hyperlink in another list or on a dashboard, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> keeps those filter values; the other settings of your default profile, such as columns and sorting, still apply. A link to a profile someone shared with you opens that profile in full.
 
 ![Set Profile to Default](https://docs.timecockpit.com/doc/ui/lists/images/wc-profile-default.png "Set Profile to Default")
 
@@ -9811,13 +9820,22 @@ Show Filter | Indicates whether to show the filter header on top of the report.
 Font Family | Determines the font that is used in the whole report. In the Print View only one font can be used.
 Font Size | Determines the font size that is used for the data rows and the header. The font size does not effect the font size of the title.
 Wrap Mode | Auto Fit: Resizes the width of the columns along the widest text found in the first 500 rows.<br/>Wrap: If the text in a column exceeds a certain width the text is wrapped.<br/>Truncate: If the text in a column exceeds a certain width the text is truncated.
-Color | Determines the color of the line below the column headers. All other lines and the group rows are gray.
+Color | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> Determines the color of the line below the column headers. All other lines and the group rows are gray.
 Orientation | Automatic: Determines the orientation according to the width of the data contained in the report.<br/>Portrait: Indicates that the report should be rendered in portrait mode.<br/>Landscape: Indicates that the report should be rendered in landscape mode.
 Page Size | A set of predefined report formats.
 
 Each report can be exported to various output formats, PDF, Excel or Word. To do so, you can use the drop down menu in the **Print View** split button, or the corresponding buttons in the report viewer menu.
 
 ## Report Layout
+
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](https://docs.timecockpit.com/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
 
 The report shows the title and the active filters at the top of the first page, for example **Customer: Contoso · Project: Website**. From the second page on, the title is repeated at the top of every page (in a Word file on every page, including the first). The footer of every page shows when the report was created and the page number, for example **Page 2 of 5**.
 
@@ -9827,9 +9845,9 @@ A report downloaded as an Excel file has no page header and footer; the title an
 
 ## Print View and Export in the Web App
 
-In the web app, open the print view of a list with **Views** > **Print view** in the toolbar of the list. The print view uses the current sorting, grouping and filter of the list. While time cockpit creates the report, the report area shows **Creating the report …**. The filters and the toolbar stay usable: click **Cancel** or choose **Views** > **List view** to stop and return to the list. If the report cannot be created, a notification says why and the list is shown again. If the request does not reach the report service at all, for example because your sign-in has expired, the report area shows the page that came back instead; **Views** > **List view** shows the list again.
+In the web app, open the print view of a list with **Views** > **Print view** in the toolbar of the list. The print view uses the current sorting, grouping and filter of the list. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> While time cockpit creates the report, the report area shows **Creating the report …**. The filters and the toolbar stay usable: click **Cancel** or choose **Views** > **List view** to stop and return to the list. If the report cannot be created, a notification says why and the list is shown again. If the request does not reach the report service at all, for example because your sign-in has expired, the report area shows the page that came back instead; **Views** > **List view** shows the list again.
 
-The **Export** menu in the toolbar offers two kinds of files:
+The **Export** menu in the toolbar offers two kinds of files: <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since -->
 
 Entry | Result
 --- | ---
@@ -9844,6 +9862,15 @@ Entry | Result
 Source: https://docs.timecockpit.com/doc/reporting/employee-dashboard.md
 
 # Employee Dashboard
+
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](https://docs.timecockpit.com/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
 
 The employee dashboard shows the working time figures of one employee for a period on one page: the overtime balance, the hours booked, missing days, remaining vacation, working time violations and telework.
 
@@ -9875,7 +9902,7 @@ Click **Apply Filter** to load the dashboard for a new selection.
 | **Vacation History** | How the remaining vacation developed. | |
 | **Hours by Project** | The hours of the period per project. | |
 
-A tile with a link opens the list behind it with the filter already set to the employee and period of the dashboard. The links of the summary tile open in a new tab as well, and their tooltip says what they open, for example "Open employee (new tab)".
+A tile with a link opens the list behind it with the filter already set to the employee and period of the dashboard. The links of the summary tile open in a new tab as well, <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> and their tooltip says what they open, for example "Open employee (new tab)".
 
 ## Related Pages
 
@@ -9892,6 +9919,15 @@ Source: https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md
 
 # Project Manager Dashboard
 
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](https://docs.timecockpit.com/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
 The project manager dashboard shows the state of one project on one page: its status, how much of the budget is used, how many hours are billable, what is not billed yet, the revenue, what it earns per hour, the budget progress and the tasks that need attention.
 
 Open it in the web app under **Management** > **Billing** > **Project Manager Dashboard**. With the default permissions, the entry is available to the roles **BillingAdmin**, **ProjectManager** and **ProjectController** (see [Navigation and Access Permissions](https://docs.timecockpit.com/doc/navigation-access-permissions.md)).
@@ -9906,7 +9942,7 @@ Open it in the web app under **Management** > **Billing** > **Project Manager Da
 
 ## Project Tile
 
-The tile on the left shows the customer, the project manager, the duration, the rate and type of the project, the date of the last invoice, and links to the lists **Budgetary Control of Projects** and **Budgetary Control of Tasks**. The project name and the customer are links as well. Every link opens in a new tab, and its tooltip says what it opens, for example "Open project (new tab)".
+The tile on the left shows the customer, the project manager, the duration, the rate and type of the project, the date of the last invoice, and links to the lists **Budgetary Control of Projects** and **Budgetary Control of Tasks**. The project name and the customer are links as well. Every link opens in a new tab, <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> and its tooltip says what it opens, for example "Open project (new tab)".
 
 If at least one task of the project has a budget, a line compares the project budget with the sum of the task budgets, closed tasks included, for example "Budget 143 h · Tasks 77.5 h · 65.5 h not assigned". It shows whether part of the project budget is assigned to no task, or by how many hours the tasks exceed the project budget. This explains why a project can be within its budget while its tasks are over theirs. A project budget given as an amount is converted to hours at the project rate.
 
@@ -12932,6 +12968,23 @@ With a powerful permission framework you can configure your own permission model
 
 ![Permissions](https://docs.timecockpit.com/doc/data-model-customization/images/wc-edit-permission.png "Permissions")
 
+## Translations
+
+The names and messages of the data model can have a text per language. Administrators translate them in OnCockpit Admin or in the web client <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since -->. See [Translations](https://docs.timecockpit.com/doc/data-model-customization/translations.md)
+
+## When Users Get a Changed Data Model
+
+<!-- since: 2027.02 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="dev">Dev</span>
+
+**Not in Prod yet.** What is described here comes with version [February 2027](https://docs.timecockpit.com/doc/release-notes/2027-02.md), which is only in Dev for now. We are still working on it, and it can change. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
+When the data model of your tenant changes, for example because an administrator saved a list or a form, users who have time cockpit open see the notification **Data Model Changed**. **Reload** loads the page again with the changed data model. If a new version of time cockpit arrives at the same time, only the notification **New Version** appears; loading the new version also loads the changed data model.
+
 ## Web API
 
 Additionally, time cockpit features a powerful web api which lets you query and manage all your data. The web api can be used for data analysis etc. data integration. See [Web API](https://docs.timecockpit.com/doc/web-api/overview.md)
@@ -13146,6 +13199,17 @@ For a lot of cases, using BoundCells will be just fine. However, if users want t
   <NumericCell Content="=Current.APP_Budget" NumberFormatPattern="G"/> 
 </List>
 ```
+
+### Formulas for Column Titles and Visibility
+
+The `Header` of a cell sets the title of its column, and `IsColumnVisible` sets whether the column is shown. Both can be a TCQL expression that starts with an equal sign, for example `=:Translate('List.APP_DefaultTimesheetList.From')`. They apply to the whole column and not to a single row, so an expression with `Current` has no value there. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> The list then behaves as follows:
+
+Property | Result of an expression with `Current`
+--- | ---
+`Header` | The title is the name of the property the column shows. A column with a calculated content stays without a title.
+`IsColumnVisible` | The column stays visible.
+
+The same applies to the print view and the exports of the list, also when the expression contains an error.
 
 ## Hyperlinks in Lists
 
@@ -13589,6 +13653,15 @@ The expressions may also contain references to the current <xref:TimeCockpit.Dat
 
 ## Queries in Forms
 
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](https://docs.timecockpit.com/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
 A cell expression can only use the current record. To show a figure that has to be computed from other records, such as the total of all timesheet entries of a task, declare a query in the form and bind cells to its result. Queries are supported in the edit forms of the web client.
 
 Declare the queries with `web:Form.Queries` on the root element, before the first tab. The `web:` prefix needs the namespace declarations on the root element of the form. Each `web:FormQuery` has a `Name` and a TCQL `Query`. A `web:Parameter` passes a value of the current record to the query: its `Name` is used as `@Name` in the query, and its `Value` is `=Current.` followed by a property, a relation or `ObjectUuid`. A cell shows a column of the query result with `=Query.<Name>.<Column>`:
@@ -13640,8 +13713,8 @@ Name | Description
 `ColSpan` | Number of section columns for a cell.
 `Header` | The caption for the cell.
 `IsVisible` | Indicates, if the cell is visible.
-`IsEnabled` | Indicates, if the input control is enabled. In the web client, a disabled control is a grey area with a padlock behind its label; its value can still be selected and copied.
-`IsReadOnly` | Indicates, if an input control or a read only value like in lists is displayed. In the web client, a read only value is plain text without a grey area and padlock, a Boolean value only its mark.
+`IsEnabled` | Indicates, if the input control is enabled. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> In the web client, a disabled control is a grey area with a padlock behind its label; its value can still be selected and copied.
+`IsReadOnly` | Indicates, if an input control or a read only value like in lists is displayed. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> In the web client, a read only value is plain text without a grey area and padlock, a Boolean value only its mark.
 
 ### TextCell
 
@@ -13653,7 +13726,7 @@ The <xref:TimeCockpit.Data.DataModel.View.BooleanCell> allows to display the val
 
 ### NumericCell
 
-The <xref:TimeCockpit.Data.DataModel.View.NumericCell> allows to specify the `NumberFormatPattern` for the displayed numbers. All allowed patterns can be found in [MSDN Decimal.ToString()](http://msdn.microsoft.com/en-us/library/18sthszb.aspx). Without a `NumberFormatPattern`, a cell bound to a property uses the format pattern of the property or, if it has none, as many fraction digits as its scale, for example `#,##0.00` for a scale of 2. In the web app, a cell with a formula as content and no `NumberFormatPattern` uses `#,##0.00`, and an editable form field with `web:IsPercent` and no `NumberFormatPattern` shows whole percent.
+The <xref:TimeCockpit.Data.DataModel.View.NumericCell> allows to specify the `NumberFormatPattern` for the displayed numbers. All allowed patterns can be found in [MSDN Decimal.ToString()](http://msdn.microsoft.com/en-us/library/18sthszb.aspx). <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> Without a `NumberFormatPattern`, a cell bound to a property uses the format pattern of the property or, if it has none, as many fraction digits as its scale, for example `#,##0.00` for a scale of 2. In the web app, a cell with a formula as content and no `NumberFormatPattern` uses `#,##0.00`, and an editable form field with `web:IsPercent` and no `NumberFormatPattern` shows whole percent.
 
 ### DateCell and DateTimeCell
 
@@ -13678,18 +13751,18 @@ Additionally, <xref:TimeCockpit.Data.DataModel.View.RelationCell>s allow you to 
 
 ### BulletGraphCell
 
-The `BulletGraphCell` shows a number as a horizontal bar. In lists and forms of the web client it shows the range from `Minimum` to `Maximum` as a light track behind the bars. In forms it is read-only and shows below the bars a legend with one entry per value that is set: the colour of its bar, a label and the formatted value.
+The `BulletGraphCell` shows a number as a horizontal bar. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> In lists and forms of the web client it shows the range from `Minimum` to `Maximum` as a light track behind the bars. In forms it is read-only and shows below the bars a legend with one entry per value that is set: the colour of its bar, a label and the formatted value.
 
 Name | Description
 --- | ---
 `Value` | The value drawn as the main bar.
 `ProjectedValue` | A second value drawn as a lighter bar behind the main bar, for example the total including other people's share.
-`ComparativeValue` | A target drawn as a thin line that reaches beyond the bars. Lists draw no line for the value 0.
+`ComparativeValue` | A target. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> It is drawn as a thin line that reaches beyond the bars. Lists draw no line for the value 0.
 `Minimum`, `Maximum` | The range of the bar. `Minimum` defaults to 0.
-`BackgroundColor`, `ProjectedValueBackgroundColor` | The colours of the main and the projected bar. Without them the main bar has the theme colour (the accent colour of your tenant, or blue) and the projected bar a light tone of it. A very light accent colour is shown darker in light mode, so the bar stays visible against the track.
+`BackgroundColor`, `ProjectedValueBackgroundColor` | The colours of the main and the projected bar. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> Without them the main bar has the theme colour (the accent colour of your tenant, or blue) and the projected bar a light tone of it. A very light accent colour is shown darker in light mode, so the bar stays visible against the track.
 `NumberFormatPattern` | The number format of the values in the legend. The default is `#,##0.00`.
 
-Every property accepts a constant or an expression such as `=Current.USR_Budget`. The legend labels are set with the `web:` attributes `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`, as text or as an expression. Without a label the legend shows the default text **Value**, **Projected**, **Comparative** or **Maximum**. The `web:` prefix needs the namespace declarations on the root element of the form. In this example the entity has the numeric properties `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` and `USR_Maximum` and the text property `USR_TestCase`:
+Every property accepts a constant or an expression such as `=Current.USR_Budget`. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> The legend labels are set with the `web:` attributes `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`, as text or as an expression. Without a label the legend shows the default text **Value**, **Projected**, **Comparative** or **Maximum**. The `web:` prefix needs the namespace declarations on the root element of the form. In this example the entity has the numeric properties `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` and `USR_Maximum` and the text property `USR_TestCase`:
 
 ```xml
 <Form xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
@@ -13710,7 +13783,7 @@ Every property accepts a constant or an expression such as `=Current.USR_Budget`
 
 For a record with value 75, projected value 90, comparative value 80, minimum 0, maximum 100 and the text "with all values", the legend shows **Own usage** 75.00, **Total usage** 90.00, **with all values** 80.00 and **Maximum** 100.00. The maximum has no label of its own, so it shows the default text.
 
-To leave an entry out of the legend, set `web:ShowValueInLegend`, `web:ShowProjectedValueInLegend`, `web:ShowComparativeValueInLegend` or `web:ShowMaximumInLegend` to `False` or to an expression that returns `False`. The bars do not change, and a legend without any entry takes no room. In a form, the tooltip of the bars lists every value that is set with its label, including the entries the legend leaves out:
+To leave an entry out of the legend, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> set `web:ShowValueInLegend`, `web:ShowProjectedValueInLegend`, `web:ShowComparativeValueInLegend` or `web:ShowMaximumInLegend` to `False` or to an expression that returns `False`. The bars do not change, and a legend without any entry takes no room. In a form, the tooltip of the bars lists every value that is set with its label, including the entries the legend leaves out:
 
 ```xml
 <BulletGraphCell Header="Time budget"
@@ -13724,7 +13797,7 @@ To leave an entry out of the legend, set `web:ShowValueInLegend`, `web:ShowProje
 
 Here the legend shows **Own usage** and **Total usage**; the tooltip of the bars also shows **Maximum**.
 
-In a form, a value or projected value above `Maximum` is not cut off at the end of the bar. The bar then reaches the larger of the two, the track ends at the maximum, a thin line marks it, and the part of the bars beyond it is red. The legend adds an entry **Over maximum** with the amount by which the larger bar exceeds the maximum; with `web:MaximumLabel` it reads **Over** followed by that label. This entry appears and is left out together with the maximum entry. A comparative value above the maximum alone does not extend the scale; while a bar goes beyond the maximum, the scale also reaches a comparative value above it. In lists the bars still end at the maximum, so that all rows keep one scale.
+In a form, a value or projected value above `Maximum` is not cut off at the end of the bar. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> The bar then reaches the larger of the two, the track ends at the maximum, a thin line marks it, and the part of the bars beyond it is red. The legend adds an entry **Over maximum** with the amount by which the larger bar exceeds the maximum; with `web:MaximumLabel` it reads **Over** followed by that label. This entry appears and is left out together with the maximum entry. A comparative value above the maximum alone does not extend the scale; while a bar goes beyond the maximum, the scale also reaches a comparative value above it. In lists the bars still end at the maximum, so that all rows keep one scale.
 
 ### Other Cell Types
 
@@ -14088,7 +14161,7 @@ If not all layout sizes are specified, a layout is used for the specified size a
 
 ## Chart
 
-For charts the name of a list has to specified as data source. Additionally, `series`, `seriesDefaults`, `categoryAxis`, `valueAxis`, `legend` and `tooltip` can be specified according to the [Kendo UI for Angular documentaion](https://www.telerik.com/kendo-angular-ui/components/charts/api/).
+For charts the name of a list has to specified as data source. Additionally, `series`, `seriesDefaults`, `categoryAxis`, `valueAxis`, `legend` and `tooltip` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> can be specified according to the [Kendo UI for Angular documentaion](https://www.telerik.com/kendo-angular-ui/components/charts/api/).
 
 ```
 {
@@ -14120,9 +14193,9 @@ For charts the name of a list has to specified as data source. Additionally, `se
 
 In `series` there is one additional field `groupField` that does not exist in the Kendo UI API. It allows you to specify a field for grouping data within a category.
 
-`tooltip` with `"visible": true` and `"shared": true` shows one tooltip per category instead of one per point: the category, for example the month, is its heading, and below it every series with its value in the format of the series tooltip.
+`tooltip` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> with `"visible": true` and `"shared": true` shows one tooltip per category instead of one per point: the category, for example the month, is its heading, and below it every series with its value in the format of the series tooltip.
 
-`categoryMarkerField` names a result column with a short text, for example `End` in the row of the month in which a project ends. Every category whose row has a text in this column gets a light band over the whole category with the text at its top. Rows without a text are not marked.
+`categoryMarkerField` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> names a result column with a short text, for example `End` in the row of the month in which a project ends. Every category whose row has a text in this column gets a light band over the whole category with the text at its top. Rows without a text are not marked.
 
 ```
 {
@@ -14164,11 +14237,20 @@ The following optional properties change how the key figure looks:
 | `icon` | Font Awesome icon shown left of the value, without the `fa-` prefix, for example `clock`. |
 | `color` | Color of the value and the icon: `accent` (default), `success`, `warning` or `error`. |
 | `colorField` | Result column that contains the color (`accent`, `success`, `warning` or `error`). Takes precedence over `color`. |
-| `footerField` | Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text takes up to two lines, and a line break in the text starts a new line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
+| `footerField` | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text takes up to two lines, and a line break in the text starts a new line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
 
 `colorField`, `numberFormatField`, `footerField` and `linkField` read the row that the aggregate function selects (`first` or `last`) or, for the other aggregate functions, the first row of the result.
 
 ### Link to the Records Behind the Value
+
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](https://docs.timecockpit.com/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
 
 A key figure can open the list its value comes from, so a user who sees an unexpected value can look at the records behind it. The whole tile is then the link: it opens the address in a new tab, an arrow next to the title marks it, and hovering highlights the tile.
 
@@ -14215,7 +14297,7 @@ For lists the name of the list has to be specified:
 }
 ```
 
-A list in a dashboard has no toolbar and nothing acts on selected rows, so it shows no selection checkboxes and its rows cannot be selected.
+A list in a dashboard has no toolbar and nothing acts on selected rows, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> so it shows no selection checkboxes and its rows cannot be selected.
 
 ## Markdown
 
@@ -14237,6 +14319,15 @@ The content may contain HTML elements. Scripts and `style` attributes are remove
 A Markdown widget without `title` has no title bar, and its content starts at the top of the tile.
 
 ### Card Layout
+
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](https://docs.timecockpit.com/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
 
 Wrap the content in `<div class="tc-card">` to lay it out as a card: a head with name and subtitle, one fact per line with an icon in front, and the last paragraph (usually links) at the bottom edge of the tile. The card uses only the following classes; they adapt to dark mode and need no other classes:
 
@@ -14279,34 +14370,65 @@ Source: https://docs.timecockpit.com/doc/data-model-customization/translations.m
 
 # Translations
 
-Every name and message of the data model can have a text per language: entities, properties, relations and their back references, logical relations, validation rules and their messages, lists, forms, dashboards, actions, sets, permissions and the text keys used with `:Translate('…')`. The web client edits them in the model editor.
-
-To open the translations, select **Customization** › **Model** › **Model editor**, then **Languages** in the object explorer on the left. The **Customization** menu is available to administrators.
+Every name and message of the data model can have a text per language: entities, properties, relations and their back references, logical relations, validation rules and their messages, lists, forms, dashboards, actions, sets, permissions and the text keys used with `:Translate('…')`. Administrators edit them in [OnCockpit Admin](#translate-in-oncockpit-admin) or in the [web client](#translate-in-the-web-client).
 
 ## Which Text Appears
 
 time cockpit ships German and English texts for its standard elements (**built-in** texts). A text of your tenant replaces a built-in text in its language (**customized**); for your own elements, there are only your own texts.
 
-If a text is **missing** in a language, the text of the next language in its **fallback chain** appears, then the text of the **default language**, and finally the **model name** or **model message**: the language-neutral name or message stored in the data model.
+If a text is **missing** in a language, the text of the next language in its **fallback chain** appears, then the text of the **default language**, and finally the **model name** or **model message**: the language-neutral name or message stored in the data model. An element without a model name shows its **technical name**. A text key without a text in any of these languages shows the replacement text given where it is used, or the key itself.
 
-## Find Missing Texts
+## Translate in OnCockpit Admin
 
-The bar on top, under **Language for missing texts**, shows one button per language with the number of missing texts and the share of present texts, or **complete**. Hover over a button to see the full language name and its fallback chain. The names of validation rules, permissions, lists, forms and dashboards are not counted there. The language you select there (marked with a check) counts in the tree, in the column marked **· counted** and in the filters **Missing in …** and **Customized in …**. With many languages or a narrow window, the buttons show only the code and the number of missing texts.
+In the object explorer, right-click **Languages** and select **Edit Localizations**. A table shows the entities with their properties, relations, validation rules and permissions, the lists, forms and actions, and the text keys, with one column per language. **Search** filters the rows.
 
-- The tree on the left lists entities, lists, forms, dashboards, other views, actions, sets and the text keys. With **Only elements with missing … texts**, it shows only elements that still miss a text in the counted language; it is selected when the page opens only if texts are missing there. **Filter elements …** filters the tree by name or technical name. The small arrow on the line beside the tree collapses it, which leaves more room for the languages, and expands it again.
+- Click a text to change it. If you empty it, your own text is removed, and a built-in text appears again.
+- To add a text key, enter it under **Add generic key** and select **Add key**. **Remove** deletes the selected key.
+- Save the table to apply the changes.
+
+The languages are listed under **Languages** in the object explorer. **New language** in the context menu adds one and asks for its **Fallback language**. The context menu of a language has the commands **Edit language** (its fallback language), **Delete language** and **Set as default culture**.
+
+## Translate in the Web Client
+
+<!-- since: 2027.02 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="dev">Dev</span>
+
+**Not in Prod yet.** What is described here comes with version [February 2027](https://docs.timecockpit.com/doc/release-notes/2027-02.md), which is only in Dev for now. We are still working on it, and it can change. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
+The model editor of the web client shows which texts are missing and what users see instead. Besides the elements listed for OnCockpit Admin, it also has the texts of logical relations, dashboards, other views and sets.
+
+To open the translations, select **Customization** › **Model** › **Model editor**, then **Languages** in the object explorer on the left. The **Customization** menu is available to administrators.
+
+![The languages with their missing texts on top, the elements with missing texts on the left, and the texts of the entity Project member in English and German](https://docs.timecockpit.com/doc/data-model-customization/images/translations-workbench.png "Translations in the model editor")
+
+### Find Missing Texts
+
+The bar on top, under **Language for missing texts**, shows one button per language with the number of missing texts and the share of present texts, or **complete**. It also shows the fallback chain of the language, or that it is the default language. Hover over a button to see the languages with their full names. The names of validation rules, permissions, lists, forms, dashboards and other views are not counted there.
+
+The language you select there (marked with a check) is the counted language: it counts in the tree, in the column marked **· counted** and in the filters **Missing in …** and **Customized in …** above the texts. When the page opens, this is the first language that is not the default language. With many languages or a narrow window, the buttons show only the code and the number of missing texts.
+
+- The tree on the left lists entities, lists, forms, dashboards, other views, actions, sets and the text keys, each with its number of missing texts or a check. With **Only elements with missing … texts**, it shows only elements that still miss a text in the counted language; it is selected when the page opens only if texts are missing there. **Filter elements …** filters the tree by name or technical name. The small arrow on the line beside the tree collapses it, which leaves more room for the languages, and expands it again.
 - **Search texts and technical names …** searches all elements and all languages; the hits replace the texts of the selected element, grouped by element and in the same order as there.
 
-A missing text has a yellow background and shows in grey what users see instead, with its source: a language code, **model name**, **model message** or **technical name**. A validation rule, permission, list, form or dashboard without a name of its own shows what appears instead in italics and without a yellow background. Only the administration tools show these names, so they never count as missing. The message of a permission, which users see when the permission stops them, counts like any other text. The legend above the texts shows both cases.
+A missing text has a yellow background and shows in grey what users see instead, with its source: a language code, **model name**, **model message** or **technical name**. A validation rule, permission, list, form, dashboard or other view without a name of its own shows what appears instead in italics and without a yellow background. Only the administration tools show these names, so they never count as missing. The message of a permission, which users see when the permission stops them, counts like any other text. The legend above the texts shows both cases.
 
 Long texts show up to three lines; the selected text shows in full. With many languages, the table scrolls sideways while the element column stays in place.
 
-## Edit Texts
+### Edit Texts
+
+![The texts of the entity Project: the new name Job with the built-in text and Reset below it, and the property Project Code while it is edited](https://docs.timecockpit.com/doc/data-model-customization/images/translations-edit.png "Editing texts")
+
+Double-click a text to edit it, or select it and use the keyboard:
 
 | Key | Effect |
 |---|---|
 | Enter or F2 | Edit the selected text; typing a character replaces it |
 | Enter (in a text) | Apply and move to the text below, in the same language |
-| Tab (in a text) | Apply and move to the next language |
+| Tab or Shift+Tab (in a text) | Apply and move to the next or previous language |
 | Shift+Enter | Line break |
 | Esc | Discard the input in the cell |
 | Arrow keys | Move between texts |
@@ -14315,26 +14437,28 @@ Long texts show up to three lines; the selected text shows in full. With many la
 
 An empty input removes your own text: a built-in text then appears again. Without one, the text is missing and users see the text described above instead; a name that never counts as missing shows its replacement in italics. While you edit, the label below the field names the keys and the text that appears if you leave the field empty. A customized text shows the built-in text below it, and **Reset** restores it.
 
-Under **Text keys**, **New text key …** adds a key. A key such as `List.Project.Title` (area and name separated by a dot) is recommended, as the texts are grouped by the part before the first dot (the dialog shows the group), but any key that does not exist yet is accepted. A new key is saved with its first text: after **Add**, its text in the counted language opens for editing. Your own keys can be removed; the row stays crossed out until you save, and **Undo** brings it back. Saving removes the key with its texts in all languages, also in languages that were removed from the data model before. A built-in key can only be reset text by text.
+Under **Text keys**, **New text key …** adds a key. A key such as `List.Project.Title` (area and name separated by a dot) is recommended, as the texts are grouped by the part before the first dot (the dialog shows the group), but any key that does not exist yet is accepted. A new key is saved with its first text: after **Add**, its text in the counted language opens for editing. Your own keys can be removed; the row stays crossed out until you save, and **Undo** brings it back. Saving removes the key with its texts in all languages, also in languages that were removed from the data model before. Where the key is still used, the replacement text given there or the key itself then appears. A built-in key can only be reset text by text.
 
-## Save
+### Save
 
 The bar at the bottom shows the number of unsaved changes. **Save** writes only the texts you changed, so several administrators can work on different texts at the same time. If saving fails, your changes stay, and **Save again** tries once more.
 
-If someone else changed one of your texts in the meantime, nothing is saved and the bar shows the conflicts one at a time (**Conflict 1 of 3**), with the saved text and yours. **Use yours** keeps your input, **Use saved text** drops it. On the last conflict, the buttons read **… and save** and save all your changes.
+If someone else changed one of your texts in the meantime, nothing is saved and the bar shows the conflicts one at a time (**Conflict 1 of 3**), with the saved text and yours; the arrows beside it lead to the other conflicts. **Use yours** keeps your input, **Use saved text** drops it. On the last conflict, the buttons read **… and save** and save all your changes, as long as there is still something to save.
 
-**Discard** asks first, then drops all unsaved changes, also while conflicts are shown, and loads the saved texts again.
+**Discard** asks first, then drops all unsaved changes, also while conflicts are shown, and loads the saved texts again. If you leave the page with unsaved changes, time cockpit asks first, too.
 
 You see the new texts right away. Other users see them after about a minute, when they open a list or a form again; lists and forms that are already open keep their labels until then.
 
-## Manage Languages
+### Manage Languages
 
-**Manage languages …** opens a dialog for the languages of the data model. Changes there take effect only when you select **Save**, which saves all of them together and changes the data model; **Cancel** drops them. Changed languages are marked **changed**, added ones **new**, and the line above the buttons shows how many changes are not saved yet. Save or discard your text changes first. Each language shows its fallback chain as a path, for example `fr → en → de`, and the number of its missing texts.
+**Manage languages …** opens a dialog for the languages of the data model. Changes there take effect only when you select **Save**, which saves all of them together and changes the data model; **Cancel** drops them. Changed languages are marked **changed**, added ones **new**, and the line above the buttons shows how many changes are not saved yet. If you have unsaved text changes, the dialog first asks you to save or discard them. Each language shows its fallback chain as a path, for example `fr-FR → de → en`, and the number of its missing texts.
 
-- **Add language:** Type the name or code of the language, select it and select **Add language**. After saving, the new language gets its own column for every multilingual field, for example the article description; its missing texts are counted after saving.
-- **Fallback:** The language whose text appears when a text is missing. **Default language** follows the default language, even when it changes later. A fallback chain can have at most 4 languages and must not lead back to the language itself; languages that would break this rule cannot be selected, and the list says why.
+![The dialog Manage languages with the languages English, German and the added language French, their fallbacks and missing texts](https://docs.timecockpit.com/doc/data-model-customization/images/translations-languages.png "Manage languages")
+
+- **Add language:** Type the name or code of the language, select it and select **Add language**. After saving, the new language gets its own column for every multilingual field, for example the article description; its missing texts are counted from then on, and it becomes the counted language.
+- **Fallback:** The language whose text appears when a text is missing. **Default language** follows the default language, even when it changes later. A fallback chain can have at most 4 languages, not counting the default language that follows at its end, and must not lead back to the language itself; languages that would break this rule cannot be selected, and the list says why.
 - **Default language:** The last language of every fallback chain. It has no fallback; a language that becomes the default language loses its fallback.
-- **Remove:** Multilingual fields lose their values in that language; this cannot be undone. The texts of the data model in that language stay stored: users with that language still see them, and when you add the language again, you can edit them again. A removed language stays in the list, crossed out, until you save; **Undo** keeps it. Languages that fall back to it fall back directly to the default language. The default language cannot be removed.
+- **Remove:** Multilingual fields lose their values in that language; this cannot be undone. The texts of the data model in that language stay stored: users with that language still see them, and when you add the language again, you can edit them again. A removed language stays in the list, crossed out, until you save; **Undo** keeps it. Languages that fall back to it fall back directly to the default language. The default language cannot be removed, and neither can a language that a built-in language falls back to.
 
 When a save removes a language or changes the default language, time cockpit asks first and lists what is lost and what is kept. If you cancel, your changes stay in the dialog.
 
@@ -15015,7 +15139,7 @@ Function | Description
 `:Iif(condition, true-value, false-value)` | 
 `:IsNullOrEmpty(string-expression)` | 
 `:IsoWeek(date-time-expression)` | returns the calendar week number of the date-time-expression based on the ISO 8601 definition for the first week of the year; note that this function is not supported in TCQL queries executed against SQL Compact Edition, it can only be executed in memory (e.g. in a form or list) or against the server database
-`:IsValidVatIdFormat(string-expression[, country-code])` | returns True if the string has the format of a European VAT ID (VAT identification number) of an EU member state or Northern Ireland (prefix XI), checking the country prefix, the national pattern and, for most countries, the check digit. Spaces, dots and hyphens and the case are ignored. Without country-code the VAT ID has to start with its prefix (e.g. `ATU13585627`). country-code is an ISO 3166-1 alpha-2 code (`GR` for Greece, whose VAT prefix is `EL`); with it, the prefix may be omitted, and a VAT ID with the prefix of another country returns False. Returns Null if the VAT ID is Null. The function checks the format only, not whether the VAT ID is registered, and can only be executed in memory (e.g. in a validation rule, a calculated property, a form or a list), not in a query against the database<br/>`:IsValidVatIdFormat('ATU 135 856 27')        // returns True`<br/>`:IsValidVatIdFormat('136695976', 'DE')        // returns True`<br/>`:IsValidVatIdFormat('DE136695976', 'AT')        // returns False`
+`:IsValidVatIdFormat(string-expression[, country-code])` | <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> returns True if the string has the format of a European VAT ID (VAT identification number) of an EU member state or Northern Ireland (prefix XI), checking the country prefix, the national pattern and, for most countries, the check digit. Spaces, dots and hyphens and the case are ignored. Without country-code the VAT ID has to start with its prefix (e.g. `ATU13585627`). country-code is an ISO 3166-1 alpha-2 code (`GR` for Greece, whose VAT prefix is `EL`); with it, the prefix may be omitted, and a VAT ID with the prefix of another country returns False. Returns Null if the VAT ID is Null. The function checks the format only, not whether the VAT ID is registered, and can only be executed in memory (e.g. in a validation rule, a calculated property, a form or a list), not in a query against the database<br/>`:IsValidVatIdFormat('ATU 135 856 27')        // returns True`<br/>`:IsValidVatIdFormat('136695976', 'DE')        // returns True`<br/>`:IsValidVatIdFormat('DE136695976', 'AT')        // returns False`
 <code>:LastOfInterval(date-time-expression, ('Day' &#124; 'Month' &#124; 'Quarter' &#124; 'Year'))</code> | returns the last date time value of the passed in date-time expression
 `:LastOfMonth(date-time-expression)` |
 `:Len(string-expression)` | 
@@ -15551,7 +15675,7 @@ To create a script for time cockpit you can use the built in script editor or an
 
 You can execute scripts using the Execute button in the ribbon or the F5 key. If you select a part of the script only the selected part of the script is executed. In the lower part of the script editor you see the output of the script. If your script generates a tabular result you can assign the result to the python variable result. If result is an [IEnumerable](http://msdn.microsoft.com/en-us/library/9eekhta0(VS.100).aspx)<<xref:TimeCockpit.Data.EntityObject>> a result tab appears in which the content of the table is displayed.
 
-When you run a saved script that has no unsaved changes, time cockpit sets the Python variable `__file__` to the full path of the script file. The script can then read files next to itself, for example from the folder `Path.GetDirectoryName(__file__)` (with `from System.IO import Path`). The same applies to scripts that [ExecuteScript](https://docs.timecockpit.com/doc/scripting/automating-scripts.md), OnCockpit Admin or the local MCP tool `execute_script_file` run from a file. A selection, or a script with unsaved changes, runs as text: `__file__` then contains the placeholder `<module>`, as it always did in versions before December 2026.
+When you run a saved script that has no unsaved changes, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> time cockpit sets the Python variable `__file__` to the full path of the script file. The script can then read files next to itself, for example from the folder `Path.GetDirectoryName(__file__)` (with `from System.IO import Path`). The same applies to scripts that [ExecuteScript](https://docs.timecockpit.com/doc/scripting/automating-scripts.md), OnCockpit Admin or the local MCP tool `execute_script_file` run from a file. A selection, or a script with unsaved changes, runs as text: `__file__` then contains the placeholder `<module>`, as it always did in versions before January 2027.
 
 ## Basics For Time Cockpit Scripts
 
@@ -16552,7 +16676,7 @@ Two older forms of authentication are deprecated. They still work, but will be d
 > [!WARNING]
 > Do not use basic authentication with username and password or the `/token` endpoint any more. Do not build new integrations on them, and move existing integrations, scripts and tools that still send username and password to a PAT.
 
-From time cockpit 2027.01, tools that only offer basic authentication can send a PAT instead of a password, see [authentication](https://docs.timecockpit.com/doc/web-api/authentication.md#authenticate-with-a-pat-in-tools-that-only-offer-basic-authentication).
+From time cockpit 2027.01, tools that only offer basic authentication can send a PAT instead of a password, see [authentication](https://docs.timecockpit.com/doc/web-api/authentication.md#authenticate-with-a-pat-in-tools-that-only-offer-basic-authentication). <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since -->
 
 To learn how to authenticate against our Web API refer to [authentication](https://docs.timecockpit.com/doc/web-api/authentication.md).
 
@@ -16564,8 +16688,7 @@ A failed request answers with an HTTP status code of 400 or above and a JSON bod
 {
   "odata.error": {
     "code": "TimeCockpit.Data.DataModel.ValidationException",
-    "message": { "lang": "en-US", "value": "Begin must be before end." },
-    "cofx.errorid": "4bf92f3577b34da6a3ce929d0e0e4736"
+    "message": { "lang": "en-US", "value": "Begin must be before end." }
   }
 }
 ```
@@ -16574,12 +16697,8 @@ A failed request answers with an HTTP status code of 400 or above and a JSON bod
 |---|---|
 | `code` | The kind of error. |
 | `message` | The error message; its text is in `value`. |
-| `cofx.errorid` | Optional. The id under which time cockpit logged the error. Include it when you contact our support: it leads us to the failed request. Errors that time cockpit does not log have no id, for example a conflict when creating a record or a rejected write to a system entity. |
-| `cofx.additionalinfo` | Optional. Further text about the error. If a script of your tenant failed, for example a trigger or an [action](https://docs.timecockpit.com/doc/scripting/actions.md), it holds the Python stack trace of that script. |
 | `cofx.validationerrors` | Optional. The failed validation rules of a rejected save, as a JSON array in a string. |
-
-> [!NOTE]
-> `cofx.errorid` and `cofx.additionalinfo` are sent from time cockpit 2027.01. Up to time cockpit 2026.12, an error held the member `cofx.netexception` with the serialized .NET exception instead. It is no longer sent. Read `code` and `message` instead.
+| `cofx.netexception` | Optional. The serialized .NET exception. Do not evaluate it; read `code` and `message` instead. |
 
 ---
 
@@ -16660,6 +16779,15 @@ public class Startup : FunctionsStartup
 > We strongly discourage to store the PAT in source code, but to persist sensitive information in e.g. Microsoft Key Vault
 
 ### Authenticate with a PAT in tools that only offer basic authentication
+
+<!-- since: 2027.01 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="preview">Preview</span>
+
+**Not in Prod yet.** What is described here comes with version [January 2027](https://docs.timecockpit.com/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
 
 Some tools cannot send a bearer header and only ask for a username and a password, for example the OData feed in Excel or Power BI. In these tools, enter `pat` as username and the PAT as password. Your time cockpit username and password are not needed. This needs time cockpit 2027.01 or later.
 
@@ -19327,7 +19455,7 @@ The public package **software-architects/timecockpit-agents** on GitHub ([github
 
 ## Skills Delivered by the MCP Server
 
-The time cockpit MCP server, remote and local, also delivers the skills of this package itself, through the MCP skills extension. A client that supports the extension needs no installation: the skills arrive with the connection, always in the version that matches the server, and the assistant loads one only when a task needs it.
+The remote time cockpit MCP server also delivers the skills of this package itself, through the MCP skills extension. The local server does so as well <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since -->. A client that supports the extension needs no installation: the skills arrive with the connection, always in the version that matches the server, and the assistant loads one only when a task needs it.
 
 | Client | What happens |
 |--------|--------------|
@@ -19626,13 +19754,13 @@ The local server offers the same shared tools as the remote server, with the sam
 | `get_lists` | no | | List the named lists available to the user. |
 | `describe_list` | no | | Parameters and result columns of a named list. |
 | `execute_list` | no | yes | Run a named list, optionally with an additional TCQL condition. Prefer an existing list over a hand-written query when one fits. |
-| `get_forms` | no | | List the forms available to the user. A form is the view that shows and edits one record. |
-| `describe_form` | no | | The definition of a form: its entity, its queries with their TCQL source, and its tabs, sections and fields with their expressions. Reads the definition only; no record is loaded. |
+| `get_forms` | no | | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> List the forms available to the user. A form is the view that shows and edits one record. |
+| `describe_form` | no | | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> The definition of a form: its entity, its queries with their TCQL source, and its tabs, sections and fields with their expressions. Reads the definition only; no record is loaded. |
 | `execute_tcql_query` | no | yes | Run a bounded read-only TCQL query with optional named parameters (`@Name`). |
 | `create_object`, `update_object`, `delete_object` | **yes** | yes | Create, update or delete an object of a visible entity. Need `confirmed=true`. |
 | `get_resource` | no | | **Local only.** Read one of the resources below for clients that do not support MCP resources natively. |
 | `execute_script_literal` | **yes** | yes | **Local only.** Run inline IronPython 2.7 source against the live data context. Output written with `print` is returned as the result. The script sees the data context as the global `Context` object. |
-| `execute_script_file` | **yes** | yes | **Local only.** Run an existing `.py` file from the local disk. Use this for larger scripts such as `DataModel.py` migrations that read further files relative to their own location: the script gets its full path in `__file__`. An operator can restrict the allowed folders. |
+| `execute_script_file` | **yes** | yes | **Local only.** Run an existing `.py` file from the local disk. Use this for larger scripts such as `DataModel.py` migrations. An operator can restrict the allowed folders. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> The script gets its full path in `__file__`, so it can read further files relative to its own location. |
 
 Everything marked as changing data is hidden with `--mcp-access ReadOnly`. `entra_whoami` exists only on the remote server. The script tools are not confirmation-gated; the confirmation handshake applies to the generic object tools and `create_timesheet_suggestion`. Model actions are not exposed as tools; run them in the time cockpit UI. Reads are row-capped and report `truncated`; see [Limits and Truncation](https://docs.timecockpit.com/doc/mcp/limits.md).
 
@@ -19647,11 +19775,11 @@ The server publishes the connected tenant's model as MCP resources. Clients with
 
 | URI | Content |
 |-----|---------|
-| `timecockpit://ServerInstructions.md` | The server instructions the assistant also receives when it connects: the skills the server delivers, the rules for confirmation and row limits, and the local-only tools and resources. |
-| `skill://{skill}/SKILL.md` | The [companion skills](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server), delivered by the server itself. Their reference files are under `skill://{skill}/references/`. The remote server delivers the same skills. |
+| `timecockpit://ServerInstructions.md` | The server instructions: the rules for confirmation and row limits, and the local-only tools and resources. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> The assistant also receives them when it connects, and they name the skills the server delivers. |
+| `skill://{skill}/SKILL.md` | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> The [companion skills](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server), delivered by the server itself. Their reference files are under `skill://{skill}/references/`. The remote server delivers the same skills. |
 | `timecockpit://datamodel` | Compact index of the live data model: entities with properties and relations, lists with columns, actions with permissions, trigger and validation summaries. Source code is left out to keep it small. |
 | `timecockpit://datamodel/lists/{listName}` | Full details of one list including its TCQL query or script source, columns and edit settings. |
-| `timecockpit://datamodel/forms/{formName}` | The definition of one form, the same content `describe_form` returns. The index does not list forms; find their names with `get_forms`. |
+| `timecockpit://datamodel/forms/{formName}` | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> The definition of one form, the same content `describe_form` returns. The index does not list forms; find their names with `get_forms`. |
 | `timecockpit://datamodel/actions/{actionName}` | Full details of one action including its IronPython source. Read-only model metadata: the action cannot be run through MCP. |
 | `timecockpit://datamodel/entities/{entityName}/triggers/{triggerName}` | Full details of one trigger including its IronPython source and whether it is disabled. |
 | `timecockpit://currentUser` | The signed-in user (`APP_UserDetail`). |
@@ -19907,9 +20035,11 @@ Source: https://docs.timecockpit.com/doc/release-notes/2027-01.md
 </div>
 <!-- /stage -->
 
-## Improvements
+## New Features
 
-- **Error ID in Error Messages and in the Web API:** An error message that reports a failure on the server now shows an **Error ID**. Include it when you contact our support: it leads us directly to the failed request. An error report you send with **Send error report** contains it automatically. If a script of your tenant caused the error, for example a trigger, **Additional information** opens the Python stack trace of that script. In the Web API, an error holds the id in `cofx.errorid` and the script stack trace in `cofx.additionalinfo`; the member `cofx.netexception` with the serialized .NET exception is no longer sent. [Learn more](https://docs.timecockpit.com/doc/web-api/overview.md#error-responses)
+- **Employee and Project Manager Dashboards:** The [Employee Dashboard](https://docs.timecockpit.com/doc/reporting/employee-dashboard.md) shows overtime balance, hours in the period, missing days, remaining vacation, working time violations and telework as tiles with a short summary, the daily working hours and the history of overtime and vacation. The [Project Manager Dashboard](https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md) rates a project on one page: status, budget, billable share, not billed yet, revenue and revenue per hour, the budget progress with a forecast, and the tasks needing attention. The project tile compares the project budget with the sum of the task budgets, closed tasks included, and shows how much of it is assigned to no task or by how many hours the tasks exceed it. This explains why a project can be within its budget while its tasks are over theirs. The tile **Revenue per hour** compares the revenue per hour worked with the project rate; for a fixed price project, the revenue counts up to the fixed price at most. The dashboard shows no costs, which would need the cost rates of all employees. Its figures match the list **Budgetary Control of Projects**: only billable hours with a rate above 0 use up the budget of a billable project, and hours that are not billable are shown separately. Tiles with a link open the list behind them with the filter already set.
+
+## Improvements
 
 - **Bullet Graphs in Forms:** A `BulletGraphCell` in a form now shows its bars instead of a "not supported" message, with a track from minimum to maximum and a legend with the formatted values. The labels of the legend are set with `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`, and each entry can be left out with `web:ShowValueInLegend` and its siblings. The tooltip of the bars lists every value with its label. A value above the maximum is not cut off: the part beyond it is red, and the legend says by how much the maximum is exceeded. [Learn more](https://docs.timecockpit.com/doc/data-model-customization/form.md#bulletgraphcell)
 
@@ -19923,13 +20053,19 @@ Source: https://docs.timecockpit.com/doc/release-notes/2027-01.md
 
 - **Copilot and Cursor in the Time Sheet Calendar:** The signals of time cockpit sidekick in the Time Sheet Calendar now show GitHub Copilot and Cursor in lanes of their own next to Claude Code and Codex, on days with such sessions, and in the section **AI** of the right pane. Copilot counts its usage in AI Credits instead of an API price; with a Copilot subscription, the effective cost is the credits at the price of one credit. Cursor keeps no token figures, so the tokens and cost of its chats read **unknown** and do not count in the sums of the other agents. [Learn more](https://docs.timecockpit.com/doc/sidekick/calendar-signals.md#detail-lanes-in-the-day-view)
 
-- **Project Manager Dashboard: Task Budgets and Revenue per Hour:** The project tile of the [Project Manager Dashboard](https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md) now compares the project budget with the sum of the task budgets, closed tasks included, and shows how much of it is assigned to no task or by how many hours the tasks exceed it. This explains why a project can be within its budget while its tasks are over theirs. The tile **Margin** is replaced by **Revenue per hour**: the revenue per hour worked against the project rate, for a fixed price project counted up to the fixed price at most. The dashboard no longer shows costs, which would need the cost rates of all employees. Below a window width of 1280 px the project tile takes the whole row. The tile **Billable rate** is now called **Billable share**, the footer of the tile **Budget** no longer puts "left" before the share used, where it read like the share left, and the legend of the chart **Tasks needing attention** also explains the orange and red bars. The tooltip of the budget progress stays beside the week under the mouse pointer instead of covering its points. [Learn more](https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md#project-tile)
+- **No Button for Reloading the Configuration on Dashboards:** The button for reloading the configuration is no longer shown on dashboards; reload the page instead.
 
 - **Hyperlinks in Forms by Keyboard:** A read-only form cell with a hyperlink can now be reached with the Tab key and opened with Enter, like a click.
 
 - **Form Definitions for AI Assistants:** The MCP server has two new tools. `get_forms` lists the forms of your tenant, and `describe_form` returns the definition of a form: its entity, its queries with their TCQL source, and its tabs, sections and fields with their expressions. An assistant can now answer what a form shows, where a queried value comes from or when a field is read-only, without loading a record. The local server also offers the definition as the resource `timecockpit://datamodel/forms/{formName}`. [Learn more](https://docs.timecockpit.com/doc/mcp/oncockpit-admin-local.md#tools)
 
+- **Local MCP Server Delivers Its Skills:** The local MCP server in OnCockpit Admin now delivers the companion skills itself, like the remote server, and sends short instructions to every client when it connects. [Learn more](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server)
+
+- **Scripts Know Their Own Path:** A script run from a file gets the full path of that file in the Python variable `__file__`: a saved script without unsaved changes in the script editor, a script that ExecuteScript or OnCockpit Admin runs, and the local MCP tool `execute_script_file`. A script can now read files next to itself without a fixed path. A selection, or a script with unsaved changes, still runs as text with the placeholder `<module>`. See [Scripting](https://docs.timecockpit.com/doc/scripting/overview.md#the-built-in-script-editor).
+
 ## Bug Fixes
+
+- **List Profiles Before a List Has Loaded:** In the web client, the **View** menu of a list showed the saved profiles only once the list had loaded its data, so a list that does not load on open offered none until you clicked **Apply Filter**. The profiles are now there as soon as the list opens. Selecting one in a list that has not loaded yet fills in its filter values, and **Apply Filter** loads the list. A list with a default profile now loads its data once, with the filter values of the profile, instead of first with the standard filter values and then again. A link that opens a list with filter values, such as a hyperlink in another list or on a dashboard, now keeps those filter values instead of replacing them with the filter values of your default profile. [Learn more](https://docs.timecockpit.com/doc/ui/lists/entityview-profiles.md#setting-a-profile-as-default)
 
 - **Calendar Zoom Keeps the Time in View:** Zooming the timesheet calendar in or out no longer moves the hours you are looking at. The zoom commands and **Ctrl+Plus** / **Ctrl+Minus** keep the middle of the visible hours in place, **Ctrl** + mouse wheel over the calendar the time under the mouse pointer. Previously this only worked around noon; in the morning or the afternoon a single step moved the view by a quarter of an hour. Zooming with two fingers on a touchpad now follows your fingers smoothly instead of in steps. [Learn more](https://docs.timecockpit.com/doc/timesheet-calendar/calendar.md#zoom)
 
@@ -19971,15 +20107,9 @@ Source: https://docs.timecockpit.com/doc/release-notes/2026-12.md
 
 - **Local MCP Server Survives OnCockpit Admin Updates:** OnCockpit Admin now sets the user environment variable `OnCockpitAdminBinary` to the current version of `OnCockpit.Admin.exe` when it is installed and every time it updates itself, and removes it on uninstall. Use the variable in the configuration of your MCP client instead of a fixed path, and restart the client after an update. The launcher in `%LOCALAPPDATA%\OnCockpitAdmin\` is not suitable for MCP clients because it ends right after starting the current version. See [OnCockpit Admin: Local MCP Server](https://docs.timecockpit.com/doc/mcp/oncockpit-admin-local.md).
 
-- **MCP Server Delivers Its Skills:** The time cockpit MCP server, remote and local, now delivers the companion skills itself through the MCP skills extension. In Claude Code v2.1.331 or later they appear as `<server name>:<skill>` without installing the timecockpit-agents package, and they always match the version of the server; other clients can read them as resources under `skill://`. The server also sends short instructions to every client when it connects and supports the MCP protocol revision 2026-07-28. [Learn more](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server)
-
-- **Scripts Know Their Own Path:** A script run from a file gets the full path of that file in the Python variable `__file__`: a saved script without unsaved changes in the script editor, a script that ExecuteScript or OnCockpit Admin runs, and the local MCP tool `execute_script_file`. A script can now read files next to itself without a fixed path. A selection, or a script with unsaved changes, still runs as text with the placeholder `<module>`. See [Scripting](https://docs.timecockpit.com/doc/scripting/overview.md#the-built-in-script-editor).
-
-- **Reworked Employee and Project Manager Dashboards:** The [Employee Dashboard](https://docs.timecockpit.com/doc/reporting/employee-dashboard.md) now shows overtime balance, hours in the period, missing days, remaining vacation, working time violations and telework as tiles with a short summary, the daily working hours and the history of overtime and vacation. The [Project Manager Dashboard](https://docs.timecockpit.com/doc/reporting/project-manager-dashboard.md) rates a project on one page: status, budget, billable rate, not billed yet, revenue and margin, the budget progress with a forecast, and the tasks needing attention. Its figures match the list **Budgetary Control of Projects**: only billable hours with a rate above 0 use up the budget of a billable project, and hours that are not billable are shown separately. Tiles with a link open the list behind them with the filter already set. The button for reloading the configuration is no longer shown on dashboards; reload the page instead.
+- **Remote MCP Server Delivers Its Skills:** The remote time cockpit MCP server now delivers the companion skills itself through the MCP skills extension. In Claude Code v2.1.331 or later they appear as `<server name>:<skill>` without installing the timecockpit-agents package, and they always match the version of the server; other clients can read them as resources under `skill://`. The server also sends short instructions to every client when it connects and supports the MCP protocol revision 2026-07-28. [Learn more](https://docs.timecockpit.com/doc/mcp/companion-skills.md#skills-delivered-by-the-mcp-server)
 
 ## Bug Fixes
-
-- **List Profiles Before a List Has Loaded:** In the web client, the **View** menu of a list showed the saved profiles only once the list had loaded its data, so a list that does not load on open offered none until you clicked **Apply Filter**. The profiles are now there as soon as the list opens. Selecting one in a list that has not loaded yet fills in its filter values, and **Apply Filter** loads the list. A list with a default profile now loads its data once, with the filter values of the profile, instead of first with the standard filter values and then again. A link that opens a list with filter values, such as a hyperlink in another list or on a dashboard, now keeps those filter values instead of replacing them with the filter values of your default profile. [Learn more](https://docs.timecockpit.com/doc/ui/lists/entityview-profiles.md#setting-a-profile-as-default)
 
 - **Codex Sessions in sidekick After a Codex Update:** Newer versions of Codex compress the files of finished sessions. The tab **Agents** of time cockpit sidekick no longer loses these sessions, and the day view and the Time Sheet Calendar also get the Codex activity of sessions that were compressed before sidekick read them.
 
