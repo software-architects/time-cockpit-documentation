@@ -238,6 +238,38 @@ If an aggregate function is configured and a list of time sheet entries is group
 > [!NOTE]
 > You can use Sum, Average, Minimum and Maximum as aggregate functions.
 
+### Fixed Grouping
+
+<!-- since: 2027.02 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="dev">Dev</span>
+
+**Not in Prod yet.** What is described here comes with version [February 2027](~/doc/release-notes/2027-02.md), which is only in Dev for now. We are still working on it, and it can change. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
+By default, users can change the grouping of a list in the web client. To keep the grouping you configured, set `web:AllowGroup` to `False` on the root element of the list. The `web:` prefix needs the namespace declarations shown here:
+
+```xml
+<List web:AllowGroup="False"
+      xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  <List.Groups>
+    <Group AutoExpand="True" MemberPath="CustomerName" SortDirection="Ascending" />
+  </List.Groups>
+  ...
+</List>
+```
+
+The list then behaves as follows:
+
+- Users can neither add, remove nor reorder groupings, and they cannot change the sort direction of a grouping. The menus of the columns and of the header rows do not offer these entries.
+- Users can still collapse and expand groups and select all rows of a group.
+- A [list profile](~/doc/ui/lists/entityview-profiles.md) does not change the grouping, even if it was saved with a different one. Its columns, sorting and filters still apply.
+
 ## Editable Lists
 
 To edit an item in a common list, you usually need to double click on the record to open it. However, time cockpit also provides means to edit records directly within the list itself (see figure). Each property type (text, numeric, bool) can be configured as inline editable.

@@ -16,6 +16,8 @@ Jede Gruppierungsebene erscheint als Eintrag im Gruppierungsbereich, in der Reih
 
 ![Arbeitszeitverletzungen nach Benutzer gruppiert, darüber der Gruppierungsbereich](images/list-grouping.png "Liste nach Benutzer gruppiert")
 
+Ein Administrator kann die Gruppierung einer Liste fest vorgeben. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit nur in Dev")<!-- /since --> In einer solchen Liste können Sie Gruppierungen weder hinzufügen noch entfernen oder umordnen, Gruppen aber weiterhin auf- und zuklappen und ihre Zeilen auswählen. Siehe [Feste Gruppierung](~/doc/datenmodell-anpassung/liste.md#feste-gruppierung).
+
 ## Auf- und zuklappen
 
 | Was | Wie |

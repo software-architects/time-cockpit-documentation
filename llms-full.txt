@@ -9499,6 +9499,8 @@ Every grouping level appears as an entry in the grouping area, in the order of t
 
 ![Working time violations grouped by user, with the grouping area above the list](https://docs.timecockpit.com/doc/ui/lists/images/list-grouping.png "List grouped by user")
 
+An administrator can fix the grouping of a list. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> In such a list you cannot add, remove or reorder groupings, but you can still collapse and expand groups and select their rows. See [Fixed Grouping](https://docs.timecockpit.com/doc/data-model-customization/list.md#fixed-grouping).
+
 ## Collapse and Expand
 
 | What | How |
@@ -13397,6 +13399,38 @@ If an aggregate function is configured and a list of time sheet entries is group
 
 > [!NOTE]
 > You can use Sum, Average, Minimum and Maximum as aggregate functions.
+
+### Fixed Grouping
+
+<!-- since: 2027.02 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="dev">Dev</span>
+
+**Not in Prod yet.** What is described here comes with version [February 2027](https://docs.timecockpit.com/doc/release-notes/2027-02.md), which is only in Dev for now. We are still working on it, and it can change. [Which environment do I have?](https://docs.timecockpit.com/doc/release-notes/overview.md#environments)
+
+</div>
+<!-- /since -->
+
+By default, users can change the grouping of a list in the web client. To keep the grouping you configured, set `web:AllowGroup` to `False` on the root element of the list. The `web:` prefix needs the namespace declarations shown here:
+
+```xml
+<List web:AllowGroup="False"
+      xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  <List.Groups>
+    <Group AutoExpand="True" MemberPath="CustomerName" SortDirection="Ascending" />
+  </List.Groups>
+  ...
+</List>
+```
+
+The list then behaves as follows:
+
+- Users can neither add, remove nor reorder groupings, and they cannot change the sort direction of a grouping. The menus of the columns and of the header rows do not offer these entries.
+- Users can still collapse and expand groups and select all rows of a group.
+- A [list profile](https://docs.timecockpit.com/doc/ui/lists/entityview-profiles.md) does not change the grouping, even if it was saved with a different one. Its columns, sorting and filters still apply.
 
 ## Editable Lists
 
@@ -20013,6 +20047,8 @@ Source: https://docs.timecockpit.com/doc/release-notes/2027-02.md
 - **Column Titles With a Formula That Uses the Row:** In the web app, a list column whose `Header` is a formula with `Current` now shows the name of its property as the title instead of a placeholder such as `{{expressions.expression0.value}}`. A column title belongs to no single row, so such a formula has no value there; a column with a calculated content stays without a title. The PDF report of such a list now opens instead of failing.
 
 - **Reports of Lists With Column Formulas That Use the Row:** The print view and the exports of a list no longer fail when a column has a formula with `Current` in `IsColumnVisible`. Whether a column is shown applies to the whole column and not to a single row, so such a formula is not evaluated and the column stays visible, as in the list. Before, a comparison such as `=Current.USR_IsActive = True` always hid the column in the report. A formula that contains an error no longer prevents the report either: with an error in `IsColumnVisible` the column stays visible, with an error in `Header` it shows the name of its property as the title.
+
+- **Lists With a Fixed Grouping:** `web:AllowGroup="False"` in the definition of a list now takes effect in the web client: users can no longer add, remove or reorder groupings in such a list, and a list profile that was saved with another grouping no longer changes it. Collapsing and expanding groups still works. Before, the setting had no effect. [Learn more](https://docs.timecockpit.com/doc/data-model-customization/list.md#fixed-grouping)
 
 ## Notes for Customizers
 

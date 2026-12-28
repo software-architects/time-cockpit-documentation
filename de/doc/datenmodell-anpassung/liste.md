@@ -239,6 +239,38 @@ Ist eine Aggregatfunktion konfiguriert und wird eine Liste von Zeitbuchungen z. 
 > [!NOTE]
 > Als Aggregatfunktionen können Sie Sum, Average, Minimum und Maximum verwenden.
 
+### Feste Gruppierung
+
+<!-- since: 2027.02 -->
+<div class="tc-stage-line">
+<span class="tc-stage" data-stage="dev">Dev</span>
+
+**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Februar 2027](~/doc/release-notes/2027-02.md), die es derzeit nur in Dev gibt. Wir arbeiten noch daran, und es kann sich ändern. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
+
+</div>
+<!-- /since -->
+
+Standardmäßig können Benutzer die Gruppierung einer Liste im Web-Client ändern. Soll die konfigurierte Gruppierung erhalten bleiben, setzen Sie `web:AllowGroup` am Wurzelelement der Liste auf `False`. Das Präfix `web:` benötigt die hier gezeigten Namespace-Deklarationen:
+
+```xml
+<List web:AllowGroup="False"
+      xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
+      xmlns:web="http://www.timecockpit.com/2016/web/controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="web">
+  <List.Groups>
+    <Group AutoExpand="True" MemberPath="CustomerName" SortDirection="Ascending" />
+  </List.Groups>
+  ...
+</List>
+```
+
+Die Liste verhält sich dann so:
+
+- Benutzer können Gruppierungen weder hinzufügen noch entfernen oder umordnen und auch die Sortierrichtung einer Gruppierung nicht ändern. Die Menüs der Spalten und der Kopfzeilen bieten diese Einträge nicht an.
+- Benutzer können Gruppen weiterhin auf- und zuklappen und alle Zeilen einer Gruppe auswählen.
+- Ein [Listenprofil](~/doc/benutzeroberflaeche/listen/listenprofile.md) ändert die Gruppierung nicht, auch wenn es mit einer anderen gespeichert wurde. Seine Spalten, Sortierung und Filter gelten weiterhin.
+
 ## Bearbeitbare Listen
 
 Um einen Eintrag in einer normalen Liste zu bearbeiten, müssen Sie den Datensatz üblicherweise per Doppelklick öffnen. time cockpit bietet aber auch die Möglichkeit, Datensätze direkt in der Liste zu bearbeiten (siehe Abbildung). Jeder Eigenschaftstyp (Text, numerisch, boolesch) kann als direkt in der Liste bearbeitbar konfiguriert werden.
