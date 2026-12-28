@@ -15,6 +15,8 @@ Every grouping level appears as an entry in the grouping area, in the order of t
 
 ![Working time violations grouped by user, with the grouping area above the list](images/list-grouping.png "List grouped by user")
 
+An administrator can fix the grouping of a list. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since --> In such a list you cannot add, remove or reorder groupings, but you can still collapse and expand groups and select their rows. See [Fixed Grouping](~/doc/data-model-customization/list.md#fixed-grouping).
+
 ## Collapse and Expand
 
 | What | How |
