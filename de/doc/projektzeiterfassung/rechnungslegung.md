@@ -50,7 +50,7 @@ Ein Artikel besteht aus folgenden Feldern:
 - **Ausgeblendet:** Gibt an, ob der Artikel in der Combobox ausgeblendet oder sichtbar ist.
 - **Preis (inkl. USt):** Der Gesamtpreis des Artikels einschließlich Umsatzsteuer.
 
-Name und Beschreibung sind mehrsprachig, das heißt, für jede Sprache gibt es einen eigenen Text. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit in Preview")<!-- /since --> In der Web-App bearbeiten Sie den Text in Ihrer Sprache, was eine Weltkugel am Ende des Felds anzeigt; die Texte in den anderen Sprachen bleiben unverändert.
+Name und Beschreibung sind mehrsprachig, das heißt, für jede Sprache gibt es einen eigenen Text. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit im Release Candidate")<!-- /since --> In der Web-App bearbeiten Sie den Text in Ihrer Sprache, was eine Weltkugel am Ende des Felds anzeigt; die Texte in den anderen Sprachen bleiben unverändert.
 
 ![Artikel](images/article.png "Artikel")
 

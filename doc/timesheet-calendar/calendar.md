@@ -117,7 +117,7 @@ In the day, work week, and week view you can change the scaling of the time axis
 - Press the **CTRL** key, keep it pressed and use the mouse wheel to change the zoom level.
 - Spread or pinch two fingers on the touchpad or the touch screen.
 
-While you zoom, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> the time you are looking at stays in place: the middle of the visible hours for the zoom commands and the keyboard shortcuts, the point under the mouse pointer or your fingers for the mouse wheel and for zooming with two fingers over the calendar. The zoom level is saved for your user in this browser.
+While you zoom, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> the time you are looking at stays in place: the middle of the visible hours for the zoom commands and the keyboard shortcuts, the point under the mouse pointer or your fingers for the mouse wheel and for zooming with two fingers over the calendar. The zoom level is saved for your user in this browser.
 
 ### Navigation
 

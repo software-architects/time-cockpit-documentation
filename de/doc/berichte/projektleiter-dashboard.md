@@ -7,9 +7,9 @@ en_page: doc/reporting/project-manager-dashboard.md
 
 <!-- since: 2027.01 -->
 <div class="tc-stage-line">
-<span class="tc-stage" data-stage="preview">Preview</span>
+<span class="tc-stage" data-stage="rc">RC</span>
 
-**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Januar 2027](~/doc/release-notes/2027-01.md), die es derzeit in Preview gibt. Prod bekommt eine neue Version am zweiten Montag jedes Monats. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
+**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Januar 2027](~/doc/release-notes/2027-01.md), die es derzeit als Release Candidate (RC) gibt. Sie kommt als Nächstes in Prod, am zweiten Montag des Monats. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
 
 </div>
 <!-- /since -->

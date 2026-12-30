@@ -96,7 +96,7 @@ If not all layout sizes are specified, a layout is used for the specified size a
 
 ## Chart
 
-For charts the name of a list has to specified as data source. Additionally, `series`, `seriesDefaults`, `categoryAxis`, `valueAxis`, `legend` and `tooltip` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> can be specified according to the [Kendo UI for Angular documentaion](https://www.telerik.com/kendo-angular-ui/components/charts/api/).
+For charts the name of a list has to specified as data source. Additionally, `series`, `seriesDefaults`, `categoryAxis`, `valueAxis`, `legend` and `tooltip` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> can be specified according to the [Kendo UI for Angular documentaion](https://www.telerik.com/kendo-angular-ui/components/charts/api/).
 
 ```
 {
@@ -128,9 +128,9 @@ For charts the name of a list has to specified as data source. Additionally, `se
 
 In `series` there is one additional field `groupField` that does not exist in the Kendo UI API. It allows you to specify a field for grouping data within a category.
 
-`tooltip` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> with `"visible": true` and `"shared": true` shows one tooltip per category instead of one per point: the category, for example the month, is its heading, and below it every series with its value in the format of the series tooltip.
+`tooltip` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> with `"visible": true` and `"shared": true` shows one tooltip per category instead of one per point: the category, for example the month, is its heading, and below it every series with its value in the format of the series tooltip.
 
-`categoryMarkerField` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> names a result column with a short text, for example `End` in the row of the month in which a project ends. Every category whose row has a text in this column gets a light band over the whole category with the text at its top. Rows without a text are not marked.
+`categoryMarkerField` <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> names a result column with a short text, for example `End` in the row of the month in which a project ends. Every category whose row has a text in this column gets a light band over the whole category with the text at its top. Rows without a text are not marked.
 
 ```
 {
@@ -172,7 +172,7 @@ The following optional properties change how the key figure looks:
 | `icon` | Font Awesome icon shown left of the value, without the `fa-` prefix, for example `clock`. |
 | `color` | Color of the value and the icon: `accent` (default), `success`, `warning` or `error`. |
 | `colorField` | Result column that contains the color (`accent`, `success`, `warning` or `error`). Takes precedence over `color`. |
-| `footerField` | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text takes up to two lines, and a line break in the text starts a new line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
+| `footerField` | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> Result column with a short text shown below the value, for example `of 160 h target`. Use it to give the value its context. The text takes up to two lines, and a line break in the text starts a new line; longer texts are cut off and shown in full as a tooltip. Without a text in the row, no footer is shown. |
 
 `colorField`, `numberFormatField`, `footerField` and `linkField` read the row that the aggregate function selects (`first` or `last`) or, for the other aggregate functions, the first row of the result.
 
@@ -180,9 +180,9 @@ The following optional properties change how the key figure looks:
 
 <!-- since: 2027.01 -->
 <div class="tc-stage-line">
-<span class="tc-stage" data-stage="preview">Preview</span>
+<span class="tc-stage" data-stage="rc">RC</span>
 
-**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is the release candidate (RC) for now. It goes to Prod next, on the second Monday of the month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
 
 </div>
 <!-- /since -->
@@ -232,7 +232,7 @@ For lists the name of the list has to be specified:
 }
 ```
 
-A list in a dashboard has no toolbar and nothing acts on selected rows, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> so it shows no selection checkboxes and its rows cannot be selected.
+A list in a dashboard has no toolbar and nothing acts on selected rows, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> so it shows no selection checkboxes and its rows cannot be selected.
 
 ## Markdown
 
@@ -257,9 +257,9 @@ A Markdown widget without `title` has no title bar, and its content starts at th
 
 <!-- since: 2027.01 -->
 <div class="tc-stage-line">
-<span class="tc-stage" data-stage="preview">Preview</span>
+<span class="tc-stage" data-stage="rc">RC</span>
 
-**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is the release candidate (RC) for now. It goes to Prod next, on the second Monday of the month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
 
 </div>
 <!-- /since -->

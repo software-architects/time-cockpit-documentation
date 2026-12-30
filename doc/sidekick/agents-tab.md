@@ -91,9 +91,9 @@ Below the days, the area **Done** holds every session that rests, in the groups 
 
 <!-- since: 2027.01 -->
 <div class="tc-stage-line">
-<span class="tc-stage" data-stage="preview">Preview</span>
+<span class="tc-stage" data-stage="rc">RC</span>
 
-**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is the release candidate (RC) for now. It goes to Prod next, on the second Monday of the month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
 
 </div>
 <!-- /since -->
@@ -127,7 +127,7 @@ For Claude Code, a small mark next to the title shows how many commands or subag
 
 - Claude Code and Codex sessions on this computer that changed in the last 30 days.
 - Claude Code and Codex sessions on the [remote machines](overview.md#what-sidekick-records) you added in sidekick that changed in the last 30 days, for each agent that is switched on for that machine. A Codex thread shows the name you gave it in Codex, otherwise its first message.
-- Archived sessions, under **Done** <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> (see [Archived Sessions](#archived-sessions)). They are read after all others, so the first read of a large archive does not hold up the sessions you work with.
+- Archived sessions, under **Done** <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> (see [Archived Sessions](#archived-sessions)). They are read after all others, so the first read of a large archive does not hold up the sessions you work with.
 - Not the subagent threads of Codex.
 - Not the sessions of an agent you switched off in sidekick under **Settings**.
 
@@ -135,7 +135,7 @@ The first time you open the tab after starting sidekick, reading all sessions ca
 
 If the file of a session cannot be read for a moment, for example because a virus scanner locks it, the card is greyed and shows the last known state.
 
-If you run a second Claude desktop app with its own data folder, for example for another account (started with `--user-data-dir`), <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> sidekick finds that folder while the app runs and remembers it. From then on its sessions show their titles and whether they are archived, also while that app is closed. sidekick looks for such an app when it starts, every few minutes and when you click **Refresh now**.
+If you run a second Claude desktop app with its own data folder, for example for another account (started with `--user-data-dir`), <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> sidekick finds that folder while the app runs and remembers it. From then on its sessions show their titles and whether they are archived, also while that app is closed. sidekick looks for such an app when it starts, every few minutes and when you click **Refresh now**.
 
 The sessions of a remote machine are read again about every 15 seconds. While recording is paused or your computer sleeps, sidekick does not connect to the machine. When the machine cannot be reached, or its Claude Code or Codex folder cannot be found (for example because its home folder is not mounted yet after a restart), its cards are greyed and show their last known state. A line above the list names the machine and says why. Your marks stay in all these cases, also while a machine is switched off in sidekick. When you remove a machine from sidekick, the marks of its sessions are forgotten.
 

@@ -6,9 +6,9 @@ description: The project manager dashboard of time cockpit shows status, budget,
 
 <!-- since: 2027.01 -->
 <div class="tc-stage-line">
-<span class="tc-stage" data-stage="preview">Preview</span>
+<span class="tc-stage" data-stage="rc">RC</span>
 
-**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is the release candidate (RC) for now. It goes to Prod next, on the second Monday of the month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
 
 </div>
 <!-- /since -->

@@ -196,9 +196,9 @@ The expressions may also contain references to the current <xref:TimeCockpit.Dat
 
 <!-- since: 2027.01 -->
 <div class="tc-stage-line">
-<span class="tc-stage" data-stage="preview">Preview</span>
+<span class="tc-stage" data-stage="rc">RC</span>
 
-**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is in Preview for now. Prod gets a new version on the second Monday of each month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
+**Not in Prod yet.** What is described here comes with version [January 2027](~/doc/release-notes/2027-01.md), which is the release candidate (RC) for now. It goes to Prod next, on the second Monday of the month. [Which environment do I have?](~/doc/release-notes/overview.md#environments)
 
 </div>
 <!-- /since -->
@@ -267,7 +267,7 @@ The <xref:TimeCockpit.Data.DataModel.View.BooleanCell> allows to display the val
 
 ### NumericCell
 
-The <xref:TimeCockpit.Data.DataModel.View.NumericCell> allows to specify the `NumberFormatPattern` for the displayed numbers. All allowed patterns can be found in [MSDN Decimal.ToString()](http://msdn.microsoft.com/en-us/library/18sthszb.aspx). <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> Without a `NumberFormatPattern`, a cell bound to a property uses the format pattern of the property or, if it has none, as many fraction digits as its scale, for example `#,##0.00` for a scale of 2. In the web app, a cell with a formula as content and no `NumberFormatPattern` uses `#,##0.00`, and an editable form field with `web:IsPercent` and no `NumberFormatPattern` shows whole percent.
+The <xref:TimeCockpit.Data.DataModel.View.NumericCell> allows to specify the `NumberFormatPattern` for the displayed numbers. All allowed patterns can be found in [MSDN Decimal.ToString()](http://msdn.microsoft.com/en-us/library/18sthszb.aspx). <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> Without a `NumberFormatPattern`, a cell bound to a property uses the format pattern of the property or, if it has none, as many fraction digits as its scale, for example `#,##0.00` for a scale of 2. In the web app, a cell with a formula as content and no `NumberFormatPattern` uses `#,##0.00`, and an editable form field with `web:IsPercent` and no `NumberFormatPattern` shows whole percent.
 
 ### DateCell and DateTimeCell
 
@@ -292,18 +292,18 @@ Additionally, <xref:TimeCockpit.Data.DataModel.View.RelationCell>s allow you to 
 
 ### BulletGraphCell
 
-The `BulletGraphCell` shows a number as a horizontal bar. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> In lists and forms of the web client it shows the range from `Minimum` to `Maximum` as a light track behind the bars. In forms it is read-only and shows below the bars a legend with one entry per value that is set: the colour of its bar, a label and the formatted value.
+The `BulletGraphCell` shows a number as a horizontal bar. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> In lists and forms of the web client it shows the range from `Minimum` to `Maximum` as a light track behind the bars. In forms it is read-only and shows below the bars a legend with one entry per value that is set: the colour of its bar, a label and the formatted value.
 
 Name | Description
 --- | ---
 `Value` | The value drawn as the main bar.
 `ProjectedValue` | A second value drawn as a lighter bar behind the main bar, for example the total including other people's share.
-`ComparativeValue` | A target. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> It is drawn as a thin line that reaches beyond the bars. Lists draw no line for the value 0.
+`ComparativeValue` | A target. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> It is drawn as a thin line that reaches beyond the bars. Lists draw no line for the value 0.
 `Minimum`, `Maximum` | The range of the bar. `Minimum` defaults to 0.
-`BackgroundColor`, `ProjectedValueBackgroundColor` | The colours of the main and the projected bar. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> Without them the main bar has the theme colour (the accent colour of your tenant, or blue) and the projected bar a light tone of it. A very light accent colour is shown darker in light mode, so the bar stays visible against the track.
+`BackgroundColor`, `ProjectedValueBackgroundColor` | The colours of the main and the projected bar. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> Without them the main bar has the theme colour (the accent colour of your tenant, or blue) and the projected bar a light tone of it. A very light accent colour is shown darker in light mode, so the bar stays visible against the track.
 `NumberFormatPattern` | The number format of the values in the legend. The default is `#,##0.00`.
 
-Every property accepts a constant or an expression such as `=Current.USR_Budget`. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> The legend labels are set with the `web:` attributes `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`, as text or as an expression. Without a label the legend shows the default text **Value**, **Projected**, **Comparative** or **Maximum**. The `web:` prefix needs the namespace declarations on the root element of the form. In this example the entity has the numeric properties `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` and `USR_Maximum` and the text property `USR_TestCase`:
+Every property accepts a constant or an expression such as `=Current.USR_Budget`. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> The legend labels are set with the `web:` attributes `web:ValueLabel`, `web:ProjectedValueLabel`, `web:ComparativeValueLabel` and `web:MaximumLabel`, as text or as an expression. Without a label the legend shows the default text **Value**, **Projected**, **Comparative** or **Maximum**. The `web:` prefix needs the namespace declarations on the root element of the form. In this example the entity has the numeric properties `USR_BulletValue`, `USR_ProjectedValue`, `USR_ComparativeValue`, `USR_Minimum` and `USR_Maximum` and the text property `USR_TestCase`:
 
 ```xml
 <Form xmlns="clr-namespace:TimeCockpit.Data.DataModel.View;assembly=TimeCockpit.Data"
@@ -324,7 +324,7 @@ Every property accepts a constant or an expression such as `=Current.USR_Budget`
 
 For a record with value 75, projected value 90, comparative value 80, minimum 0, maximum 100 and the text "with all values", the legend shows **Own usage** 75.00, **Total usage** 90.00, **with all values** 80.00 and **Maximum** 100.00. The maximum has no label of its own, so it shows the default text.
 
-To leave an entry out of the legend, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> set `web:ShowValueInLegend`, `web:ShowProjectedValueInLegend`, `web:ShowComparativeValueInLegend` or `web:ShowMaximumInLegend` to `False` or to an expression that returns `False`. The bars do not change, and a legend without any entry takes no room. In a form, the tooltip of the bars lists every value that is set with its label, including the entries the legend leaves out:
+To leave an entry out of the legend, <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> set `web:ShowValueInLegend`, `web:ShowProjectedValueInLegend`, `web:ShowComparativeValueInLegend` or `web:ShowMaximumInLegend` to `False` or to an expression that returns `False`. The bars do not change, and a legend without any entry takes no room. In a form, the tooltip of the bars lists every value that is set with its label, including the entries the legend leaves out:
 
 ```xml
 <BulletGraphCell Header="Time budget"
@@ -338,7 +338,7 @@ To leave an entry out of the legend, <!-- since: 2027.01 -->[<span class="tc-sta
 
 Here the legend shows **Own usage** and **Total usage**; the tooltip of the bars also shows **Maximum**.
 
-In a form, a value or projected value above `Maximum` is not cut off at the end of the bar. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since --> The bar then reaches the larger of the two, the track ends at the maximum, a thin line marks it, and the part of the bars beyond it is red. The legend adds an entry **Over maximum** with the amount by which the larger bar exceeds the maximum; with `web:MaximumLabel` it reads **Over** followed by that label. This entry appears and is left out together with the maximum entry. A comparative value above the maximum alone does not extend the scale; while a bar goes beyond the maximum, the scale also reaches a comparative value above it. In lists the bars still end at the maximum, so that all rows keep one scale.
+In a form, a value or projected value above `Maximum` is not cut off at the end of the bar. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> The bar then reaches the larger of the two, the track ends at the maximum, a thin line marks it, and the part of the bars beyond it is red. The legend adds an entry **Over maximum** with the amount by which the larger bar exceeds the maximum; with `web:MaximumLabel` it reads **Over** followed by that label. This entry appears and is left out together with the maximum entry. A comparative value above the maximum alone does not extend the scale; while a bar goes beyond the maximum, the scale also reaches a comparative value above it. In lists the bars still end at the maximum, so that all rows keep one scale.
 
 ### Other Cell Types
 

@@ -29,7 +29,7 @@ Two older forms of authentication are deprecated. They still work, but will be d
 > [!WARNING]
 > Do not use basic authentication with username and password or the `/token` endpoint any more. Do not build new integrations on them, and move existing integrations, scripts and tools that still send username and password to a PAT.
 
-From time cockpit 2027.01, tools that only offer basic authentication can send a PAT instead of a password, see [authentication](authentication.md#authenticate-with-a-pat-in-tools-that-only-offer-basic-authentication). <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in Preview for now")<!-- /since -->
+From time cockpit 2027.01, tools that only offer basic authentication can send a PAT instead of a password, see [authentication](authentication.md#authenticate-with-a-pat-in-tools-that-only-offer-basic-authentication). <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since -->
 
 To learn how to authenticate against our Web API refer to [authentication](authentication.md).
 
