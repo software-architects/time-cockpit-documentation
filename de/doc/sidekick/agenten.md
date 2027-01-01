@@ -90,11 +90,11 @@ Unter den Tagen sammelt der Bereich **Erledigt** alle ruhenden Sessions, in den 
 
 ### Archivierte Sessions
 
-<!-- since: 2027.01 -->
+<!-- since: sidekick 2027.01 -->
 <div class="tc-stage-line">
-<span class="tc-stage" data-stage="rc">RC</span>
+<span class="tc-stage" data-stage="preview">Preview</span>
 
-**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version [Januar 2027](~/doc/release-notes/2027-01.md), die es derzeit als Release Candidate (RC) gibt. Sie kommt als Nächstes in Prod, am zweiten Montag des Monats. [Welche Umgebung habe ich?](~/doc/release-notes/ueberblick.md#umgebungen)
+**Noch nicht veröffentlicht.** Was hier beschrieben ist, kommt mit der Version [Januar 2027](~/doc/release-notes/2027-01.md) von sidekick. Vorabversionen bekommen es zuerst: Um sie zu erhalten, schalten Sie in sidekick **Vorabversionen erhalten** ein. [Updates von sidekick](~/doc/sidekick/installation-und-koppeln.md#autostart-und-updates)
 
 </div>
 <!-- /since -->
@@ -128,7 +128,7 @@ Bei Claude Code zeigt eine kleine Markierung neben dem Titel, wie viele Befehle 
 
 - Claude-Code- und Codex-Sessions auf diesem Rechner, die sich in den letzten 30 Tagen geändert haben.
 - Claude-Code- und Codex-Sessions auf den [Remote-Rechnern](~/doc/sidekick/ueberblick.md#was-sidekick-aufzeichnet), die Sie in sidekick hinzugefügt haben, wenn sie sich in den letzten 30 Tagen geändert haben, für jeden Agenten, der für diesen Rechner eingeschaltet ist. Ein Codex-Thread zeigt den Namen, den Sie ihm in Codex gegeben haben, sonst seine erste Nachricht.
-- Archivierte Sessions, unter **Erledigt** <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit im Release Candidate")<!-- /since --> (siehe [Archivierte Sessions](#archivierte-sessions)). Sie werden nach allen anderen gelesen, damit das erste Lesen eines großen Archivs die Sessions nicht aufhält, mit denen Sie arbeiten.
+- Archivierte Sessions, unter **Erledigt** <!-- since: sidekick 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/sidekick/installation-und-koppeln.md#autostart-und-updates "Noch nicht veröffentlicht, Vorabversionen von sidekick bekommen es zuerst")<!-- /since --> (siehe [Archivierte Sessions](#archivierte-sessions)). Sie werden nach allen anderen gelesen, damit das erste Lesen eines großen Archivs die Sessions nicht aufhält, mit denen Sie arbeiten.
 - Nicht die Subagent-Threads von Codex.
 - Nicht die Sessions eines Agenten, den Sie in sidekick unter **Einstellungen** ausgeschaltet haben.
 
@@ -136,7 +136,7 @@ Wenn Sie den Reiter nach dem Start von sidekick zum ersten Mal öffnen, kann das
 
 Kann die Datei einer Session kurz nicht gelesen werden, zum Beispiel weil ein Virenscanner sie sperrt, ist die Karte ausgegraut und zeigt den letzten bekannten Stand.
 
-Verwenden Sie eine zweite Claude-Desktop-App mit eigenem Datenordner, zum Beispiel für ein anderes Konto (gestartet mit `--user-data-dir`), <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit im Release Candidate")<!-- /since --> findet sidekick diesen Ordner, solange die App läuft, und merkt ihn sich. Ab dann zeigen ihre Sessions ihre Titel und ob sie archiviert sind, auch wenn die App geschlossen ist. sidekick sucht nach einer solchen App beim Start, alle paar Minuten und wenn Sie auf **Jetzt aktualisieren** klicken.
+Verwenden Sie eine zweite Claude-Desktop-App mit eigenem Datenordner, zum Beispiel für ein anderes Konto (gestartet mit `--user-data-dir`), <!-- since: sidekick 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/sidekick/installation-und-koppeln.md#autostart-und-updates "Noch nicht veröffentlicht, Vorabversionen von sidekick bekommen es zuerst")<!-- /since --> findet sidekick diesen Ordner, solange die App läuft, und merkt ihn sich. Ab dann zeigen ihre Sessions ihre Titel und ob sie archiviert sind, auch wenn die App geschlossen ist. sidekick sucht nach einer solchen App beim Start, alle paar Minuten und wenn Sie auf **Jetzt aktualisieren** klicken.
 
 Die Sessions eines Remote-Rechners werden etwa alle 15 Sekunden neu gelesen. Solange die Aufzeichnung pausiert ist oder Ihr Rechner schläft, verbindet sich sidekick nicht mit dem Rechner. Ist der Rechner nicht erreichbar oder ist sein Ordner von Claude Code oder Codex nicht zu finden (zum Beispiel weil sein Benutzerordner nach einem Neustart noch nicht eingehängt ist), sind seine Karten ausgegraut und zeigen den letzten bekannten Stand. Eine Zeile über der Liste nennt den Rechner und sagt, warum. Ihre Markierungen bleiben in all diesen Fällen erhalten, auch solange ein Rechner in sidekick ausgeschaltet ist. Entfernen Sie einen Rechner aus sidekick, werden die Markierungen seiner Sessions vergessen.
 

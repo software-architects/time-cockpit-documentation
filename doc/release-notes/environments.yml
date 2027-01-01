@@ -8,3 +8,19 @@ DEV: "2027.02"
 PREVIEW: "2027.01"
 RC: "2027.01"
 PROD: "2026.12"
+
+# sidekick and the desktop applications are published on their own, not with the web client, and have no RC. The badges
+# of their features ("since: sidekick 2027.01", "since: desktop 2027.01") follow these lines.
+# The version number of a build is not enough: two builds of 2027.1 can have different features, and a PROD line removes
+# the badges. So give a line the next month only when the build in that feed has every feature marked with that month.
+# If a build goes to PROD without one of them, first give the markers of that feature the month after it (both languages),
+# then change the line: the features that are in the build lose their badge, the missing one keeps it.
+# Only the first line of a product may be ahead (SIDEKICK PREVIEW, DESKTOP DEV): its badge just says who gets it first.
+# sidekick: PREVIEW are the pre-release versions, PROD is the version everybody downloads.
+SIDEKICK PREVIEW: "2027.01"
+SIDEKICK PROD: "2026.12"
+# Full client and OnCockpit Admin with the local MCP server: the update feeds Dev, Preview and Prod. The two are
+# published separately: enter the older of their two versions.
+DESKTOP DEV: "2027.01"
+DESKTOP PREVIEW: "2026.12"
+DESKTOP PROD: "2026.12"

@@ -23,7 +23,7 @@ Das öffentliche Paket **software-architects/timecockpit-agents** auf GitHub ([g
 
 ## Skills, die der MCP-Server ausliefert
 
-Der Remote-MCP-Server von time cockpit liefert die Skills dieses Pakets auch selbst aus, über die Skills-Erweiterung von MCP. Der lokale Server tut das ebenfalls <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit im Release Candidate")<!-- /since -->. Ein Client, der die Erweiterung unterstützt, braucht keine Installation: Die Skills kommen mit der Verbindung, immer in der Version, die zum Server passt, und der Assistent lädt einen Skill erst, wenn eine Aufgabe ihn braucht.
+Der Remote-MCP-Server von time cockpit liefert die Skills dieses Pakets auch selbst aus, über die Skills-Erweiterung von MCP. Der lokale Server tut das ebenfalls <!-- since: desktop 2027.01 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/mcp/oncockpit-admin-lokal.md#voraussetzungen "Noch nicht in Prod, der Dev-Feed bekommt es zuerst")<!-- /since -->. Ein Client, der die Erweiterung unterstützt, braucht keine Installation: Die Skills kommen mit der Verbindung, immer in der Version, die zum Server passt, und der Assistent lädt einen Skill erst, wenn eine Aufgabe ihn braucht.
 
 | Client | Was passiert |
 |--------|--------------|

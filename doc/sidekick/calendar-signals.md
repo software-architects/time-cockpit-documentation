@@ -36,7 +36,7 @@ In the day view, the calendar draws detail lanes next to your bookings, and righ
 | **Claude** | Claude Code sessions, one column per session, grouped by project, with the times of your prompts and the token usage. |
 | **Codex** | Codex sessions, in the same way as Claude. Shown only on days with a session. |
 | **Copilot** | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> GitHub Copilot sessions, in the same way as Claude. Their cost is shown in AI Credits, as Copilot bills them, and is not added to any amount of money. Shown only on days with a session. |
-| **Cursor** | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> Cursor chats, in the same way as Claude. Cursor keeps no token figures, so their tokens and cost are **unknown**. Shown only on days with a chat. |
+| **Cursor** | <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> <!-- since: sidekick 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/sidekick/installation-and-pairing.md#autostart-and-updates "Not released yet, pre-release versions of sidekick get it first")<!-- /since --> Cursor chats, in the same way as Claude. Cursor keeps no token figures, so their tokens and cost are **unknown**. Shown only on days with a chat. |
 | **Git** | Commits and branch switches. |
 | **Files** | File changes per folder. A click on a folder block shows its folder tree in the right pane. |
 | **Wi-Fi** | The connected Wi-Fi network. |
@@ -93,7 +93,7 @@ The right pane shows the signals of one day: the day you selected in the week vi
 
 The tab **Signals** lists the signals by kind, each in its own section:
 
-- **AI**: your time with Claude Code and Codex, and the time the agents worked alone, per project and session. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> GitHub Copilot and Cursor are listed here as well.
+- **AI**: your time with Claude Code and Codex, and the time the agents worked alone, per project and session. GitHub Copilot <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> and Cursor <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> <!-- since: sidekick 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/sidekick/installation-and-pairing.md#autostart-and-updates "Not released yet, pre-release versions of sidekick get it first")<!-- /since --> are listed here as well.
 - **Window titles**: what was in the foreground. **By title** lists the window titles of the day, **By application** the applications with their durations. Your choice is kept.
 - **Files**: the folders and files that changed.
 - **Keywords**: the words that came up in window titles, file paths, commit subjects, session titles and meeting names, as a word cloud.
@@ -103,7 +103,7 @@ Each section shows at first what a booking needs. The sliders icon in the band o
 
 | Section | Details |
 |---|---|
-| **AI** | The tokens and an estimated cost based on API list prices, split by token type. A subscription is billed differently. <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> For Copilot the AI Credits instead of a cost, for Cursor **unknown**. |
+| **AI** | The tokens and an estimated cost based on API list prices, split by token type. A subscription is billed differently. For Copilot <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> the AI Credits instead of a cost, for Cursor <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since --> <!-- since: sidekick 2027.01 -->[<span class="tc-stage" data-stage="preview">Preview</span>](~/doc/sidekick/installation-and-pairing.md#autostart-and-updates "Not released yet, pre-release versions of sidekick get it first")<!-- /since --> **unknown**. |
 | **Window titles** | The application under each title, or the titles under each application. |
 | **Files** | The changes by kind (new, changed, deleted) and the individual runs of the bulk changes. |
 | **Keywords** | The time after the most frequent words. |

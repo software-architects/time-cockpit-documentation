@@ -24,6 +24,8 @@
 #     "<!-- since: 2027.02 --><!-- /since -->". On a line of its own it gets the badge and a sentence, within a line only
 #     the badge; directly below the heading of a page it stands for the whole page, which then has the badge in the
 #     navigation tree too. When the version is in Prod, the marker is removed with everything in it.
+#     A feature of sidekick or of the desktop applications names the product, "<!-- since: sidekick 2027.01 -->" or
+#     "<!-- since: desktop 2027.01 -->": they are published on their own and have their own lines in environments.yml.
 
 [CmdletBinding()]
 param()
@@ -64,12 +66,16 @@ function Test-MonthPage([string]$folder, [string]$name) {
 # --- Environments ----------------------------------------------------------------------
 
 # The environment closest to Prod that has the month; $null when it is in Prod. A month newer than all
-# environments counts as Dev: Dev gets it with the next deployment.
-function Get-Stage([string]$month) {
-    if ($month -le $environments.prod) { return $null }
-    if ($month -le $environments.rc) { return 'rc' }
-    if ($month -le $environments.preview) { return 'preview' }
-    return 'dev'
+# environments counts as the first one (Dev, for sidekick Preview): that gets it with the next deployment.
+function Get-Stage([string]$month, [string]$product = 'web') {
+    $stages = @($productStages[$product])
+    for ($i = $stages.Count - 1; $i -ge 0; $i--) {
+        if ($month -le $allEnvironments[$product][$stages[$i]]) {
+            if ($stages[$i] -eq 'prod') { return $null }
+            return $stages[$i]
+        }
+    }
+    return $stages[0]
 }
 
 # All environments that have exactly this month, Prod first; otherwise the next one to get it. Empty for older months.
@@ -146,9 +152,11 @@ function Update-FeatureStages([string]$folder, [hashtable]$text) {
         # From the last to the first, so that the positions stay right.
         foreach ($m in @($found) | Sort-Object Index -Descending) {
             $version = $m.Groups['version'].Value
-            if ($version -notmatch '^\d{4}\.(0[1-9]|1[0-2])$') { throw "${path}: '$version' is not a version like 2027.01." }
-            $month = $version.Replace('.', '-')
-            $stage = Get-Stage $month
+            if ($version -cnotmatch '^(?:(sidekick|desktop) )?(\d{4}\.(?:0[1-9]|1[0-2]))$') { throw "${path}: '$version' is not a version like 2027.01, sidekick 2027.01 or desktop 2027.01." }
+            $product = if ($Matches[1]) { $Matches[1] } else { 'web' }
+            $month = $Matches[2].Replace('.', '-')
+            $stage = Get-Stage $month $product
+            $words = if ($product -eq 'web') { $text } else { $text[$product] }   # Feature, BadgeTitle, LinkText, Environments
             $end = $m.Index + $m.Length
             $startsLine = $m.Index -eq 0 -or $new[$m.Index - 1] -eq "`n"
             $ownLine = $startsLine -and ($end -eq $new.Length -or $new[$end] -eq "`n")
@@ -167,14 +175,14 @@ function Update-FeatureStages([string]$folder, [hashtable]$text) {
             if ($ownLine) {
                 $name = Format-Month ([datetime]::ParseExact($month, 'yyyy-MM', $invariant)) $text.Calendar
                 if (Test-MonthPage (Join-Path $folder 'release-notes') "$month.md") { $name = "[$name](~/doc/release-notes/$month.md)" }
-                $sentence = $text.Feature[$stage] -f $name
-                if ($stage -ne 'dev') { $sentence += " $(Get-ProdSentence $month $stage $text)" }
+                $sentence = $words.Feature[$stage] -f $name
+                if ($product -eq 'web' -and $stage -ne 'dev') { $sentence += " $(Get-ProdSentence $month $stage $text)" }
                 $content = @(
                     ''
                     '<div class="tc-stage-line">'
                     (Get-StageBadge $stage)
                     ''
-                    "$sentence [$($text.LinkText)]($($text.Environments))"
+                    "$sentence [$($words.LinkText)]($($words.Environments))"
                     ''
                     '</div>'
                     ''
@@ -183,7 +191,7 @@ function Update-FeatureStages([string]$folder, [hashtable]$text) {
                     @{ Href = $path.Substring($folder.Length + 1).Replace('\', '/') -replace '\.md$', '.html'; Stage = $stage }
                 }
             }
-            else { $content = "[$(Get-StageBadge $stage)]($($text.Environments) `"$($text.BadgeTitle[$stage])`")" }
+            else { $content = "[$(Get-StageBadge $stage)]($($words.Environments) `"$($words.BadgeTitle[$stage])`")" }
             $new = $new.Remove($m.Index, $m.Length).Insert($m.Index, "<!-- since: $version -->$content<!-- /since -->")
         }
         Save-IfChanged $path $old $new.Replace("`n", $nl)
@@ -222,7 +230,8 @@ function Update-TocStages([string]$path, [object[]]$newPages) {
     Save-IfChanged $path $old $old.Remove($match[0].Index, $match[0].Length).Insert($match[0].Index, $block)
 }
 
-$environments = Read-Environments (Join-Path $repoRoot "doc\release-notes\environments.yml")
+$allEnvironments = Read-Environments (Join-Path $repoRoot "doc\release-notes\environments.yml")
+$environments = $allEnvironments.web   # the release notes and the release plan are about the web client
 . (Join-Path $PSScriptRoot "release-calendar.ps1")   # Get-Calendar, $calendarText
 $stageNames = @{ dev = 'Dev'; preview = 'Preview'; rc = 'RC'; prod = 'Prod' }
 
@@ -312,6 +321,23 @@ $stageText = @{
         LinkText    = "Which environment do I have?"
         Environments = "~/doc/release-notes/overview.md#environments"
         Generated   = "generated from environments.yml, do not edit by hand"
+        # sidekick and desktop: the first environment also stands for a version no feed has yet (Get-Stage), and these
+        # products are published less often than Dev. So its texts say who gets the version first, not that it is there.
+        sidekick    = @{
+            Feature      = @{ preview = "**Not released yet.** What is described here comes with the version {0} of sidekick. Pre-release versions get it first: to receive them, switch on **Get pre-release versions** in sidekick." }
+            BadgeTitle   = @{ preview = "Not released yet, pre-release versions of sidekick get it first" }
+            LinkText     = "Updates of sidekick"
+            Environments = "~/doc/sidekick/installation-and-pairing.md#autostart-and-updates"
+        }
+        desktop     = @{
+            Feature      = @{
+                dev     = "**Not in Prod yet.** What is described here comes with the version {0} of the full client and OnCockpit Admin. The dev feed gets it first."
+                preview = "**Not in Prod yet.** What is described here comes with the version {0} of the full client and OnCockpit Admin, which is in the preview feed for now."
+            }
+            BadgeTitle   = @{ dev = "Not in Prod yet, the dev feed gets it first"; preview = "Not in Prod yet, in the preview feed for now" }
+            LinkText     = "Which feed do I have?"
+            Environments = "~/doc/mcp/oncockpit-admin-local.md#prerequisites"
+        }
     }
     de = @{
         dev         = "**Noch nicht in Prod.** Der Web-Client hat diese Version derzeit nur in Dev. Wir arbeiten noch daran, und diese Release Notes können sich ändern."
@@ -336,6 +362,21 @@ $stageText = @{
         LinkText    = "Welche Umgebung habe ich?"
         Environments = "~/doc/release-notes/ueberblick.md#umgebungen"
         Generated   = "erzeugt aus environments.yml, nicht von Hand bearbeiten"
+        sidekick    = @{
+            Feature      = @{ preview = "**Noch nicht veröffentlicht.** Was hier beschrieben ist, kommt mit der Version {0} von sidekick. Vorabversionen bekommen es zuerst: Um sie zu erhalten, schalten Sie in sidekick **Vorabversionen erhalten** ein." }
+            BadgeTitle   = @{ preview = "Noch nicht veröffentlicht, Vorabversionen von sidekick bekommen es zuerst" }
+            LinkText     = "Updates von sidekick"
+            Environments = "~/doc/sidekick/installation-und-koppeln.md#autostart-und-updates"
+        }
+        desktop     = @{
+            Feature      = @{
+                dev     = "**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version {0} des Fullclients und von OnCockpit Admin. Der Dev-Feed bekommt es zuerst."
+                preview = "**Noch nicht in Prod.** Was hier beschrieben ist, kommt mit der Version {0} des Fullclients und von OnCockpit Admin, die es derzeit im Preview-Feed gibt."
+            }
+            BadgeTitle   = @{ dev = "Noch nicht in Prod, der Dev-Feed bekommt es zuerst"; preview = "Noch nicht in Prod, derzeit im Preview-Feed" }
+            LinkText     = "Welchen Feed habe ich?"
+            Environments = "~/doc/mcp/oncockpit-admin-lokal.md#voraussetzungen"
+        }
     }
 }
 

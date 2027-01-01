@@ -22,7 +22,7 @@ The public package **software-architects/timecockpit-agents** on GitHub ([github
 
 ## Skills Delivered by the MCP Server
 
-The remote time cockpit MCP server also delivers the skills of this package itself, through the MCP skills extension. The local server does so as well <!-- since: 2027.01 -->[<span class="tc-stage" data-stage="rc">RC</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, in the release candidate for now")<!-- /since -->. A client that supports the extension needs no installation: the skills arrive with the connection, always in the version that matches the server, and the assistant loads one only when a task needs it.
+The remote time cockpit MCP server also delivers the skills of this package itself, through the MCP skills extension. The local server does so as well <!-- since: desktop 2027.01 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/mcp/oncockpit-admin-local.md#prerequisites "Not in Prod yet, the dev feed gets it first")<!-- /since -->. A client that supports the extension needs no installation: the skills arrive with the connection, always in the version that matches the server, and the assistant loads one only when a task needs it.
 
 | Client | What happens |
 |--------|--------------|
