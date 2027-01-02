@@ -65,6 +65,7 @@ The word statistics behind the topics come from the day itself and the 21 days b
 - The head of the column shows the sum of the proposal and how much of it is not booked yet (**… unbooked**).
 - **Round the blocks to** in the head sets the raster of the blocks: **Minute-exact** or a number of minutes.
 - A double-click or double tap on a block opens the form for a new timesheet with the times of the block and the name of its topic as text.
+- A [time sheet template](~/doc/timesheet-calendar/timesheet-templates.md#drag-and-drop) dropped on a block takes the times of the block, on the right half of the block its text too.
 
 ## Quick Notes
 

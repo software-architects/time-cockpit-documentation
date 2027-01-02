@@ -47,3 +47,11 @@ Wenn Sie eine Musterbuchung auf einen Outlook-Termin ziehen, bestimmen Sie genau
 
   - Legen Sie die Musterbuchung auf der **linken Seite** des Outlook-Termins ab, bleiben Beschreibung und Dauer aus der Musterbuchung erhalten.
   - Legen Sie die Musterbuchung auf der **rechten Seite** des Termins ab, übernimmt sie Beschreibung, Beginn und Ende des darunterliegenden Outlook-Termins; Projekt, Tätigkeit und die übrigen Angaben kommen aus der Musterbuchung.
+
+**An Blöcken der Spalte Vorschlag ausrichten:** <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit nur in Dev")<!-- /since -->
+Mit [time cockpit sidekick](~/doc/sidekick/signale-im-kalender.md#die-spalte-vorschlag) zeigt die Tagesansicht die Spalte **Vorschlag**. Wenn Sie eine Musterbuchung auf einen Block dieser Spalte ziehen, übernimmt die neue Zeitbuchung Beginn und Ende des Blocks. Die Seite des Blocks entscheidet über die Beschreibung:
+
+  - Auf der **linken Seite** (Uhr) kommt die Beschreibung aus der Musterbuchung.
+  - Auf der **rechten Seite** (Uhr und Textzeilen) ist die Beschreibung der Text des Blocks: der Name der Session, der Besprechung oder des Repos oder der ganze Text der Notiz. Ist er länger als das Feld erlaubt, kürzt time cockpit ihn und zeigt den ganzen Text in einer Benachrichtigung.
+
+Projekt, Tätigkeit und die übrigen Angaben kommen immer aus der Musterbuchung. Blöcke der Arten **Offene Gruppe** und **Unklar** haben keinen Text zum Übernehmen und sind nicht geteilt.

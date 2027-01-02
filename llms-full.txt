@@ -4265,6 +4265,14 @@ When you drag a template onto an Outlook appointment, you have precise control o
   - Placing the template over the **left side** of the Outlook appointment retains the description and duration from the template.
   - If you position the template over the **right side** of the appointment, it takes the description, begin and end of the underlying Outlook appointment; project, task and the other values come from the template.
 
+**Snap to Proposal Blocks:** <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](https://docs.timecockpit.com/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since -->
+With [time cockpit sidekick](https://docs.timecockpit.com/doc/sidekick/calendar-signals.md#the-proposal-column), the day view shows the column **Proposal**. When you drag a template onto a block of this column, the new time sheet entry takes the begin and end of the block. The side of the block decides on the description:
+
+  - On the **left side** (clock), the description comes from the template.
+  - On the **right side** (clock and lines of text), the description is the text of the block: the name of the session, meeting or repository, or the whole text of the note. If it is longer than the field allows, time cockpit shortens it and shows the whole text in a notification.
+
+Project, task and the other values always come from the template. Blocks of the kinds **Open group** and **Unclear** have no text to take over and are not divided.
+
 ---
 
 # Reporting - SSRS Reports & Custom Reports
@@ -8266,6 +8274,7 @@ The word statistics behind the topics come from the day itself and the 21 days b
 - The head of the column shows the sum of the proposal and how much of it is not booked yet (**… unbooked**).
 - **Round the blocks to** in the head sets the raster of the blocks: **Minute-exact** or a number of minutes.
 - A double-click or double tap on a block opens the form for a new timesheet with the times of the block and the name of its topic as text.
+- A [time sheet template](https://docs.timecockpit.com/doc/timesheet-calendar/timesheet-templates.md#drag-and-drop) dropped on a block takes the times of the block, on the right half of the block its text too.
 
 ## Quick Notes
 
@@ -20036,6 +20045,8 @@ Source: https://docs.timecockpit.com/doc/release-notes/2027-02.md
 - **Locked and Read-Only Fields in Forms:** A locked field is now a quiet grey area with a padlock behind its label. In a record that is read-only as a whole, the note above the fields replaces the padlocks. Read-only values are plain text, and a read-only check box shows only a check mark, a cross or, without a value, a dash. All values stand on the same line as the text in the fields you can edit. [Learn more](https://docs.timecockpit.com/doc/data-model-customization/form.md#cell--boundcell)
 
 - **Quick Picks in More Date Fields:** The quick picks below the calendar, such as **Start of month** or **End of last month**, are now available in every date field of forms, editable lists and filters, also in fields that show a time. There a quick pick sets a fixed date and keeps the time. List filters that show only a date, such as those of the lists of unbilled time sheets, now also offer dynamic dates that are recalculated every time the list opens. [Learn more](https://docs.timecockpit.com/doc/ui/lists/filter-dates.md)
+
+- **Templates on the Proposal of sidekick:** When you drag a time sheet template onto a block of the column **Proposal**, the block now shows two halves with icons: on the left half (clock) the new time sheet entry takes only the times of the block, on the right half (clock and lines of text) its text as the description too. [Learn more](https://docs.timecockpit.com/doc/timesheet-calendar/timesheet-templates.md#drag-and-drop)
 
 ## Bug Fixes
 

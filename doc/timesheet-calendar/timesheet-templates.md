@@ -46,3 +46,11 @@ When you drag a template onto an Outlook appointment, you have precise control o
 
   - Placing the template over the **left side** of the Outlook appointment retains the description and duration from the template.
   - If you position the template over the **right side** of the appointment, it takes the description, begin and end of the underlying Outlook appointment; project, task and the other values come from the template.
+
+**Snap to Proposal Blocks:** <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since -->
+With [time cockpit sidekick](~/doc/sidekick/calendar-signals.md#the-proposal-column), the day view shows the column **Proposal**. When you drag a template onto a block of this column, the new time sheet entry takes the begin and end of the block. The side of the block decides on the description:
+
+  - On the **left side** (clock), the description comes from the template.
+  - On the **right side** (clock and lines of text), the description is the text of the block: the name of the session, meeting or repository, or the whole text of the note. If it is longer than the field allows, time cockpit shortens it and shows the whole text in a notification.
+
+Project, task and the other values always come from the template. Blocks of the kinds **Open group** and **Unclear** have no text to take over and are not divided.
