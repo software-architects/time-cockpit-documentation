@@ -24,6 +24,7 @@ Die Schnellauswahl eines Felds, das einen Tag auswählt, steht in zwei Spalten, 
 - Ein Feld, das einen Monat auswählt, bietet **Vormonat** und **Dieser Monat**, ein Feld, das ein Jahr auswählt, **Vorjahr** und **Dieses Jahr**.
 - Ein Eintrag, dessen Datum außerhalb des erlaubten Bereichs des Felds liegt, ist deaktiviert.
 - Außerhalb von Listenfiltern, zum Beispiel in einem Formular, setzt die Schnellauswahl ein festes Datum.
+- In einem Feld, das auch eine Uhrzeit zeigt, ob im Formular, in einer bearbeitbaren Liste oder im Filter, setzt die Schnellauswahl ein festes Datum und behält die Uhrzeit. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/ueberblick.md#umgebungen "Noch nicht in Prod, derzeit nur in Dev")<!-- /since -->
 
 ## Dynamisches Datum in Listenfiltern
 
@@ -35,7 +36,7 @@ Im Filter einer Liste heißt die Schnellauswahl **Dynamisches Datum**. Ein Eintr
 
 ![Datumsfilter mit der Schnellauswahl Monatsanfang als dynamisches Datum](images/list-filter-dates.png "Dynamisches Datum im Listenfilter")
 
-**Festes Datum verwenden** neben dem Titel behält das aktuelle Datum und entfernt die Regel. Auch ein im Kalender gewählter Tag oder ein eingetipptes Datum ersetzt ein dynamisches Datum durch ein festes.
+**Festes Datum verwenden** neben dem Titel behält das aktuelle Datum und entfernt die Regel. Auch ein im Kalender gewählter Tag, ein eingetipptes oder ein mit den Pfeiltasten geändertes Datum ersetzt ein dynamisches Datum durch ein festes.
 
 ## Eigene Regel
 
