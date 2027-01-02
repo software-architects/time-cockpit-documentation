@@ -23,6 +23,7 @@ The quick picks of a field that selects a day stand in two columns, the earlier 
 - A field that selects a month offers **Last month** and **This month**, a field that selects a year **Last year** and **This year**.
 - A quick pick whose date lies outside the range the field allows is disabled.
 - Outside list filters, for example in a form, a quick pick sets a fixed date.
+- In a field that also shows a time, in a form, in an editable list or in a filter, a quick pick sets a fixed date and keeps the time. <!-- since: 2027.02 -->[<span class="tc-stage" data-stage="dev">Dev</span>](~/doc/release-notes/overview.md#environments "Not in Prod yet, only in Dev for now")<!-- /since -->
 
 ## Dynamic Dates in List Filters
 
@@ -34,7 +35,7 @@ In the filter of a list the quick picks are titled **Dynamic date**. Choosing on
 
 ![Date filter with the quick pick Start of month chosen as a dynamic date](images/list-filter-dates.png "Dynamic date in a list filter")
 
-**Use fixed date** next to the title keeps the current date and removes the rule. Picking a day in the calendar or typing a date also replaces a dynamic date with a fixed one.
+**Use fixed date** next to the title keeps the current date and removes the rule. Picking a day in the calendar, typing a date or changing it with the arrow keys also replaces a dynamic date with a fixed one.
 
 ## Custom Rule
 
