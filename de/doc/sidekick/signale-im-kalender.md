@@ -66,6 +66,7 @@ Die Wortstatistik hinter den Themen stammt aus dem Tag selbst und den 21 Tagen d
 - Der Kopf der Spalte zeigt die Summe des Vorschlags und wie viel davon noch nicht gebucht ist (**… ungebucht**).
 - **Blöcke runden auf** im Kopf legt das Raster der Blöcke fest: **Minutengenau** oder eine Anzahl Minuten.
 - Ein Doppelklick oder doppeltes Tippen auf einen Block öffnet das Formular für eine neue Zeitbuchung mit den Zeiten des Blocks und dem Namen seines Themas als Text.
+- Eine [Musterbuchung](~/doc/zeiterfassungskalender/musterbuchungen.md#drag--drop), die Sie auf einem Block ablegen, übernimmt die Zeiten des Blocks, auf der rechten Hälfte des Blocks auch seinen Text.
 
 ## Notizen
 
